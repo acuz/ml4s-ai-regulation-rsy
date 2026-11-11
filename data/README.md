@@ -2,7 +2,7 @@
 
 What is in this folder, where it comes from, and what to watch out for. Everything is public. Sections 1–3
 are a tentative starting corpus (built on 2 Nov 2026), not a final one. Large files are not in git; they are
-in the shared data folder (link to be added).
+in the [shared data folder](https://alumnisssup-my.sharepoint.com/:f:/g/personal/angelo_cuzzola_santannapisa_it/IgBpfL8lYZ-RT6VFLdf0KPOgAcL2D5o_AY_H2KH57oY2VdM?e=01LxXT).
 
 | Source | In this repo | Licence |
 |---|---|---|
