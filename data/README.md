@@ -9,9 +9,9 @@ in the [shared data folder](https://alumnisssup-my.sharepoint.com/:f:/g/personal
 | [1. Conference papers on AI ethics, fairness and governance](#1-conference-papers) | `conferences/` | OpenAlex metadata CC0; abstracts belong to their authors |
 | [2. Legal and governance scholarship (OpenAlex)](#2-legal-and-governance-scholarship-openalex) | `scholarship/` (CSV); abstracts in the shared folder | CC0 (OpenAlex) |
 | [3. International frameworks and EU legal texts](#3-international-frameworks-and-eu-legal-texts) | `policy/` (17 of 28 documents) | see `policy/manifest.csv` |
-| [4. EU AI Act in 24 languages (CELLAR)](#4-eu-ai-act-in-24-languages-cellar) | no, download yourself | EU reuse policy |
-| [5. National AI laws](#5-national-ai-laws) | no | see each |
-| [6. OECD Digital STRI](#6-oecd-digital-stri) | no, download yourself | OECD terms (not checked) |
+| [4. EU AI Act in 24 languages (CELLAR)](#4-eu-ai-act-in-24-languages-cellar) | shared folder, `eu_ai_act/` | EU reuse policy |
+| [5. National AI laws](#5-national-ai-laws) | shared folder, `national_laws/` | see `national_laws/manifest.csv` |
+| [6. OECD Digital STRI](#6-oecd-digital-stri) | `oecd_stri/` | OECD terms (CC BY 4.0 type) |
 | [7. Other indices and datasets, not checked in detail](#7-other-indices-and-datasets-not-checked-in-detail) | no | see each |
 
 ---
@@ -153,22 +153,36 @@ refuse scripted downloads; the URLs are in the manifest.
 
 ## 4. EU AI Act in 24 languages (CELLAR)
 
-**What.** Regulation (EU) 2024/1689 in all 24 official EU languages, with machine-readable article ids and
-headings (e.g. `art_1`, `art_1.tit_1`). The same route gives the 2021 proposal (CELEX `52021PC0206`), the Digital
-Omnibus on AI (`32026R1744`) and the consolidated text (`02024R1689-20260727`).
+**What.** Four versions of the AI Act, each in all 24 official EU languages:
+
+| Folder (shared folder, `eu_ai_act/`) | Document | CELEX |
+|---|---|---|
+| `ai_act_2024_1689/` | Regulation (EU) 2024/1689, original Official Journal text | `32024R1689` |
+| `ai_act_consolidated_20260727/` | Consolidated text as of 27 Jul 2026 (no legal effect) | `02024R1689-20260727` |
+| `digital_omnibus_ai_2026_1744/` | Regulation (EU) 2026/1744 (Digital Omnibus on AI), which amends it | `32026R1744` |
+| `ai_act_proposal_com2021_206/` | Commission proposal COM(2021) 206, act and annexes in separate files | `52021PC0206` |
+
+120 files in all, named `<document>_<language>.xhtml` with three-letter language codes (`bul`, `ces`, `dan`, `deu`,
+`ell`, `eng`, `est`, `fin`, `fra`, `gle`, `hrv`, `hun`, `ita`, `lav`, `lit`, `mlt`, `nld`, `pol`, `por`, `ron`,
+`slk`, `slv`, `spa`, `swe`). `eu_ai_act/manifest.csv` lists each file with its source URI. Downloaded 10 Nov 2026,
+about 80 MB.
+
+**Not checked.** The files were downloaded by script and checked only for language and article ids. Assessing
+them (completeness, consistency across languages, which version to use) is up to you.
 
 **Provider.** Publications Office of the EU, CELLAR repository.
 
 **Coverage and granularity.** Full text, structured by recital, chapter, article, paragraph and annex.
 
-**Format.** Formex (XML) or XHTML for the 2024 act; the 2021 proposal has only Word-derived XHTML, PDF or DOCX,
-so its articles are harder to parse.
+**Format.** XHTML, UTF-8. The 2024 act, the consolidated text and the Omnibus carry machine-readable ids
+(e.g. `art_1`, `art_1.tit_1`). The 2021 proposal is converted from Word and has no such ids, so its articles are
+harder to parse. PDFs are also available from CELLAR (the English ones are in `policy/`).
 
 **Licence and citation.** EU reuse policy (Decision 2011/833/EU), see https://eur-lex.europa.eu/content/legal-notice/legal-notice.html.
 Cite as: Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 (Artificial
 Intelligence Act), OJ L, 12.7.2024, ELI: http://data.europa.eu/eli/reg/2024/1689/oj.
 
-**How to get it.** Content negotiation on the CELEX URI, no login:
+**How to get it (again).** Content negotiation on the CELEX URI, no login:
 
 ```
 curl -L -H "Accept: application/xhtml+xml" -H "Accept-Language: ita" \
@@ -187,19 +201,28 @@ endpoint is at https://publications.europa.eu/webapi/rdf/sparql.
 
 ## 5. National AI laws
 
-Not downloaded. Official English is missing for China, Brazil and Italy, and is not authoritative for Korea and
-Japan. Status as of early November 2026, from the sources below or secondary sources; check before relying on it.
+**What.** Official texts of AI laws outside the EU, in the original language, plus government English
+translations where they exist. In the shared folder under `national_laws/`, one subfolder per jurisdiction.
+`national_laws/manifest.csv` gives each file's title (original and English), issuer, date, status, language,
+whether it is official, source URL and notes. Downloaded 10 Nov 2026.
 
-| Law | Where | Notes |
+**Not checked.** The files were downloaded by script and checked only for the right title. Status notes come from
+the official sites, where they say anything; otherwise they are unconfirmed. Assessing the texts (which version is
+in force, later amendments, how far a translation can be trusted) is up to you.
+
+| Jurisdiction | Files | Notes |
 |---|---|---|
-| Korea, AI Basic Act | https://www.law.go.kr ; English translation by KLRI | In force 22 Jan 2026; the English text has "no legal authority" |
-| Japan, AI Promotion Act (2025) | https://www.japaneselawtranslation.go.jp/en/laws/view/5066 | Provisional government translation; no penalties |
-| China, generative AI measures (2023), AI content labelling measures (2025) | https://www.cac.gov.cn | Chinese only; unofficial English at China Law Translate |
-| Italy, Law 132/2025 | https://www.normattiva.it | Italian only; in force 10 Oct 2025 |
-| Texas, TRAIGA (HB 149) | https://capitol.texas.gov | In force 1 Jan 2026 |
-| Colorado, SB 24-205 | https://leg.colorado.gov | Repealed and replaced by SB 26-189 (May 2026, effective Jan 2027, narrower) |
-| Brazil, PL 2338/2023 | Senado and Câmara bill trackers | Passed the Senate in Dec 2024; not adopted |
-| Canada, AIDA (Bill C-27) | — | Died in Jan 2025 |
+| Korea | AI Basic Act (인공지능기본법), current version (Act 21311) and as enacted (Act 20676), Korean, PDF, from law.go.kr | In force 22 Jan 2026, amended twice since. The KLRI English translation is not included: KLRI forbids redistribution. Read it at https://elaw.klri.re.kr |
+| Japan | AI Promotion Act (Act No. 53 of 2025), Japanese (XML and HTML, e-Gov) and English (PDF, Ministry of Justice) | Fully in force since 1 Sept 2025. Only the Japanese text has legal effect. Public Data License v1.0 |
+| China | Interim Measures for Generative AI Services (2023) and Measures for Labelling AI-Generated Content (2025), Chinese, HTML, from cac.gov.cn | Pages saved as served, without images. No official English; unofficial translations are at China Law Translate |
+| Italy | Law 132/2025, Gazzetta Ufficiale n. 223 of 25 Sept 2025 (the law is on pp. 1–28), and the correction notice in n. 242 | In force 10 Oct 2025 and amended since; the files are the text as first published. Consolidated text: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132 |
+| Texas | HB 149, Texas Responsible AI Governance Act (TRAIGA), enrolled, PDF | Effective 1 Jan 2026 |
+| Brazil | PL 2338/2023 as approved by the Senate (a scanned copy with no text layer, and the searchable final wording) | A bill, not a law: approved by the Senate in Dec 2024, pending in the Chamber of Deputies |
+| Colorado | **Not downloaded:** the legislature's site blocks scripts | SB 24-205 (2024); reportedly repealed and re-enacted by SB 26-189 in May 2026 (unconfirmed). https://leg.colorado.gov |
+| Canada | — | AIDA (Bill C-27) died in Jan 2025 |
+
+**Licence.** Statutes and official acts are generally outside copyright (e.g. Korea, Italy, China, Brazil),
+and Japan's texts are under the Public Data License v1.0. Translations follow their publisher's terms.
 
 ---
 
@@ -213,14 +236,31 @@ barriers). It measures barriers to digital trade, not AI law.
 
 **Coverage and granularity.** Country by year; 129 countries, 2014–2025.
 
-**Format.** CSV (about 400 KB), columns `FREQ`, `REF_AREA`, `MEASURE`, `ACTIVITY`, `STRI_TYPE`, `OBS_VALUE`,
-`TIME_PERIOD`. Also on OECD Data Explorer as dataflow `DSD_STRI@DF_STRI_DIGITAL` (SDMX).
+**File.** `oecd_stri/oecd_digital_stri_2014_2025.csv` (400 KB, 9,288 rows), downloaded 10 Nov 2026, unchanged.
 
-**Licence and citation.** OECD terms and conditions (https://www.oecd.org/en/about/terms-conditions.html); not
-checked for redistribution, so the file is not in the repo. Cite as: OECD, Digital Services Trade
-Restrictiveness Index, with the download date.
+**Format.** CSV with a header: `FREQ` (always `A`, annual), `REF_AREA` (ISO alpha-3 country), `MEASURE`,
+`ACTIVITY` (always `_Z`), `STRI_TYPE` (always `DIGITAL`), `OBS_VALUE` (0 = open, 1 = closed), `TIME_PERIOD`.
+`MEASURE` codes, from the SDMX codelist:
+
+| Code | Meaning |
+|---|---|
+| `STRI` | Overall index |
+| `CLAS1_6` | Infrastructure and connectivity |
+| `CLAS1_7` | Electronic transactions |
+| `CLAS1_8` | Payment system |
+| `CLAS1_9` | Intellectual property rights |
+| `CLAS1_10` | Other barriers affecting trade in digitally enabled services |
+
+Also on OECD Data Explorer as dataflow `OECD.TAD.TPD/DSD_STRI@DF_STRI_DIGITAL` (SDMX).
+
+**Licence and citation.** OECD open-by-default policy: content published since 1 July 2024 is under Creative
+Commons licences; older content falls under the OECD terms and conditions, which allow reuse on terms similar to
+CC BY 4.0 (https://www.oecd.org/en/about/oecd-open-by-default-policy.html). Cite as: OECD (2026), Digital Services
+Trade Restrictiveness Index, downloaded 10 Nov 2026.
 
 **How to get it.** https://webfs-tad.oecd.org/files/TPD/oecd_digital_stri_2014_2025.csv (no login).
+
+**Quirks.** Values are stored with a leading dot (`.1097…`), which most CSV readers parse fine.
 
 ---
 
