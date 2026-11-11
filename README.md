@@ -7,8 +7,6 @@ ML pipeline that retrieves and classifies provisions in AI regulations and turns
 cross-country stringency index. It also asks how robust that index is, and how much it depends on modelling
 and aggregation choices.
 
-Another group works on the same question, and collaboration is welcome.
-
 The data sources are described in [data/README.md](data/README.md).
 
 ## Team
