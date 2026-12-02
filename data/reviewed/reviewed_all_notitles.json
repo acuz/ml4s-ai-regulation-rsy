@@ -1,0 +1,52 @@
+[
+  {"label": "Transparency and explainability",
+   "definition": "Rules requiring that AI systems and their decision-making processes are transparent and understandable to the people affected.",
+   "subdimensions": [
+     {"label": "System transparency", "definition": "Information about how an AI system works and is used."},
+     {"label": "Explainability of decisions", "definition": "Explanations of individual AI decisions to those affected."}]},
+  {"label": "Non-discrimination and bias mitigation",
+   "definition": "Rules requiring that AI systems avoid and reduce biased or unfair outcomes.",
+   "subdimensions": [
+     {"label": "Algorithmic fairness", "definition": "Fair treatment in algorithmic decision-making."},
+     {"label": "Social bias in generated content", "definition": "Reducing social bias in text and content produced by AI."}]},
+  {"label": "Human oversight",
+   "definition": "Rules requiring that humans can oversee, intervene in and take decisions alongside AI systems (human-in-the-loop).",
+   "subdimensions": [
+     {"label": "Human-in-the-loop decision-making", "definition": "A human takes or validates the decision."},
+     {"label": "Oversight mechanisms", "definition": "Means for humans to monitor and correct AI systems."}]},
+  {"label": "Privacy and personal data",
+   "definition": "Rules protecting individuals' personal data and privacy when AI systems process it.",
+   "subdimensions": [
+     {"label": "Privacy protection", "definition": "Limits on how personal data is collected and used by AI."},
+     {"label": "Right to be forgotten", "definition": "The data subject's right to have personal data erased."}]},
+  {"label": "Data security",
+   "definition": "Rules requiring that data used by AI systems is kept secure.",
+   "subdimensions": [
+     {"label": "Security of data", "definition": "Protection of data against unauthorised access or loss."},
+     {"label": "Secure data handling", "definition": "Safe storage and handling of data used in AI applications."}]},
+  {"label": "Risk-based classification",
+   "definition": "Rules that classify AI systems by their level of risk, with different requirements for each level.",
+   "subdimensions": [
+     {"label": "Risk classification", "definition": "Assigning AI systems to risk levels."},
+     {"label": "Risk assessment", "definition": "Assessing the risks of an AI system to place it in a level."}]},
+  {"label": "Supervisory authority and powers",
+   "definition": "Rules on the authorities that supervise AI and digital services and the powers they hold.",
+   "subdimensions": [
+     {"label": "Supervisory authority powers", "definition": "Investigation and supervision powers of the competent authorities."},
+     {"label": "Digital services coordinators", "definition": "National coordinators supervising digital services."}]},
+  {"label": "Complaint mechanisms",
+   "definition": "Rules giving people a way to lodge complaints about AI systems or services and have them handled.",
+   "subdimensions": [
+     {"label": "Lodging complaints", "definition": "The right and the channel to file a complaint."},
+     {"label": "Handling of complaints", "definition": "Obligations to process and answer complaints."}]},
+  {"label": "Copyright and AI-generated content",
+   "definition": "Rules on the copyright protection, authorship and ownership of content produced by AI.",
+   "subdimensions": [
+     {"label": "Copyright protection", "definition": "Whether and how AI-generated works are protected."},
+     {"label": "Authorship and ownership", "definition": "Who is the author or owner of AI-generated content."}]},
+  {"label": "Harmful content mitigation",
+   "definition": "Rules requiring that AI systems limit toxic or harmful content in their outputs.",
+   "subdimensions": [
+     {"label": "Content moderation", "definition": "Filtering or moderating harmful AI outputs."},
+     {"label": "User safety", "definition": "Protecting users from toxic or unsafe AI responses."}]}
+]

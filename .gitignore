@@ -34,3 +34,19 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+
+# Données locales : utilisées, jamais poussées sur GitHub
+data/eu_ai_act/
+data/national_laws/
+data/processed/
+data/local/
+
+# Fichiers générés
+outputs/
+*.npy
+
+# Fichiers système / Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

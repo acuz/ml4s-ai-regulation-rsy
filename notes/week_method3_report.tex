@@ -1,0 +1,719 @@
+% Résumé semaine Method 3
+% Compile: pdflatex notes/week_method3_report.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{array}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\renewcommand{\arraystretch}{1.3}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+
+\title{Method 3 --- résumé de la semaine\\[0.35em]
+\large CS-433 Project 2 : dimensions de régulation de l'IA}
+\author{Sara El Harti, Rania El Kasmi, Yahya Skalli\\
+\small Labo STIP / Angelo Cuzzola}
+\date{23--25 novembre 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textit{Ce document résume uniquement le travail de cette semaine sur la Method~3.}
+
+%==============================================================================
+\section{Objectif}
+\label{sec:objectif}
+
+Le projet vise à \textbf{mesurer la sévérité de la régulation de l'IA} à partir des textes
+de loi. Pour cela, on découpe le travail en deux niveaux~:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Tier~1} --- trouver une liste courte de \emph{dimensions} (ce que la loi
+    régule : privacy, oversight, liability\ldots), utilisables pour comparer plusieurs pays ;
+  \item \textbf{Tier~2} --- noter ensuite chaque disposition / chaque loi sur ces dimensions
+    selon trois axes (force, étendue, application).
+\end{itemize}
+
+Cette semaine, on s'est concentrés sur le \textbf{Tier~1}, avec la \textbf{Method~3} retenue
+avec Angelo~: on commence par regrouper les textes proches (clustering), puis un LLM lit les
+textes typiques de chaque groupe et en tire des types de règles, qu'on fusionne en dimensions.
+L'enjeu était de \textbf{tester toutes les variantes} (corpus, embeddings, clusterings) pour
+choisir une combinaison finale stable, avant de passer au Tier~2.
+
+On a aussi construit une \textbf{grille de validation} (arbre 11 / 18 / 23 dimensions) à partir
+des titres de l'AI~Act et des lois nationales du SharePoint. Elle sert de point de comparaison,
+en gardant en tête qu'elle vient des mêmes lois : un bon score sur le corpus \texttt{laws}
+n'est donc pas une preuve indépendante (risque de fuite).
+
+%==============================================================================
+\section{Ce qu'on a fait : la Method~3}
+\label{sec:pipeline}
+
+Concrètement, pour chaque combinaison testée, le pipeline est le suivant~:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item constituer un corpus d'unités de texte (paragraphes de lois et/ou abstracts) ;
+  \item les encoder avec un modèle de similarité (mpnet, BGE ou E5) ;
+    pour un corpus mixte, option \texttt{+gc} = centrage par genre, pour ne pas clusterer
+    seulement selon la \emph{forme} du document ;
+  \item clusterer ($k$-means retenu après comparaison, $k{=}12$) ;
+  \item faire lire au LLM (Qwen~2.5~7B, local via Ollama) les textes les plus typiques de
+    chaque cluster, pour en extraire des \emph{règles} puis des dimensions ;
+  \item stabiliser via un consensus entre plusieurs seeds, puis une relecture humaine,
+    puis une deuxième passe LLM.
+\end{enumerate}
+
+Les sorties LLM existent donc en \textbf{plusieurs versions successives} (les \og rounds\fg{}
+r0, rc, r1). On les détaille juste après, avant les tableaux de résultats.
+
+%==============================================================================
+\subsection*{Les rounds r0, rc, r1}
+\label{sec:rounds}
+
+On ne sort pas les dimensions en une seule fois. Il y a trois étapes~:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Signification de r0, rc et r1.}
+\begin{tabular}{|p{1.8cm}|p{12.2cm}|}
+\hline
+\textbf{Nom} & \textbf{Signification} \\
+\hline
+\textbf{r0}
+  & \textbf{Round 0 --- première lecture LLM (brut).}
+    Pour chaque cluster, Qwen lit $\sim$40 textes typiques, écrit des règles, puis les
+    fusionne en 10--15 dimensions. Sortie \emph{avant} consensus entre seeds et
+    \emph{avant} relecture. On gèle r0 pour la validation automatique vs la grille. \\
+\hline
+\textbf{rc}
+  & \textbf{Round consensus --- sur les règles.}
+    On garde une règle seulement si elle apparaît dans \textbf{$\geq 2$ seeds sur 3}.
+    Puis une seule fusion LLM $\to$ 10--15 dimensions.
+    On consensus le \emph{contenu} (règles), pas directement les intitulés finaux. \\
+\hline
+\textbf{r1}
+  & \textbf{Round 1 --- après relecture humaine.}
+    Liste éditée (\texttt{reviewed.json} : objet régulé, pas d'enforcement, pas de doublons\ldots).
+    Le LLM refait une passe à partir de cette liste.
+    \textbf{Version proposée comme dimensions finales.} \\
+\hline
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Ordre :}
+clustering $\;\longrightarrow\;$ \textbf{r0} $\;\longrightarrow\;$ \textbf{rc}
+$\;\longrightarrow\;$ relecture $\;\longrightarrow\;$ \textbf{r1}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Autres sigles utiles pour lire les tableaux.}
+\begin{tabular}{|l|p{11.5cm}|}
+\hline
+\textbf{Sigle} & \textbf{Sens} \\
+\hline
+ARI & Adjusted Rand Index : similarité entre deux partitions. Plus c'est haut, plus c'est stable. \\
+\hline
+\texttt{+gc} & \emph{Genre-centred} : on retire l'embedding moyen de chaque genre (loi / abstract). \\
+\hline
+seed & Tirage aléatoire du clustering (en général 3 pour le LLM, 5 pour l'évaluation). \\
+\hline
+Recall (couverture) & Part des items de la grille retrouvés (seuil cosinus 0{,}5). Au niveau~11 on
+  écrit aussi \textbf{X/11} (= nombre d'items trouvés sur 11). \\
+\hline
+Précision & Part des dimensions produites qui matchent au moins un item de la grille. \\
+\hline
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Corpora et modèles testés}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Corpora.}
+\begin{tabular}{|l|r|l|p{6.2cm}|}
+\hline
+\textbf{Corpus} & \textbf{\# unités} & \textbf{Composition} & \textbf{Rôle} \\
+\hline
+\texttt{laws} & 3\,996 & Lois / politiques seules & Usage Tier~2 \\
+\hline
+\texttt{abstracts} & 18\,447 & OpenAlex + conférences & Hold-out vs grille \\
+\hline
+\texttt{all} & 22\,443 & Lois + abstracts ($\sim$18\,\% lois) & Tous les textes ; \texttt{+gc} nécessaire \\
+\hline
+\texttt{all\_bal} & 7\,992 & 50\,\% lois + 50\,\% abstracts & Expérience stabilité \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Embeddings et clusterings testés.}
+\begin{tabular}{|l|l|p{7.5cm}|}
+\hline
+\textbf{Axe} & \textbf{Options} & \textbf{Choix / constat} \\
+\hline
+Embeddings & mpnet, BGE, E5 & Les trois testés \\
+\hline
+ & \texttt{+gc} & Obligatoire sur \texttt{all} (sinon pureté genre $\sim$0{,}9--0{,}98) \\
+\hline
+Clustering & $k$-means, Ward+$k$-means, HDBSCAN & \textbf{$k$-means} le plus stable $\to$ gardé pour LLM \\
+\hline
+ & $k{=}12$ & Courbe du coude plate ; silhouette inutilisable \\
+\hline
+LLM & Qwen~2.5~7B (Ollama) & Local, pas d'API payante \\
+\hline
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Matrice complète des runs LLM}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Qu'est-ce qui a été lancé~? (oui = 3 seeds ; --- = pas fait).}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Corpus} & \textbf{Round} & \textbf{mpnet} & \textbf{BGE} & \textbf{E5} \\
+\hline
+laws & r0 & oui & oui & oui \\
+\hline
+laws & rc & oui & oui & oui \\
+\hline
+laws & r1 & oui & oui & oui$^*$ \\
+\hline
+abstracts & r0 & oui & oui & oui \\
+\hline
+abstracts & rc & oui & oui & oui \\
+\hline
+abstracts & r1 & oui & oui & oui \\
+\hline
+all (brut) & r0 & oui & --- & --- \\
+\hline
+all (brut) & rc & --- & --- & --- \\
+\hline
+all (brut) & r1 & --- & --- & --- \\
+\hline
+all +gc & r0 & oui & oui & oui \\
+\hline
+all +gc & rc & oui & oui & oui \\
+\hline
+all +gc & r1 & oui & oui & oui \\
+\hline
+all\_bal +gc & r0 & oui & oui & --- \\
+\hline
+all\_bal +gc & rc & oui & oui & --- \\
+\hline
+all\_bal +gc & r1 & --- & --- & --- \\
+\hline
+\end{tabular}
+\end{table}
+\noindent{\footnotesize $^*$Une seed E5 r1 vide (taxonomie LLM ratée). all brut non poussé en BGE/E5 car les clusters séparent la forme du document.}
+
+%==============================================================================
+\section{Résultats clustering (stabilité ARI entre seeds)}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Laws --- stabilité du clustering (5 seeds).}
+\begin{tabular}{|l|l|c|c|c|}
+\hline
+\textbf{Modèle} & \textbf{Méthode} & \textbf{ARI} & \textbf{Pureté source} & \textbf{NMI autres modèles} \\
+\hline
+mpnet & $k$-means & 0{,}64 & 0{,}43 & 0{,}58 \\
+\hline
+bge & $k$-means & 0{,}65 & 0{,}46 & 0{,}62 \\
+\hline
+e5 & $k$-means & 0{,}61 & 0{,}47 & 0{,}62 \\
+\hline
+mpnet & HDBSCAN & 0{,}44 & 0{,}41 & 0{,}46 \\
+\hline
+bge & HDBSCAN & 0{,}42 & 0{,}46 & 0{,}50 \\
+\hline
+e5 & HDBSCAN & 0{,}43 & 0{,}45 & 0{,}48 \\
+\hline
+mpnet & Ward+$k$-means & 0{,}47 & 0{,}43 & 0{,}49 \\
+\hline
+bge & Ward+$k$-means & 0{,}37 & 0{,}45 & 0{,}51 \\
+\hline
+e5 & Ward+$k$-means & 0{,}39 & 0{,}48 & 0{,}50 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Abstracts --- stabilité du clustering (5 seeds).}
+\begin{tabular}{|l|l|c|c|c|}
+\hline
+\textbf{Modèle} & \textbf{Méthode} & \textbf{ARI} & \textbf{Pureté source} & \textbf{NMI autres modèles} \\
+\hline
+mpnet & $k$-means & 0{,}70 & 0{,}09 & 0{,}47 \\
+\hline
+bge & $k$-means & 0{,}67 & 0{,}10 & 0{,}49 \\
+\hline
+e5 & $k$-means & 0{,}62 & 0{,}10 & 0{,}41 \\
+\hline
+mpnet & HDBSCAN & 0{,}46 & 0{,}09 & 0{,}37 \\
+\hline
+bge & HDBSCAN & 0{,}41 & 0{,}09 & 0{,}37 \\
+\hline
+e5 & HDBSCAN & 0{,}34 & 0{,}09 & 0{,}34 \\
+\hline
+mpnet & Ward+$k$-means & 0{,}34 & 0{,}08 & 0{,}39 \\
+\hline
+bge & Ward+$k$-means & 0{,}33 & 0{,}09 & 0{,}41 \\
+\hline
+e5 & Ward+$k$-means & 0{,}29 & 0{,}10 & 0{,}38 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{All --- clustering : effet du centrage genre (\texttt{+gc}).}
+\begin{tabular}{|l|l|c|c|c|}
+\hline
+\textbf{Modèle} & \textbf{Méthode} & \textbf{ARI} & \textbf{Pureté genre} & \textbf{Commentaire} \\
+\hline
+mpnet & $k$-means & 0{,}68 & 0{,}93 & Sépare lois / abstracts \\
+\hline
+mpnet+gc & $k$-means & 0{,}69 & 0{,}82 & Mélange complet (min.\ possible) \\
+\hline
+bge & $k$-means & 0{,}66 & 0{,}98 & Idem sans +gc \\
+\hline
+bge+gc & $k$-means & 0{,}60 & 0{,}83 & \\
+\hline
+e5 & $k$-means & 0{,}60 & 0{,}97 & \\
+\hline
+e5+gc & $k$-means & 0{,}65 & 0{,}82 & \\
+\hline
+mpnet & HDBSCAN & 0{,}44 & 0{,}90 & \\
+\hline
+mpnet+gc & HDBSCAN & 0{,}39 & 0{,}82 & \\
+\hline
+bge & HDBSCAN & 0{,}38 & 0{,}95 & \\
+\hline
+bge+gc & HDBSCAN & 0{,}37 & 0{,}82 & \\
+\hline
+e5 & HDBSCAN & 0{,}37 & 0{,}98 & \\
+\hline
+e5+gc & HDBSCAN & 0{,}47 & 0{,}83 & \\
+\hline
+mpnet & Ward+$k$-means & 0{,}39 & 0{,}92 & \\
+\hline
+mpnet+gc & Ward+$k$-means & 0{,}36 & 0{,}82 & \\
+\hline
+bge & Ward+$k$-means & 0{,}37 & 0{,}97 & \\
+\hline
+bge+gc & Ward+$k$-means & 0{,}36 & 0{,}82 & \\
+\hline
+e5 & Ward+$k$-means & 0{,}37 & 0{,}96 & \\
+\hline
+e5+gc & Ward+$k$-means & 0{,}33 & 0{,}82 & \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{All balancé (50/50) --- clustering $k$-means +gc.}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Modèle} & \textbf{ARI} & \textbf{Pureté genre} & \textbf{NMI} \\
+\hline
+mpnet+gc & 0{,}58 & 0{,}71 & 0{,}53 \\
+\hline
+bge+gc & 0{,}58 & 0{,}72 & 0{,}53 \\
+\hline
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Stabilité des dimensions (ARI) --- tous les rounds}
+
+ARI entre les 3 seeds sur l'assignation unité\,$\to$\,dimension. Plus c'est haut, mieux c'est.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Laws --- ARI des dimensions et nombre moyen de dimensions.}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Modèle} & \textbf{Round} & \textbf{ARI} & \textbf{\# dims (moy.)} \\
+\hline
+mpnet & r0 & 0{,}22 & 10{,}7 \\
+\hline
+mpnet & rc & 0{,}32 & 10{,}7 \\
+\hline
+mpnet & r1 & \textbf{0{,}46} & 12{,}0 \\
+\hline
+bge & r0 & 0{,}14 & 10{,}3 \\
+\hline
+bge & rc & 0{,}32 & 12{,}7 \\
+\hline
+bge & r1 & 0{,}18 & 11{,}7 \\
+\hline
+e5 & r0 & 0{,}10 & 10{,}3 \\
+\hline
+e5 & rc & 0{,}19 & 11{,}3 \\
+\hline
+e5 & r1 & 0{,}17$^*$ & 7{,}3 \\
+\hline
+\end{tabular}
+\end{table}
+\noindent{\footnotesize $^*$Une seed vide : ARI calculé sur les 2 seeds non vides.}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Abstracts --- ARI des dimensions.}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Modèle} & \textbf{Round} & \textbf{ARI} & \textbf{\# dims (moy.)} \\
+\hline
+mpnet & r0 & 0{,}14 & 9{,}7 \\
+\hline
+mpnet & rc & 0{,}29 & 10{,}0 \\
+\hline
+mpnet & r1 & 0{,}20 & 9{,}7 \\
+\hline
+bge & r0 & 0{,}12 & 9{,}7 \\
+\hline
+bge & rc & 0{,}36 & 5{,}0 \\
+\hline
+bge & r1 & 0{,}14 & 9{,}0 \\
+\hline
+e5 & r0 & 0{,}10 & 9{,}3 \\
+\hline
+e5 & rc & 0{,}15 & 9{,}7 \\
+\hline
+e5 & r1 & 0{,}16 & 8{,}3 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{All +gc --- ARI des dimensions.}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Modèle} & \textbf{Round} & \textbf{ARI} & \textbf{\# dims (moy.)} \\
+\hline
+mpnet+gc & r0 & 0{,}11 & 10{,}3 \\
+\hline
+mpnet+gc & rc & 0{,}22 & 11{,}3 \\
+\hline
+mpnet+gc & r1 & 0{,}20 & 11{,}0 \\
+\hline
+bge+gc & r0 & 0{,}15 & 9{,}7 \\
+\hline
+bge+gc & rc & 0{,}33 & 4{,}7 \\
+\hline
+bge+gc & r1 & 0{,}27 & 11{,}3 \\
+\hline
+e5+gc & r0 & 0{,}18 & 10{,}0 \\
+\hline
+e5+gc & rc & 0{,}20 & 11{,}0 \\
+\hline
+e5+gc & r1 & 0{,}23 & 10{,}0 \\
+\hline
+all brut mpnet & r0 & 0{,}18 & 9{,}7 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{All balancé +gc --- ARI (pas de r1).}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Modèle} & \textbf{Round} & \textbf{ARI} & \textbf{\# dims (moy.)} \\
+\hline
+mpnet+gc & r0 & 0{,}16 & 10{,}0 \\
+\hline
+mpnet+gc & rc & 0{,}28 & 9{,}3 \\
+\hline
+bge+gc & r0 & 0{,}10 & 10{,}3 \\
+\hline
+bge+gc & rc & 0{,}36 & 10{,}3 \\
+\hline
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Lecture rapide :} le meilleur score est \textbf{laws + mpnet + r1 (ARI 0{,}46)}.
+Le rééquilibrage \texttt{all\_bal} aide un peu (BGE rc 0{,}36) sans rattraper les lois.
+
+%==============================================================================
+\section{Validation vs grille (niveau 11, $k{=}12$)}
+
+Rappel~: \textbf{recall} = part des 11 dimensions de l'arbre retrouvées ;
+\textbf{précision} = part de nos dimensions qui collent à la grille.
+On rapporte aussi le compte \textbf{X/11} (moyenne sur 3 seeds, arrondie).
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{r1 --- trouvées sur 11, recall et précision (moyenne 3 seeds, $k$-means $k{=}12$).
+  Attention : la grille vient des lois $\Rightarrow$ fuite sur le corpus \texttt{laws}.}
+\begin{tabular}{|l|l|c|c|c|c|}
+\hline
+\textbf{Corpus} & \textbf{Modèle} & \textbf{Trouvées} & \textbf{Recall} & \textbf{Précision} & \textbf{\# dims} \\
+\hline
+laws & mpnet & \textbf{6{,}7/11} & 0{,}61 & 0{,}91 & 12{,}0 \\
+\hline
+laws & bge & 6{,}0/11 & 0{,}55 & 0{,}92 & 11{,}7 \\
+\hline
+laws & e5 & 6{,}0/11 & 0{,}55 & 0{,}91 & 11{,}0 \\
+\hline
+abstracts & mpnet & 5{,}0/11 & 0{,}45 & 0{,}90 & 9{,}7 \\
+\hline
+abstracts & bge & 4{,}7/11 & 0{,}42 & 0{,}86 & 9{,}0 \\
+\hline
+abstracts & e5 & 4{,}7/11 & 0{,}42 & 0{,}96 & 8{,}3 \\
+\hline
+all +gc & mpnet+gc & 7{,}0/11 & 0{,}64 & 0{,}97 & 11{,}0 \\
+\hline
+all +gc & bge+gc & 6{,}7/11 & 0{,}61 & 0{,}95 & 11{,}3 \\
+\hline
+all +gc & e5+gc & 7{,}0/11 & 0{,}64 & 1{,}00 & 10{,}0 \\
+\hline
+\end{tabular}
+\end{table}
+
+\noindent\textit{Détail laws + mpnet (r1) par seed :}
+seed0 = 6/11 (préc.\ 0{,}90) ;
+seed1 = 7/11 (préc.\ 0{,}92) ;
+seed2 = 7/11 (préc.\ 0{,}92).
+
+\noindent\textit{Test anti-fuite :} abstracts $\to$ grille $\approx$ 4{,}7--5{,}0/11
+(cœur éthique / biais / transparence ; peu de registration / supervisory / prohibitions).
+
+%==============================================================================
+\section{Listes de dimensions obtenues}
+\label{sec:dim-lists}
+
+On liste ci-dessous les intitulés produits (après relecture quand elle existe).
+Pour le run recommandé (\texttt{laws}, $k{=}12$, r1), on donne aussi les 3 seeds ;
+pour le mode \emph{wide} ($k{=}23$, merge 25--40 dims, sans relecture), on donne les deux seeds aboutis.
+
+\subsection*{Liste canonique après relecture (\texttt{reviewed.json})}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Dimensions retenues après relecture humaine (entrée du refine r1).}
+\begin{tabular}{|l|p{10.8cm}|}
+\hline
+\textbf{Corpus} & \textbf{Labels ($n$)} \\
+\hline
+laws ($n{=}14$)
+  & Prohibited practices; Risk assessment and management; Robustness and monitoring;
+    Privacy and personal data; Non-discrimination and vulnerable groups;
+    Transparency and explainability; Content provenance and labelling;
+    Human oversight and accountability; AI literacy and training;
+    Registration and conformity; General-purpose models; Liability for harm;
+    Supervisory authority and powers; Societal and environmental well-being \\
+\hline
+abstracts ($n{=}10$)
+  & Non-discrimination and bias mitigation; Privacy and personal data;
+    Transparency and explainability; Human oversight and accountability;
+    Risk assessment and management; Copyright, IP and content disclosure;
+    Disclosure of AI use; Inclusive governance; Robustness and safety;
+    Liability for harm \\
+\hline
+all+gc ($n{=}12$)
+  & Prohibited practices; Risk assessment and management; Technical safeguards and monitoring;
+    Privacy and personal data; Non-discrimination and bias mitigation;
+    Transparency and explainability; Human oversight and accountability;
+    Copyright and AI-generated content; Supervisory authority and powers;
+    Inclusive governance; Societal and environmental well-being; Liability for harm \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection*{Laws + mpnet + $k{=}12$ --- r1 (3 seeds)}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Dimensions finales r1 sur \texttt{laws} (mpnet, $k$-means $k{=}12$).}
+\begin{tabular}{|c|c|p{11.2cm}|}
+\hline
+\textbf{Seed} & \textbf{$n$} & \textbf{Labels} \\
+\hline
+0 & 10
+  & Prohibited practices; Risk assessment and management; Robustness and monitoring;
+    Privacy and personal data; Non-discrimination and vulnerable groups;
+    Transparency and explainability; Human oversight and accountability;
+    Registration and conformity; Liability for harm; Supervisory authority and powers \\
+\hline
+1 & 13
+  & Prohibited practices; Risk assessment and management; Robustness and monitoring;
+    Privacy and personal data; Transparency and explainability;
+    Content provenance and labelling; Human oversight and accountability;
+    AI literacy and training; Registration and conformity; General-purpose models;
+    Liability for harm; Supervisory authority and powers;
+    Societal and environmental well-being \\
+\hline
+2 & 13
+  & Prohibited practices; Risk assessment and management; Robustness and monitoring;
+    Privacy and personal data; Non-discrimination and vulnerable groups;
+    Transparency and explainability; Content provenance and labelling;
+    Human oversight and accountability; AI literacy and training;
+    Registration and conformity; General-purpose models; Liability for harm;
+    Supervisory authority and powers \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection*{Laws + mpnet + $k{=}23$ --- mode wide r0w (listes longues)}
+
+Merge assoupli (cible $\sim$25--40 dims) pour comparer le \og found / 23\fg{} à Yahya
+(qui garde $\sim$39--63 dims). Pas de relecture humaine ici.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Laws $k{=}23$ wide (r0w) --- intitulés. Seed~2 non abouti (JSON tronqué).}
+\begin{tabular}{|c|c|p{11.2cm}|}
+\hline
+\textbf{Seed} & \textbf{$n$} & \textbf{Labels} \\
+\hline
+0 & 29
+  & Registration of High-Risk Systems; Conformity Assessment for High-Risk AI Systems;
+    Risk Management Practices; Technical Robustness and Safety; Transparency and Notification;
+    Avoidance of Unfair Bias; Fairness and Non-Discrimination; Enforcement Powers for Authorities;
+    Sanctions for AI Violations; International Cooperation and Governance;
+    Human Agency and Oversight; Documentation and Transparency Mechanisms;
+    Risk-Based Approach to AI Risk Management; Proportionate and Effective Set of Binding Rules;
+    Supervisory Authority Actions; Compliance and Enforcement; Red-Teaming Assessments;
+    Mitigation of Harmful Bias; Real-World Performance Uncertainty;
+    Security Measures for Personal Data; Data Protection Impact Assessments;
+    Safeguarding Human Rights and Fundamental Freedoms; Post-Market Monitoring and Evaluation;
+    Continuous Monitoring of GAI Systems; Liability and Governance; Training Compute Growth;
+    Real-World Testing of AI Systems; Promotion of AI Utilization; Support for AI Research Institutes \\
+\hline
+1 & 28
+  & Investigatory Powers; Accountability; Harmful Content Regulation;
+    Risk Management and Assessment; Safety and Security Standards; Conformity Assessment;
+    Data Privacy and Intellectual Property; Ethical AI; Regulatory Frameworks; Risk Mitigation;
+    Technical Safeguards and Monitoring; Harmful Bias and Homogenization; Algorithmic Efficiency;
+    Transparency and Explainability; Information and Record-Keeping;
+    Obligations of Providers and Distributors; Risk Identification;
+    Micro and Small Enterprise Support; Support for AI Research and Development;
+    International Cooperation; Harmful Content Prohibition; Risk Governance;
+    Human Rights Protection; Classification and Regulation of AI Systems;
+    Post-Market Monitoring and Risk Management; Exemption from Liability;
+    Risk Tracking; Open-Weight Models \\
+\hline
+\end{tabular}
+\end{table}
+
+\noindent\textit{Rappel :} avec la liste courte r1 ($\sim$12 dims) on trouve $\sim$7/11 de la grille ;
+en wide ($\sim$28 dims) seed0/1 $\approx$ 11/23 et 10/23 --- plus proche du protocole Yahya, mais
+beaucoup de dims hors grille (précision plus basse).
+
+%==============================================================================
+\section{Temps de calcul (cette semaine)}
+
+Machine : un Mac, Qwen~2.5~7B (Ollama), embeddings CPU. Temps wall-clock.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Temps par étape (ordre de grandeur).}
+\begin{tabular}{|p{5.2cm}|c|c|p{4cm}|}
+\hline
+\textbf{Étape} & \textbf{Durée} & \textbf{Quand} & \textbf{Détail} \\
+\hline
+Corpus + embeddings (3 corpora $\times$ 3 modèles)
+  & $\sim$2--3\,h & 23--24 nov. & Réutilisés ensuite \\
+\hline
+Clustering + elbow + eval
+  & $\sim$1\,h & 23--24 nov. & 3 méthodes $\times$ modèles \\
+\hline
+LLM r0 --- laws (mpnet, BGE)
+  & $\sim$1{,}8\,h & 23 nov. & 3 seeds chacun \\
+\hline
+LLM r0 --- abstracts (mpnet)
+  & $\sim$1{,}1\,h & 23 nov. & 3 seeds \\
+\hline
+LLM r0 --- all (mpnet, mpnet+gc)
+  & $\sim$2\,h & 24 nov. & 3 seeds chacun \\
+\hline
+Consensus rc (mpnet) + 1\iere{} relecture
+  & $\sim$0{,}5\,h & 24 nov. & \\
+\hline
+Refine r1 (mpnet $\times$ 3 corpora)
+  & $\sim$0{,}7\,h & 24 nov. & \\
+\hline
+Matrice BGE/E5 (read + rc), retries disque
+  & $\sim$7--8\,h utiles & 24 nov.\ 14h -- 25 nov.\ 1h & Interruptions disque / veille \\
+\hline
+Correctif consensus E5
+  & $\sim$0{,}4\,h & 25 nov.\ 1h--1h40 & Matching règles en mpnet \\
+\hline
+Refine r1 BGE/E5
+  & $\sim$1{,}5\,h & 25 nov.\ 1h40--3h10 & \\
+\hline
+\texttt{all\_bal} (embed + cluster + read + rc)
+  & $\sim$2{,}7\,h & 25 nov.\ 8h45--11h30 & mpnet+gc et bge+gc \\
+\hline
+\textbf{Total machine}
+  & \textbf{$\sim$20--22\,h} & 23--25 nov. & + relecture $\sim$2--3\,h \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Détail chronométré sur \texttt{all\_bal} (log propre, sans interruption).}
+\begin{tabular}{|l|r|}
+\hline
+\textbf{Étape} & \textbf{Durée} \\
+\hline
+Embed mpnet + BGE (7\,992 unités) & 17\,min \\
+\hline
+Cluster (2 modèles $\times$ 5 seeds) & $<$1\,min \\
+\hline
+LLM read mpnet+gc (3 seeds) & 61\,min \\
+\hline
+Consensus mpnet+gc & 13\,min \\
+\hline
+LLM read bge+gc (3 seeds) & 58\,min \\
+\hline
+Consensus bge+gc & 14\,min \\
+\hline
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Recommandation}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Dimensions finales : laws + mpnet + $k$-means + pipeline jusqu'à r1}
+    (ARI 0{,}46, dimensions scorables pour le Tier~2).
+  \item Garder abstracts / all / \texttt{all\_bal} comme \textbf{expériences de robustesse}
+    (fuite grille, mélange des genres).
+  \item Suite : Tier~2 (force / étendue / application).
+\end{itemize}
+
+\noindent\textit{Fichiers :} \texttt{data/processed/m3/}, \texttt{notes/m3\_comparison.md},
+\texttt{notes/team\_summary\_method3.md}, \texttt{laws/reviewed.json}.
+
+\end{document}
