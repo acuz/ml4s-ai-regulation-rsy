@@ -1,0 +1,15 @@
+# V5 stability for M2 v2: the cues of nli_cues.yaml paraphrased ONCE (do not tune these).
+relevance: "This passage deals with {dimension_label_lower}."
+cues:
+  must: "Somebody has an obligation to do something."
+  prohibit: "Something is forbidden."
+  should: "Somebody is advised or invited to do something."
+  precise: "An exact time limit, figure or list of required items is stated."
+  vague: "The obligation is only to take suitable or reasonable measures."
+  authority: "Only a government body receives a power or a task."
+  all_ai: "The rule covers every AI system or every provider and deployer."
+  category: "The rule covers high-risk AI systems, general-purpose AI models or generative AI."
+  sector: "The rule covers only one sector, such as health, credit, employment, education or elections."
+  fine: "A fine, a monetary penalty or a criminal punishment is imposed."
+  order: "An authority may order corrective measures, withdrawal, recall or suspension."
+  supervision: "Information has to be reported or made available to an authority."

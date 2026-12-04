@@ -1,0 +1,57 @@
+# M2 v2 - concrete NLI cues (tuned on the dev sample and the calibration examples ONLY, then frozen).
+#
+# Why: the codebook level hypotheses ("This provision makes a specific action mandatory...") are
+# abstract statements ABOUT the text; they scored 9-14/24 on V3 (answering 0 everywhere = 9/24).
+# Sanity check of 3 Dec: the NLI model works on ordinary pairs, but does NOT read "Providers shall
+# report" as entailing "Providers are required to report" (neutral 0.85). So each cue can have
+# several formulations, including one with the legal wording itself ("shall"); P(cue) = max over
+# formulations and over the sentences of the provision. Cues are then combined with the codebook
+# decision rules (m2_nli.cue_levels).
+#
+# Changing a sentence here = a new setting: the settings guard of m2_nli.run refuses to mix it with
+# an older output file. Record the frozen version in the codebook changelog.
+
+relevance: "This text is about {dimension_label_lower}."
+
+cues:
+  # strength
+  must:
+    - "Someone is required to do something."
+    - "Someone shall do something."
+    - "Someone must do something."
+  prohibit:
+    - "Something is prohibited."
+    - "Something shall not be done."
+    - "Something is not allowed."
+  should:
+    - "Someone is encouraged or recommended to do something."
+    - "Someone should do something."
+  precise:
+    - "A precise deadline, number or list of required elements is given."
+    - "There is a time limit."
+  vague:
+    - "The requirement is only to take appropriate or reasonable measures."
+    - "Appropriate measures shall be taken."
+  authority:
+    - "Only a public authority is given a power or a task."
+    - "The authority may do something."
+  # breadth
+  all_ai:
+    - "The rule applies to all AI systems or to every provider and deployer."
+    - "This applies to any AI system."
+  category:
+    - "The rule applies to high-risk AI systems, general-purpose AI models or generative AI."
+    - "This concerns high-risk AI systems."
+    - "This concerns general-purpose AI models."
+  sector:
+    - "The rule applies only in one sector, such as health, credit, employment, education or elections."
+  # enforcement
+  fine:
+    - "A fine, a penalty or a criminal sanction is imposed."
+    - "A fine can be imposed."
+  order:
+    - "An authority can order corrective action, withdrawal, recall or suspension."
+    - "The authority can order the withdrawal of the system."
+  supervision:
+    - "Information must be reported or made available to an authority."
+    - "Something shall be reported to an authority."
