@@ -1,0 +1,89 @@
+\documentclass[10pt,a4paper]{article}
+\input{preamble}
+\begin{document}
+\head{Tier 2 --- common base}{for all three of us}
+
+\textbf{Goal.} Score every jurisdiction on the 11 Tier~1 dimensions, from 0 to 3 on three axes (strength, breadth, enforcement), with six scoring methods applied to the same provisions, and check the scores without hand labels. This document fixes what we share, so that each of us can work alone, at our own pace, and still plug our results together.
+
+\section{The documents everyone uses}
+\begin{tabularx}{\textwidth}{@{}lL@{}}
+\toprule
+\texttt{00\_common\_base.pdf} & This document: files, names, models, calendar. \\
+\texttt{codebook\_short.pdf} & How to score a provision. Every method follows it. \\
+\texttt{validation\_protocol.pdf} & How we validate every method in exactly the same way (13 checks, thresholds fixed in advance). \\
+\texttt{WP\_A.pdf}, \texttt{WP\_B.pdf}, \texttt{WP\_C.pdf} & One work package per person: inputs, steps, outputs, deadline. \\
+\texttt{codebook.yaml}, \texttt{m1\_reference.py} & Machine-readable version of the codebook (lexicons, prompt, instrument table) and a starting point for M1. \\
+\bottomrule
+\end{tabularx}
+
+The codebook is frozen as version 1.0 after today's review. Any later change goes into a short changelog at the top of the codebook, with the date and who changed what; everyone re-runs only if the change affects their method.
+
+\section{Pipeline and who owns what}
+\begin{tabularx}{\textwidth}{@{}lLlL@{}}
+\toprule
+Step & What & Owner & Output \\
+\midrule
+2A & Split the laws into provisions; hybrid retrieval per law $\times$ dimension & A & \texttt{provisions.csv} \\
+M1 & Rules and lexicons & A & \texttt{scores\_rules.csv} \\
+M2 & Zero-shot NLI & B & \texttt{scores\_nli.csv} \\
+M4 & LLMs: Qwen (A), Llama (B), Mistral (C) & A, B, C & \texttt{scores\_qwen/llama/mistral.csv} \\
+M3 & Weak supervision + light classifier & C & \texttt{scores\_ws.csv} \\
+Val. & All checks of the validation protocol, one shared script (B; retrieval check A; agreement and index sensitivity C) & B & \texttt{validation\_summary.csv} \\
+2C & Aggregation, agreement between methods & C & \texttt{results.csv}, \texttt{agreement.csv} \\
+\bottomrule
+\end{tabularx}
+
+\section{Shared files and formats}
+Everything lives in the Drive folder \texttt{data/processed/tier2/}, one sub-folder per step. Each of us only writes in their own files; nobody edits someone else's output.
+\begin{itemize}
+  \item \texttt{dev\_sample.csv} --- about 100 provisions from the Tier~1 corpus, to build and test methods before \texttt{provisions.csv} exists. Same columns as \texttt{provisions.csv}.
+  \item \texttt{provisions.csv} --- \texttt{provision\_id}, \texttt{instrument\_id}, \texttt{jurisdiction}, \texttt{dimension}, \texttt{rank}, \texttt{text\_en}, \texttt{text\_original}, \texttt{language}, \texttt{score\_bm25}, \texttt{score\_dense}, \texttt{score\_hybrid}.
+  \item \texttt{scores\_<method>.csv} --- one row per provision $\times$ dimension, fields as in Section~9 of the codebook: \texttt{provision\_id}, \texttt{dimension}, \texttt{method}, \texttt{relevant}, \texttt{strength}, \texttt{breadth}, \texttt{enforcement}, \texttt{enforcement\_text}, \texttt{enforcement\_source}, \texttt{evidence\_strength}, \texttt{evidence\_breadth}, \texttt{evidence\_enforcement}, \texttt{confidence}, \texttt{notes}.
+  \item \texttt{results.csv} --- \texttt{jurisdiction}, \texttt{dimension}, \texttt{method}, \texttt{strength}, \texttt{breadth}, \texttt{enforcement}, \texttt{score}, \texttt{n\_provisions}.
+\end{itemize}
+
+\textbf{Names.} Dimensions \texttt{D01}--\texttt{D11} as in the codebook. Instruments as in the codebook appendix (e.g.\ \texttt{EU\_AIACT\_2024}). Provisions \texttt{<instrument\_id>\_p<4 digits>}. Methods \texttt{rules, nli, ws, qwen, llama, mistral}. Random seed 0 everywhere.
+
+\section{Multilingual models}
+Five texts are not in English (Korea, China $\times 2$, Italy, Brazil). In Tier~1 we used their English translations. For Tier~2 we use multilingual models, so that the same pipeline can read the original texts:
+\begin{itemize}
+  \item \textbf{Main run on the English text} (\texttt{text\_en}): all methods compare on the same input, and the codebook cues are in English.
+  \item \textbf{Robustness run on the original text} (\texttt{text\_original}) for the five non-English texts, with the multilingual models: if scores differ, the translation changed the meaning (for example ``shall'' vs ``should'').
+\end{itemize}
+
+\begin{tabularx}{\textwidth}{@{}lLL@{}}
+\toprule
+Use & Model (multilingual) & Note \\
+\midrule
+Dense retrieval & \texttt{BAAI/bge-m3} & compared with mpnet (Tier 1) on the English text \\
+NLI (M2) & \path{MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7} & reads original and English \\
+Embeddings for M3 & \texttt{BAAI/bge-m3} & same model as retrieval \\
+LLM & Qwen 2.5 7B Instruct & strong in Chinese and Korean \\
+LLM & Llama 3.1 8B Instruct & officially supports 8 languages, including Italian and Portuguese \\
+LLM & Mistral 7B Instruct & mostly English; expected weaker on originals \\
+\bottomrule
+\end{tabularx}
+M1 (rules) works on English only; on originals it is not run. \emph{To confirm with Yahya, who proposed the multilingual models.}
+
+\section{How we work in parallel}
+\begin{itemize}
+  \item Until \texttt{provisions.csv} exists, build and test on \texttt{dev\_sample.csv}. Your code must then run unchanged on \texttt{provisions.csv}.
+  \item Every script reads its input path and writes its output path as arguments, saves to Drive, and skips work already done, so a Colab disconnection costs nothing.
+  \item Every method writes exactly the columns above. Before sharing, run the format check: one row per provision $\times$ dimension, integer scores 0--3, evidence is a substring of the provision.
+  \item Questions about the codebook go in one shared thread; the answer is added to the codebook changelog.
+\end{itemize}
+
+\section{Calendar}
+\begin{tabularx}{\textwidth}{@{}p{2.6cm}p{1.2cm}L@{}}
+\toprule
+Wed 2 Dec & All & Review codebook and validation protocol, freeze v1.0. A builds \texttt{dev\_sample.csv}. \\
+Thu 3 -- Fri 4 & A & \texttt{provisions.csv} by Friday evening. \\
+Thu 3 -- Fri 4 & B, C & Methods ready on the dev sample; each tests their LLM on 20 provisions (Colab GPU check). \\
+Mon 7 -- Tue 8 & All & Full runs on \texttt{provisions.csv}; C trains M3 on Tuesday. \\
+Wed 9, evening & All & Checkpoint with Angelo: first scores, agreement, first counterfactual results. \\
+Thu 10 & B, C & Counterfactuals on all methods, orderings, aggregation, choice of method. \\
+Fri 11 -- Wed 16 & All & Report (each writes their part), notebook runs end to end. \\
+Thu 17, 16:00 & & Submission. \\
+\bottomrule
+\end{tabularx}
+\end{document}

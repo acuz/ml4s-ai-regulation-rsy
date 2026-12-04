@@ -1,0 +1,729 @@
+# =====================================================================
+# AI REGULATION STRINGENCY INDEX - TIER 2 CODEBOOK
+# CS-433 Project 2 - Sara El Harti, Rania El Kasmi, Yahya Skalli
+# Version 1.0 (frozen), 2 December 2026
+#
+# CHANGELOG
+# 2026-12-02 (Sara): status draft -> frozen v1.0.
+# 2026-12-02 (Sara): output_schema.json_example provision_id AIACT_2024_p0412 -> EU_AIACT_2024_p0412
+#   (instrument ids as in the instruments table).
+# 2026-12-02 (Sara): retrieval (2A) uses dimensions[*].retrieval (dense_query for the dense model,
+#   bm25_keywords for BM25), not 'label + definition + sub-dimensions' as written in WP_A.
+#   Hybrid = RRF of BM25 + BAAI/bge-m3; mpnet is reported in V4 only.  [superseded below]
+# 2026-12-02 (Sara): retrieval for provisions.csv (provisions_v3) = RRF of BM25 + mpnet
+#   (all-mpnet-base-v2), dense score = max cosine over dense_query and one query per sub-dimension
+#   ("label: definition"); no reranker. Reason: best precision@5 / recall@5 in V4 (all silver: 0.320 / 0.411;
+#   50 % core: 0.378 / 0.538), and retrieval runs on text_en. Caveat for the report: the Tier 1 silver
+#   labels were themselves assigned with mpnet, so V4 favours mpnet. bge-m3 (+ reranker bge-reranker-v2-m3)
+#   was tested and kept in the comparison table. Real check of retrieval quality: share of retrieved
+#   provisions that the scoring methods judge relevant (V4, second part).
+# 2026-12-02 (Sara): V4 also reported on the "core" silver labels: the 50 % of Tier 1 paragraphs closest
+#   (mpnet cosine) to their assigned sub-dimension, per dimension. Retrieval inside the labelled paragraphs.
+# 2026-12-02 (Sara): M1 (src/tier2/m1_rules.py) frozen after the dev sample. Choices not written in m1_rules:
+#   relevance = a retrieval.bm25_keywords term of the dimension in the text (D09 also: an enforcement_fine or
+#   enforcement_order cue, as in the worked example "shall be subject to fines"); strength scored per sentence,
+#   highest level kept; breadth default 2 uses the strength sentence as evidence; false cues ignored:
+#   "in order", "order of", "public order", "won" not followed by an amount, "fine-tun", "define".
+#   Agreement with examples_calibration: 22/24 axis scores (misses: D04 example strength 2 vs 3, no precision
+#   marker; enforcement 1 vs 0, "upon request" is a supervision cue).
+# 2026-12-02 (Sara): validation choices not written in validation_protocol.tex (src/tier2/validate.py,
+#   scripts/tier2/make_validation_inputs.py). The protocol (9 counterfactuals) is followed, not the 8 of
+#   validation.counterfactuals above. V7: edits on English rows of provisions.csv; CF2 turns "shall not" into
+#   "may choose not to"; rows the method judged not relevant before the edit are counted apart, like floor /
+#   ceiling. V8: "texts without liability rules" = HLEG, ALTAI, NIST x2, OECD, G7 x2, Bletchley, Seoul, UN,
+#   AISR x2, China x2, Japan; the two trivial orderings (>= 0, no relevant provision = 0) hold by construction
+#   and are not counted. V9 unrelated dimensions: D01:D03,D08 D02:D03,D06 D03:D06,D08 D04:D08,D10 D05:D03,D08
+#   D06:D03,D08 D07:D05,D06 D08:D05,D06 D09:D05,D06 D10:D03,D08 D11:D06,D10. V11 on all rows (relevant rows
+#   reported for information).
+# 2026-12-03 (Sara): evidence rule, for every method: the substring check also ignores case (whitespace,
+#   quotes and case normalised; src/tier2/format_check.normalise). An LLM evidence span that is a valid
+#   substring but longer than 40 words is cut to its first 40 words (still a substring) instead of being
+#   rejected. Qwen scores rebuilt from the cached answers with this rule (scores_qwen_v2), no new LLM call.
+# 2026-12-04 (Sara): examples_calibration get an `evidence` field (exact spans of the example text, empty
+#   when the axis is 0); gold scores unchanged. The LLM few-shot answers now show these spans and
+#   confidence "high", so the models see what an exact quotation looks like. Reason: Qwen V2 = 20 % of
+#   scores > 0 without a valid span (scores_qwen_v2). Prompt shared by qwen, llama, mistral (rerun v3).
+# 2026-12-04 (Sara): tune / test split (scripts/tier2/make_split.py -> split_v1): 30 % of the provisions per
+#   instrument (seed 0) = TUNE, where methods may be changed after looking at the validation; 70 % = TEST,
+#   run once with the frozen method and reported. A provision, its counterfactuals, V5 rows and irrelevant
+#   controls are on the same side. Thresholds unchanged. Tries: scores_<method>_v3 (LLM), scores_rules_v2 (M1).
+# 2026-12-04 (Sara): M1 rules v2 (tuned on split_v1/tune only; v1 kept in scores_rules_v1):
+#   relevance also needs normative content (a modal, prohibition or enforcement cue), as in relevance.not_relevant_if;
+#   breadth looks first at the sentence carrying the duty; scope_sector words also match longer forms
+#   (health -> healthcare); "AI systems" followed by a restriction (used in, intended for, referred to, ...)
+#   is not scope_all; a bare plural "AI systems" with no qualifier before it = all AI systems (3);
+#   enforcement_supervision + "request information", "request access". Tune: 16/18 -> 18/18 checks pass.
+# 2026-12-04 (Sara): LLM backend. On Colab the LLMs can run on vLLM (OpenAI-compatible server, AWQ 4-bit weights,
+#   e.g. Qwen/Qwen2.5-7B-Instruct-AWQ; 16 requests at once), on the Mac on Ollama (GGUF Q4). Same prompt,
+#   temperature 0, seed 0, JSON output. Not the same weights: one backend per method for every try and the
+#   final run, written in the report. Output folders scores_<method>_vllm_v1 (vLLM) / scores_<method>_v3 (Ollama).
+# 2026-12-04 (Sara): LLM evidence by sentence number (try2, after try1 on split_v1/tune: V2 = 17 % invalid
+#   spans, V9 irrelevant = 70 %). The provision is shown cut into numbered sentences (m1_rules.SENT); the model
+#   gives the number of the sentence for each axis > 0; the code copies that sentence (first 40 words) into
+#   evidence_<axis>, so the evidence is always a substring. An answer with a span instead of a number is still
+#   accepted if the span is exact. The report must say that V2 then checks that the model points to a real
+#   sentence, not that it copies text. Also: examples_fewshot_negative (2 constructed not-relevant examples)
+#   after the calibration examples in the prompt, because all 8 calibration examples are relevant. V3 unchanged
+#   (8 calibration examples only). llm_prompt_paraphrase.yaml changed the same way.
+# 2026-12-02 (Sara): text_original of the five translated texts = the original-language segment(s)
+#   the English provision was translated from (Tier 1 translation segments, ~1200-1800 chars),
+#   so it can be longer than text_en. Matters for V10.
+# 2026-12-02 (Sara): AI Act = original Regulation 2024/1689 + Digital Omnibus as separate instruments;
+#   the consolidated text (2026-07-27) is not used (it would count the same rules twice).
+#
+# One file, read by every scoring method:
+#   M1 rules and lexicons -> lexicons.* and axes.*.levels[*].cues
+#   M2 zero-shot NLI      -> axes.*.levels[*].nli_hypothesis, relevance.nli_hypothesis
+#   M3 weak supervision   -> labeling_functions
+#   M4 LLMs               -> llm_prompt (built from this file)
+#   Retrieval (2A)        -> dimensions[*].retrieval
+#   Aggregation (2C)      -> aggregation
+#   Validation            -> validation
+# Examples marked "constructed" are written for this codebook to show a level;
+# they are NOT quotes. Replace or complete them with real provisions after review.
+# =====================================================================
+
+meta:
+  name: AI regulation stringency codebook
+  version: "1.0"
+  status: frozen v1.0 (2 December 2026)
+  language: en
+  unit_of_analysis: provision
+  unit_definition: >
+    One paragraph or numbered sub-paragraph of a legal or policy text, as cut in
+    Tier 1 (40-250 words). A provision is scored once per dimension it is
+    retrieved for.
+  scale: integer 0-3 on each of three axes (strength, breadth, enforcement)
+  scoring_order:
+    - "Step 1 - relevance: does the provision regulate the dimension? If no, stop: all axes = 0, relevant = false."
+    - "Step 2 - strength: how binding and precise is the obligation on the regulated actor?"
+    - "Step 3 - breadth: to which AI systems or actors does it apply?"
+    - "Step 4 - enforcement: what consequence does the provision attach to non-compliance?"
+    - "Step 5 - evidence: copy the exact sentence (or shortest span) that justifies each score."
+  general_principles:
+    - Score only what the provision text says. Do not use knowledge of the law from outside the text, except the instrument metadata (instruments).
+    - When two levels are plausible, choose the lower one and set confidence to low.
+    - Each axis is scored independently. A vague obligation can still have fines; a precise obligation can have no enforcement.
+    - Recitals, definitions, scope articles, objectives and descriptive passages have strength 0 unless they themselves contain a duty or a prohibition.
+    - A provision that only grants a power to an authority (for example "the authority may impose fines") has strength 0 for the regulated actor but can have enforcement > 0.
+    - Cross-references count only if the provision names the article it relies on (for example "infringements of Article 10 shall be subject to fines"). See enforcement.law_level_backstop.
+
+# ---------------------------------------------------------------------
+# DIMENSIONS (from Tier 1, laws without headings, r1)
+# ---------------------------------------------------------------------
+dimensions:
+  - id: D01
+    label: Risk management and risk tiers
+    definition: Duties to identify, assess and reduce the risks of AI systems, including classifying systems into risk tiers that determine which obligations apply.
+    subdimensions:
+      - {id: D01.1, label: risk tiers, definition: Classification of AI systems into categories of risk (unacceptable, high, limited, minimal, systemic, high-impact).}
+      - {id: D01.2, label: risk assessment, definition: Obligation to identify and evaluate risks or impacts before or during deployment, including impact assessments.}
+      - {id: D01.3, label: risk mitigation, definition: Obligation to adopt and maintain measures that reduce identified risks over the lifecycle.}
+    include: [risk management system, risk classification, high-risk classification criteria, impact assessment, fundamental rights impact assessment, systemic risk assessment]
+    exclude:
+      - "Testing, red-teaming and incident reporting -> D02"
+      - "Banned practices -> D11"
+      - "Registration and conformity of high-risk systems -> D07"
+    retrieval:
+      dense_query: "Obligation to identify, assess and mitigate the risks of AI systems; classification of AI systems by level of risk; risk management system; impact assessment."
+      bm25_keywords: [risk, risks, risk management, risk assessment, risk-based, high-risk, systemic risk, high-impact, impact assessment, mitigate, mitigation, classification, tier, unacceptable risk]
+
+  - id: D02
+    label: Safety and incident reporting
+    definition: Requirements that AI systems operate safely, robustly and securely, and that serious incidents and malfunctions are monitored, documented and reported.
+    subdimensions:
+      - {id: D02.1, label: safety measures, definition: Accuracy, robustness, cybersecurity, testing, red-teaming and post-market monitoring requirements.}
+      - {id: D02.2, label: incident disclosure, definition: Duty to record, notify or report serious incidents and malfunctions to authorities or users.}
+    include: [robustness, accuracy, cybersecurity, adversarial testing, red-teaming, post-market monitoring, serious incident, incident notification, corrective action after incident]
+    exclude:
+      - "General risk management system -> D01"
+      - "Product defect and compensation -> D08"
+      - "Technical standards as such -> D10"
+    retrieval:
+      dense_query: "Requirements for safe, robust, accurate and secure AI systems; testing and monitoring; obligation to report serious incidents and malfunctions."
+      bm25_keywords: [safety, safe, robustness, robust, accuracy, cybersecurity, security, testing, red-teaming, adversarial, monitoring, post-market, incident, serious incident, malfunction, notify, report]
+
+  - id: D03
+    label: Data protection and privacy
+    definition: Rules on the processing of personal data by or for AI systems, and on the rights of the persons whose data are processed.
+    subdimensions:
+      - {id: D03.1, label: data processing, definition: Legal basis, purpose limitation, minimisation, data quality and governance of training and input data, transfers, impact assessments on data.}
+      - {id: D03.2, label: data subject rights, definition: Rights of access, rectification, erasure, objection, and rights about automated decision-making.}
+    include: [personal data, legal basis, consent, purpose limitation, data minimisation, training data governance, data quality, special categories, transfers, right of access, erasure, automated decision-making]
+    exclude:
+      - "Explanations of AI outputs not tied to personal data -> D04"
+      - "Cybersecurity of the system -> D02"
+    retrieval:
+      dense_query: "Processing of personal data by AI systems; legal basis, purpose limitation and data governance; rights of data subjects such as access, erasure and objection."
+      bm25_keywords: [personal data, data protection, privacy, processing, data subject, consent, lawful, purpose, minimisation, training data, data governance, data quality, access, erasure, rectification, automated decision]
+
+  - id: D04
+    label: Transparency and explainability
+    definition: Obligations to inform users and affected persons about AI systems, to document how they work, and to explain their outputs or decisions.
+    subdimensions:
+      - {id: D04.1, label: transparency, definition: Disclosure that a person is interacting with an AI system, instructions for use, technical documentation and transparency reports.}
+      - {id: D04.2, label: explainability, definition: Right to or duty of an explanation of an AI output or decision, interpretability of the system.}
+    include: [inform users, disclosure of AI interaction, instructions for use, technical documentation, transparency report, explanation of decision, interpretability]
+    exclude:
+      - "Labelling or watermarking of AI-generated content -> D05"
+      - "Explanation duties under data protection law that concern personal data only -> D03 (score in both only if the provision addresses AI explicitly)"
+    retrieval:
+      dense_query: "Obligation to inform people that they interact with an AI system, to provide documentation and instructions, and to explain AI outputs and decisions."
+      bm25_keywords: [transparency, transparent, inform, information, disclose, disclosure, notify, documentation, instructions for use, explain, explanation, explainability, interpretability, understandable]
+
+  - id: D05
+    label: Content authentication and disclosure
+    definition: Rules requiring that AI-generated or manipulated content is labelled, watermarked or otherwise identifiable, and that its provenance can be verified.
+    subdimensions:
+      - {id: D05.1, label: AI-content disclosure, definition: Labelling of synthetic text, image, audio or video, including deepfakes.}
+      - {id: D05.2, label: authentication, definition: Watermarks, metadata, provenance and detection techniques that make content machine-identifiable.}
+    include: [label, labelling, watermark, metadata, provenance, deepfake, synthetic content, generated content, detection]
+    exclude:
+      - "Disclosure that a person interacts with a chatbot -> D04"
+      - "Prohibited content such as non-consensual intimate images -> D11"
+    retrieval:
+      dense_query: "Labelling and watermarking of AI-generated or manipulated content such as deepfakes; provenance, metadata and detection of synthetic content."
+      bm25_keywords: [label, labelling, labeling, watermark, watermarking, metadata, provenance, deepfake, synthetic, generated content, artificially generated, manipulated, machine-readable, detectable, authenticity]
+
+  - id: D06
+    label: AI literacy
+    definition: Requirements that providers, deployers, staff and affected persons have sufficient knowledge and skills to use or understand AI systems.
+    subdimensions:
+      - {id: D06.1, label: providers and deployers, definition: Duties to ensure AI literacy or training of staff who operate or use AI systems.}
+      - {id: D06.2, label: affected persons, definition: Public education, awareness and training measures for citizens, students or users.}
+    include: [AI literacy, training of staff, skills, competence, education, awareness programmes]
+    exclude:
+      - "Human oversight by trained persons as a control mechanism -> not a Tier 1 dimension; score here only the training duty"
+      - "Public R&D funding and promotion -> not scored"
+    retrieval:
+      dense_query: "Duty to ensure AI literacy, training and sufficient skills of staff, deployers and users; education and awareness about AI."
+      bm25_keywords: [literacy, training, train, skills, competence, knowledge, education, awareness, understanding, staff, personnel]
+
+  - id: D07
+    label: Registration of high-risk AI systems
+    definition: Duties to register, notify or document AI systems or their providers with an authority, and the conformity and internal compliance obligations attached to high-risk systems.
+    subdimensions:
+      - {id: D07.1, label: registration, definition: Entry in a database or register, notification or filing with an authority before placing on the market or deployment.}
+      - {id: D07.2, label: compliance function, definition: Conformity assessment, quality management system, compliance officer or internal compliance function, record keeping for high-risk systems.}
+    include: [registration, database, register, filing, notification to authority, conformity assessment, CE marking, quality management system, compliance officer, record keeping, algorithm filing]
+    exclude:
+      - "Risk classification criteria -> D01"
+      - "Technical documentation given to users -> D04"
+    retrieval:
+      dense_query: "Obligation to register AI systems or providers in a database or file them with an authority; conformity assessment and compliance obligations for high-risk systems."
+      bm25_keywords: [register, registration, registered, database, filing, file, notification, conformity, conformity assessment, CE marking, quality management, compliance, record-keeping, logs, high-risk]
+
+  - id: D08
+    label: Liability and defectiveness
+    definition: Rules on who compensates damage caused by AI systems and on when an AI product or component is considered defective.
+    subdimensions:
+      - {id: D08.1, label: defectiveness, definition: Criteria for a defective AI product, presumptions of defect or causality, disclosure of evidence.}
+      - {id: D08.2, label: joint and several liability, definition: Allocation of liability between manufacturers, providers, deployers and component suppliers; exemptions and limits.}
+    include: [liability, compensation, damage, defect, defective product, presumption, burden of proof, disclosure of evidence, joint and several]
+    exclude:
+      - "Administrative fines -> axis enforcement, not this dimension"
+      - "Complaint rights before an authority -> D09"
+    retrieval:
+      dense_query: "Civil liability and compensation for damage caused by AI systems; defective AI products; presumption of defect; liability shared between economic operators."
+      bm25_keywords: [liability, liable, compensation, damage, damages, defect, defective, defectiveness, presumption, burden of proof, causal link, joint and several, indemnify, claimant]
+
+  - id: D09
+    label: Supervisory authority powers and cooperation
+    definition: Designation of the authorities that supervise AI, their investigative and corrective powers, and cooperation between authorities.
+    subdimensions:
+      - {id: D09.1, label: powers, definition: Designation of a competent authority, powers to request information, inspect, audit, order measures, handle complaints.}
+      - {id: D09.2, label: cooperation between authorities, definition: Coordination boards, information exchange and mutual assistance between national or international authorities.}
+    include: [competent authority, market surveillance authority, AI Office, board, powers of investigation, access to data and source code, complaints to authority, cooperation, mutual assistance]
+    exclude:
+      - "The penalty amounts themselves -> axis enforcement of the provision they apply to"
+    retrieval:
+      dense_query: "Designation of authorities supervising AI, their powers to investigate, request information and order measures, and cooperation between supervisory authorities."
+      bm25_keywords: [authority, authorities, supervisory, supervision, market surveillance, competent, board, office, investigate, inspection, powers, request information, cooperation, cooperate, mutual assistance, complaint]
+
+  - id: D10
+    label: Standardization and evaluation
+    definition: Technical standards, specifications, benchmarks and evaluation methods that AI systems must follow or that authorities develop.
+    subdimensions:
+      - {id: D10.1, label: technical standards, definition: Harmonised standards, common specifications, presumption of conformity, codes of practice used as standards.}
+      - {id: D10.2, label: evaluation methods, definition: Benchmarks, metrics, model evaluations and testing methodologies.}
+    include: [harmonised standard, common specification, standardisation, benchmark, evaluation, metrics, testing methodology, code of practice]
+    exclude:
+      - "Duties to test a specific system for safety -> D02"
+    retrieval:
+      dense_query: "Technical standards and common specifications for AI; benchmarks, metrics and methods to evaluate AI systems and models."
+      bm25_keywords: [standard, standards, standardisation, standardization, harmonised, specification, benchmark, benchmarks, evaluation, evaluate, metrics, measurement, methodology, code of practice]
+
+  - id: D11
+    label: Prohibition of harmful AI uses
+    definition: Specific AI practices or uses that are banned or allowed only under narrow exceptions.
+    subdimensions:
+      - {id: D11.1, label: banned AI uses, definition: Practices prohibited outright (manipulation, social scoring, certain biometric uses, generation of illegal content) and their exceptions.}
+    include: [prohibited practices, ban, shall not, social scoring, subliminal manipulation, real-time biometric identification, emotion recognition ban, non-consensual intimate content, child sexual abuse material]
+    exclude:
+      - "Obligations on high-risk systems that are allowed -> D01, D07"
+    retrieval:
+      dense_query: "AI practices that are prohibited or banned, such as manipulation, social scoring, certain biometric identification, or generating illegal content, and their exceptions."
+      bm25_keywords: [prohibit, prohibited, prohibition, ban, banned, shall not, forbidden, not permitted, unlawful, social scoring, manipulation, subliminal, biometric, emotion recognition, intimate]
+
+# ---------------------------------------------------------------------
+# RELEVANCE GATE (step 1)
+# ---------------------------------------------------------------------
+relevance:
+  question: Does this provision regulate the object of the dimension (not only mention it)?
+  relevant_if:
+    - It imposes, recommends, prohibits or enforces something about the dimension's object.
+    - It defines the scope or the authority for that object in a way that changes who must do what.
+  not_relevant_if:
+    - It only mentions the topic in passing (for example in a list of values or objectives).
+    - It concerns another dimension (see each dimension's exclude list).
+    - It is a definition, a recital-style justification or a table of contents line with no normative content.
+  nli_hypothesis: "This provision sets a rule about {dimension_label_lower}."
+  nli_threshold: 0.5
+  output_field: relevant
+
+# ---------------------------------------------------------------------
+# AXES
+# ---------------------------------------------------------------------
+axes:
+  strength:
+    question: How binding and how precise is what the provision requires of the regulated actor?
+    regulated_actor: providers, developers, deployers, operators, importers, distributors, platforms, or public bodies using AI. Not the supervisory authority.
+    levels:
+      - level: 0
+        name: none
+        definition: No duty, recommendation or prohibition for a regulated actor.
+        decision_rules:
+          - Definitions, scope, objectives, recitals, descriptions of the AI landscape.
+          - Powers or tasks of an authority only ("the authority may request", "the Commission shall publish").
+          - Promotion and funding measures by the state.
+        cues: {any: ["means", "for the purposes of", "this regulation aims", "the objective"], none_of: ["shall", "must", "should", "is prohibited", "shall not"]}
+        nli_hypothesis: "This provision does not require or recommend anything from companies or users of AI."
+        example_constructed: "'Deployer' means any natural or legal person using an AI system under its authority, except in the course of a personal non-professional activity."
+      - level: 1
+        name: soft
+        definition: A recommendation, an encouragement, a voluntary commitment or a best-effort duty.
+        decision_rules:
+          - '"should", "are encouraged to", "may" (as a suggestion), "strive to", "endeavour to", "voluntary", "where possible" with no duty.'
+          - Codes of conduct and guidelines whose application is voluntary.
+          - Any duty in an instrument marked non-binding in instruments is still scored on the text; the instrument weight is applied at aggregation, not here.
+        cues: {any: ["should", "are encouraged", "is encouraged", "encourage", "may wish", "strive", "endeavour", "endeavor", "voluntar", "best effort", "recommended", "recommend"]}
+        nli_hypothesis: "This provision recommends or encourages a practice but does not make it mandatory."
+        example_constructed: "Providers of general-purpose AI models are encouraged to adopt voluntary codes of conduct on the energy efficiency of training."
+      - level: 2
+        name: binding but vague
+        definition: A mandatory duty or prohibition whose content is left open, so compliance cannot be checked precisely.
+        decision_rules:
+          - '"shall" or "must" followed by an open standard: "appropriate", "adequate", "reasonable", "where feasible", "as far as technically possible", "take into account", "ensure a sufficient level", "proportionate".'
+          - A mandatory principle without a defined action ("shall respect human dignity").
+          - A duty delegated to future acts without content ("in accordance with the implementing act to be adopted").
+        cues: {all: [{any: ["shall", "must", "is required to", "are required to", "have to"]}, {any: ["appropriate", "adequate", "reasonable", "sufficient", "where feasible", "as far as", "to the extent", "take into account", "proportionate", "where appropriate", "as necessary", "in principle"]}]}
+        nli_hypothesis: "This provision makes something mandatory but does not say precisely what must be done."
+        example_constructed: "Deployers shall take appropriate technical and organisational measures to ensure a sufficient level of AI literacy of their staff."
+      - level: 3
+        name: binding and precise
+        definition: A mandatory duty or an explicit prohibition with a specific action, content, threshold, deadline or addressee, so compliance can be checked.
+        decision_rules:
+          - '"shall", "must", "is prohibited", "shall not" with a concrete required or forbidden act.'
+          - A list of required elements, a time limit ("within 15 days"), a numeric threshold, a named register or format.
+          - An explicit ban of a defined practice counts as 3 even without details on how to comply.
+        cues: {all: [{any: ["shall", "must", "is prohibited", "are prohibited", "shall not", "may not", "is not permitted"]}, {any_regex: ['\bwithin \d+', '\b\d+ (days|hours|months|years)\b', '\bno later than\b', '\bat least\b', '\bthe following\b', '\bin the (eu )?database\b', '\bprohibit', '\bshall not\b', '\bmay not\b']}], none_of: ["appropriate", "where feasible", "as far as possible"]}
+        nli_hypothesis: "This provision makes a specific action mandatory or explicitly forbids a specific practice."
+        example_constructed: "Providers shall report any serious incident to the market surveillance authority no later than 15 days after becoming aware of it."
+    edge_cases:
+      - 'Negation: "shall not" or "is prohibited" is a duty (level 2 or 3), not an absence of duty.'
+      - '"May" giving a right to an individual (right to complain, right to an explanation) makes the corresponding duty of the actor binding: score strength on that duty (usually 2 or 3).'
+      - '"May" giving a power to an authority -> strength 0; check enforcement.'
+      - "Exceptions and derogations: score the rule that remains. A ban with narrow exceptions stays 3; a duty emptied by broad exceptions ('unless the provider considers it unnecessary') drops one level."
+      - "Several sentences of different strength: take the highest level that applies to the dimension."
+      - "Translated texts: rely on the English translation; if the modal verb is ambiguous ('is to', 'shall endeavour'), choose the lower level and set confidence low."
+
+  breadth:
+    question: To which AI systems, models or actors does the provision apply?
+    levels:
+      - level: 0
+        name: none
+        definition: No addressee or no AI system in scope (consistent with strength 0 and no enforcement).
+        decision_rules:
+          - The provision addresses only authorities, or nobody.
+        cues: {none_of: ["provider", "deployer", "developer", "operator", "user", "AI system", "model", "platform", "service"]}
+        nli_hypothesis: "This provision does not apply to any company, system or user of AI."
+        example_constructed: "The Board shall adopt its rules of procedure by a simple majority of its members."
+      - level: 1
+        name: one sector or a narrow use
+        definition: Applies to AI in one sector, one specific use case, or a narrowly named type of actor or system.
+        decision_rules:
+          - 'A single sector: health, credit, employment, education, justice, elections, critical infrastructure, public administration, law enforcement.'
+          - 'A single use or technique: chatbots only, recommender systems of very large platforms, emotion recognition, deepfakes in political ads.'
+          - A single named actor category defined outside AI law (for example very large online platforms).
+        cues: {any: ["in the field of", "in the area of", "health", "medical", "credit", "creditworthiness", "employment", "recruitment", "education", "election", "law enforcement", "judicial", "very large online platform", "recommender system", "emotion recognition", "public sector body"]}
+        nli_hypothesis: "This provision applies only to AI used in one specific sector or for one specific use."
+        example_constructed: "Banks using AI systems to evaluate creditworthiness shall inform applicants of the main factors behind a refusal."
+      - level: 2
+        name: a category of systems or actors
+        definition: Applies across sectors to a defined category of AI systems, models or actors (by risk level, capability, size or role).
+        decision_rules:
+          - 'High-risk AI systems; general-purpose AI models; models with systemic risk; high-impact AI; generative AI services; AI systems interacting with natural persons.'
+          - 'One role in the value chain: providers only, deployers only, importers only.'
+          - A size threshold (large providers, more than N users).
+        cues: {any: ["high-risk", "high risk", "general-purpose", "general purpose", "systemic risk", "high-impact", "high impact", "generative", "foundation model", "providers of", "deployers of", "importers", "distributors"]}
+        nli_hypothesis: "This provision applies to a specific category of AI systems or AI actors across sectors, such as high-risk systems or general-purpose models."
+        example_constructed: "Providers of high-risk AI systems shall draw up technical documentation before the system is placed on the market."
+      - level: 3
+        name: all AI systems or all actors
+        definition: Applies to every AI system or every actor in the instrument's scope, without restriction by risk, sector or role.
+        decision_rules:
+          - '"Any AI system", "all AI systems", "providers and deployers of AI systems" with no qualifier.'
+          - General principles of a horizontal law binding on everyone in scope.
+        cues: {any_regex: ['\b(any|all|every) (ai|artificial intelligence) system', '\bproviders and deployers of ai systems\b', '\bany person\b.*\bai\b']}
+        nli_hypothesis: "This provision applies to all AI systems or to every provider and deployer of AI."
+        example_constructed: "Providers and deployers of AI systems shall take measures to ensure a sufficient level of AI literacy of their staff."
+    edge_cases:
+      - "Scope is read from the provision; if the provision says 'such systems' or 'the provider', resolve the reference from the previous provision of the same article when it is available in the retrieved text, otherwise choose the lower level."
+      - "A prohibition listing several practices: breadth is the scope of the actors bound (usually all operators = 3), not the number of practices."
+      - "Exemptions for SMEs, research or open-source models reduce breadth by one level only if they are in the same provision."
+
+  enforcement:
+    question: What consequence does the provision (or the article it names) attach to non-compliance?
+    levels:
+      - level: 0
+        name: none
+        definition: No consequence, no oversight mechanism.
+        cues: {none_of: ["fine", "penalt", "sanction", "authority", "supervis", "audit", "inspect", "order", "withdraw", "suspend", "recall", "liable"]}
+        nli_hypothesis: "This provision provides no oversight, order or penalty for non-compliance."
+        example_constructed: "Developers should consider the environmental impact of training large models."
+      - level: 1
+        name: supervision
+        definition: Oversight without coercive power - reporting to an authority, audits, inspections, monitoring, documentation to be made available on request, self-assessment.
+        cues: {any: ["report to", "submit to", "make available to", "upon request", "on request", "audit", "inspection", "inspect", "monitor", "supervis", "oversight", "notify the authority", "self-assessment", "evaluate compliance"]}
+        nli_hypothesis: "This provision allows an authority to monitor or check compliance but does not provide for orders or penalties."
+        example_constructed: "Providers shall keep the technical documentation at the disposal of the national competent authority for ten years."
+      - level: 2
+        name: orders and corrective measures
+        definition: Binding orders by an authority - corrective action, suspension, withdrawal or recall from the market, prohibition of use, injunctions, temporary measures.
+        cues: {any: ["order", "require the operator", "corrective action", "corrective measure", "withdraw", "withdrawal", "recall", "suspend", "suspension", "restrict", "prohibit the making available", "cease", "injunction", "interim measure", "temporary measure"]}
+        nli_hypothesis: "This provision allows an authority to order corrective measures, suspension, withdrawal or recall of an AI system."
+        example_constructed: "Where the system presents a risk, the market surveillance authority shall require the operator to take corrective action or withdraw the system within a prescribed period."
+      - level: 3
+        name: fines or criminal penalties
+        definition: Monetary fines, periodic penalty payments, criminal sanctions or liability to pay damages attached to non-compliance.
+        cues: {any: ["fine", "fines", "administrative fine", "penalty", "penalties", "periodic penalty", "turnover", "EUR", "€", "won", "yuan", "criminal", "imprisonment", "sanction"]}
+        nli_hypothesis: "This provision attaches fines, financial penalties or criminal sanctions to non-compliance."
+        example_constructed: "Non-compliance with the prohibition of the AI practices referred to in Article 5 shall be subject to administrative fines of up to EUR 35 000 000 or up to 7 % of total worldwide annual turnover."
+    law_level_backstop:
+      description: >
+        Penalties are often in a separate article. For each instrument we record once
+        its general enforcement level (instruments[*].general_enforcement: 0-3, from its
+        penalties chapter). At aggregation, a provision with strength >= 2 and
+        enforcement lower than that level receives enforcement = general_enforcement,
+        flagged enforcement_source = "law". Keep the provision-level score in
+        enforcement_text for transparency.
+      applies_when: strength >= 2 and the instrument's penalty article covers infringements of the provision's chapter (default yes for horizontal laws; check per instrument).
+    edge_cases:
+      - "Civil liability to pay damages (D08 provisions) counts as level 3 on this axis."
+      - "A complaint right before an authority without powers attached is level 1."
+      - "Penalties left to member states or to implementing acts ('Member States shall lay down rules on penalties') = level 3 if the text requires them to be effective, proportionate and dissuasive; otherwise level 2."
+
+# ---------------------------------------------------------------------
+# CONFIDENCE AND EVIDENCE
+# ---------------------------------------------------------------------
+confidence:
+  levels: [high, medium, low]
+  rules:
+    - "high: the level is stated explicitly in the text (modal verb, named scope, named sanction)."
+    - "medium: the level follows from the text with one inference (reference to a previous paragraph, implicit scope)."
+    - "low: two levels are plausible, the text is a translation with ambiguous modals, or the provision is truncated."
+evidence:
+  rule: Each axis with level > 0 needs an evidence span copied verbatim from the provision (shortest span that proves the level, max 40 words). Scores without valid evidence are set to 0 in validation.
+  check: The evidence string must be a substring of the provision text after normalising whitespace and quotes.
+
+# ---------------------------------------------------------------------
+# OUTPUT SCHEMA (all methods write this, one row per provision x dimension)
+# ---------------------------------------------------------------------
+output_schema:
+  file: scores_<method>.csv  (or .jsonl with the same keys)
+  fields:
+    provision_id: string, from provisions.csv
+    dimension: D01-D11
+    method: rules | nli | ws | qwen | llama | mistral
+    relevant: boolean
+    strength: integer 0-3
+    breadth: integer 0-3
+    enforcement: integer 0-3
+    enforcement_source: text | law
+    evidence_strength: verbatim span or empty
+    evidence_breadth: verbatim span or empty
+    evidence_enforcement: verbatim span or empty
+    confidence: high | medium | low
+    notes: optional free text (max 30 words)
+  json_example: |
+    {"provision_id": "EU_AIACT_2024_p0412", "dimension": "D02", "method": "qwen", "relevant": true,
+     "strength": 3, "breadth": 2, "enforcement": 1, "enforcement_source": "text",
+     "evidence_strength": "shall report any serious incident ... no later than 15 days",
+     "evidence_breadth": "Providers of high-risk AI systems",
+     "evidence_enforcement": "to the market surveillance authorities",
+     "confidence": "high", "notes": ""}
+
+# ---------------------------------------------------------------------
+# LEXICONS (M1, also used by M3 labeling functions)
+# Matching: case-insensitive, word boundaries, on the provision text.
+# ---------------------------------------------------------------------
+lexicons:
+  modal_strong: [shall, must, "is required to", "are required to", "has to", "have to", "is obliged to", "are obliged to"]
+  modal_prohibition: ["shall not", "must not", "may not", "is prohibited", "are prohibited", "shall be prohibited", "be prohibited", "is banned", "are banned", "is forbidden", "is not permitted", "are not permitted", "no person shall"]
+  modal_soft: [should, "are encouraged", "is encouraged", "may wish", strive, endeavour, endeavor, "best efforts", recommend, recommended, voluntary, voluntarily]
+  vagueness_markers: [appropriate, adequate, reasonable, sufficient, "where feasible", "as far as possible", "as far as technically feasible", "to the extent possible", "take into account", proportionate, "where appropriate", "as necessary", "in principle", "state of the art"]
+  precision_markers_regex: ['\bwithin \d+', '\b\d+ (days|hours|months|years)\b', '\bno later than\b', '\bat least\b', '\bthe following\b', '\b(a|b|c)\)\s', '\bin the (eu )?database\b', '\bper cent\b', '%']
+  scope_all_regex: ['\b(any|all|every) (ai|artificial intelligence) systems?\b', '\bproviders and deployers of ai systems\b', '\ball operators\b', '\b(placing on the market|putting into service|use) of ai systems\b', '\bthe operator\b']
+  scope_category: [high-risk, "high risk", general-purpose, "general purpose", "systemic risk", high-impact, "high impact", generative, "foundation model", "large language model", "providers of", "deployers of", importers, distributors, "very large"]
+  scope_sector: [health, medical, patient, credit, creditworthiness, insurance, employment, recruitment, worker, education, student, election, electoral, "law enforcement", police, judicial, court, migration, asylum, border, "critical infrastructure", "public authorit", "public sector", children, minors]
+  enforcement_fine: [fine, fines, "administrative fine", penalty, penalties, "periodic penalty", turnover, EUR, "€", won, yuan, criminal, imprisonment, "dissuasive"]
+  enforcement_order: [order, "corrective action", "corrective measure", withdraw, withdrawal, recall, suspend, suspension, restrict, cease, injunction, "interim measure", "prohibit the making available"]
+  enforcement_supervision: ["report to", "report any", "notify", "to the market surveillance", "submit to", "make available", "on request", "upon request", audit, inspection, inspect, monitor, supervision, supervisory, oversight, "notify the", "self-assessment"]
+  authority_subject: ["shall be subject to", "where the authority", "the authority finds", "the commission shall", "the authority shall", "the authority may", "the board shall", "the ai office", "member states shall designate", "competent authorities shall", "the minister", "the government shall"]
+
+# ---------------------------------------------------------------------
+# M1 RULE ALGORITHM (deterministic, uses lexicons)
+# ---------------------------------------------------------------------
+m1_rules:
+  strength:
+    - "if no match in modal_strong, modal_prohibition, modal_soft -> 0"
+    - "if the only strong modals have an authority_subject -> 0"
+    - "if match modal_prohibition -> 3"
+    - "if match modal_strong and match precision_markers_regex and no vagueness_markers -> 3"
+    - "if match modal_strong -> 2"
+    - "if match modal_soft -> 1"
+  breadth:
+    - "if strength == 0 and enforcement == 0 -> 0"
+    - "if match scope_all_regex -> 3"
+    - "if match scope_sector -> 1"
+    - "if match scope_category -> 2"
+    - "else -> 2 (default for a provision binding an unspecified actor; confidence low)"
+  enforcement:
+    - "if match enforcement_fine -> 3"
+    - "if match enforcement_order -> 2"
+    - "if match enforcement_supervision -> 1"
+    - "else -> 0"
+    - "then apply enforcement.law_level_backstop"
+  confidence: "high if exactly one rule fired per axis, low if a default was used, medium otherwise"
+  evidence: "the sentence containing the first matched cue"
+
+# ---------------------------------------------------------------------
+# M2 NLI SET-UP
+# ---------------------------------------------------------------------
+m2_nli:
+  model: cross-encoder NLI, e.g. microsoft/deberta-v3-large-mnli or MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli
+  premise: provision text (truncate to 512 tokens)
+  procedure:
+    - "Relevance: entailment(premise, relevance.nli_hypothesis with the dimension label) >= relevance.nli_threshold."
+    - "Per axis: compute entailment probability for the four level hypotheses; level = argmax."
+    - "Ordinal check: if P(level 3) and P(level 1) both exceed P(level 2), keep the argmax but set confidence low."
+    - "Calibrate the thresholds on the dev sample (about 100 provisions) to maximise agreement with M1 on high-confidence M1 cases; freeze before the full run."
+  evidence: "sentence of the provision with the highest entailment for the chosen hypothesis"
+
+# ---------------------------------------------------------------------
+# M3 WEAK SUPERVISION
+# ---------------------------------------------------------------------
+labeling_functions:
+  output: for each provision x dimension x axis, one vote in {0,1,2,3} or abstain
+  functions:
+    - {id: LF_rules, source: M1 rules, abstain_when: "confidence == low"}
+    - {id: LF_nli, source: M2 NLI argmax, abstain_when: "max entailment < 0.5"}
+    - {id: LF_llm_majority, source: majority of Qwen, Llama, Mistral, abstain_when: "no majority"}
+    - {id: LF_prohibition, source: "lexicons.modal_prohibition -> strength 3", abstain_when: "no match"}
+    - {id: LF_soft, source: "lexicons.modal_soft and no modal_strong -> strength 1", abstain_when: "otherwise"}
+    - {id: LF_fine, source: "lexicons.enforcement_fine -> enforcement 3", abstain_when: "no match"}
+    - {id: LF_highrisk, source: "lexicons.scope_category -> breadth 2", abstain_when: "no match"}
+    - {id: LF_definition, source: "provision starts with a quoted term followed by 'means' -> strength 0", abstain_when: "otherwise"}
+  label_model: Snorkel LabelModel (or majority vote if Snorkel is unavailable), one model per axis
+  end_model: logistic regression (one-vs-rest, ordinal classes) on mpnet embeddings of the provision; optional Legal-BERT fine-tune
+  split: 80 % train / 20 % held-out provisions, stratified by instrument
+  report: coverage and conflict of each LF; accuracy of the end model against the label model on held-out provisions
+
+# ---------------------------------------------------------------------
+# M4 LLM PROMPT (identical for Qwen 2.5 7B, Llama 3.1 8B, Mistral 7B)
+# temperature 0, seed 0, JSON mode, max 3 retries if the JSON is invalid or evidence is not a substring
+# ---------------------------------------------------------------------
+llm_prompt:
+  system: |
+    You are a legal analyst scoring AI regulation. You apply the codebook exactly and quote the text as evidence.
+    You score only what the provision says. If unsure between two levels, choose the lower one and set confidence to "low".
+  user_template: |
+    DIMENSION {dimension_id}: {dimension_label}
+    Definition: {dimension_definition}
+    Not in this dimension: {dimension_exclude}
+
+    STEP 1 - RELEVANCE. Does the provision set a rule about this dimension? If not, return relevant=false and all scores 0.
+
+    STEP 2 - STRENGTH (what is required of the regulated actor; authorities are not regulated actors)
+    0 none: no duty or recommendation (definitions, objectives, powers of authorities)
+    1 soft: should, encouraged, voluntary, best effort
+    2 binding but vague: shall/must with open standards (appropriate, reasonable, where feasible, take into account)
+    3 binding and precise: shall/must with a specific act, list, deadline or threshold, or an explicit prohibition
+
+    STEP 3 - BREADTH (to whom it applies)
+    0 nobody or only authorities
+    1 one sector or one narrow use (health, credit, employment, elections, chatbots only, very large platforms)
+    2 a cross-sector category (high-risk systems, general-purpose models, generative AI, providers only)
+    3 all AI systems or all providers and deployers
+
+    STEP 4 - ENFORCEMENT (consequence of non-compliance stated in this provision)
+    0 none
+    1 supervision: reporting, audits, inspection, documentation on request
+    2 orders: corrective action, suspension, withdrawal, recall, injunction
+    3 fines, financial penalties, criminal sanctions or liability for damages
+
+    STEP 5 - EVIDENCE. The provision is cut into numbered sentences [1], [2], ... For each axis above 0, give the
+    number of the sentence that justifies the score (0 when the axis is 0).
+
+    PROVISION ({instrument}, {jurisdiction}):
+    """{provision_text}"""
+
+    Return only JSON:
+    {"relevant": true|false, "strength": 0-3, "breadth": 0-3, "enforcement": 0-3,
+     "evidence_strength": sentence number, "evidence_breadth": sentence number, "evidence_enforcement": sentence number,
+     "confidence": "high"|"medium"|"low"}
+  fewshot: use the examples_calibration below (one per level per axis), placed before the provision; keep the same order for all models.
+
+# ---------------------------------------------------------------------
+# CALIBRATION EXAMPLES (constructed; replace with real provisions after review)
+# ---------------------------------------------------------------------
+examples_calibration:
+  - text: "Providers shall report any serious incident to the market surveillance authorities of the Member States where that incident occurred, no later than 15 days after becoming aware of it."
+    dimension: D02
+    gold: {relevant: true, strength: 3, breadth: 2, enforcement: 1}
+    evidence: {strength: "shall report any serious incident to the market surveillance authorities of the Member States where that incident occurred, no later than 15 days after becoming aware of it", breadth: "Providers", enforcement: "shall report any serious incident to the market surveillance authorities"}
+    why: "Specific act and deadline (3); providers of a defined category in context of high-risk systems (2); reporting to an authority (1)."
+  - text: "Deployers shall take appropriate measures to ensure, to their best extent, a sufficient level of AI literacy of their staff."
+    dimension: D06
+    gold: {relevant: true, strength: 2, breadth: 2, enforcement: 0}
+    evidence: {strength: "shall take appropriate measures to ensure, to their best extent, a sufficient level of AI literacy of their staff", breadth: "Deployers", enforcement: ""}
+    why: "Mandatory but open standard (2); deployers only (2); no consequence in the provision (0, backstop may apply)."
+  - text: "Organisations developing generative AI are encouraged to label synthetic content so that users can recognise it."
+    dimension: D05
+    gold: {relevant: true, strength: 1, breadth: 2, enforcement: 0}
+    evidence: {strength: "are encouraged to label synthetic content", breadth: "Organisations developing generative AI", enforcement: ""}
+    why: "Encouragement (1); generative AI category (2); none (0)."
+  - text: "The placing on the market or use of AI systems that evaluate natural persons based on their social behaviour, leading to detrimental treatment, shall be prohibited."
+    dimension: D11
+    gold: {relevant: true, strength: 3, breadth: 3, enforcement: 0}
+    evidence: {strength: "shall be prohibited", breadth: "The placing on the market or use of AI systems", enforcement: ""}
+    why: "Explicit ban (3); applies to any operator of such systems (3); fines are in another article (backstop at aggregation)."
+  - text: "Infringements of the obligations of providers of general-purpose AI models shall be subject to fines of up to 3 % of their annual worldwide turnover."
+    dimension: D09
+    gold: {relevant: true, strength: 0, breadth: 2, enforcement: 3}
+    evidence: {strength: "", breadth: "providers of general-purpose AI models", enforcement: "shall be subject to fines of up to 3 % of their annual worldwide turnover"}
+    why: "No new duty, only a sanction (0); GPAI providers (2); fines (3)."
+  - text: "Where the authority finds that an AI system does not comply, it shall require the operator to take corrective action or to withdraw the system from the market."
+    dimension: D09
+    gold: {relevant: true, strength: 0, breadth: 3, enforcement: 2}
+    evidence: {strength: "", breadth: "it shall require the operator", enforcement: "to take corrective action or to withdraw the system from the market"}
+    why: "Power of the authority, no duty on the actor beyond compliance (0); any operator (3); corrective order and withdrawal (2)."
+  - text: "Credit institutions using automated scoring shall provide applicants, upon request, with an explanation of the main factors of the decision."
+    dimension: D04
+    gold: {relevant: true, strength: 3, breadth: 1, enforcement: 0}
+    evidence: {strength: "shall provide applicants, upon request, with an explanation of the main factors of the decision", breadth: "Credit institutions using automated scoring", enforcement: ""}
+    why: "Specific duty triggered by a request (3); one sector (1); none stated (0)."
+  - text: "The Board shall be composed of one representative per Member State and shall adopt its rules of procedure."
+    dimension: D09
+    gold: {relevant: true, strength: 0, breadth: 0, enforcement: 0}
+    evidence: {strength: "", breadth: "", enforcement: ""}
+    why: "Organisation of the authority only; relevant to D09 but imposes nothing on AI actors."
+
+# Few-shot only (not in V3): constructed examples of NOT relevant provisions, placed after
+# examples_calibration in the LLM prompt (codebook changelog 2026-12-04).
+examples_fewshot_negative:
+  - text: "This Regulation aims to promote the uptake of human-centric and trustworthy artificial intelligence while ensuring a high level of protection of health, safety and fundamental rights."
+    dimension: D02
+    gold: {relevant: false, strength: 0, breadth: 0, enforcement: 0}
+    why: "Objective only: safety is mentioned in passing, no rule on safety or incidents."
+  - text: "For the purposes of this Regulation, 'deployer' means a natural or legal person using an AI system under its authority."
+    dimension: D05
+    gold: {relevant: false, strength: 0, breadth: 0, enforcement: 0}
+    why: "Definition with no normative content."
+
+# ---------------------------------------------------------------------
+# INSTRUMENTS: legal status and general enforcement level of each text
+# Used only at aggregation:
+#   binding -> binding_weight (how much the text counts in the jurisdiction score)
+#   general_enforcement -> law_level_backstop (penalties written in a separate article)
+# Status checked on 2 December 2026 (sources in the readable codebook).
+# ---------------------------------------------------------------------
+instruments:
+  - {id: EU_AIACT_2024, name: EU AI Act (Regulation 2024/1689), jurisdiction: EU, binding: binding, general_enforcement: 3, basis: "administrative fines (Art. 99-101)"}
+  - {id: EU_OMNIBUS_2026, name: Digital Omnibus on AI (Regulation 2026/1744), jurisdiction: EU, binding: binding, general_enforcement: 3, basis: "amends the AI Act, in force 27 July 2026; AI Act penalties apply"}
+  - {id: EU_DSA_2022, name: Digital Services Act, jurisdiction: EU, binding: binding, general_enforcement: 3, basis: "fines up to 6 % of turnover"}
+  - {id: EU_GDPR_2016, name: General Data Protection Regulation, jurisdiction: EU, binding: binding, general_enforcement: 3, basis: "fines up to 4 % of turnover"}
+  - {id: EU_PLD_2024, name: Product Liability Directive 2024, jurisdiction: EU, binding: binding, general_enforcement: 3, basis: "liability for damages"}
+  - {id: EU_HLEG_2019, name: HLEG Ethics Guidelines, jurisdiction: EU, binding: soft, general_enforcement: 0, basis: "guidelines"}
+  - {id: EU_ALTAI_2020, name: HLEG ALTAI, jurisdiction: EU, binding: soft, general_enforcement: 0, basis: "self-assessment list"}
+  - {id: US_NIST_RMF_2023, name: NIST AI RMF 1.0, jurisdiction: US, binding: soft, general_enforcement: 0, basis: "voluntary framework"}
+  - {id: US_NIST_GAI_2024, name: NIST Generative AI Profile, jurisdiction: US, binding: soft, general_enforcement: 0, basis: "voluntary framework"}
+  - {id: US_TX_TRAIGA_2025, name: Texas Responsible AI Governance Act (HB 149), jurisdiction: US-Texas, binding: binding, general_enforcement: 3, basis: "civil penalties enforced by the Attorney General, in force 1 January 2026"}
+  - {id: BR_PL2338, name: Brazil PL 2338/2023 (Senate text 2024), jurisdiction: Brazil, binding: proposal, general_enforcement: 3, basis: "bill passed by the Senate, still in the Chamber of Deputies; its text provides sanctions but nothing is in force"}
+  - {id: IT_L132_2025, name: Italy Law 132/2025, jurisdiction: Italy, binding: binding, general_enforcement: 3, basis: "new criminal offence for harmful deepfakes and aggravating circumstances; in force 10 October 2025"}
+  - {id: CN_GENAI_2023, name: China Interim Measures for Generative AI Services, jurisdiction: China, binding: binding, general_enforcement: 2, basis: "orders to rectify or suspend; fines only by reference to other laws"}
+  - {id: CN_LABEL_2025, name: China Measures for Labelling AI-Generated Synthetic Content, jurisdiction: China, binding: binding, general_enforcement: 2, basis: "no own penalty article; enforcement by CAC under other laws; in force 1 September 2025"}
+  - {id: JP_AIPROMO_2025, name: Japan AI Promotion Act, jurisdiction: Japan, binding: binding, general_enforcement: 1, basis: "no penalties; government may advise, request information and publish non-compliance"}
+  - {id: KR_AIBASIC_2026, name: Korea AI Basic Act, jurisdiction: Korea, binding: binding, general_enforcement: 3, basis: "corrective orders and administrative fines up to KRW 30 million; one-year grace period; in force 22 January 2026"}
+  - {id: INT_OECD_2024, name: OECD AI Recommendation, jurisdiction: International, binding: soft, general_enforcement: 0, basis: "recommendation"}
+  - {id: INT_G7_CODE_2023, name: G7 Hiroshima Code of Conduct, jurisdiction: International, binding: soft, general_enforcement: 0, basis: "voluntary code"}
+  - {id: INT_G7_PRINC_2023, name: G7 Hiroshima Principles, jurisdiction: International, binding: soft, general_enforcement: 0, basis: "principles"}
+  - {id: INT_BLETCHLEY_2023, name: Bletchley Declaration, jurisdiction: International, binding: soft, general_enforcement: 0, basis: "declaration"}
+  - {id: INT_SEOUL_2024, name: Seoul Declaration, jurisdiction: International, binding: soft, general_enforcement: 0, basis: "declaration"}
+  - {id: INT_UN_78265, name: UN General Assembly Resolution 78/265, jurisdiction: International, binding: soft, general_enforcement: 0, basis: "resolution"}
+  - {id: INT_AISR_2025, name: International AI Safety Report 2025, jurisdiction: International, binding: not normative, general_enforcement: 0, basis: "scientific report; kept only as a control (should score near 0)"}
+  - {id: INT_AISR_2026, name: International AI Safety Report 2026, jurisdiction: International, binding: not normative, general_enforcement: 0, basis: "scientific report; kept only as a control (should score near 0)"}
+
+# ---------------------------------------------------------------------
+# AGGREGATION
+# ---------------------------------------------------------------------
+aggregation:
+  provision_to_instrument:
+    rule: For each instrument x dimension and each axis, take the maximum over relevant provisions (non-relevant provisions are ignored).
+    no_relevant_provision: all axes = 0 (the instrument does not regulate this dimension)
+    also_report: number of relevant provisions and mean strength, as secondary indicators
+  instrument_score:
+    formula: "score = (strength + breadth + enforcement) / 9, in [0, 1]"
+    weights_default: {strength: 1, breadth: 1, enforcement: 1}
+    sensitivity: "re-run with weights (strength 2, breadth 1, enforcement 1) and with PCA weights; report rank changes"
+  binding_weight: {binding: 1.0, proposal: 0.5, soft: 0.5, "not normative": 0.0}
+  instrument_to_jurisdiction:
+    rule: "jurisdiction x dimension score = max over the jurisdiction's instruments of (score x binding_weight)"
+    eu_member_states: "Report Italy twice - national instruments only, and max(Italy, EU) - and state which one is used in the index."
+    international: kept as a reference row, not ranked with jurisdictions
+  jurisdiction_index:
+    formula: "index = mean over the 11 dimensions of the jurisdiction x dimension score"
+    also_report: per-axis indices (strength, breadth, enforcement) and the full 11-dimension profile
+  output_file: results.csv (jurisdiction, dimension, strength, breadth, enforcement, score, n_provisions, method)
+
+# ---------------------------------------------------------------------
+# VALIDATION (no hand labels)
+# ---------------------------------------------------------------------
+validation:
+  evidence_check: Every score > 0 must have an evidence span that is a substring of the provision; report the share of failures per method.
+  agreement:
+    metric: Krippendorff's alpha (ordinal) per axis, between all methods and between the three LLMs
+    flag: provisions where methods differ by 2 or more levels are listed for review
+  counterfactuals:
+    description: Edit provisions automatically and check that the right axis moves and the others stay (tolerance 0).
+    transforms:
+      - {id: CF1, edit: "shall/must -> should", expect: "strength decreases by >= 1; breadth and enforcement unchanged"}
+      - {id: CF2, edit: "shall/must -> may", expect: "strength becomes 0 or 1"}
+      - {id: CF3, edit: "remove the deadline or number (within N days, at least N)", expect: "strength 3 -> 2"}
+      - {id: CF4, edit: "add 'where appropriate' after the modal", expect: "strength 3 -> 2"}
+      - {id: CF5, edit: "'providers of AI systems' -> 'providers of AI systems used in healthcare'", expect: "breadth decreases to 1"}
+      - {id: CF6, edit: "'providers of high-risk AI systems' -> 'providers of AI systems'", expect: "breadth increases to 3"}
+      - {id: CF7, edit: "delete the sentence with fines or penalties", expect: "enforcement decreases"}
+      - {id: CF8, edit: "replace the fine by 'the authority may request information'", expect: "enforcement becomes 1"}
+    report: share of counterfactuals passed, per method and per transform
+  known_orderings:
+    - "For the same dimension: binding instrument >= soft instrument (e.g. AI Act >= HLEG Ethics Guidelines on D04)."
+    - "AI Act 2024 >= AI Act 2021 proposal on D11 and D07 (if the proposal is added as a control)."
+    - "Any instrument with no relevant provision scores 0 on that dimension."
+    - "On D08, the Product Liability Directive >= any instrument without liability rules."
+    - "On D05, China Labelling Measures 2025 >= China Generative AI Measures 2023."
+  sanity_checks:
+    - "Original vs translation: for 20 provisions of translated laws, LLM scores on the original language (when the model reads it) vs on the English text."
+    - "Keyword baseline: M1 alone must be beaten by at least one learned method on the counterfactual test."
+    - "Expert spot-check: about 30 provisions read by Angelo on 9 December; report agreement, not accuracy."
+  selection_rule: The method kept for the final index is the one with the best counterfactual pass rate among those with evidence failures < 5 %; ties broken by agreement with the LLM majority.

@@ -1,0 +1,43 @@
+\documentclass[10pt,a4paper]{article}
+\input{preamble}
+\begin{document}
+\head{Work package C --- weak supervision, Mistral, aggregation}{person C}
+
+\textbf{Your role.} You run Mistral, build the weak-supervision method (M3), which learns from the other methods, and turn all scores into the index and the comparison between methods.
+
+\textbf{Read first:} \texttt{00\_common\_base.pdf}, \texttt{validation\_protocol.pdf}, \texttt{codebook\_short.pdf} (all sections, especially the appendix on texts).
+
+\section{Mistral 7B (Thursday test, Monday 7 -- Tuesday 8 full run)}
+Same shared prompt and settings as A and B (temperature 0, JSON, 3 retries, evidence check). Test on 20 dev provisions on Thursday; full run Monday; originals afterwards.
+\textbf{Output}: \texttt{scores\_mistral.csv}, \texttt{scores\_mistral\_original.csv}.
+
+\section{M3 weak supervision (code this week on the dev sample, train Tuesday 8)}
+\begin{enumerate}
+  \item \textbf{Labeling functions} (each votes a level or abstains): M1 rules (abstain if low confidence), M2 NLI (abstain if entailment $<0.5$), the majority of the three LLMs (abstain if no majority), plus simple patterns (prohibition $\Rightarrow$ strength 3; ``should'' without ``shall'' $\Rightarrow$ strength 1; fine $\Rightarrow$ enforcement 3; ``high-risk'' $\Rightarrow$ breadth 2; definition ``X means'' $\Rightarrow$ strength 0).
+  \item \textbf{Label model}: Snorkel \texttt{LabelModel} per axis (majority vote if Snorkel fails).
+  \item \textbf{End model}: logistic regression on \texttt{BAAI/bge-m3} embeddings of the provision, one per axis; 80/20 split by instrument.
+  \item Report coverage and conflicts of each labeling function, and the end model against the label model on held-out provisions.
+\end{enumerate}
+\textbf{Output}: \texttt{scores\_ws.csv}.
+
+\section{Aggregation (Thursday 10)}
+For instrument $i$ and dimension $d$, over relevant provisions: $S_{i,d}, B_{i,d}, E_{i,d}$ = maximum per axis (0 if none). Then
+\[
+\text{score}_{i,d} = \frac{S_{i,d}+B_{i,d}+E_{i,d}}{9}, \qquad
+\text{score}_{j,d} = \max_{i\in j} w_i\,\text{score}_{i,d}, \qquad
+\text{index}_j = \tfrac{1}{11}\textstyle\sum_d \text{score}_{j,d},
+\]
+with binding weight $w_i$ = 1 (binding), 0.5 (proposal or soft), 0 (not normative), from the codebook appendix. Report Italy alone and with the EU; international texts as a reference row. Sensitivity: strength weighted twice.
+\textbf{Output}: \texttt{results.csv} (one per method, plus the kept method).
+
+\section{Agreement between methods and index sensitivity (Thursday 10)}
+Krippendorff's $\alpha$ (ordinal) per axis between all six methods and between the three LLMs; list provisions where methods differ by 2 levels or more (check V6). Then check V12: recompute the ranking with the alternative aggregation choices of the validation protocol and report Spearman correlations. Also run V5 for Mistral and M3.
+\textbf{Output}: \texttt{agreement.csv}, \texttt{disagreements.csv}.
+
+\section{Done when}
+\begin{itemize}
+  \item Mistral and M3 scores on Drive by Tuesday 8 evening / Wednesday 9 morning.
+  \item Index and agreement ready on Thursday 10.
+  \item Report: M3, aggregation, agreement, final index per jurisdiction.
+\end{itemize}
+\end{document}
