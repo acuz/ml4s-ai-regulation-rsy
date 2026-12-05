@@ -1,0 +1,22 @@
+method,check,metric,value,threshold,pass
+nli,V1,share of valid rows,1.0,100 %,True
+nli,V1,provision x dimension rows missing,0.0,0,True
+nli,V2,share of scores > 0 without valid evidence,0.0,< 5 %,True
+nli,V3,axis scores equal to the worked examples (of 24),13.0,>= 20,False
+nli,V5,alpha strength vs paraphrase/scores_nli.csv,0.7399,>= 0.80,False
+nli,V5,alpha breadth vs paraphrase/scores_nli.csv,0.7321,>= 0.80,False
+nli,V5,alpha enforcement vs paraphrase/scores_nli.csv,0.5893,>= 0.80,False
+nli,V7,"share right (all tested edits, n=323)",0.1084,>= 80 %,False
+nli,V7,"specificity (all tested edits, n=323)",0.8978,>= 80 %,True
+nli,V8,"share of pairs respected (breadth, n=22)",1.0,>= 80 %,True
+nli,V8,"share of pairs respected (enforcement, n=27)",1.0,>= 80 %,True
+nli,V8,"share of pairs respected (score, n=22)",1.0,>= 80 %,True
+nli,V8,"share of pairs respected (strength, n=22)",1.0,>= 80 %,True
+nli,V9,AI Safety Reports: share strength <= 1 (n=110),0.6818,>= 90 %,False
+nli,V9,irrelevant provisions judged not relevant (n=220),0.9227,>= 90 %,True
+nli,V11,most frequent strength level (all rows) = 0,0.6538,<= 80 %,True
+nli,V11,"most frequent strength level (relevant rows, info) = 3",0.4193,info,
+nli,V11,most frequent breadth level (all rows) = 0,0.6508,<= 80 %,True
+nli,V11,"most frequent breadth level (relevant rows, info) = 2",0.8957,info,
+nli,V11,most frequent enforcement level (all rows) = 0,0.8455,<= 80 %,False
+nli,V11,"most frequent enforcement level (relevant rows, info) = 0",0.5984,info,
