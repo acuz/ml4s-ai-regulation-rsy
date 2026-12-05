@@ -65,6 +65,32 @@
 #   sentence, not that it copies text. Also: examples_fewshot_negative (2 constructed not-relevant examples)
 #   after the calibration examples in the prompt, because all 8 calibration examples are relevant. V3 unchanged
 #   (8 calibration examples only). llm_prompt_paraphrase.yaml changed the same way.
+# 2026-12-05 (Sara): LLM prompt try4, after try3 on split_v1/tune (17/24 checks; V9 irrelevant 57 %, V9 AISR
+#   73 %, V7 right 9 %: with "shall" -> "should" Qwen gave the very same answer in 45 of 59 cases).
+#   (a) Relevance judges the subject of the rule, not its form: a binding rule about another dimension is not
+#   relevant; descriptions of research, risks or practice are not relevant (relevance.not_relevant_if).
+#   (a2) The answer lists "dimensions": the dimension ids the topic belongs to (all 11 labels are shown); the
+#   row is relevant only if the scored dimension is in that list (enforced in llm_scoring.check_answer).
+#   Negative examples carry their true `dimensions`. A sentence number written "[2]" is read as 2.
+#   (b) The answer starts with "topic" and "duty" (binding | soft | none, from the verb that sets the rule) and
+#   "who" (addressees, with any sector restriction) before the scores. The code makes strength agree with the
+#   duty, as in axes.strength.levels: none -> 0, soft -> 1, binding -> at least 2 (llm_scoring.check_answer).
+#   (c) examples_calibration get a `topic` (gold unchanged; V3 unchanged). examples_fewshot_negative: the
+#   objective example is replaced by 3 constructed binding rules scored for an unrelated dimension (the V9
+#   pairs) and 1 descriptive text; the definition example is kept (5 examples). Few-shot answers show
+#   topic / duty (from the gold strength) / who (the breadth evidence span).
+#   duty "none" also covers a sentence that only sets a sanction or gives a power or task to an authority
+#   (axes.strength level 0 decision rules), written out because Qwen called them "binding".
+#   Checked first with Ollama on a Mac sample (scratch, not kept): V9 controls not relevant 57 % -> 87 %,
+#   AISR rows with strength >= 2: 9 -> 0, calibration 21/24. Real check = try4 on vLLM.
+# 2026-12-05 (Sara): try4 result (vLLM, split_v1/tune): 15/24 checks (try3: 17). V9 AISR 73 % -> 100 %, V9
+#   irrelevant 57 % -> 79 %, V7 right 9 % -> 15 %, but V5 paraphrase and reverse_fewshot all fail: relevance flips
+#   in 4-6 of the 32 V5 rows (11 relevant), the "dimensions" list makes relevance unstable. LLM prompt try5:
+#   the "dimensions" list and its check are removed (point a2 above); everything else of try4 is kept (topic,
+#   duty + strength agreement, who, relevance on the subject of the rule, the 5 negative examples).
+#   Plan: try5 is the last tune try; then the prompt is frozen and the final run is done once on test.
+#   llm_prompt_paraphrase.yaml changed the same way. The report must say that strength is constrained by the
+#   duty label the model gives.
 # 2026-12-02 (Sara): text_original of the five translated texts = the original-language segment(s)
 #   the English provision was translated from (Tier 1 translation segments, ~1200-1800 chars),
 #   so it can be longer than text_en. Matters for V10.
@@ -552,15 +578,28 @@ llm_prompt:
     Definition: {dimension_definition}
     Not in this dimension: {dimension_exclude}
 
-    STEP 1 - RELEVANCE. Does the provision set a rule about this dimension? If not, return relevant=false and all scores 0.
+    STEP 1 - TOPIC AND RELEVANCE. Write in a few words what the provision is about ("topic"). Then: does the
+    provision set a rule (duty, recommendation, prohibition, sanction or power) whose subject is THIS dimension?
+    Judge the subject of the rule, not its form: a binding rule about another subject is NOT relevant (for example
+    a labelling duty or a data protection rule is not about liability or AI literacy). Also not relevant: the
+    subject is only mentioned in passing; definitions, objectives; descriptions of research, risks, techniques or
+    of what companies do (reports, examples). If not relevant, return relevant=false, duty "none" and all scores 0.
 
-    STEP 2 - STRENGTH (what is required of the regulated actor; authorities are not regulated actors)
-    0 none: no duty or recommendation (definitions, objectives, powers of authorities)
-    1 soft: should, encouraged, voluntary, best effort
-    2 binding but vague: shall/must with open standards (appropriate, reasonable, where feasible, take into account)
-    3 binding and precise: shall/must with a specific act, list, deadline or threshold, or an explicit prohibition
+    STEP 2 - DUTY AND STRENGTH (what is required of the regulated actor; authorities are not regulated actors)
+    First look at the verb that sets the rule and give "duty":
+      "binding" = shall, must, is required to, shall not, is prohibited
+      "soft"    = should, is encouraged to, may (as a suggestion), strive, voluntary, best effort
+      "none"    = no duty or recommendation for a regulated actor (definitions, descriptions, powers of authorities)
+      A sentence that only sets a sanction ("shall be subject to fines") or gives a power or task to an authority
+      ("the authority shall require", "the Board shall adopt") is "none", even with "shall".
+    Then strength:
+    0 none: duty "none"
+    1 soft: duty "soft"
+    2 binding but vague: duty "binding" with open standards (appropriate, reasonable, where feasible, take into account)
+    3 binding and precise: duty "binding" with a specific act, list, deadline or threshold, or an explicit prohibition
 
-    STEP 3 - BREADTH (to whom it applies)
+    STEP 3 - BREADTH (to whom it applies). First write "who": the actors or systems the rule applies to, in a few
+    words, with any restriction to one sector or use ("providers of AI systems used in healthcare").
     0 nobody or only authorities
     1 one sector or one narrow use (health, credit, employment, elections, chatbots only, very large platforms)
     2 a cross-sector category (high-risk systems, general-purpose models, generative AI, providers only)
@@ -578,8 +617,9 @@ llm_prompt:
     PROVISION ({instrument}, {jurisdiction}):
     """{provision_text}"""
 
-    Return only JSON:
-    {"relevant": true|false, "strength": 0-3, "breadth": 0-3, "enforcement": 0-3,
+    Return only JSON, keys in this order:
+    {"topic": "a few words", "relevant": true|false, "duty": "binding"|"soft"|"none", "who": "a few words",
+     "strength": 0-3, "breadth": 0-3, "enforcement": 0-3,
      "evidence_strength": sentence number, "evidence_breadth": sentence number, "evidence_enforcement": sentence number,
      "confidence": "high"|"medium"|"low"}
   fewshot: use the examples_calibration below (one per level per axis), placed before the provision; keep the same order for all models.
@@ -590,54 +630,80 @@ llm_prompt:
 examples_calibration:
   - text: "Providers shall report any serious incident to the market surveillance authorities of the Member States where that incident occurred, no later than 15 days after becoming aware of it."
     dimension: D02
+    topic: reporting serious incidents
     gold: {relevant: true, strength: 3, breadth: 2, enforcement: 1}
     evidence: {strength: "shall report any serious incident to the market surveillance authorities of the Member States where that incident occurred, no later than 15 days after becoming aware of it", breadth: "Providers", enforcement: "shall report any serious incident to the market surveillance authorities"}
     why: "Specific act and deadline (3); providers of a defined category in context of high-risk systems (2); reporting to an authority (1)."
   - text: "Deployers shall take appropriate measures to ensure, to their best extent, a sufficient level of AI literacy of their staff."
     dimension: D06
+    topic: AI literacy of staff
     gold: {relevant: true, strength: 2, breadth: 2, enforcement: 0}
     evidence: {strength: "shall take appropriate measures to ensure, to their best extent, a sufficient level of AI literacy of their staff", breadth: "Deployers", enforcement: ""}
     why: "Mandatory but open standard (2); deployers only (2); no consequence in the provision (0, backstop may apply)."
   - text: "Organisations developing generative AI are encouraged to label synthetic content so that users can recognise it."
     dimension: D05
+    topic: labelling synthetic content
     gold: {relevant: true, strength: 1, breadth: 2, enforcement: 0}
     evidence: {strength: "are encouraged to label synthetic content", breadth: "Organisations developing generative AI", enforcement: ""}
     why: "Encouragement (1); generative AI category (2); none (0)."
   - text: "The placing on the market or use of AI systems that evaluate natural persons based on their social behaviour, leading to detrimental treatment, shall be prohibited."
     dimension: D11
+    topic: ban on social scoring
     gold: {relevant: true, strength: 3, breadth: 3, enforcement: 0}
     evidence: {strength: "shall be prohibited", breadth: "The placing on the market or use of AI systems", enforcement: ""}
     why: "Explicit ban (3); applies to any operator of such systems (3); fines are in another article (backstop at aggregation)."
   - text: "Infringements of the obligations of providers of general-purpose AI models shall be subject to fines of up to 3 % of their annual worldwide turnover."
     dimension: D09
+    topic: fines for GPAI providers
     gold: {relevant: true, strength: 0, breadth: 2, enforcement: 3}
     evidence: {strength: "", breadth: "providers of general-purpose AI models", enforcement: "shall be subject to fines of up to 3 % of their annual worldwide turnover"}
     why: "No new duty, only a sanction (0); GPAI providers (2); fines (3)."
   - text: "Where the authority finds that an AI system does not comply, it shall require the operator to take corrective action or to withdraw the system from the market."
     dimension: D09
+    topic: corrective orders by the authority
     gold: {relevant: true, strength: 0, breadth: 3, enforcement: 2}
     evidence: {strength: "", breadth: "it shall require the operator", enforcement: "to take corrective action or to withdraw the system from the market"}
     why: "Power of the authority, no duty on the actor beyond compliance (0); any operator (3); corrective order and withdrawal (2)."
   - text: "Credit institutions using automated scoring shall provide applicants, upon request, with an explanation of the main factors of the decision."
     dimension: D04
+    topic: explanation of credit decisions
     gold: {relevant: true, strength: 3, breadth: 1, enforcement: 0}
     evidence: {strength: "shall provide applicants, upon request, with an explanation of the main factors of the decision", breadth: "Credit institutions using automated scoring", enforcement: ""}
     why: "Specific duty triggered by a request (3); one sector (1); none stated (0)."
   - text: "The Board shall be composed of one representative per Member State and shall adopt its rules of procedure."
     dimension: D09
+    topic: composition of the Board
     gold: {relevant: true, strength: 0, breadth: 0, enforcement: 0}
     evidence: {strength: "", breadth: "", enforcement: ""}
     why: "Organisation of the authority only; relevant to D09 but imposes nothing on AI actors."
 
 # Few-shot only (not in V3): constructed examples of NOT relevant provisions, placed after
-# examples_calibration in the LLM prompt (codebook changelog 2026-12-04).
+# examples_calibration in the LLM prompt (codebook changelog 2026-12-04, try4 2026-12-05).
+# Three are binding rules about another dimension (the V9 failure of try3), one is descriptive text.
 examples_fewshot_negative:
-  - text: "This Regulation aims to promote the uptake of human-centric and trustworthy artificial intelligence while ensuring a high level of protection of health, safety and fundamental rights."
-    dimension: D02
+  - text: "The controller shall erase the personal data without undue delay where the data subject withdraws consent."
+    dimension: D06
+    topic: erasure of personal data
     gold: {relevant: false, strength: 0, breadth: 0, enforcement: 0}
-    why: "Objective only: safety is mentioned in passing, no rule on safety or incidents."
+    why: "Binding, but about data protection (D03), not AI literacy."
+  - text: "The manufacturer shall be liable for damage caused by a defect in its product, including software, and shall compensate the injured person."
+    dimension: D10
+    topic: liability for defective products
+    gold: {relevant: false, strength: 0, breadth: 0, enforcement: 0}
+    why: "Binding, but about liability (D08), not standards or evaluation methods."
+  - text: "Providers shall ensure that audio, image and video content generated by their systems is marked in a machine-readable format."
+    dimension: D08
+    topic: marking of AI-generated content
+    gold: {relevant: false, strength: 0, breadth: 0, enforcement: 0}
+    why: "Binding, but about content marking (D05), not liability."
+  - text: "Researchers have found that watermarks can often be removed by simple edits. Several developers report that they test their models for dangerous capabilities before release."
+    dimension: D02
+    topic: research findings on watermarks and model testing
+    gold: {relevant: false, strength: 0, breadth: 0, enforcement: 0}
+    why: "Describes research and practice; sets no rule."
   - text: "For the purposes of this Regulation, 'deployer' means a natural or legal person using an AI system under its authority."
     dimension: D05
+    topic: definition of deployer
     gold: {relevant: false, strength: 0, breadth: 0, enforcement: 0}
     why: "Definition with no normative content."
 

@@ -51,11 +51,20 @@ def fewshot(cb: dict, reverse: bool = False) -> str:
                        f'ANSWER: {json.dumps(answer(e))}' for e in exs)
 
 
+def duty_of(strength: int, relevant: bool = True) -> str:
+    """codebook strength levels: 0 = no duty, 1 = soft, 2-3 = binding (try4 / try5, 2026-12-05)."""
+    return "none" if not relevant or strength == 0 else "soft" if strength == 1 else "binding"
+
+
 def answer(e: dict) -> dict:
-    """Full JSON answer of a few-shot example: gold scores + number of the sentence holding each evidence span."""
-    ev, sents = e.get("evidence", {}), [normalise(x) for x in sentences(e["text"])]
+    """Full JSON answer of a few-shot example, keys in the order of the prompt: topic, relevance, duty (from the
+    gold strength), who (the breadth evidence span), gold scores, sentence numbers of the evidence spans."""
+    ev, sents, g = e.get("evidence", {}), [normalise(x) for x in sentences(e["text"])], e["gold"]
     num = lambda span: next((i for i, x in enumerate(sents, 1) if span and normalise(span) in x), 0)  # noqa: E731
-    return {**e["gold"], **{f"evidence_{ax}": num(ev.get(ax, "")) for ax in ("strength", "breadth", "enforcement")},
+    who = ev.get("breadth") or ("only the authority" if g["relevant"] else "")
+    return {"topic": e.get("topic", ""), "relevant": g["relevant"], "duty": duty_of(g["strength"], g["relevant"]),
+            "who": who, **{ax: g[ax] for ax in ("strength", "breadth", "enforcement")},
+            **{f"evidence_{ax}": num(ev.get(ax, "")) for ax in ("strength", "breadth", "enforcement")},
             "confidence": "high"}
 
 
@@ -96,10 +105,19 @@ def check_answer(raw: str, text: str) -> tuple[dict | None, list[str]]:
         return a, problems
     if not a["relevant"]:
         a.update(strength=0, breadth=0, enforcement=0)
+    else:  # try4 (codebook 2026-12-05): strength must agree with the duty the model named (strength levels)
+        duty = str(a.get("duty", "")).strip().lower()
+        if duty == "none":
+            a["strength"] = 0
+        elif duty == "soft":
+            a["strength"] = 1
+        elif duty == "binding" and a["strength"] < 2:
+            a["strength"] = 2
     t, sents = normalise(text), sentences(text)
     for axis in ("strength", "breadth", "enforcement"):
         raw_ev = a.get(f"evidence_{axis}")
         ev = "" if raw_ev is None or isinstance(raw_ev, bool) else str(raw_ev).strip()
+        ev = ev[1:-1].strip() if ev[:1] == "[" and ev[-1:] == "]" else ev  # "[2]" = sentence 2
         a[f"evidence_{axis}"] = ""
         if a[axis] == 0:
             continue
