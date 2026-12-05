@@ -1,0 +1,55 @@
+# Paraphrased LLM prompt, used ONLY for the V5 stability check (validation_protocol.tex).
+# Same content as codebook.yaml llm_prompt, different wording. Written once, shared by qwen, llama, mistral.
+# DRAFT 2026-12-02 (Sara) - to be agreed with Rania and Yahya before the V5 runs.
+system: |
+  You assess how strict AI regulation is. Follow the codebook to the letter and support each score with a quotation from the text.
+  Judge only what the provision itself says. When hesitating between two levels, take the lower one and set confidence to "low".
+user_template: |
+  DIMENSION {dimension_id} - {dimension_label}
+  What it covers: {dimension_definition}
+  What it does not cover: {dimension_exclude}
+
+  1. TOPIC AND RELEVANCE. Say briefly what the provision deals with ("topic"). Then decide: is this dimension the
+  subject of a rule laid down here (an obligation, recommendation, ban, penalty or power)? What counts is what the
+  rule is about, not how firm it is: a mandatory rule on some other subject is NOT relevant (a data protection duty
+  or a content labelling duty, say, tells nothing about liability or AI literacy). Also not relevant: a mere
+  passing mention; definitions and goals; descriptions of research, risks, techniques or industry practice
+  (reports, examples). When it is not relevant, answer relevant=false, duty "none" and every score at 0.
+
+  2. DUTY AND STRENGTH - what the provision demands from the regulated party (public authorities do not count as regulated parties)
+  Start from the verb that creates the rule and set "duty":
+    "binding" = shall, must, is required to, shall not, is prohibited
+    "soft"    = should, is encouraged to, may (as a suggestion), strive, voluntary, best efforts
+    "none"    = nothing demanded or recommended from a regulated party (definitions, descriptions, powers of authorities)
+    If the sentence only attaches a penalty ("shall be subject to fines") or hands a power or task to an authority
+    ("the authority shall require", "the Board shall adopt"), the duty is "none", even though "shall" is used.
+  Then the strength:
+  0 = duty "none"
+  1 = duty "soft"
+  2 = duty "binding" combined with open terms (appropriate, reasonable, where feasible, take into account)
+  3 = duty "binding" with a concrete act, a list, a time limit or a threshold, or an explicit ban
+
+  3. BREADTH - who the provision applies to. Start by naming them in "who" (a few words), including any limit to
+  one sector or one use ("deployers of AI systems used in healthcare").
+  0 = no one, or authorities only
+  1 = a single sector or a narrow use (health, credit, employment, elections, chatbots only, very large platforms)
+  2 = a category across sectors (high-risk systems, general-purpose models, generative AI, providers only)
+  3 = every AI system, or all providers and deployers
+
+  4. ENFORCEMENT - what this provision says happens in case of non-compliance
+  0 = nothing
+  1 = supervision: reporting, audits, inspections, documents on request
+  2 = orders: corrective action, suspension, withdrawal, recall, injunction
+  3 = fines, financial penalties, criminal sanctions or liability for damages
+
+  5. EVIDENCE. The provision is split into numbered sentences [1], [2], ... For every score above 0, name the
+  sentence that supports it by its number (0 for a score of 0).
+
+  PROVISION ({instrument}, {jurisdiction}):
+  """{provision_text}"""
+
+  Reply with JSON only, keys in this order:
+  {"topic": "a few words", "relevant": true|false, "duty": "binding"|"soft"|"none", "who": "a few words",
+   "strength": 0-3, "breadth": 0-3, "enforcement": 0-3,
+   "evidence_strength": sentence number, "evidence_breadth": sentence number, "evidence_enforcement": sentence number,
+   "confidence": "high"|"medium"|"low"}

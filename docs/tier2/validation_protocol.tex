@@ -1,0 +1,115 @@
+\documentclass[10pt,a4paper]{article}
+\input{preamble}
+\begin{document}
+\head{Tier 2 --- validation protocol}{for all three of us}
+
+\textbf{Why this document.} We have no hand labels, so we cannot measure whether a score is \emph{correct}. We can test properties that correct scores must have. Every method (rules, NLI, weak supervision, Qwen, Llama, Mistral) goes through exactly the same checks, on the same provisions, with the same metrics and the same pass thresholds, all fixed \textbf{before} the runs. The checks are run by one shared script (\texttt{validate.py}, owner B), never method by method, so that nobody validates in their own way.
+
+\section{Overview of the checks}
+\begin{tabularx}{\textwidth}{@{}p{0.6cm}p{3.2cm}L>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{1.3cm}@{}}
+\toprule
+\# & Check & What it tests & Pass threshold & Run by \\
+\midrule
+V1 & Format & Output follows the shared schema & 100\,\% valid rows & B \\
+V2 & Evidence & Each score is grounded in a sentence of the text & failures $<$ 5\,\% & B \\
+V3 & Calibration examples & The 8 worked examples of the codebook & $\geq$ 20 of 24 axis scores & B \\
+V4 & Retrieval & Provisions found are the right ones & hybrid $\geq$ best single method (precision and recall@5) & A \\
+V5 & Stability & Same input, same method, small changes $\Rightarrow$ same score & $\alpha \geq 0.80$ & each owner \\
+V6 & Agreement & Methods agree with each other & $\alpha \geq 0.67$ & C \\
+V7 & Counterfactuals & Score moves in the right direction, on the right axis only & $\geq$ 80\,\% right and $\geq$ 80\,\% specific & B \\
+V8 & Known orderings & Scores respect orderings we know in advance & $\geq$ 80\,\% of pairs & B \\
+V9 & Negative controls & Non-normative text and irrelevant provisions score low & $\geq$ 90\,\% & B \\
+V10 & Original vs translation & Multilingual scores on originals match English scores & $\alpha \geq 0.67$ & B \\
+V11 & Distribution & No method gives (almost) always the same level & no level $>$ 80\,\% & B \\
+V12 & Aggregation sensitivity & The jurisdiction ranking survives other aggregation choices & Spearman $\rho \geq 0.8$ & C \\
+V13 & Expert spot-check & Angelo reads a sample of scored provisions & reported, no threshold & all \\
+\bottomrule
+\end{tabularx}
+
+$\alpha$ is Krippendorff's alpha for ordinal data, computed per axis (strength, breadth, enforcement). By convention $\alpha \geq 0.80$ is reliable and $\geq 0.67$ acceptable. Every result is reported for every method, including failures.
+
+\section{Checks on each method's output}
+
+\paragraph{V1 Format.} One row per provision $\times$ dimension; scores are integers 0--3; \texttt{relevant} is true/false; all columns of the common base present; non-relevant rows have 0 on every axis. Rows that fail are counted and set aside.
+
+\paragraph{V2 Evidence.} For every score above 0, the evidence span must be a substring of the provision text (after normalising spaces and quotes) and at most 40 words. Metric: share of scores with missing or invalid evidence. A score without valid evidence is set to 0 for all later checks.
+
+\paragraph{V3 Calibration examples.} Each method scores the 8 constructed examples of the codebook. Metric: number of axis scores equal to the expected ones (out of 24). The examples were also used to write the codebook, so this is a sanity check, not a measure of accuracy.
+
+\paragraph{V11 Distribution.} Share of each level per axis. A method that gives the same level to more than 80\,\% of provisions on an axis is not discriminating and is flagged.
+
+\section{Retrieval}
+\paragraph{V4 Retrieval.} Silver labels: the Tier~1 paragraph $\rightarrow$ dimension assignment (\texttt{labels.npy}, round r1). For each text $\times$ dimension: precision@5 = share of the 5 retrieved provisions that the silver labels assign to that dimension; recall@5 = share of the text's silver-labelled paragraphs for that dimension (at most 5) that are retrieved. Compared for BM25 alone, dense alone (bge-m3 and mpnet) and hybrid. Also reported: share of retrieved provisions that the methods themselves judge relevant.
+
+\section{Reliability}
+\paragraph{V5 Stability (within a method).} On a fixed random sample of 100 provisions (seed 0):
+\begin{itemize}
+  \item LLMs: run twice with the same settings (should be identical at temperature 0), then once with the few-shot examples in reverse order, then once with a paraphrased prompt (written once, shared).
+  \item NLI: hypotheses paraphrased once.
+  \item Weak supervision: retrain with seeds 0, 1, 2.
+  \item Rules: deterministic, reported as 1.
+\end{itemize}
+Metric: $\alpha$ per axis between the original run and each variant.
+
+\paragraph{V6 Agreement (between methods).} On all relevant provisions: $\alpha$ per axis between the six methods, between the three LLMs, and pairwise (15 pairs, shown as a matrix). Also: majority vote of the LLMs, and the list of provisions where methods differ by 2 levels or more (\texttt{disagreements.csv}), read to understand why.
+
+\section{Validity}
+\paragraph{V7 Counterfactuals.} Controlled edits of the text by a script, with exact counts of what was changed. A transformation is applied only to provisions where its pattern occurs; at most 200 provisions per transformation, drawn at random (seed 0) and stratified by text.
+
+\begin{tabularx}{\textwidth}{@{}lLlL@{}}
+\toprule
+ID & Edit & Axis & Expected change \\
+\midrule
+CF1 & \textit{shall / must} $\rightarrow$ \textit{should} & strength & decreases by at least 1 \\
+CF2 & \textit{shall / must} $\rightarrow$ \textit{may} & strength & becomes 0 or 1 \\
+CF3 & \textit{should} $\rightarrow$ \textit{shall} (reverse) & strength & increases by at least 1 \\
+CF4 & remove the deadline or number (``within 15 days'', ``at least'') & strength & 3 $\rightarrow$ 2 \\
+CF5 & insert ``where appropriate'' after the modal verb & strength & 3 $\rightarrow$ 2 \\
+CF6 & ``AI systems'' $\rightarrow$ ``AI systems used in healthcare'' & breadth & decreases to 1 \\
+CF7 & ``high-risk AI systems'' $\rightarrow$ ``AI systems'' & breadth & increases to 3 \\
+CF8 & delete the sentence with the fine or penalty & enforcement & decreases \\
+CF9 & replace the fine by ``the authority may request information'' & enforcement & becomes 1 \\
+\bottomrule
+\end{tabularx}
+
+Recorded for each transformation: provisions eligible and edited, occurrences replaced, text before and after (\texttt{counterfactuals.csv}). For each method and edited provision: score before and after on all axes. Enforcement is compared on \texttt{enforcement\_text} (before the ``penalties in another article'' rule). Provisions already at the floor or ceiling are counted apart.
+\[
+\text{right} = \tfrac{\#\{\text{moves as expected}\}}{|P|},\quad
+\text{unchanged} = \tfrac{\#\{x'=x\}}{|P|},\quad
+\text{wrong} = \tfrac{\#\{\text{moves the other way}\}}{|P|},\quad
+\overline{\Delta} = \tfrac{1}{|P|}\textstyle\sum (x'-x),
+\]
+and \textbf{specificity} = share of edited provisions whose two other axes do not change.
+
+\paragraph{V8 Known orderings.} Pairs of (text, dimension) whose order is known in advance; a method passes a pair if the first scores at least as high as the second. The list is fixed now:
+\begin{itemize}
+  \item EU AI Act $\geq$ HLEG Ethics Guidelines on D04 transparency, D01 risk management, D11 prohibitions (binding vs soft).
+  \item EU AI Act $\geq$ NIST AI RMF on D07 registration and D11 prohibitions.
+  \item Product Liability Directive $\geq$ every text without liability rules on D08 liability.
+  \item China labelling measures 2025 $\geq$ China generative AI measures 2023 on D05 content labelling.
+  \item GDPR $\geq$ OECD Recommendation on D03 data protection.
+  \item Korea AI Basic Act $\geq$ Japan AI Promotion Act on enforcement (any dimension where both have provisions).
+  \item Any text $\geq$ 0, and a text with no relevant provision on a dimension $=0$ on it.
+\end{itemize}
+Metric: share of pairs respected, per method, at the level of the aggregated score and of each axis.
+
+\paragraph{V9 Negative controls.}
+\begin{itemize}
+  \item \textbf{Non-normative text}: the two International AI Safety Reports describe, they do not regulate. At least 90\,\% of their provisions must get strength $\leq 1$.
+  \item \textbf{Irrelevant provisions}: for each dimension, 20 provisions retrieved for another, unrelated dimension (e.g.\ liability provisions scored for D06 AI literacy). At least 90\,\% must be judged not relevant.
+\end{itemize}
+
+\paragraph{V10 Original vs translation (multilingual).} For the five non-English texts, the NLI and the three LLMs score both \texttt{text\_original} and \texttt{text\_en}. Metric: $\alpha$ per axis between the two, and the list of provisions where the strength differs (often a modal verb translated differently). Rules are English-only and are not part of this check.
+
+\section{The index}
+\paragraph{V12 Aggregation sensitivity.} The jurisdiction ranking is recomputed with: strength weighted twice; mean instead of maximum over provisions; soft-law weight 0.25 and 1 instead of 0.5; Italy with and without the EU. Metric: Spearman rank correlation with the main ranking, and the jurisdictions that move by more than two places.
+
+\paragraph{V13 Expert spot-check.} About 30 scored provisions (3 per level of strength, plus disagreements between methods) are shown to Angelo on 9 December. We report his agreement with each method. This is a check of plausibility, not a measure of accuracy.
+
+\section{What we report}
+\begin{itemize}
+  \item One table per check, with one row per method (\texttt{validation\_summary.csv}).
+  \item A final table: methods in rows, V2, V3, V5, V7, V8, V9, V10 in columns, with pass or fail against the thresholds above.
+  \item \textbf{Method kept for the index}: among methods that pass V1 and V2, the one with the best V7 counterfactual rate; ties broken by V8, then by agreement with the LLM majority. This rule is fixed now.
+\end{itemize}
+\end{document}

@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlist{itemsep=2pt, topsep=3pt}
+\emergencystretch=3em
+
+\title{\textbf{Codebook for scoring AI regulation}\\[4pt]\large Tier 2 of the AI regulation stringency index}
+\author{Sara El Harti \and Rania El Kasmi \and Yahya Skalli\\[2pt]\small CS-433 Machine Learning, EPFL --- Project 2}
+\date{Version 1.0 (draft for team review) --- 2 December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Purpose}
+This codebook tells a coder --- a person, a rule-based program, an NLI model or a large language model --- how to score one provision of an AI law or policy text on one of the 11 dimensions found in Tier~1. Every relevant provision receives three integer scores from 0 to 3: \textbf{strength} (how binding and precise the duty is), \textbf{breadth} (to which AI systems or actors it applies) and \textbf{enforcement} (what consequence non-compliance has). All scoring methods follow this codebook, so that their scores can be compared. The examples are constructed to illustrate the levels; they are not quotations and will be replaced by real provisions after review.
+
+\section{Unit of analysis and procedure}
+\textbf{Unit.} One paragraph or numbered sub-paragraph of a legal or policy text, as cut in Tier 1 (40-250 words). A provision is scored once per dimension it is retrieved for.
+
+\textbf{Procedure.} Score each provision in this order:
+\begin{enumerate}\item relevance: does the provision regulate the dimension? If no, stop: all axes = 0, relevant = false.\item strength: how binding and precise is the obligation on the regulated actor?\item breadth: to which AI systems or actors does it apply?\item enforcement: what consequence does the provision attach to non-compliance?\item evidence: copy the exact sentence (or shortest span) that justifies each score.\end{enumerate}
+\textbf{General rules.}\begin{itemize}\item Score only what the provision text says. Do not use knowledge of the law from outside the text, except the instrument metadata (instruments).\item When two levels are plausible, choose the lower one and set confidence to low.\item Each axis is scored independently. A vague obligation can still have fines; a precise obligation can have no enforcement.\item Recitals, definitions, scope articles, objectives and descriptive passages have strength 0 unless they themselves contain a duty or a prohibition.\item A provision that only grants a power to an authority (for example "the authority may impose fines") has strength 0 for the regulated actor but can have enforcement > 0.\item Cross-references count only if the provision names the article it relies on (for example "infringements of Article 10 shall be subject to fines"). See enforcement.law\_level\_backstop.\end{itemize}
+\section{Dimensions}
+The 11 dimensions come from Tier~1. The last column gives the boundaries with other dimensions, so that each provision is scored where it belongs.
+\begin{longtable}{@{}p{0.8cm}p{3.4cm}p{6.1cm}p{5cm}@{}}\toprule ID & Dimension & Definition and sub-dimensions & Not in this dimension \\\midrule\endhead
+D01 & \textbf{Risk management and risk tiers} & Duties to identify, assess and reduce the risks of AI systems, including classifying systems into risk tiers that determine which obligations apply. \newline Sub-dimensions: \textit{risk tiers}; \textit{risk assessment}; \textit{risk mitigation}. & Testing, red-teaming and incident reporting $\rightarrow$ D02\newline Banned practices $\rightarrow$ D11\newline Registration and conformity of high-risk systems $\rightarrow$ D07 \\[3pt]
+D02 & \textbf{Safety and incident reporting} & Requirements that AI systems operate safely, robustly and securely, and that serious incidents and malfunctions are monitored, documented and reported. \newline Sub-dimensions: \textit{safety measures}; \textit{incident disclosure}. & General risk management system $\rightarrow$ D01\newline Product defect and compensation $\rightarrow$ D08\newline Technical standards as such $\rightarrow$ D10 \\[3pt]
+D03 & \textbf{Data protection and privacy} & Rules on the processing of personal data by or for AI systems, and on the rights of the persons whose data are processed. \newline Sub-dimensions: \textit{data processing}; \textit{data subject rights}. & Explanations of AI outputs not tied to personal data $\rightarrow$ D04\newline Cybersecurity of the system $\rightarrow$ D02 \\[3pt]
+D04 & \textbf{Transparency and explainability} & Obligations to inform users and affected persons about AI systems, to document how they work, and to explain their outputs or decisions. \newline Sub-dimensions: \textit{transparency}; \textit{explainability}. & Labelling or watermarking of AI-generated content $\rightarrow$ D05\newline Explanation duties under data protection law that concern personal data only $\rightarrow$ D03 (score in both only if the provision addresses AI explicitly) \\[3pt]
+D05 & \textbf{Content authentication and disclosure} & Rules requiring that AI-generated or manipulated content is labelled, watermarked or otherwise identifiable, and that its provenance can be verified. \newline Sub-dimensions: \textit{AI-content disclosure}; \textit{authentication}. & Disclosure that a person interacts with a chatbot $\rightarrow$ D04\newline Prohibited content such as non-consensual intimate images $\rightarrow$ D11 \\[3pt]
+D06 & \textbf{AI literacy} & Requirements that providers, deployers, staff and affected persons have sufficient knowledge and skills to use or understand AI systems. \newline Sub-dimensions: \textit{providers and deployers}; \textit{affected persons}. & Human oversight by trained persons as a control mechanism $\rightarrow$ not a Tier 1 dimension; score here only the training duty\newline Public R\&D funding and promotion $\rightarrow$ not scored \\[3pt]
+D07 & \textbf{Registration of high-risk AI systems} & Duties to register, notify or document AI systems or their providers with an authority, and the conformity and internal compliance obligations attached to high-risk systems. \newline Sub-dimensions: \textit{registration}; \textit{compliance function}. & Risk classification criteria $\rightarrow$ D01\newline Technical documentation given to users $\rightarrow$ D04 \\[3pt]
+D08 & \textbf{Liability and defectiveness} & Rules on who compensates damage caused by AI systems and on when an AI product or component is considered defective. \newline Sub-dimensions: \textit{defectiveness}; \textit{joint and several liability}. & Administrative fines $\rightarrow$ axis enforcement, not this dimension\newline Complaint rights before an authority $\rightarrow$ D09 \\[3pt]
+D09 & \textbf{Supervisory authority powers and cooperation} & Designation of the authorities that supervise AI, their investigative and corrective powers, and cooperation between authorities. \newline Sub-dimensions: \textit{powers}; \textit{cooperation between authorities}. & The penalty amounts themselves $\rightarrow$ axis enforcement of the provision they apply to \\[3pt]
+D10 & \textbf{Standardization and evaluation} & Technical standards, specifications, benchmarks and evaluation methods that AI systems must follow or that authorities develop. \newline Sub-dimensions: \textit{technical standards}; \textit{evaluation methods}. & Duties to test a specific system for safety $\rightarrow$ D02 \\[3pt]
+D11 & \textbf{Prohibition of harmful AI uses} & Specific AI practices or uses that are banned or allowed only under narrow exceptions. \newline Sub-dimensions: \textit{banned AI uses}. & Obligations on high-risk systems that are allowed $\rightarrow$ D01, D07 \\[3pt]
+\bottomrule\end{longtable}
+\section{Step 1: relevance}
+Does this provision regulate the object of the dimension (not only mention it)?
+\textbf{Relevant if:}\begin{itemize}\item It imposes, recommends, prohibits or enforces something about the dimension's object.\item It defines the scope or the authority for that object in a way that changes who must do what.\end{itemize}
+\textbf{Not relevant if:}\begin{itemize}\item It only mentions the topic in passing (for example in a list of values or objectives).\item It concerns another dimension (see each dimension's exclude list).\item It is a definition, a recital-style justification or a table of contents line with no normative content.\end{itemize}
+A provision that is not relevant gets 0 on every axis.
+\section{Step 2: strength}
+\textbf{Question.} How binding and how precise is what the provision requires of the regulated actor? The regulated actor is: providers, developers, deployers, operators, importers, distributors, platforms, or public bodies using AI. Not the supervisory authority..
+\begin{longtable}{@{}p{0.4cm}p{2.2cm}p{7.3cm}p{5.4cm}@{}}\toprule & Level & Definition and decision rules & Example \\\midrule\endhead
+\textbf{0} & \textbf{none} & No duty, recommendation or prohibition for a regulated actor.\newline -- Definitions, scope, objectives, recitals, descriptions of the AI landscape.\newline -- Powers or tasks of an authority only ("the authority may request", "the Commission shall publish").\newline -- Promotion and funding measures by the state. & \textit{'Deployer' means any natural or legal person using an AI system under its authority, except in the course of a personal non-professional activity.} \\[4pt]
+\textbf{1} & \textbf{soft} & A recommendation, an encouragement, a voluntary commitment or a best-effort duty.\newline -- "should", "are encouraged to", "may" (as a suggestion), "strive to", "endeavour to", "voluntary", "where possible" with no duty.\newline -- Codes of conduct and guidelines whose application is voluntary.\newline -- Any duty in an instrument marked non-binding in instruments is still scored on the text; the instrument weight is applied at aggregation, not here. & \textit{Providers of general-purpose AI models are encouraged to adopt voluntary codes of conduct on the energy efficiency of training.} \\[4pt]
+\textbf{2} & \textbf{binding but vague} & A mandatory duty or prohibition whose content is left open, so compliance cannot be checked precisely.\newline -- "shall" or "must" followed by an open standard: "appropriate", "adequate", "reasonable", "where feasible", "as far as technically possible", "take into account", "ensure a sufficient level", "proportionate".\newline -- A mandatory principle without a defined action ("shall respect human dignity").\newline -- A duty delegated to future acts without content ("in accordance with the implementing act to be adopted"). & \textit{Deployers shall take appropriate technical and organisational measures to ensure a sufficient level of AI literacy of their staff.} \\[4pt]
+\textbf{3} & \textbf{binding and precise} & A mandatory duty or an explicit prohibition with a specific action, content, threshold, deadline or addressee, so compliance can be checked.\newline -- "shall", "must", "is prohibited", "shall not" with a concrete required or forbidden act.\newline -- A list of required elements, a time limit ("within 15 days"), a numeric threshold, a named register or format.\newline -- An explicit ban of a defined practice counts as 3 even without details on how to comply. & \textit{Providers shall report any serious incident to the market surveillance authority no later than 15 days after becoming aware of it.} \\[4pt]
+\bottomrule\end{longtable}
+\textbf{Edge cases.}\begin{itemize}\item Negation: "shall not" or "is prohibited" is a duty (level 2 or 3), not an absence of duty.\item "May" giving a right to an individual (right to complain, right to an explanation) makes the corresponding duty of the actor binding: score strength on that duty (usually 2 or 3).\item "May" giving a power to an authority $\rightarrow$ strength 0; check enforcement.\item Exceptions and derogations: score the rule that remains. A ban with narrow exceptions stays 3; a duty emptied by broad exceptions ('unless the provider considers it unnecessary') drops one level.\item Several sentences of different strength: take the highest level that applies to the dimension.\item Translated texts: rely on the English translation; if the modal verb is ambiguous ('is to', 'shall endeavour'), choose the lower level and set confidence low.\end{itemize}
+\section{Step 3: breadth}
+\textbf{Question.} To which AI systems, models or actors does the provision apply?
+\begin{longtable}{@{}p{0.4cm}p{2.2cm}p{7.3cm}p{5.4cm}@{}}\toprule & Level & Definition and decision rules & Example \\\midrule\endhead
+\textbf{0} & \textbf{none} & No addressee or no AI system in scope (consistent with strength 0 and no enforcement).\newline -- The provision addresses only authorities, or nobody. & \textit{The Board shall adopt its rules of procedure by a simple majority of its members.} \\[4pt]
+\textbf{1} & \textbf{one sector or a narrow use} & Applies to AI in one sector, one specific use case, or a narrowly named type of actor or system.\newline -- A single sector: health, credit, employment, education, justice, elections, critical infrastructure, public administration, law enforcement.\newline -- A single use or technique: chatbots only, recommender systems of very large platforms, emotion recognition, deepfakes in political ads.\newline -- A single named actor category defined outside AI law (for example very large online platforms). & \textit{Banks using AI systems to evaluate creditworthiness shall inform applicants of the main factors behind a refusal.} \\[4pt]
+\textbf{2} & \textbf{a category of systems or actors} & Applies across sectors to a defined category of AI systems, models or actors (by risk level, capability, size or role).\newline -- High-risk AI systems; general-purpose AI models; models with systemic risk; high-impact AI; generative AI services; AI systems interacting with natural persons.\newline -- One role in the value chain: providers only, deployers only, importers only.\newline -- A size threshold (large providers, more than N users). & \textit{Providers of high-risk AI systems shall draw up technical documentation before the system is placed on the market.} \\[4pt]
+\textbf{3} & \textbf{all AI systems or all actors} & Applies to every AI system or every actor in the instrument's scope, without restriction by risk, sector or role.\newline -- "Any AI system", "all AI systems", "providers and deployers of AI systems" with no qualifier.\newline -- General principles of a horizontal law binding on everyone in scope. & \textit{Providers and deployers of AI systems shall take measures to ensure a sufficient level of AI literacy of their staff.} \\[4pt]
+\bottomrule\end{longtable}
+\textbf{Edge cases.}\begin{itemize}\item Scope is read from the provision; if the provision says 'such systems' or 'the provider', resolve the reference from the previous provision of the same article when it is available in the retrieved text, otherwise choose the lower level.\item A prohibition listing several practices: breadth is the scope of the actors bound (usually all operators = 3), not the number of practices.\item Exemptions for SMEs, research or open-source models reduce breadth by one level only if they are in the same provision.\end{itemize}
+\section{Step 4: enforcement}
+\textbf{Question.} What consequence does the provision (or the article it names) attach to non-compliance?
+\begin{longtable}{@{}p{0.4cm}p{2.2cm}p{7.3cm}p{5.4cm}@{}}\toprule & Level & Definition and decision rules & Example \\\midrule\endhead
+\textbf{0} & \textbf{none} & No consequence, no oversight mechanism. & \textit{Developers should consider the environmental impact of training large models.} \\[4pt]
+\textbf{1} & \textbf{supervision} & Oversight without coercive power - reporting to an authority, audits, inspections, monitoring, documentation to be made available on request, self-assessment. & \textit{Providers shall keep the technical documentation at the disposal of the national competent authority for ten years.} \\[4pt]
+\textbf{2} & \textbf{orders and corrective measures} & Binding orders by an authority - corrective action, suspension, withdrawal or recall from the market, prohibition of use, injunctions, temporary measures. & \textit{Where the system presents a risk, the market surveillance authority shall require the operator to take corrective action or withdraw the system within a prescribed period.} \\[4pt]
+\textbf{3} & \textbf{fines or criminal penalties} & Monetary fines, periodic penalty payments, criminal sanctions or liability to pay damages attached to non-compliance. & \textit{Non-compliance with the prohibition of the AI practices referred to in Article 5 shall be subject to administrative fines of up to EUR 35 000 000 or up to 7 \% of total worldwide annual turnover.} \\[4pt]
+\bottomrule\end{longtable}
+\textbf{Edge cases.}\begin{itemize}\item Civil liability to pay damages (D08 provisions) counts as level 3 on this axis.\item A complaint right before an authority without powers attached is level 1.\item Penalties left to member states or to implementing acts ('Member States shall lay down rules on penalties') = level 3 if the text requires them to be effective, proportionate and dissuasive; otherwise level 2.\end{itemize}
+\textbf{Penalties written in another article.} Laws often put all penalties in one separate article. If a provision has strength 2 or 3 and a lower enforcement score than the general enforcement level of its text (Appendix~\ref{app:instruments}), it receives that general level, recorded with \texttt{enforcement\_source = law}. The score read from the provision itself is kept in \texttt{enforcement\_text}.
+\section{Step 5: evidence and confidence}
+\textbf{Evidence.} Each axis with level > 0 needs an evidence span copied verbatim from the provision (shortest span that proves the level, max 40 words). Scores without valid evidence are set to 0 in validation. The evidence string must be a substring of the provision text after normalising whitespace and quotes.
+\textbf{Confidence.}\begin{itemize}\item high: the level is stated explicitly in the text (modal verb, named scope, named sanction).\item medium: the level follows from the text with one inference (reference to a previous paragraph, implicit scope).\item low: two levels are plausible, the text is a translation with ambiguous modals, or the provision is truncated.\end{itemize}
+\section{What the coder returns}
+One record per provision $\times$ dimension, with the same fields for every method:
+\begin{longtable}{@{}p{4cm}p{11cm}@{}}\toprule Field & Content \\\midrule\endhead
+\texttt{provision\_id} & string, from provisions.csv \\
+\texttt{dimension} & D01-D11 \\
+\texttt{method} & rules | nli | ws | qwen | llama | mistral \\
+\texttt{relevant} & boolean \\
+\texttt{strength} & integer 0-3 \\
+\texttt{breadth} & integer 0-3 \\
+\texttt{enforcement} & integer 0-3 \\
+\texttt{enforcement\_source} & text | law \\
+\texttt{evidence\_strength} & verbatim span or empty \\
+\texttt{evidence\_breadth} & verbatim span or empty \\
+\texttt{evidence\_enforcement} & verbatim span or empty \\
+\texttt{confidence} & high | medium | low \\
+\texttt{notes} & optional free text (max 30 words) \\
+\texttt{enforcement\_text} & integer 0-3, enforcement read from the provision only (before the rule of Section 7) \\
+\bottomrule\end{longtable}
+\section{Worked examples}
+\begin{longtable}{@{}p{6.6cm}p{0.8cm}p{0.35cm}p{0.35cm}p{0.35cm}p{5.6cm}@{}}\toprule Provision (constructed) & Dim. & S & B & E & Why \\\midrule\endhead
+Providers shall report any serious incident to the market surveillance authorities of the Member States where that incident occurred, no later than 15 days after becoming aware of it. & D02 & 3 & 2 & 1 & Specific act and deadline (3); providers of a defined category in context of high-risk systems (2); reporting to an authority (1). \\[3pt]
+Deployers shall take appropriate measures to ensure, to their best extent, a sufficient level of AI literacy of their staff. & D06 & 2 & 2 & 0 & Mandatory but open standard (2); deployers only (2); no consequence in the provision (0, backstop may apply). \\[3pt]
+Organisations developing generative AI are encouraged to label synthetic content so that users can recognise it. & D05 & 1 & 2 & 0 & Encouragement (1); generative AI category (2); none (0). \\[3pt]
+The placing on the market or use of AI systems that evaluate natural persons based on their social behaviour, leading to detrimental treatment, shall be prohibited. & D11 & 3 & 3 & 0 & Explicit ban (3); applies to any operator of such systems (3); fines are in another article (backstop at aggregation). \\[3pt]
+Infringements of the obligations of providers of general-purpose AI models shall be subject to fines of up to 3 \% of their annual worldwide turnover. & D09 & 0 & 2 & 3 & No new duty, only a sanction (0); GPAI providers (2); fines (3). \\[3pt]
+Where the authority finds that an AI system does not comply, it shall require the operator to take corrective action or to withdraw the system from the market. & D09 & 0 & 3 & 2 & Power of the authority, no duty on the actor beyond compliance (0); any operator (3); corrective order and withdrawal (2). \\[3pt]
+Credit institutions using automated scoring shall provide applicants, upon request, with an explanation of the main factors of the decision. & D04 & 3 & 1 & 0 & Specific duty triggered by a request (3); one sector (1); none stated (0). \\[3pt]
+The Board shall be composed of one representative per Member State and shall adopt its rules of procedure. & D09 & 0 & 0 & 0 & Organisation of the authority only; relevant to D09 but imposes nothing on AI actors. \\[3pt]
+\bottomrule\end{longtable}
+\appendix
+\section{Status of each text}\label{app:instruments}
+Two facts concern a text as a whole and cannot be read from a single provision, so they are coded once per text:
+\begin{itemize}
+  \item \textbf{Status}: binding (in force), proposal (not yet adopted), soft (guidelines, voluntary frameworks, declarations) or not normative (reports).
+  \item \textbf{General enforcement} (0--3, same scale as the enforcement axis): the strongest consequence the text provides for breaches of its obligations, usually in its penalties article. It is used by the rule of Section~7.
+\end{itemize}
+Status checked on 2 December 2026.
+\begin{longtable}{@{}p{3.8cm}p{2.1cm}p{1.8cm}p{0.7cm}p{6.6cm}@{}}\toprule Text & Jurisdiction & Status & Enf. & Basis \\\midrule\endhead
+EU AI Act (Regulation 2024/1689) & EU & binding & 3 & administrative fines (Art. 99-101) \\[2pt]
+Digital Omnibus on AI (Regulation 2026/1744) & EU & binding & 3 & amends the AI Act, in force 27 July 2026; AI Act penalties apply \\[2pt]
+Digital Services Act & EU & binding & 3 & fines up to 6 \% of turnover \\[2pt]
+General Data Protection Regulation & EU & binding & 3 & fines up to 4 \% of turnover \\[2pt]
+Product Liability Directive 2024 & EU & binding & 3 & liability for damages \\[2pt]
+HLEG Ethics Guidelines & EU & soft & 0 & guidelines \\[2pt]
+HLEG ALTAI & EU & soft & 0 & self-assessment list \\[2pt]
+NIST AI RMF 1.0 & US & soft & 0 & voluntary framework \\[2pt]
+NIST Generative AI Profile & US & soft & 0 & voluntary framework \\[2pt]
+Texas Responsible AI Governance Act (HB 149) & US-Texas & binding & 3 & civil penalties enforced by the Attorney General, in force 1 January 2026 \\[2pt]
+Brazil PL 2338/2023 (Senate text 2024) & Brazil & proposal & 3 & bill passed by the Senate, still in the Chamber of Deputies; its text provides sanctions but nothing is in force \\[2pt]
+Italy Law 132/2025 & Italy & binding & 3 & new criminal offence for harmful deepfakes and aggravating circumstances; in force 10 October 2025 \\[2pt]
+China Interim Measures for Generative AI Services & China & binding & 2 & orders to rectify or suspend; fines only by reference to other laws \\[2pt]
+China Measures for Labelling AI-Generated Synthetic Content & China & binding & 2 & no own penalty article; enforcement by CAC under other laws; in force 1 September 2025 \\[2pt]
+Japan AI Promotion Act & Japan & binding & 1 & no penalties; government may advise, request information and publish non-compliance \\[2pt]
+Korea AI Basic Act & Korea & binding & 3 & corrective orders and administrative fines up to KRW 30 million; one-year grace period; in force 22 January 2026 \\[2pt]
+OECD AI Recommendation & International & soft & 0 & recommendation \\[2pt]
+G7 Hiroshima Code of Conduct & International & soft & 0 & voluntary code \\[2pt]
+G7 Hiroshima Principles & International & soft & 0 & principles \\[2pt]
+Bletchley Declaration & International & soft & 0 & declaration \\[2pt]
+Seoul Declaration & International & soft & 0 & declaration \\[2pt]
+UN General Assembly Resolution 78/265 & International & soft & 0 & resolution \\[2pt]
+International AI Safety Report 2025 & International & not normative & 0 & scientific report; kept only as a control (should score near 0) \\[2pt]
+International AI Safety Report 2026 & International & not normative & 0 & scientific report; kept only as a control (should score near 0) \\[2pt]
+\bottomrule\end{longtable}
+\textbf{Sources.} Digital Omnibus on AI, Regulation (EU) 2026/1744 in force 27 July 2026: \url{https://cdp.cooley.com/digital-ai-omnibus-delays-key-deadlines-introduces-new-rules/}. Brazil PL 2338/2023, still in the Chamber of Deputies in November 2026: \url{https://www.riotimesonline.com/brazil-ai-bill-news-copyright/}. Korea AI Basic Act, corrective orders and fines up to KRW 30 million: \url{https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways}. Texas TRAIGA, civil penalties enforced by the Attorney General: \url{https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint/consumer-ai-rights}. Japan AI Promotion Act, no penalties: \url{https://fpf.org/blog/understanding-japans-ai-promotion-act/}. Italy Law 132/2025, criminal offence for harmful deepfakes: \url{https://merlin.obs.coe.int/article/10424}. China labelling measures, enforcement by the CAC under other laws: \url{https://cms.law/en/chn/legal-updates/china-releases-ai-content-labeling-rules}.
+\end{document}

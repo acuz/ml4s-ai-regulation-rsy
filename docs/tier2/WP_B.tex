@@ -1,0 +1,42 @@
+\documentclass[10pt,a4paper]{article}
+\input{preamble}
+\begin{document}
+\head{Work package B --- NLI, counterfactual validation, Llama}{person B}
+
+\textbf{Your role.} You build the zero-shot NLI method (M2), run Llama, and own the validation: you check that every method reacts to the text the way the codebook says.
+
+\textbf{Read first:} \texttt{00\_common\_base.pdf}, \texttt{codebook\_short.pdf}, \texttt{validation\_protocol.pdf}.
+
+\section{M2 zero-shot NLI (Thursday 3 -- Friday 4 on the dev sample)}
+\begin{enumerate}
+  \item Model: \path{MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7} (multilingual). Premise = provision text (512 tokens max).
+  \item \textbf{Relevance}: hypothesis ``This provision sets a rule about \{dimension\}''; threshold 0.5.
+  \item \textbf{Axes}: one hypothesis per level and axis, written from the level definitions of the codebook (e.g.\ strength 3: ``This provision makes a specific action mandatory or explicitly forbids a specific practice''). Level = highest entailment probability.
+  \item Tune hypotheses and thresholds on \texttt{dev\_sample.csv} only, then freeze.
+  \item Evidence = the sentence with the highest entailment for the chosen level.
+  \item Run on \texttt{text\_en}, then on \texttt{text\_original} for the five non-English texts.
+\end{enumerate}
+\textbf{Output}: \texttt{scores\_nli.csv}, \texttt{scores\_nli\_original.csv}.
+
+\section{Llama 3.1 8B (Monday 7 -- Tuesday 8)}
+Same shared prompt and settings as A and C (temperature 0, JSON, 3 retries, evidence check). Test on 20 dev provisions on Thursday. Full run, then originals.
+\textbf{Output}: \texttt{scores\_llama.csv}, \texttt{scores\_llama\_original.csv}.
+
+\section{Validation (Thursday 3 -- Thursday 10)}
+You own \texttt{validate.py}, the single script that runs the checks of \texttt{validation\_protocol.pdf} on every method's output (V1--V3, V7--V11). A provides V4 (retrieval), C provides V6 (agreement) and V12 (index sensitivity); each LLM owner runs their own V5 stability runs.
+\begin{enumerate}
+  \item \textbf{Counterfactuals}: write the edit script for the 9 transformations of the protocol (exact, reproducible, counts every replacement). Test it on the dev sample this week.
+  \item On Tuesday 8, produce \texttt{counterfactuals.csv} from \texttt{provisions.csv}; each method owner re-scores the edited provisions (rules and Qwen: A; NLI and Llama: you; M3 and Mistral: C).
+  \item Compute the results table: right direction, unchanged, wrong direction, mean change, specificity, per transformation and method.
+  \item \textbf{Known orderings} (e.g.\ binding text $\geq$ soft text on the same dimension; China labelling measures $\geq$ China GenAI measures on content labelling) and \textbf{evidence check} (cited span exists in the text) for every method.
+  \item \textbf{Original vs translation}: agreement between \texttt{*\_original} and English scores for NLI and the LLMs.
+\end{enumerate}
+\textbf{Output}: \texttt{counterfactuals.csv}, \texttt{counterfactual\_results.csv}, \texttt{validation.csv}.
+
+\section{Done when}
+\begin{itemize}
+  \item M2 and Llama scores on Drive by Tuesday 8 evening.
+  \item First counterfactual results ready for the checkpoint on Wednesday 9.
+  \item Report: M2, the counterfactual table, orderings, original vs translation.
+\end{itemize}
+\end{document}

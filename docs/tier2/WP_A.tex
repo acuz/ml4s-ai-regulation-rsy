@@ -1,0 +1,46 @@
+\documentclass[10pt,a4paper]{article}
+\input{preamble}
+\begin{document}
+\head{Work package A --- provisions, retrieval, rules, Qwen}{person A}
+
+\textbf{Your role.} You produce the input everyone else scores (\texttt{provisions.csv}), the rule-based scores (M1) and the Qwen scores. You are the only hard dependency of the project: \texttt{provisions.csv} is due \textbf{Friday 4 December, evening}.
+
+\textbf{Read first:} \texttt{00\_common\_base.pdf}, \texttt{codebook\_short.pdf} (all sections).
+
+\section{Dev sample (Wednesday 2)}
+Draw about 100 provisions from the Tier~1 corpus (no headings), 9--10 per dimension, using the Tier~1 paragraph labels (\texttt{labels.npy}, r1, seed 0). Save as \texttt{dev\_sample.csv} with the columns of \texttt{provisions.csv}. Share it the same day so B and C can start.
+
+\section{Provisions and retrieval (Thursday 3 -- Friday 4)}
+\begin{enumerate}
+  \item \textbf{Split} each Tier~2 text into provisions: reuse the Tier~1 units (40--250 words, headings removed), keep \texttt{text\_en} and, for the five non-English texts, the matching \texttt{text\_original} and \texttt{language}.
+  \item \textbf{Queries}: for each dimension, label + definition + sub-dimensions from the codebook.
+  \item \textbf{BM25} (\texttt{rank\_bm25}) on \texttt{text\_en}; \textbf{dense} with \texttt{BAAI/bge-m3}, and with mpnet for comparison.
+  \item \textbf{Fusion}: reciprocal rank fusion, $\text{RRF}(p) = \sum_{r} 1/(60 + \text{rank}_r(p))$; keep the top 5 per instrument $\times$ dimension.
+  \item \textbf{Check the retrieval without labels}: use the Tier~1 paragraph labels as silver labels and report precision@5 and recall@5 of BM25 alone, dense alone (bge-m3 and mpnet) and hybrid. This is check V4 of \texttt{validation\_protocol.pdf} (precision and recall@5); it justifies the hybrid choice in the report.
+\end{enumerate}
+\textbf{Output}: \texttt{provisions.csv}, \texttt{retrieval\_check.csv} (method, precision@5 and recall@5 per dimension).
+
+\section{M1 rules (Thursday -- Monday)}
+\begin{enumerate}
+  \item Implement the codebook levels with lexicons: modal verbs, prohibitions, soft words, vagueness and precision markers, scope words, sanctions. A starting point is \texttt{m1\_reference.py} (reads \texttt{codebook.yaml}).
+  \item Tune only on \texttt{dev\_sample.csv}; freeze before the full run.
+  \item Fill \texttt{evidence\_*} with the sentence that triggered the rule; apply the ``penalties in another article'' rule of the codebook using the instrument table.
+\end{enumerate}
+\textbf{Output}: \texttt{scores\_rules.csv} (English text only).
+
+\section{Qwen 2.5 7B (Monday 7 -- Tuesday 8)}
+\begin{enumerate}
+  \item Prompt = the codebook turned into instructions (shared prompt file, identical for the three LLMs; agree it with B and C on Thursday).
+  \item Temperature 0, seed 0, JSON output, up to 3 retries if the JSON is invalid or the evidence is not in the text.
+  \item Test on 20 dev provisions on Thursday to check the Colab GPU; full run on Monday (about 1 hour on a T4).
+  \item Robustness: re-run on \texttt{text\_original} for the five non-English texts (V10), and the stability runs of V5 on 100 provisions.
+\end{enumerate}
+\textbf{Output}: \texttt{scores\_qwen.csv}, \texttt{scores\_qwen\_original.csv}.
+
+\section{Done when}
+\begin{itemize}
+  \item \texttt{provisions.csv} shared Friday evening, format check passed.
+  \item \texttt{scores\_rules.csv} and \texttt{scores\_qwen.csv} on Drive by Tuesday 8 evening.
+  \item Report: one paragraph + table on retrieval (precision@5, recall@5), one on M1 and its limits.
+\end{itemize}
+\end{document}
