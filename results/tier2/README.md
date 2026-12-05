@@ -18,8 +18,7 @@ In each folder:
 - `validation_report/`: output of A's `src/tier2/validate.py`.
 
 Notes:
-- Llama is validated on the TEST side of split_v1 (70 %); NLI on all validation inputs. To be made equal.
+- All three are validated on the TEST side of split_v1 (70 %). For NLI, `validation_report/` was rerun on the
+  test rows on 5 December (scores kept only for the test provisions; nothing rescored).
 - V10 is not in `validate.py`; computed separately: NLI α −0.31 to 0.22, Llama v1.0 0.20–0.28, try5 0.22–0.28.
-- Known issues in the shared code (affect every method): Chinese text is not split on "。" (Llama V10,
-  evidence on Chinese originals); counterfactual CF6 also edits "high-risk AI systems".
 - Scripts: `scripts/kuma/b_final.sbatch` (NLI), `scripts/kuma/b_llama_final.sbatch` and `llm_vllm_a.py` (Llama).
