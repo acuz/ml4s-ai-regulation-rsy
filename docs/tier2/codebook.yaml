@@ -103,6 +103,13 @@
 #   scripts/tier2/make_v10_segments.py -> v10_segments/provisions_v10.csv (275 rows; text_en = English segment,
 #   text_en_provision = the provision). Alpha by scripts/tier2/v10_originals.py (ordinal, as V5). The old
 #   comparison (provision vs segment) is reported too. Same for NLI and Llama.
+# 2026-12-07 (Sara): correction and FINAL results on split_v1/test (results/tier2/). The V10 alpha above
+#   (0.04-0.32) is on the 196 test rows; on all 275 rows (v10_provision_vs_segment_summary.csv) it is 0.21 / 0.13 /
+#   0.38 (strength / breadth / enforcement). The tune numbers above are not the reported ones; reported (test):
+#   M1 rules 17/18 checks (V3 21/24, V7 90 % right and 86 % specific, V9 irrelevant 89 % fails).
+#   Qwen try5 15/24 checks (V3 20/24, V7 27 % / 65 %, V8 all 100 %, V9 AISR 95 %, V9 irrelevant 85 % fails,
+#   V11 enforcement-0 84 % fails). V10 Qwen on the same content (n=275, v10_summary.csv): alpha 0.71 / 0.63 / 0.70,
+#   same relevance 87 %; on the 196 test rows: 0.67 / 0.62 / 0.66.
 # 2026-12-02 (Sara): text_original of the five translated texts = the original-language segment(s)
 #   the English provision was translated from (Tier 1 translation segments, ~1200-1800 chars),
 #   so it can be longer than text_en. Matters for V10.
