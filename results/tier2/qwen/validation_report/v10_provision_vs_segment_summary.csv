@@ -1,0 +1,5 @@
+method,check,metric,value,threshold,pass
+qwen,V10,alpha strength original vs English (n=275),0.2118,>= 0.67,False
+qwen,V10,alpha breadth original vs English (n=275),0.1261,>= 0.67,False
+qwen,V10,alpha enforcement original vs English (n=275),0.3841,>= 0.67,False
+qwen,V10,same relevance judgement (n=275),0.5891,info,

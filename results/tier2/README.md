@@ -22,3 +22,24 @@ Notes:
   test rows on 5 December (scores kept only for the test provisions; nothing rescored).
 - V10 is not in `validate.py`; computed separately: NLI α −0.31 to 0.22, Llama v1.0 0.20–0.28, try5 0.22–0.28.
 - Scripts: `scripts/kuma/b_final.sbatch` (NLI), `scripts/kuma/b_llama_final.sbatch` and `llm_vllm_a.py` (Llama).
+
+# Tier 2 results — person A (M1 rules and Qwen)
+
+| Folder | Method | Settings | Use |
+|---|---|---|---|
+| `rules/` | M1 rules and lexicons | `src/tier2/m1_rules.py` (frozen 2026-12-02), English only | final |
+| `qwen/` | M4 Qwen 2.5 7B Instruct | AWQ, vLLM on Colab (T4); shared prompt **try5**, frozen 2026-12-07; temperature 0, seed 0, JSON, up to 3 retries | final |
+
+Same layout as above, plus `validation/` (scores of the calibration examples, irrelevant controls and
+counterfactuals) and `v5/` (rerun, and for Qwen reverse_fewshot and paraphrase). Validated on the TEST side of
+split_v1 with `src/tier2/validate.py`: rules 17/18 checks (V9 irrelevant 0.89 fails), Qwen 15/24.
+
+V10 for Qwen (`qwen/validation_report/v10_*.csv`, `scripts/tier2/v10_originals.py`, codebook changelog 2026-12-07):
+- `text_original` is the whole original segment, median 7 times longer than `text_en`, so "original vs
+  `text_en`" compares different texts: α 0.21 / 0.13 / 0.38 (`v10_provision_vs_segment_*.csv`).
+- Same content: `scores_qwen_v10_segments.csv` = Qwen on the English translation of the same segments
+  (`scripts/tier2/make_v10_segments.py`), vs `scores_qwen_original.csv`: α strength 0.71, breadth 0.63,
+  enforcement 0.70 (n=275; `v10_summary.csv`), same relevance judgement 87 %.
+- With the same script on B's files (original vs `text_en`, n=275): NLI α −0.06 / 0.06 / 0.02, Llama try5
+  0.28 / 0.26 / 0.32. To compare like with like, score `text_en` of `v10_segments/provisions_v10.csv`
+  (built by `make_v10_segments.py`, not in git: it holds the law texts).

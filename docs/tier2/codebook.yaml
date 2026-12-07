@@ -91,6 +91,18 @@
 #   Plan: try5 is the last tune try; then the prompt is frozen and the final run is done once on test.
 #   llm_prompt_paraphrase.yaml changed the same way. The report must say that strength is constrained by the
 #   duty label the model gives.
+# 2026-12-07 (Sara): try5 result (vLLM, split_v1/tune): 17/24 checks (try3: 17, try4: 15). V9 AISR 100 %, V9
+#   irrelevant 92 % (both pass for the first time); fail: V5 paraphrase / reverse_fewshot (5 checks), V7 right
+#   24 % and specificity 67 %. V11 enforcement-0 share 79 % (threshold 80 %). About 25 % of rows judged relevant
+#   (try3: 67 %). Decision: LLM prompt try5 is FROZEN (no more tune tries). Final run once on split_v1/test +
+#   the whole provisions.csv + V10: notebooks/tier2/m4_final_colab.ipynb -> scores_qwen_vllm_v1/test/final/.
+# 2026-12-07 (Sara): V10 on the same content. text_original is the whole original segment(s) (see 2026-12-02),
+#   median 7 times longer than text_en, so text_original vs text_en compares different texts (Qwen final: alpha
+#   0.04-0.32; 94 of 275 rows relevant on the original only). V10 is computed on the same content: text_original vs
+#   the English translation of the same segment(s) (Tier 1 translations, field "english"), built by
+#   scripts/tier2/make_v10_segments.py -> v10_segments/provisions_v10.csv (275 rows; text_en = English segment,
+#   text_en_provision = the provision). Alpha by scripts/tier2/v10_originals.py (ordinal, as V5). The old
+#   comparison (provision vs segment) is reported too. Same for NLI and Llama.
 # 2026-12-02 (Sara): text_original of the five translated texts = the original-language segment(s)
 #   the English provision was translated from (Tier 1 translation segments, ~1200-1800 chars),
 #   so it can be longer than text_en. Matters for V10.
