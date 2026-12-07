@@ -1,0 +1,64 @@
+"""V10 original vs translation (validation_protocol.tex): for the five non-English texts, compare the scores on
+text_original with the scores on text_en. Krippendorff's alpha (ordinal) per axis, as V5 in validate.py,
+threshold 0.67; plus the list of provisions whose strength differs.
+
+    python scripts/tier2/v10_originals.py --scores results/tier2/qwen/scores_qwen.csv \
+        --original results/tier2/qwen/scores_qwen_original.csv --out results/tier2/qwen/validation_report
+
+Writes v10_summary.csv and v10_strength_differs.csv in --out (refuses to overwrite).
+--rows (optional): a provisions.csv whose (provision_id, dimension) rows are kept, e.g. the test side of the split.
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from tier2.validate import alpha  # noqa: E402
+
+AXES = ("strength", "breadth", "enforcement")
+KEY = ["provision_id", "dimension"]
+
+
+def v10(scores: Path, original: Path, rows: Path | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    o = pd.read_csv(original, keep_default_na=False)
+    e = pd.read_csv(scores, keep_default_na=False)
+    m = o.merge(e, on=KEY, suffixes=("_orig", "_en"))
+    assert len(m) == len(o), f"{len(o) - len(m)} original rows have no English score"
+    if rows:
+        m = m.merge(pd.read_csv(rows, keep_default_na=False)[KEY])
+    method = str(o["method"].iloc[0]) if "method" in o else ""
+    lang = m.provision_id.str.split("_").str[0]
+    out = []
+    for ax in AXES:
+        a = alpha(m[f"{ax}_orig"].astype(int).values, m[f"{ax}_en"].astype(int).values)
+        out.append((method, "V10", f"alpha {ax} original vs English (n={len(m)})", round(a, 4), ">= 0.67", a >= 0.67))
+    same_rel = (m.relevant_orig.astype(str).str.lower() == m.relevant_en.astype(str).str.lower()).mean()
+    out.append((method, "V10", f"same relevance judgement (n={len(m)})", round(same_rel, 4), "info", ""))
+    summary = pd.DataFrame(out, columns=["method", "check", "metric", "value", "threshold", "pass"])
+    diff = m[m.strength_orig.astype(int) != m.strength_en.astype(int)][
+        KEY + ["strength_orig", "strength_en", "evidence_strength_orig", "evidence_strength_en"]]
+    return summary, diff.assign(jurisdiction_prefix=lang[diff.index])
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--scores", type=Path, required=True)
+    p.add_argument("--original", type=Path, required=True)
+    p.add_argument("--rows", type=Path)
+    p.add_argument("--out", type=Path)
+    a = p.parse_args()
+    s, d = v10(a.scores, a.original, a.rows)
+    print(s.to_string(index=False))
+    print(f"strength differs on {len(d)} rows")
+    if a.out:
+        for name, df in (("v10_summary.csv", s), ("v10_strength_differs.csv", d)):
+            f = a.out / name
+            if f.exists():
+                raise SystemExit(f"{f} exists: not overwritten")
+            a.out.mkdir(parents=True, exist_ok=True)
+            df.to_csv(f, index=False)
+        print("->", a.out)
