@@ -1,0 +1,66 @@
+provision_id,dimension,strength_orig,strength_en,evidence_strength_orig,evidence_strength_en,jurisdiction_prefix
+BR_PL2338_p0073,D01,3,0,a) expedir orientações normativas gerais em relação aos impactos dos sistemas de IA sobre os direitos e as liberdades fundamentais ou que produzam efeitos jurídicos relevantes;,,BR
+BR_PL2338_p0066,D01,3,0,"Caberá ao SIA regulamentar a classificação da lista dos sistemas de IA de alto risco, bem como identificar novas hipóteses de aplicação de alto risco, levando em consideração a probabilidade e a gravidade dos impactos adversos sobre pessoas ou grupos",,BR
+BR_PL2338_p0074,D01,3,1,§ 1º A autoridade competente e as autoridades setoriais deverão considerar o estado da arte do desenvolvimento tecnológico e a evolução e a harmonização das boas práticas setoriais e não setoriais para fins de monitoramento e reclassificação contínua dos sistemas,§ 2 The developer and user who consider that the AI system does not fit the high-risk classification may submit a substantiated petition to the sectoral authorities along with their preliminary assessment in accordance with regulations.,BR
+BR_PL2338_p0037,D03,3,0,"5º A pessoa ou grupo afetado por sistema de IA, independentemente do seu grau de risco, tem os seguintes direitos, a serem exercidos na forma e nas condições descritas neste Capítulo:",,BR
+BR_PL2338_p0139,D03,0,3,,44.,BR
+BR_PL2338_p0057,D03,0,3,,"§ 2 The use of systems referred to in inciso IV of this article shall be proportional and strictly necessary to the service of the public interest, observing due legal process and judicial control, as well as the principles and",BR
+BR_PL2338_p0088,D05,3,0,"Quando o sistema de IA gerar conteúdo sintético, deverá, considerando o estado da arte do desenvolvimento tecnológico e o contexto de uso, incluir identificador em tais conteúdos para verificação de autenticidade ou de características de sua proveniência, modificações ou transmissão,",,BR
+BR_PL2338_p0189,D05,0,1,,"IV – encouragement of the expansion of the availability of high-capacity data centers for AI systems, promoting the densification of this production chain and related digital services in Brazil, with the aim of supporting the productive sector and research and",BR
+BR_PL2338_p0009,D06,0,1,,"3º The development, implementation, and use of AI systems shall observe good faith and the following principles:",BR
+BR_PL2338_p0150,D06,0,3,,"III – issue general rules on AI in the country, supporting sectoral agencies, which are responsible for issuing specific rules;",BR
+BR_PL2338_p0174,D09,0,3,,"II – publication of methodologies that will objectively present the forms and dosimetry of sanctions, and must contain detailed justification of all its elements and demonstration of compliance with the criteria provided for in this Law.",BR
+BR_PL2338_p0072,D09,3,0,a) expedir orientações normativas gerais em relação aos impactos dos sistemas de IA sobre os direitos e as liberdades fundamentais ou que produzam efeitos jurídicos relevantes;,,BR
+BR_PL2338_p0005,D10,2,0,"I – padrões e formatos abertos e livres, com exceção daqueles considerados de alto risco;",,BR
+BR_PL2338_p0213,D10,0,3,,"§ 2 The measures referred to in inciso II of the caput shall include basic notions and competencies regarding AI systems and their functioning, including different types of products and uses, their risks, and their benefits.",BR
+BR_PL2338_p0163,D11,3,0,"II – multa simples, limitada, no total, a R$ 50.000.000,00 (cinquenta milhões de reais) por infração, sendo, no caso de pessoa jurídica de direito privado, de até 2% (dois por cento) de seu faturamento bruto, de seu grupo ou conglomerado",,BR
+CN_GENAI_2023_p0003,D03,3,0,,,CN
+CN_GENAI_2023_p0001,D06,3,0,,,CN
+CN_GENAI_2023_p0017,D07,0,3,,"Providers of generative AI services (hereinafter referred to as providers) shall lawfully conduct training data processing activities such as pre-training and optimized training, and comply with the following provisions:",CN
+CN_GENAI_2023_p0016,D07,0,3,,"Providers of generative AI services (hereinafter referred to as providers) shall lawfully conduct training data processing activities such as pre-training and optimized training, and comply with the following provisions:",CN
+CN_GENAI_2023_p0012,D07,0,3,,"Providers of generative AI services (hereinafter referred to as providers) shall lawfully conduct training data processing activities such as pre-training and optimized training, and comply with the following provisions:",CN
+CN_GENAI_2023_p0018,D07,0,3,,"Providers of generative AI services (hereinafter referred to as providers) shall lawfully conduct training data processing activities such as pre-training and optimized training, and comply with the following provisions:",CN
+CN_GENAI_2023_p0003,D08,3,0,,,CN
+CN_GENAI_2023_p0006,D08,3,0,,,CN
+CN_GENAI_2023_p0007,D08,3,0,,,CN
+CN_GENAI_2023_p0022,D09,0,3,,"The Cyberspace Administration, Development and Reform, Education, Science and Technology, Industry and Information Technology, Public Security, Radio, Film and Television, and News Publishing departments, in accordance with their respective responsibilities, shall lawfully strengthen the management of generative artificial intelligence services.",CN
+CN_GENAI_2023_p0025,D09,0,3,,"The Cyberspace Administration, Development and Reform, Education, Science and Technology, Industry and Information Technology, Public Security, Radio, Film and Television, and News Publishing departments, in accordance with their respective responsibilities, shall lawfully strengthen the management of generative artificial intelligence services.",CN
+CN_GENAI_2023_p0009,D11,0,3,,"(1) Uphold the core socialist values, and shall not generate content that incites the subversion of the state's regime, the overthrow of the socialist system, endangers national security and interests, damages the national image, incites the division of the country,",CN
+CN_LABEL_2025_p0019,D08,0,3,,5.,CN
+IT_L132_2025_p0006,D01,0,3,,"The research, experimentation, development, adoption, application, and use of artificial intelligence systems and models for general purposes take place in compliance with fundamental rights and freedoms provided by the Constitution, European Union law, and the principles of transparency, proportionality, security,",IT
+IT_L132_2025_p0005,D01,0,3,,"The research, experimentation, development, adoption, application, and use of artificial intelligence systems and models for general purposes take place in compliance with fundamental rights and freedoms provided by the Constitution, European Union law, and the principles of transparency, proportionality, security,",IT
+IT_L132_2025_p0017,D03,3,0,"Lo sviluppo di sistemi e di modelli di intelligenza artificiale avviene nel rispetto delle condizioni e delle finalità di cui all’articolo 3, comma 2.",,IT
+IT_L132_2025_p0096,D04,3,0,"a) previsione di strumenti, anche cautelari, finalizzati a inibire la diffusione e a rimuovere contenuti generati illecitamente anche con sistemi di intelligenza artificiale, assistiti da un sistema di sanzioni effettive, proporzionate e dissuasive;",,IT
+IT_L132_2025_p0059,D06,0,3,,7.,IT
+IT_L132_2025_p0008,D07,3,0,"La presente legge garantisce alle persone con disabilità il pieno accesso ai sistemi di intelligenza artificiale e alle relative funzionalità o estensioni, su base di uguaglianza e senza alcuna forma di discriminazione e di pregiudizio, in conformità alle disposizioni della",,IT
+IT_L132_2025_p0094,D08,3,0,"a) previsione di strumenti, anche cautelari, finalizzati a inibire la diffusione e a rimuovere contenuti generati illecitamente anche con sistemi di intelligenza artificiale, assistiti da un sistema di sanzioni effettive, proporzionate e dissuasive;",,IT
+IT_L132_2025_p0095,D08,3,0,"a) previsione di strumenti, anche cautelari, finalizzati a inibire la diffusione e a rimuovere contenuti generati illecitamente anche con sistemi di intelligenza artificiale, assistiti da un sistema di sanzioni effettive, proporzionate e dissuasive;",,IT
+IT_L132_2025_p0096,D08,3,0,"a) previsione di strumenti, anche cautelari, finalizzati a inibire la diffusione e a rimuovere contenuti generati illecitamente anche con sistemi di intelligenza artificiale, assistiti da un sistema di sanzioni effettive, proporzionate e dissuasive;",,IT
+IT_L132_2025_p0084,D10,0,3,,d) attribute to the authorities referred to in Article 20 the power to impose sanctions and other administrative measures provided for in Article 99 of Regulation (UE) 2024/1689 for the violation of the provisions of the said Regulation and of,IT
+IT_L132_2025_p0045,D10,0,1,,"To ensure the fiduciary relationship between professional and client, the information regarding the artificial intelligence systems used by the professional is communicated to the recipient of the intellectual service in clear, simple, and exhaustive language.",IT
+IT_L132_2025_p0007,D11,0,3,,"The research, experimentation, development, adoption, application, and use of artificial intelligence systems and models for general purposes take place in compliance with fundamental rights and freedoms provided by the Constitution, European Union law, and the principles of transparency, proportionality, security,",IT
+IT_L132_2025_p0096,D11,3,0,"a) previsione di strumenti, anche cautelari, finalizzati a inibire la diffusione e a rimuovere contenuti generati illecitamente anche con sistemi di intelligenza artificiale, assistiti da un sistema di sanzioni effettive, proporzionate e dissuasive;",,IT
+KR_AIBASIC_2026_p0031,D01,1,0,,,KR
+KR_AIBASIC_2026_p0123,D02,0,1,,"To minimize potential risks and establish a foundation for the safe use of artificial intelligence (AI), the following policies should be established.",KR
+KR_AIBASIC_2026_p0122,D02,0,1,,"To minimize potential risks and establish a foundation for the safe use of artificial intelligence (AI), the following policies should be established.",KR
+KR_AIBASIC_2026_p0053,D02,0,3,,1.,KR
+KR_AIBASIC_2026_p0059,D03,1,3,그 밖에 인공지능기술 관련 표준화 사업 ② 정부는 제1항제1호에 따라 제정된 표준을 고시하여 관련 사업자에게 그 준수를 권고할 수 있다.,1.,KR
+KR_AIBASIC_2026_p0052,D03,3,1,그 밖에 인공지능기술의 개발 및 연구ㆍ조사와 관련하여 대통령령으로 정하는 사업 ② 정부는 인공지능기술의 안전하고 편리한 이용을 위하여 다음 각 호의 사업을 지원할 수 있다.,"Other businesses related to the development, research, and investigation of AI technology as specified in presidential decrees ② The government may support the following businesses to ensure safe and convenient use of AI technology:",KR
+KR_AIBASIC_2026_p0122,D04,3,1,,,KR
+KR_AIBASIC_2026_p0030,D04,1,0,"그 밖에 위원회의 위원장이 필요하다고 인정하여 위원회의 회의에 부치는 사항 ② 위원회는 국가기관등의 장 및 인공지능사업자 등에 대하여 인공지능의 올바른 사용과 인 공지능윤리의 실천, 인공지능기술의 안전성ㆍ신뢰성에 관한 권고 또는 의견의 표명을 할 수 있다.",,KR
+KR_AIBASIC_2026_p0114,D04,0,3,,"Matters concerning the safety and reliability to ensure that harm to human life, body, and mental health is not caused during the process of developing and utilizing artificial intelligence.",KR
+KR_AIBASIC_2026_p0053,D04,0,1,,"Other businesses related to the development, research, and investigation of AI technology as specified in presidential decrees ② The government may support the following businesses to ensure safe and convenient use of AI technology:",KR
+KR_AIBASIC_2026_p0128,D05,3,1,,"To minimize potential risks and establish a foundation for the safe use of artificial intelligence (AI), the following policies should be established.",KR
+KR_AIBASIC_2026_p0108,D06,0,3,,6.,KR
+KR_AIBASIC_2026_p0053,D06,0,1,,"Other businesses related to the development, research, and investigation of AI technology as specified in presidential decrees ② The government may support the following businesses to ensure safe and convenient use of AI technology:",KR
+KR_AIBASIC_2026_p0123,D06,3,1,잠재적 위험을 최소화하고 안전한 인공지능의 이용을 위한 신뢰 기반을 조성하기 위하여 다 음 각 호의 시책을 마련하여야 한다.,"Article 30 (Support for AI Safety and Reliability Inspection and Certification) ① The Minister of Science and Information and Communications may promote the following projects to support the autonomous verification and certification activities (hereinafter referred to as ""inspection and certification"")",KR
+KR_AIBASIC_2026_p0124,D07,0,1,,"To minimize potential risks and establish a foundation for the safe use of artificial intelligence (AI), the following policies should be established.",KR
+KR_AIBASIC_2026_p0123,D08,0,1,,"To minimize potential risks and establish a foundation for the safe use of artificial intelligence (AI), the following policies should be established.",KR
+KR_AIBASIC_2026_p0028,D08,1,0,"그 밖에 위원회의 위원장이 필요하다고 인정하여 위원회의 회의에 부치는 사항 ② 위원회는 국가기관등의 장 및 인공지능사업자 등에 대하여 인공지능의 올바른 사용과 인 공지능윤리의 실천, 인공지능기술의 안전성ㆍ신뢰성에 관한 권고 또는 의견의 표명을 할 수 있다.",,KR
+KR_AIBASIC_2026_p0118,D08,3,0,,,KR
+KR_AIBASIC_2026_p0125,D09,0,1,,,KR
+KR_AIBASIC_2026_p0126,D09,0,1,,,KR
+KR_AIBASIC_2026_p0127,D09,0,1,,,KR
+KR_AIBASIC_2026_p0056,D10,0,3,,1.,KR
+KR_AIBASIC_2026_p0055,D10,0,3,,"The establishment, revision, and abolition of standards related to artificial intelligence technology, and their dissemination.",KR
+KR_AIBASIC_2026_p0058,D10,0,3,,1.,KR

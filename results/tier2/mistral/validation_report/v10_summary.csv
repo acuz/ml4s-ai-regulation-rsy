@@ -1,0 +1,5 @@
+method,check,metric,value,threshold,pass
+mistral,V10,alpha strength original vs English (n=275),0.5634,>= 0.67,False
+mistral,V10,alpha breadth original vs English (n=275),0.2902,>= 0.67,False
+mistral,V10,alpha enforcement original vs English (n=275),0.5234,>= 0.67,False
+mistral,V10,same relevance judgement (n=275),1.0,info,
