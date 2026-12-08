@@ -1,0 +1,10 @@
+item,value
+methods,"rules, nli, qwen, llama, mistral"
+"label model (fitted on the 1,320 provisions)",relevant: snorkel; strength: snorkel; breadth: snorkel; enforcement_text: snorkel
+main rows where every LF abstains (set to 0),"{'relevant': 0, 'strength': 3, 'breadth': 19, 'enforcement_text': 0}"
+calibration: rows / abstain-all / format,"8 / {'relevant': 0, 'strength': 0, 'breadth': 0, 'enforcement_text': 0} / OK"
+controls_irrelevant: rows / abstain-all / format,"159 / {'relevant': 0, 'strength': 0, 'breadth': 0, 'enforcement_text': 0} / ['evidence_enforcement: 1 scores > 0 without an evidence substring (e.g. INT_G7_CODE_2023_p0018)']"
+counterfactuals: rows / abstain-all / format,"554 / {'relevant': 0, 'strength': 1, 'breadth': 13, 'enforcement_text': 0} / ['evidence_enforcement: 2 scores > 0 without an evidence substring (e.g. INT_G7_CODE_2023_p0018__CF3)']"
+V5 rerun,written
+V5 paraphrase,written
+V5 reverse_fewshot,written

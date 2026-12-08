@@ -1,0 +1,69 @@
+provision_id,dimension,method,relevant,strength,breadth,enforcement,enforcement_text,enforcement_source,evidence_strength,evidence_breadth,evidence_enforcement,confidence,notes
+INT_AISR_2026_p0062,D11,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+EU_AIACT_2024_p0361,D08,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+BR_PL2338_p0133,D10,ws,True,3,3,3,0,law,"I – establishment of technical criteria for applied AI systems, including standardization, prudential, and coordinated actions among associated entities, provided that such functions do not II – prevent the technological development and shall comply with this Law and with the","I – establishment of technical criteria for applied AI systems, including standardization, prudential, and coordinated actions among associated entities, provided that such functions do not II – prevent the technological development and shall comply with this Law and with the",,low,"m3 validation; evidence s:llama,b:rules"
+US_NIST_GAI_2024_p0138,D07,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+INT_UN_78265_p0005,D10,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+US_TX_TRAIGA_2025_p0051,D06,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+EU_AIACT_2024_p0116,D04,ws,True,1,2,0,0,text,"Providers should ensure that all documentation, including the instructions for use, contains meaningful, comprehensive, accessible and understandable information, taking into account the needs and foreseeable knowledge of the target deployers.","Providers should ensure that all documentation, including the instructions for use, contains meaningful, comprehensive, accessible and understandable information, taking into account the needs and foreseeable knowledge of the target deployers.",,low,"m3 validation; evidence s:llama,b:llama"
+CN_GENAI_2023_p0013,D11,ws,True,3,2,2,0,law,(1) Use data and foundational models with legitimate sources;,(1) Use data and foundational models with legitimate sources;,,medium,"m3 validation; evidence s:llama,b:llama"
+INT_BLETCHLEY_2023_p0008,D08,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+INT_BLETCHLEY_2023_p0003,D07,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+INT_OECD_2024_p0029,D09,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+INT_BLETCHLEY_2023_p0003,D06,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+BR_PL2338_p0136,D02,ws,True,3,2,3,1,law,"The AI agent shall communicate, within a timeframe to be established, to the sectoral authority the occurrence of a serious security incident, including when there is a risk to life and physical integrity of persons, interruption of critical infrastructure operations,","The AI agent shall communicate, within a timeframe to be established, to the sectoral authority the occurrence of a serious security incident, including when there is a risk to life and physical integrity of persons, interruption of critical infrastructure operations,","The AI agent shall communicate, within a timeframe to be established, to the sectoral authority the occurrence of a serious security incident, including when there is a risk to life and physical integrity of persons, interruption of critical infrastructure operations,",low,"m3 validation; evidence s:llama,b:llama,e:qwen"
+JP_AIPROMO_2025_p0015,D09,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+EU_HLEG_2019_p0035,D07,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+JP_AIPROMO_2025_p0028,D05,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+JP_AIPROMO_2025_p0003,D04,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+KR_AIBASIC_2026_p0123,D06,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+EU_PLD_2024_p0052,D04,ws,True,1,1,0,0,text,"evidence relating to digital products, it should be possible for national courts to require such evidence to be presented in an easily accessible and easily understandable manner, subject to certain conditions.","evidence relating to digital products, it should be possible for national courts to require such evidence to be presented in an easily accessible and easily understandable manner, subject to certain conditions.",,low,"m3 validation; evidence s:mistral,b:rules"
+BR_PL2338_p0075,D07,ws,True,3,2,3,1,law,Distributors shall ensure that the AI system complies with the governance measures provided for in this Law before placing it on the market.,"The competent authority and sectoral authorities may recognize conformity assessment bodies that offer AI agents services for the identification and risk classification of the use of AI systems, in accordance with applicable national and international technical standards.",Distributors shall ensure that the AI system complies with the governance measures provided for in this Law before placing it on the market.,medium,"m3 validation; evidence s:llama,b:llama,e:qwen"
+EU_ALTAI_2020_p0009,D06,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+BR_PL2338_p0163,D11,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+US_NIST_GAI_2024_p0075,D01,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+INT_SEOUL_2024_p0004,D01,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+EU_HLEG_2019_p0230,D03,ws,True,0,0,0,0,text,,,,low,m3 validation; evidence none
+EU_HLEG_2019_p0171,D07,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+EU_ALTAI_2020_p0083,D11,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+EU_PLD_2024_p0035,D02,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+US_NIST_GAI_2024_p0181,D03,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+EU_DSA_2022_p0492,D07,ws,True,3,2,3,0,law,2.,2.,,medium,"m3 validation; evidence s:llama,b:llama"
+EU_OMNIBUS_2026_p0016,D11,ws,True,1,2,0,0,text,"This prohibition should not prevent providers from developing the technical capabilities of AI systems to generate or manipulate images, videos, audio or similar material.","As concerns providers, the prohibition should be limited to the placing on the market or the putting into service of AI systems that generate or manipulate non-consensual intimate material or child sexual abuse material in two cases.",,low,"m3 validation; evidence s:rules,b:qwen"
+INT_G7_PRINC_2023_p0004,D08,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+EU_OMNIBUS_2026_p0027,D10,ws,True,3,2,3,0,law,"The requirement that such product must require a third-party conformity assessment, however, does not affect the choice of the manufacturer regarding the conformity assessment procedure for such product.","(20) In accordance with Article 6 of Regulation (EU) 2024/1689, AI systems are classified as high-risk where an AI system that is a component of a product covered by Union harmonisation legislation listed in Section A of Annex I to",,low,"m3 validation; evidence s:nli,b:llama"
+US_NIST_RMF_2023_p0058,D03,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+INT_AISR_2025_p0633,D04,ws,True,0,0,0,0,text,,,,low,m3 validation; evidence none
+US_TX_TRAIGA_2025_p0078,D10,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+EU_HLEG_2019_p0147,D10,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+INT_SEOUL_2024_p0004,D09,ws,True,1,2,0,0,text,"We support existing and ongoing efforts of the participants to this Declaration to create or expand AI safety institutes, research programmes and/or other relevant institutions including supervisory bodies, and we strive to promote cooperation on safety research and to share","We support existing and ongoing efforts of the participants to this Declaration to create or expand AI safety institutes, research programmes and/or other relevant institutions including supervisory bodies, and we strive to promote cooperation on safety research and to share",,low,"m3 validation; evidence s:llama,b:llama"
+KR_AIBASIC_2026_p0053,D08,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+INT_G7_PRINC_2023_p0007,D04,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+EU_OMNIBUS_2026_p0073,D06,ws,True,3,2,3,0,law,"Providers and deployers of AI systems shall take measures to support the development of AI literacy of their staff and other persons dealing with the operation and use of AI systems on their behalf, taking into account their technical knowledge,","Providers and deployers of AI systems shall take measures to support the development of AI literacy of their staff and other persons dealing with the operation and use of AI systems on their behalf, taking into account their technical knowledge,",,low,"m3 validation; evidence s:qwen,b:llama"
+INT_UN_78265_p0014,D09,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+IT_L132_2025_p0061,D02,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+KR_AIBASIC_2026_p0131,D10,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+US_NIST_RMF_2023_p0078,D04,ws,True,1,3,1,1,text,"Risk from lack of explainability may be managed by describing how AI systems function, with descriptions tailored to individual differences such as the user’s role, knowledge, and skill level.","Risk from lack of explainability may be managed by describing how AI systems function, with descriptions tailored to individual differences such as the user’s role, knowledge, and skill level.","Explainable systems can be debugged and monitored more easily, and they lend themselves to more thorough documentation, audit, and governance.",low,"m3 validation; evidence s:llama,b:llama,e:rules"
+US_NIST_RMF_2023_p0107,D09,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+IT_L132_2025_p0096,D07,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+INT_UN_78265_p0037,D09,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+EU_HLEG_2019_p0012,D06,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+EU_ALTAI_2020_p0041,D03,ws,True,0,2,0,0,text,,"o Did you implement the right to withdraw consent, the right to object and the right to be forgotten into the development of the AI system?",,low,m3 validation; evidence b:llama
+EU_PLD_2024_p0031,D09,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+JP_AIPROMO_2025_p0023,D11,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+INT_AISR_2026_p0581,D03,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+US_TX_TRAIGA_2025_p0051,D01,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+INT_AISR_2025_p0508,D07,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+INT_SEOUL_2024_p0006,D07,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+CN_LABEL_2025_p0004,D07,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+INT_SEOUL_2024_p0003,D01,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+US_NIST_RMF_2023_p0076,D03,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+BR_PL2338_p0041,D04,ws,True,3,2,3,0,law,"º The rights provided for in this Section shall be implemented considering the state of the art of technological development, and the high-risk AI system agent shall always implement effective and proportionate measures.","º The right to explanation provided for in this Section shall be provided free of charge, in simple, accessible, and appropriate language that facilitates the person's understanding of the result of the decision or the relevant forecast, within a reasonable",,low,"m3 validation; evidence s:llama,b:llama"
+INT_G7_CODE_2023_p0016,D03,ws,True,1,2,0,0,text,"Organizations should also endeavor to develop tools or APIs to allow users to determine if particular content was created with their advanced AI system, such as via watermarks.","Organizations should also endeavor to develop tools or APIs to allow users to determine if particular content was created with their advanced AI system, such as via watermarks.",,low,"m3 validation; evidence s:llama,b:llama"
+EU_HLEG_2019_p0150,D09,ws,True,1,3,1,1,text,"Organisations should set up governance frameworks, both internal and external, ensuring accountability for the ethical dimensions of decisions associated with the development, deployment and use of AI systems.","Organisations should set up governance frameworks, both internal and external, ensuring accountability for the ethical dimensions of decisions associated with the development, deployment and use of AI systems.","Amongst the possible roles of such a person, panel or board, is to provide oversight and advice.",low,"m3 validation; evidence s:llama,b:rules,e:rules"
+IT_L132_2025_p0039,D06,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+KR_AIBASIC_2026_p0127,D09,ws,True,1,2,1,1,text,"② The Minister of Science and Information and Communications may provide relevant information to small and medium-sized enterprises and others who wish to receive inspection and certification, or provide administrative and financial support in accordance with presidential decree.","② The Minister of Science and Information and Communications may provide relevant information to small and medium-sized enterprises and others who wish to receive inspection and certification, or provide administrative and financial support in accordance with presidential decree.",5.,medium,"m3 validation; evidence s:llama,b:llama,e:mistral"
+KR_AIBASIC_2026_p0152,D06,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+US_TX_TRAIGA_2025_p0061,D08,ws,False,0,0,0,0,text,,,,medium,m3 validation; evidence none
+INT_UN_78265_p0027,D01,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
+INT_UN_78265_p0027,D11,ws,False,0,0,0,0,text,,,,low,m3 validation; evidence none
