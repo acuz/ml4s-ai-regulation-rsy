@@ -172,17 +172,26 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--method", default="llama", choices=sorted(BF16))
     ap.add_argument("--model", default=None, help="HF repo (default: bf16 weights of --method)")
-    ap.add_argument("--split", type=Path, required=True, help="split_v1 folder (make_split.py)")
+    ap.add_argument("--split", type=Path, default=None, help="split_v1 folder (make_split.py)")
     ap.add_argument("--side", default="tune", choices=["tune", "test"])
-    ap.add_argument("--root", type=Path, required=True, help="tries folder: <root>/<side>/<try>/")
+    ap.add_argument("--root", type=Path, default=None, help="tries folder: <root>/<side>/<try>/")
     ap.add_argument("--try", dest="tries", action="append", default=[], help="try name, plain prompt")
     ap.add_argument("--try-reasoning", dest="tries_r", action="append", default=[], help="try name, reasoning")
     ap.add_argument("--steps", default="main,inputs,v5,validate")
     ap.add_argument("--full-provisions", type=Path, default=None, help="final run only (also needed by v10)")
+    ap.add_argument("--score-file", type=Path, default=None,
+                    help="score ONE provisions-format file (no try, no validation), e.g. provisions_v10.csv")
+    ap.add_argument("--out", type=Path, default=None, help="output scores file for --score-file")
+    ap.add_argument("--text-col", default="text_en", help="column scored with --score-file")
     ap.add_argument("--max-model-len", type=int, default=8192)
     ap.add_argument("--gpu-mem", type=float, default=0.85)
     args = ap.parse_args()
     STATE["engine"] = Engine(args.model or BF16[args.method], args.max_model_len, args.gpu_mem)
+    if args.score_file:  # one file, same prompt and checks, no try folder and no validation
+        set_reasoning(False)
+        score_file(args.score_file, args.out, method=args.method, text_col=args.text_col)
+        sys.stdout.flush()
+        os._exit(0)
     steps = tuple(s for s in args.steps.split(",") if s)
     for names, reasoning in ((args.tries, False), (args.tries_r, True)):
         for name in names:

@@ -1,0 +1,5 @@
+method,check,metric,value,threshold,pass
+nli,V10,alpha strength original vs English (n=275),0.5558,>= 0.67,False
+nli,V10,alpha breadth original vs English (n=275),0.6362,>= 0.67,False
+nli,V10,alpha enforcement original vs English (n=275),0.4898,>= 0.67,False
+nli,V10,same relevance judgement (n=275),0.84,info,

@@ -20,7 +20,13 @@ In each folder:
 Notes:
 - All three are validated on the TEST side of split_v1 (70 %). For NLI, `validation_report/` was rerun on the
   test rows on 5 December (scores kept only for the test provisions; nothing rescored).
-- V10 is not in `validate.py`; computed separately: NLI α −0.31 to 0.22, Llama v1.0 0.20–0.28, try5 0.22–0.28.
+- V10 on the same content (codebook 2026-12-07): `scores_<m>_v10_segments.csv` = the method on the English translation
+  of the whole original segment (`text_en` of A's provisions_v10.csv; NLI with the multilingual model, as the originals;
+  Llama try5, context 16k), compared with `scores_<m>_original.csv` with the logic of A's `scripts/tier2/v10_originals.py`
+  -> `validation_report/v10_summary.csv`, `v10_strength_differs.csv` (n = 275).
+  NLI α 0.56 / 0.64 / 0.49, same relevance 84 %; Llama try5 α 0.65 / 0.41 / 0.63, same relevance 94 % (threshold 0.67).
+  The earlier comparison (original segment vs short English provision) gave α around 0.2 for every method.
+- Scripts for V10: `scripts/kuma/b_v10_segments.sbatch`, `llm_vllm_a.py --score-file`.
 - Scripts: `scripts/kuma/b_final.sbatch` (NLI), `scripts/kuma/b_llama_final.sbatch` and `llm_vllm_a.py` (Llama).
 
 # Tier 2 results — person A (M1 rules and Qwen)
