@@ -1,0 +1,68 @@
+provision_id,dimension,strength_orig,strength_en,evidence_strength_orig,evidence_strength_en,jurisdiction_prefix
+BR_PL2338_p0015,D02,0,1,,"III – human supervision and effective and adequate human determination throughout the lifecycle of AI, considering the involved risk level;",BR
+BR_PL2338_p0057,D03,3,1,"§ 2º O uso de sistemas a que se refere o inciso IV deste artigo deverá ser proporcional e estritamente necessário ao atendimento do interesse público, observados o devido processo legal e o controle judicial, bem como os princípios e","§ 2 The use of systems referred to in inciso IV of this article shall be proportional and strictly necessary to the service of the public interest, observing due legal process and judicial control, as well as the principles and",BR
+BR_PL2338_p0014,D04,1,3,"VI – transparência e explicabilidade, observado o segredo comercial e industrial, considerada a participação de cada agente na cadeia de valor de IA;","III – human supervision and effective and adequate human determination throughout the lifecycle of AI, considering the involved risk level;",BR
+BR_PL2338_p0016,D04,1,3,"VI – transparência e explicabilidade, observado o segredo comercial e industrial, considerada a participação de cada agente na cadeia de valor de IA;","III – human supervision and effective and adequate human determination throughout the lifecycle of AI, considering the involved risk level;",BR
+BR_PL2338_p0189,D05,0,1,,Public and private entities must prioritize the use of AI systems and applications aimed at energy efficiency and the rationalization of natural resource consumption.,BR
+BR_PL2338_p0208,D06,1,3,"I – educação, formação, capacitação, qualificação e requalificação técnica e superior em IA alinhados às demandas do mercado e do setor público;","II – digital literacy for the significant, responsible, and equitable use of available AI systems, prioritizing basic education;",BR
+BR_PL2338_p0151,D06,1,0,III – promover e incentivar o disposto no Capítulo VI desta Lei para sistemas de IA que se inserem em sua esfera de competência outorgada por lei;,,BR
+BR_PL2338_p0209,D06,1,3,"I – educação, formação, capacitação, qualificação e requalificação técnica e superior em IA alinhados às demandas do mercado e do setor público;","II – digital literacy for the significant, responsible, and equitable use of available AI systems, prioritizing basic education;",BR
+BR_PL2338_p0075,D07,3,0,§ 1º A autoridade competente e as autoridades setoriais deverão considerar o estado da arte do desenvolvimento tecnológico e a evolução e a harmonização das boas práticas setoriais e não setoriais para fins de monitoramento e reclassificação contínua dos sistemas,,BR
+BR_PL2338_p0074,D07,3,0,§ 1º A autoridade competente e as autoridades setoriais deverão considerar o estado da arte do desenvolvimento tecnológico e a evolução e a harmonização das boas práticas setoriais e não setoriais para fins de monitoramento e reclassificação contínua dos sistemas,,BR
+BR_PL2338_p0093,D07,1,3,"§ 3º O uso de conteúdo sintético em obras com finalidade artística, cultural ou de entretenimento poderá, sempre que não representar risco de disseminação de informações falsas, ser sinalizado por meios que não comprometam a utilidade e a qualidade da","High-risk AI agents must ensure that their systems comply with the governance measures defined throughout Chapter IV of this Law, as well as in other relevant legislation, especially in their respective sectors.",BR
+BR_PL2338_p0045,D09,0,3,,"The competent authority shall establish general guidelines on the form and conditions of exercising rights before each of the AI system agents, where applicable, always in formal institutional cooperation with the SIA sectoral authorities.",BR
+CN_GENAI_2023_p0011,D01,3,0,,,CN
+CN_GENAI_2023_p0016,D01,3,0,,,CN
+CN_GENAI_2023_p0012,D01,3,0,,,CN
+CN_GENAI_2023_p0017,D01,3,0,,,CN
+CN_GENAI_2023_p0003,D02,3,0,,,CN
+CN_GENAI_2023_p0016,D02,0,1,,,CN
+CN_GENAI_2023_p0012,D02,0,2,,5.,CN
+CN_GENAI_2023_p0018,D04,0,3,,5.,CN
+CN_GENAI_2023_p0017,D04,0,3,,"(4) Take effective measures to improve the quality of training data, enhancing the authenticity, accuracy, objectivity, and diversity of the training data;",CN
+CN_GENAI_2023_p0009,D04,3,0,,,CN
+CN_GENAI_2023_p0020,D05,3,0,,,CN
+CN_GENAI_2023_p0016,D05,3,1,,,CN
+CN_GENAI_2023_p0004,D05,1,3,,"(1) Uphold the core socialist values, and shall not generate content that incites the subversion of the state's regime, the overthrow of the socialist system, endangers national security and interests, damages the national image, incites the division of the country,",CN
+CN_GENAI_2023_p0007,D05,1,3,,"(1) Uphold the core socialist values, and shall not generate content that incites the subversion of the state's regime, the overthrow of the socialist system, endangers national security and interests, damages the national image, incites the division of the country,",CN
+CN_GENAI_2023_p0022,D06,0,1,,"Providers shall establish and improve complaint and reporting mechanisms, set up convenient complaint and reporting channels, publish handling procedures and feedback deadlines, and promptly handle and feedback public complaints and reports.",CN
+CN_GENAI_2023_p0001,D06,0,3,,"State Internet Information Office National Development and Reform Commission Ministry of Education Ministry of Science and Technology Ministry of Industry and Information Technology Ministry of Public Security State Administration of Radio, Film and Television Order No.",CN
+CN_GENAI_2023_p0022,D09,0,2,,,CN
+CN_GENAI_2023_p0001,D09,3,0,,,CN
+CN_GENAI_2023_p0007,D10,3,0,,,CN
+CN_GENAI_2023_p0016,D10,3,1,,,CN
+CN_GENAI_2023_p0001,D10,3,0,,,CN
+CN_GENAI_2023_p0003,D10,3,0,,,CN
+CN_GENAI_2023_p0012,D10,3,0,,,CN
+CN_GENAI_2023_p0007,D11,3,0,,,CN
+CN_GENAI_2023_p0005,D11,3,0,,,CN
+CN_GENAI_2023_p0009,D11,3,0,,,CN
+CN_LABEL_2025_p0003,D01,3,0,,,CN
+CN_LABEL_2025_p0004,D01,3,0,,,CN
+CN_LABEL_2025_p0002,D01,3,0,,,CN
+CN_LABEL_2025_p0003,D06,0,1,,"2 of 2025 To the Internet Information Offices, Communications Administration Bureaus, Public Security Bureaus, and Radio and Television Bureaus of all provinces, autonomous regions, and municipalities;",CN
+CN_LABEL_2025_p0004,D06,0,1,,"2 of 2025 To the Internet Information Offices, Communications Administration Bureaus, Public Security Bureaus, and Radio and Television Bureaus of all provinces, autonomous regions, and municipalities;",CN
+CN_LABEL_2025_p0001,D06,0,1,,"2 of 2025 To the Internet Information Offices, Communications Administration Bureaus, Public Security Bureaus, and Radio and Television Bureaus of all provinces, autonomous regions, and municipalities;",CN
+CN_LABEL_2025_p0016,D06,0,1,,Encouragement is given to service providers to add digital watermarks or other forms of implicit identifiers to generated synthetic content.,CN
+CN_LABEL_2025_p0002,D06,0,1,,"2 of 2025 To the Internet Information Offices, Communications Administration Bureaus, Public Security Bureaus, and Radio and Television Bureaus of all provinces, autonomous regions, and municipalities;",CN
+IT_L132_2025_p0008,D01,3,0,"Al fine di garantire il rispetto dei diritti e dei princìpi di cui al presente articolo deve essere assicurata, quale precondizione essenziale, la cybersicurezza lungo tutto il ciclo di vita dei sistemi e dei modelli di intelligenza artificiale per finalità",,IT
+IT_L132_2025_p0005,D02,1,3,"La ricerca, la sperimentazione, lo sviluppo, l’adozione, l’applicazione e l’utilizzo di sistemi e di modelli di intelligenza artificiale per finalità generali avvengono nel rispetto dei diritti fondamentali e delle libertà previste dalla Costituzione, del diritto dell’Unione europea e dei princìpi","The development of artificial intelligence systems and models for general purposes occurs on the basis of data and through processes where the correctness, reliability, security, quality, appropriateness, and transparency must be guaranteed and monitored in relation to the sectors in",IT
+IT_L132_2025_p0006,D02,1,3,"La ricerca, la sperimentazione, lo sviluppo, l’adozione, l’applicazione e l’utilizzo di sistemi e di modelli di intelligenza artificiale per finalità generali avvengono nel rispetto dei diritti fondamentali e delle libertà previste dalla Costituzione, del diritto dell’Unione europea e dei princìpi","The development of artificial intelligence systems and models for general purposes occurs on the basis of data and through processes where the correctness, reliability, security, quality, appropriateness, and transparency must be guaranteed and monitored in relation to the sectors in",IT
+IT_L132_2025_p0006,D04,3,0,1.,,IT
+IT_L132_2025_p0011,D05,1,3,"L’utilizzo di sistemi di intelligenza artificiale garantisce il trattamento lecito, corretto e trasparente dei dati personali e la compatibilità con le finalità per le quali sono stati raccolti, in conformità al diritto dell’Unione europea in materia di dati personali e","The use of artificial intelligence systems ensures lawful, fair, and transparent processing of personal data and compatibility with the purposes for which they were collected, in accordance with the Union European data protection and privacy rights.",IT
+IT_L132_2025_p0008,D05,3,0,"Al fine di garantire il rispetto dei diritti e dei princìpi di cui al presente articolo deve essere assicurata, quale precondizione essenziale, la cybersicurezza lungo tutto il ciclo di vita dei sistemi e dei modelli di intelligenza artificiale per finalità",,IT
+IT_L132_2025_p0005,D07,0,3,,"The development of artificial intelligence systems and models for general purposes occurs on the basis of data and through processes where the correctness, reliability, security, quality, appropriateness, and transparency must be guaranteed and monitored in relation to the sectors in",IT
+IT_L132_2025_p0010,D11,3,0,"Al fine di garantire il rispetto dei diritti e dei princìpi di cui al presente articolo deve essere assicurata, quale precondizione essenziale, la cybersicurezza lungo tutto il ciclo di vita dei sistemi e dei modelli di intelligenza artificiale per finalità",,IT
+IT_L132_2025_p0038,D11,0,3,,"The use of artificial intelligence in the workplace must be safe, reliable, transparent, and cannot be carried out in contravention of human dignity or the privacy of personal data.",IT
+KR_AIBASIC_2026_p0122,D01,3,1,잠재적 위험을 최소화하고 안전한 인공지능의 이용을 위한 신뢰 기반을 조성하기 위하여 다 음 각 호의 시책을 마련하여야 한다.,"To minimize potential risks and establish a foundation for the safe use of artificial intelligence (AI), the following policies should be established.",KR
+KR_AIBASIC_2026_p0123,D02,3,1,잠재적 위험을 최소화하고 안전한 인공지능의 이용을 위한 신뢰 기반을 조성하기 위하여 다 음 각 호의 시책을 마련하여야 한다.,Article 31 (Obligation to Ensure Transparency of AI) ① AI businesses must notify users in advance that the product or service provided is based on a high-impact AI or generative AI.,KR
+KR_AIBASIC_2026_p0122,D02,3,1,잠재적 위험을 최소화하고 안전한 인공지능의 이용을 위한 신뢰 기반을 조성하기 위하여 다 음 각 호의 시책을 마련하여야 한다.,Article 31 (Obligation to Ensure Transparency of AI) ① AI businesses must notify users in advance that the product or service provided is based on a high-impact AI or generative AI.,KR
+KR_AIBASIC_2026_p0059,D03,3,0,1.,,KR
+KR_AIBASIC_2026_p0122,D04,1,3,,Article 31 (Obligation to Ensure Transparency of AI) ① AI businesses must notify users in advance that the product or service provided is based on a high-impact AI or generative AI.,KR
+KR_AIBASIC_2026_p0114,D04,1,0,"인공지능의 개발ㆍ활용 등의 과정에서 사람의 생명과 신체, 정신적 건강 등에 해가 되지 아니하도록 하는 안전성과 신뢰성에 관한 사항 2.",,KR
+KR_AIBASIC_2026_p0128,D05,3,1,③ 인공지능사업자가 고영향 인공지능을 제공하는 경우 사전에 검ㆍ인증등을 받도록 노력하 여야 한다.,Article 31 (Obligation to Ensure Transparency of AI) ① AI businesses must notify users in advance that the product or service provided is based on a high-impact AI or generative AI.,KR
+KR_AIBASIC_2026_p0008,D05,0,1,,"""Generated AI"" refers to an artificial intelligence system that generates various outputs such as text, sound, images, and videos by imitating the structure and characteristics of the input data (hereinafter referred to as ""data"" as defined in Paragraph 1 of",KR
+KR_AIBASIC_2026_p0124,D07,3,1,1.,③ AI businesses should make efforts to receive inspection and certification in advance when providing high-impact AI.,KR
+KR_AIBASIC_2026_p0123,D08,3,0,잠재적 위험을 최소화하고 안전한 인공지능의 이용을 위한 신뢰 기반을 조성하기 위하여 다 음 각 호의 시책을 마련하여야 한다.,,KR
+KR_AIBASIC_2026_p0056,D10,3,2,1.,,KR
+KR_AIBASIC_2026_p0131,D10,1,0,② 인공지능사업자는 생성형 인공지능 또는 이를 이용한 제품 또는 서비스를 제공하는 경우 그 결과물이 생성형 인공지능에 의하여 생성되었다는 사실을 표시하여야 한다.,,KR
