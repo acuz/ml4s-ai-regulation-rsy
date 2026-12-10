@@ -1,0 +1,18 @@
+{
+ "corpus": "all",
+ "model": "e5+gc",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 2,
+ "llm": "qwen2.5:7b",
+ "round": "r1",
+ "rules": 49,
+ "attempts": 1,
+ "problems": [],
+ "dropped": [
+  {
+   "label": "Societal and environmental well-being",
+   "support": 4
+  }
+ ]
+}

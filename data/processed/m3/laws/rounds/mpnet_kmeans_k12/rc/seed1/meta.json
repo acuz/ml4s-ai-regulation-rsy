@@ -1,0 +1,17 @@
+{
+ "corpus": "laws",
+ "model": "mpnet",
+ "method": "kmeans",
+ "k": 12,
+ "merge_seed": 1,
+ "llm": "qwen2.5:7b",
+ "round": "rc",
+ "rules": 30,
+ "attempts": 3,
+ "problems": [
+  "bad dimension 'Content and Provenance'",
+  "bad dimension 'Prohibited Practices'",
+  "bad dimension 'International Cooperation'"
+ ],
+ "dropped": []
+}

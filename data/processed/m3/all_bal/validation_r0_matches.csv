@@ -1,0 +1,205 @@
+run,level,grid,best_dimension,cosine
+bge+gc_kmeans_k12/seed0,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",Data Privacy and Security: Regulations on the protection of personal health data and ensuring secure handling of sensitive information.,0.37
+bge+gc_kmeans_k12/seed0,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents","Risk Management and Monitoring: Identifying, assessing, and mitigating risks associated with AI systems.",0.5
+bge+gc_kmeans_k12/seed0,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination",Data Privacy and Security: Regulations on the protection of personal health data and ensuring secure handling of sensitive information.,0.65
+bge+gc_kmeans_k12/seed0,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability","High-Risk AI Systems: Identification and regulation of AI systems that pose significant risks to public health, safety, and fundamental rights.",0.58
+bge+gc_kmeans_k12/seed0,11,"Human oversight & literacy: Human oversight, AI literacy",Ethical Principles and Governance: Ensuring the realization of ethical principles in the development and utilization of AI.,0.64
+bge+gc_kmeans_k12/seed0,11,"Documentation & conformity: Documentation & records, Conformity & registration","Regulatory Compliance and Legal Frameworks: Legal and regulatory requirements for the development, testing, and deployment of AI in healthcare.",0.34
+bge+gc_kmeans_k12/seed0,11,"GPAI models & copyright: General-purpose models, Copyright & IP",Legal Status of Artificial Intelligence: Determining whether artificial intelligence should have legal personality or be regulated as a legal entity.,0.52
+bge+gc_kmeans_k12/seed0,11,"Rights, redress & liability: Rights & redress, Liability for harm",Data Privacy and Security: Regulations on the protection of personal health data and ensuring secure handling of sensitive information.,0.31
+bge+gc_kmeans_k12/seed0,11,Supervisory authority: Supervisory authority & powers,Data Privacy and Security: Regulations on the protection of personal health data and ensuring secure handling of sensitive information.,0.27
+bge+gc_kmeans_k12/seed0,11,Innovation & sandboxes: Innovation & sandboxes,Support for AI Research and Development: Government support for the development and adoption of AI technology.,0.3
+bge+gc_kmeans_k12/seed0,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Support for AI Research and Development: Government support for the development and adoption of AI technology.,0.25
+bge+gc_kmeans_k12/seed0,23,Prohibited practices,Data Privacy and Security: Regulations on the protection of personal health data and ensuring secure handling of sensitive information.,0.27
+bge+gc_kmeans_k12/seed0,23,Risk classification,"Risk Management and Monitoring: Identifying, assessing, and mitigating risks associated with AI systems.",0.42
+bge+gc_kmeans_k12/seed0,23,Risk & impact assessment,"Risk Management and Monitoring: Identifying, assessing, and mitigating risks associated with AI systems.",0.39
+bge+gc_kmeans_k12/seed0,23,Robustness & cybersecurity,"Technical Robustness and Reliability: Ensuring AI systems behave as expected, especially for novel inputs.",0.49
+bge+gc_kmeans_k12/seed0,23,Monitoring & incidents,"Risk Management and Monitoring: Identifying, assessing, and mitigating risks associated with AI systems.",0.45
+bge+gc_kmeans_k12/seed0,23,Data governance & quality,Data Privacy and Security: Regulations on the protection of personal health data and ensuring secure handling of sensitive information.,0.46
+bge+gc_kmeans_k12/seed0,23,Privacy & personal data,Data Privacy and Security: Regulations on the protection of personal health data and ensuring secure handling of sensitive information.,0.72
+bge+gc_kmeans_k12/seed0,23,Non-discrimination,Fairness and Non-Discrimination: Ensuring that AI systems do not unfairly discriminate against certain groups based on protected attributes.,0.62
+bge+gc_kmeans_k12/seed0,23,Disclosure of AI use,"High-Risk AI Systems: Identification and regulation of AI systems that pose significant risks to public health, safety, and fundamental rights.",0.55
+bge+gc_kmeans_k12/seed0,23,Labelling AI content,Content Authenticity and Integrity: Evaluating and certifying the authenticity of AI-generated content to maintain information integrity and prevent misuse.,0.5
+bge+gc_kmeans_k12/seed0,23,Explainability,"Technical Robustness and Reliability: Ensuring AI systems behave as expected, especially for novel inputs.",0.28
+bge+gc_kmeans_k12/seed0,23,Human oversight,"Risk Management and Monitoring: Identifying, assessing, and mitigating risks associated with AI systems.",0.44
+bge+gc_kmeans_k12/seed0,23,AI literacy,Support for AI Research and Development: Government support for the development and adoption of AI technology.,0.5
+bge+gc_kmeans_k12/seed0,23,Documentation & records,Data Privacy and Security: Regulations on the protection of personal health data and ensuring secure handling of sensitive information.,0.31
+bge+gc_kmeans_k12/seed0,23,Conformity & registration,"Regulatory Compliance and Legal Frameworks: Legal and regulatory requirements for the development, testing, and deployment of AI in healthcare.",0.3
+bge+gc_kmeans_k12/seed0,23,General-purpose models,"Technical Robustness and Reliability: Ensuring AI systems behave as expected, especially for novel inputs.",0.3
+bge+gc_kmeans_k12/seed0,23,Copyright & IP,Content Authenticity and Integrity: Evaluating and certifying the authenticity of AI-generated content to maintain information integrity and prevent misuse.,0.32
+bge+gc_kmeans_k12/seed0,23,Rights & redress,Data Privacy and Security: Regulations on the protection of personal health data and ensuring secure handling of sensitive information.,0.26
+bge+gc_kmeans_k12/seed0,23,Liability for harm,Data Privacy and Security: Regulations on the protection of personal health data and ensuring secure handling of sensitive information.,0.26
+bge+gc_kmeans_k12/seed0,23,Supervisory authority & powers,Ethical Principles and Governance: Ensuring the realization of ethical principles in the development and utilization of AI.,0.25
+bge+gc_kmeans_k12/seed0,23,Innovation & sandboxes,Support for AI Research and Development: Government support for the development and adoption of AI technology.,0.31
+bge+gc_kmeans_k12/seed0,23,"Employment, public sector, justice",Support for AI Research and Development: Government support for the development and adoption of AI technology.,0.31
+bge+gc_kmeans_k12/seed0,23,Societal & environmental well-being,Ethical Principles and Governance: Ensuring the realization of ethical principles in the development and utilization of AI.,0.16
+bge+gc_kmeans_k12/seed1,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification","Risk Management and Assessment: Regulations related to the identification, assessment, and management of risks associated with AI systems.",0.5
+bge+gc_kmeans_k12/seed1,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents","Risk Management and Assessment: Regulations related to the identification, assessment, and management of risks associated with AI systems.",0.54
+bge+gc_kmeans_k12/seed1,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination",Data Protection and Privacy: Regulations protecting personal data and ensuring privacy rights are not violated.,0.74
+bge+gc_kmeans_k12/seed1,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Explainability and Transparency: Ensuring AI systems are explainable and transparent to stakeholders.,0.83
+bge+gc_kmeans_k12/seed1,11,"Human oversight & literacy: Human oversight, AI literacy",Participatory Governance: Involvement of citizens in the governance of AI to ensure democratic control.,0.67
+bge+gc_kmeans_k12/seed1,11,"Documentation & conformity: Documentation & records, Conformity & registration",Regulatory Compliance and Enforcement: Regulations ensuring AI systems comply with existing and emerging regulatory frameworks.,0.37
+bge+gc_kmeans_k12/seed1,11,"GPAI models & copyright: General-purpose models, Copyright & IP",Regulatory Compliance and Enforcement: Regulations ensuring AI systems comply with existing and emerging regulatory frameworks.,0.52
+bge+gc_kmeans_k12/seed1,11,"Rights, redress & liability: Rights & redress, Liability for harm",Legal Personality and Liability: Regulations concerning the legal status of AI and the liability for damages caused by AI systems.,0.42
+bge+gc_kmeans_k12/seed1,11,Supervisory authority: Supervisory authority & powers,Data Protection and Privacy: Regulations protecting personal data and ensuring privacy rights are not violated.,0.3
+bge+gc_kmeans_k12/seed1,11,Innovation & sandboxes: Innovation & sandboxes,Regulatory Compliance and Enforcement: Regulations ensuring AI systems comply with existing and emerging regulatory frameworks.,0.27
+bge+gc_kmeans_k12/seed1,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Societal and Environmental Impact: Regulations ensuring AI systems consider broader societal and environmental impacts.,0.38
+bge+gc_kmeans_k12/seed1,23,Prohibited practices,Data Protection and Privacy: Regulations protecting personal data and ensuring privacy rights are not violated.,0.31
+bge+gc_kmeans_k12/seed1,23,Risk classification,"Risk Management and Assessment: Regulations related to the identification, assessment, and management of risks associated with AI systems.",0.48
+bge+gc_kmeans_k12/seed1,23,Risk & impact assessment,"Risk Management and Assessment: Regulations related to the identification, assessment, and management of risks associated with AI systems.",0.46
+bge+gc_kmeans_k12/seed1,23,Robustness & cybersecurity,Technical Safeguards and Monitoring: Implementing technical safeguards and monitoring to mitigate risks in AI systems.,0.38
+bge+gc_kmeans_k12/seed1,23,Monitoring & incidents,Technical Safeguards and Monitoring: Implementing technical safeguards and monitoring to mitigate risks in AI systems.,0.43
+bge+gc_kmeans_k12/seed1,23,Data governance & quality,Data Protection and Privacy: Regulations protecting personal data and ensuring privacy rights are not violated.,0.53
+bge+gc_kmeans_k12/seed1,23,Privacy & personal data,Data Protection and Privacy: Regulations protecting personal data and ensuring privacy rights are not violated.,0.77
+bge+gc_kmeans_k12/seed1,23,Non-discrimination,Data Protection and Privacy: Regulations protecting personal data and ensuring privacy rights are not violated.,0.41
+bge+gc_kmeans_k12/seed1,23,Disclosure of AI use,Ethical Guidelines and Safeguards: Establishing ethical guidelines and safeguards for AI systems.,0.59
+bge+gc_kmeans_k12/seed1,23,Labelling AI content,Explainability and Transparency: Ensuring AI systems are explainable and transparent to stakeholders.,0.51
+bge+gc_kmeans_k12/seed1,23,Explainability,Explainability and Transparency: Ensuring AI systems are explainable and transparent to stakeholders.,0.57
+bge+gc_kmeans_k12/seed1,23,Human oversight,Legal Personality and Liability: Regulations concerning the legal status of AI and the liability for damages caused by AI systems.,0.42
+bge+gc_kmeans_k12/seed1,23,AI literacy,Explainability and Transparency: Ensuring AI systems are explainable and transparent to stakeholders.,0.44
+bge+gc_kmeans_k12/seed1,23,Documentation & records,Data Protection and Privacy: Regulations protecting personal data and ensuring privacy rights are not violated.,0.29
+bge+gc_kmeans_k12/seed1,23,Conformity & registration,Regulatory Compliance and Enforcement: Regulations ensuring AI systems comply with existing and emerging regulatory frameworks.,0.36
+bge+gc_kmeans_k12/seed1,23,General-purpose models,Standardization and Certification: Use of harmonized standards and certification processes for AI systems.,0.32
+bge+gc_kmeans_k12/seed1,23,Copyright & IP,Data Protection and Privacy: Regulations protecting personal data and ensuring privacy rights are not violated.,0.25
+bge+gc_kmeans_k12/seed1,23,Rights & redress,Data Protection and Privacy: Regulations protecting personal data and ensuring privacy rights are not violated.,0.32
+bge+gc_kmeans_k12/seed1,23,Liability for harm,Legal Personality and Liability: Regulations concerning the legal status of AI and the liability for damages caused by AI systems.,0.48
+bge+gc_kmeans_k12/seed1,23,Supervisory authority & powers,Regulatory Compliance and Enforcement: Regulations ensuring AI systems comply with existing and emerging regulatory frameworks.,0.27
+bge+gc_kmeans_k12/seed1,23,Innovation & sandboxes,Technical Safeguards and Monitoring: Implementing technical safeguards and monitoring to mitigate risks in AI systems.,0.26
+bge+gc_kmeans_k12/seed1,23,"Employment, public sector, justice",Data Protection and Privacy: Regulations protecting personal data and ensuring privacy rights are not violated.,0.33
+bge+gc_kmeans_k12/seed1,23,Societal & environmental well-being,Societal and Environmental Impact: Regulations ensuring AI systems consider broader societal and environmental impacts.,0.36
+bge+gc_kmeans_k12/seed2,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",Innovation and Sandboxes: Providing tools like regulatory sandboxes to balance innovation with ethical oversight.,0.36
+bge+gc_kmeans_k12/seed2,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents",Liability and Compensation: Defining who is responsible for damages caused by AI systems and mechanisms for compensation.,0.33
+bge+gc_kmeans_k12/seed2,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination",Data Privacy and Security: Regulations on the protection of personal health data and ensuring data security in AI applications.,0.59
+bge+gc_kmeans_k12/seed2,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and Explainability: Ensuring transparency and explainability of AI algorithms and decision-making processes.,0.78
+bge+gc_kmeans_k12/seed2,11,"Human oversight & literacy: Human oversight, AI literacy",Legal and Ethical Use: Ensuring the legal and ethical use of AI in various sectors.,0.64
+bge+gc_kmeans_k12/seed2,11,"Documentation & conformity: Documentation & records, Conformity & registration",Regulatory Frameworks and Standards: Establishing and implementing regulatory frameworks and standards for AI to ensure responsible and ethical development and deployment.,0.32
+bge+gc_kmeans_k12/seed2,11,"GPAI models & copyright: General-purpose models, Copyright & IP",Legal and Ethical Use: Ensuring the legal and ethical use of AI in various sectors.,0.48
+bge+gc_kmeans_k12/seed2,11,"Rights, redress & liability: Rights & redress, Liability for harm",Redress and Remedies: Ensuring mechanisms for redress and remedies for recipients of AI services.,0.51
+bge+gc_kmeans_k12/seed2,11,Supervisory authority: Supervisory authority & powers,Regulatory Frameworks and Standards: Establishing and implementing regulatory frameworks and standards for AI to ensure responsible and ethical development and deployment.,0.24
+bge+gc_kmeans_k12/seed2,11,Innovation & sandboxes: Innovation & sandboxes,Innovation and Sandboxes: Providing tools like regulatory sandboxes to balance innovation with ethical oversight.,0.74
+bge+gc_kmeans_k12/seed2,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Redress and Remedies: Ensuring mechanisms for redress and remedies for recipients of AI services.,0.31
+bge+gc_kmeans_k12/seed2,23,Prohibited practices,Ethical Considerations: Establishing ethical guidelines and principles for the development and use of AI.,0.31
+bge+gc_kmeans_k12/seed2,23,Risk classification,Liability and Compensation: Defining who is responsible for damages caused by AI systems and mechanisms for compensation.,0.32
+bge+gc_kmeans_k12/seed2,23,Risk & impact assessment,Liability and Compensation: Defining who is responsible for damages caused by AI systems and mechanisms for compensation.,0.3
+bge+gc_kmeans_k12/seed2,23,Robustness & cybersecurity,Liability and Compensation: Defining who is responsible for damages caused by AI systems and mechanisms for compensation.,0.31
+bge+gc_kmeans_k12/seed2,23,Monitoring & incidents,Liability and Compensation: Defining who is responsible for damages caused by AI systems and mechanisms for compensation.,0.31
+bge+gc_kmeans_k12/seed2,23,Data governance & quality,Data Privacy and Security: Regulations on the protection of personal health data and ensuring data security in AI applications.,0.4
+bge+gc_kmeans_k12/seed2,23,Privacy & personal data,Data Privacy and Security: Regulations on the protection of personal health data and ensuring data security in AI applications.,0.64
+bge+gc_kmeans_k12/seed2,23,Non-discrimination,Redress and Remedies: Ensuring mechanisms for redress and remedies for recipients of AI services.,0.33
+bge+gc_kmeans_k12/seed2,23,Disclosure of AI use,Legal and Ethical Use: Ensuring the legal and ethical use of AI in various sectors.,0.62
+bge+gc_kmeans_k12/seed2,23,Labelling AI content,Transparency and Explainability: Ensuring transparency and explainability of AI algorithms and decision-making processes.,0.53
+bge+gc_kmeans_k12/seed2,23,Explainability,Transparency and Explainability: Ensuring transparency and explainability of AI algorithms and decision-making processes.,0.54
+bge+gc_kmeans_k12/seed2,23,Human oversight,Liability and Compensation: Defining who is responsible for damages caused by AI systems and mechanisms for compensation.,0.45
+bge+gc_kmeans_k12/seed2,23,AI literacy,Regulatory Frameworks and Standards: Establishing and implementing regulatory frameworks and standards for AI to ensure responsible and ethical development and deployment.,0.43
+bge+gc_kmeans_k12/seed2,23,Documentation & records,Redress and Remedies: Ensuring mechanisms for redress and remedies for recipients of AI services.,0.26
+bge+gc_kmeans_k12/seed2,23,Conformity & registration,Regulatory Frameworks and Standards: Establishing and implementing regulatory frameworks and standards for AI to ensure responsible and ethical development and deployment.,0.25
+bge+gc_kmeans_k12/seed2,23,General-purpose models,Liability and Compensation: Defining who is responsible for damages caused by AI systems and mechanisms for compensation.,0.22
+bge+gc_kmeans_k12/seed2,23,Copyright & IP,Legal and Ethical Use: Ensuring the legal and ethical use of AI in various sectors.,0.26
+bge+gc_kmeans_k12/seed2,23,Rights & redress,Redress and Remedies: Ensuring mechanisms for redress and remedies for recipients of AI services.,0.53
+bge+gc_kmeans_k12/seed2,23,Liability for harm,Liability and Compensation: Defining who is responsible for damages caused by AI systems and mechanisms for compensation.,0.5
+bge+gc_kmeans_k12/seed2,23,Supervisory authority & powers,Innovation and Sandboxes: Providing tools like regulatory sandboxes to balance innovation with ethical oversight.,0.22
+bge+gc_kmeans_k12/seed2,23,Innovation & sandboxes,Innovation and Sandboxes: Providing tools like regulatory sandboxes to balance innovation with ethical oversight.,0.71
+bge+gc_kmeans_k12/seed2,23,"Employment, public sector, justice",Redress and Remedies: Ensuring mechanisms for redress and remedies for recipients of AI services.,0.46
+bge+gc_kmeans_k12/seed2,23,Societal & environmental well-being,Redress and Remedies: Ensuring mechanisms for redress and remedies for recipients of AI services.,0.21
+mpnet+gc_kmeans_k12/seed0,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",High-Risk AI Systems: Regulating high-risk AI systems and the obligations of their operators.,0.4
+mpnet+gc_kmeans_k12/seed0,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents",Risk Management: Managing risks associated with AI systems.,0.47
+mpnet+gc_kmeans_k12/seed0,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination","Data Privacy and Security: Regulating the collection, storage, and use of personal data by AI systems.",0.59
+mpnet+gc_kmeans_k12/seed0,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and Accountability: Ensuring transparency and accountability in AI systems.,0.77
+mpnet+gc_kmeans_k12/seed0,11,"Human oversight & literacy: Human oversight, AI literacy",Transparency and Accountability: Ensuring transparency and accountability in AI systems.,0.65
+mpnet+gc_kmeans_k12/seed0,11,"Documentation & conformity: Documentation & records, Conformity & registration",Transparency and Accountability: Ensuring transparency and accountability in AI systems.,0.31
+mpnet+gc_kmeans_k12/seed0,11,"GPAI models & copyright: General-purpose models, Copyright & IP",Regulatory Framework: Establishing and implementing comprehensive regulatory frameworks for AI development and application.,0.5
+mpnet+gc_kmeans_k12/seed0,11,"Rights, redress & liability: Rights & redress, Liability for harm",Liability and Harm Prevention: Ensuring legal accountability for AI outcomes and preventing harm.,0.47
+mpnet+gc_kmeans_k12/seed0,11,Supervisory authority: Supervisory authority & powers,Supervisory Authority: Granting supervisory authorities the power to enforce regulations and impose penalties.,0.85
+mpnet+gc_kmeans_k12/seed0,11,Innovation & sandboxes: Innovation & sandboxes,Regulatory Framework: Establishing and implementing comprehensive regulatory frameworks for AI development and application.,0.3
+mpnet+gc_kmeans_k12/seed0,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Liability and Harm Prevention: Ensuring legal accountability for AI outcomes and preventing harm.,0.26
+mpnet+gc_kmeans_k12/seed0,23,Prohibited practices,Ethical and Responsible Use: Guiding the ethical and responsible use of AI systems.,0.25
+mpnet+gc_kmeans_k12/seed0,23,Risk classification,Risk Management: Managing risks associated with AI systems.,0.46
+mpnet+gc_kmeans_k12/seed0,23,Risk & impact assessment,Risk Management: Managing risks associated with AI systems.,0.41
+mpnet+gc_kmeans_k12/seed0,23,Robustness & cybersecurity,Risk Management: Managing risks associated with AI systems.,0.32
+mpnet+gc_kmeans_k12/seed0,23,Monitoring & incidents,Post-Deployment Monitoring: Ensuring ongoing monitoring and updating of AI systems after deployment.,0.4
+mpnet+gc_kmeans_k12/seed0,23,Data governance & quality,"Data Privacy and Security: Regulating the collection, storage, and use of personal data by AI systems.",0.45
+mpnet+gc_kmeans_k12/seed0,23,Privacy & personal data,"Data Privacy and Security: Regulating the collection, storage, and use of personal data by AI systems.",0.69
+mpnet+gc_kmeans_k12/seed0,23,Non-discrimination,"Data Privacy and Security: Regulating the collection, storage, and use of personal data by AI systems.",0.27
+mpnet+gc_kmeans_k12/seed0,23,Disclosure of AI use,Transparency and Accountability: Ensuring transparency and accountability in AI systems.,0.65
+mpnet+gc_kmeans_k12/seed0,23,Labelling AI content,High-Risk AI Systems: Regulating high-risk AI systems and the obligations of their operators.,0.49
+mpnet+gc_kmeans_k12/seed0,23,Explainability,Transparency and Accountability: Ensuring transparency and accountability in AI systems.,0.35
+mpnet+gc_kmeans_k12/seed0,23,Human oversight,Transparency and Accountability: Ensuring transparency and accountability in AI systems.,0.46
+mpnet+gc_kmeans_k12/seed0,23,AI literacy,Promotion of AI Industry: Encouraging the development and adoption of AI technology.,0.48
+mpnet+gc_kmeans_k12/seed0,23,Documentation & records,Transparency and Accountability: Ensuring transparency and accountability in AI systems.,0.25
+mpnet+gc_kmeans_k12/seed0,23,Conformity & registration,Supervisory Authority: Granting supervisory authorities the power to enforce regulations and impose penalties.,0.27
+mpnet+gc_kmeans_k12/seed0,23,General-purpose models,Regulatory Framework: Establishing and implementing comprehensive regulatory frameworks for AI development and application.,0.24
+mpnet+gc_kmeans_k12/seed0,23,Copyright & IP,Promotion of AI Industry: Encouraging the development and adoption of AI technology.,0.23
+mpnet+gc_kmeans_k12/seed0,23,Rights & redress,Liability and Harm Prevention: Ensuring legal accountability for AI outcomes and preventing harm.,0.29
+mpnet+gc_kmeans_k12/seed0,23,Liability for harm,Liability and Harm Prevention: Ensuring legal accountability for AI outcomes and preventing harm.,0.57
+mpnet+gc_kmeans_k12/seed0,23,Supervisory authority & powers,Supervisory Authority: Granting supervisory authorities the power to enforce regulations and impose penalties.,0.81
+mpnet+gc_kmeans_k12/seed0,23,Innovation & sandboxes,Regulatory Framework: Establishing and implementing comprehensive regulatory frameworks for AI development and application.,0.3
+mpnet+gc_kmeans_k12/seed0,23,"Employment, public sector, justice",Supervisory Authority: Granting supervisory authorities the power to enforce regulations and impose penalties.,0.31
+mpnet+gc_kmeans_k12/seed0,23,Societal & environmental well-being,Liability and Harm Prevention: Ensuring legal accountability for AI outcomes and preventing harm.,0.16
+mpnet+gc_kmeans_k12/seed1,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",Regulatory Compliance and Enforcement: Ensuring compliance with AI-related regulations and the enforcement of penalties for non-compliance.,0.39
+mpnet+gc_kmeans_k12/seed1,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents","Risk Management and Mitigation: Processes for identifying, evaluating, and mitigating risks associated with AI systems.",0.5
+mpnet+gc_kmeans_k12/seed1,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination",Data Privacy and Security: Regulations on the protection of personal data and ensuring secure handling of health information.,0.67
+mpnet+gc_kmeans_k12/seed1,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability","Legal and Ethical Governance: Establishing legal and ethical frameworks for the development, deployment, and use of AI systems.",0.6
+mpnet+gc_kmeans_k12/seed1,11,"Human oversight & literacy: Human oversight, AI literacy","Legal and Ethical Governance: Establishing legal and ethical frameworks for the development, deployment, and use of AI systems.",0.66
+mpnet+gc_kmeans_k12/seed1,11,"Documentation & conformity: Documentation & records, Conformity & registration",Regulatory Compliance and Enforcement: Ensuring compliance with AI-related regulations and the enforcement of penalties for non-compliance.,0.42
+mpnet+gc_kmeans_k12/seed1,11,"GPAI models & copyright: General-purpose models, Copyright & IP",Regulatory Compliance and Enforcement: Ensuring compliance with AI-related regulations and the enforcement of penalties for non-compliance.,0.52
+mpnet+gc_kmeans_k12/seed1,11,"Rights, redress & liability: Rights & redress, Liability for harm",Data Privacy and Security: Regulations on the protection of personal data and ensuring secure handling of health information.,0.31
+mpnet+gc_kmeans_k12/seed1,11,Supervisory authority: Supervisory authority & powers,Content Moderation and Transparency: Ensuring transparency and accountability in content moderation decisions and processes.,0.38
+mpnet+gc_kmeans_k12/seed1,11,Innovation & sandboxes: Innovation & sandboxes,"Support for AI Industry: Government support for the AI industry, including investment and infrastructure development.",0.32
+mpnet+gc_kmeans_k12/seed1,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being","Support for AI Industry: Government support for the AI industry, including investment and infrastructure development.",0.31
+mpnet+gc_kmeans_k12/seed1,23,Prohibited practices,Regulatory Compliance and Enforcement: Ensuring compliance with AI-related regulations and the enforcement of penalties for non-compliance.,0.29
+mpnet+gc_kmeans_k12/seed1,23,Risk classification,"Risk Management and Mitigation: Processes for identifying, evaluating, and mitigating risks associated with AI systems.",0.43
+mpnet+gc_kmeans_k12/seed1,23,Risk & impact assessment,"Risk Management and Mitigation: Processes for identifying, evaluating, and mitigating risks associated with AI systems.",0.42
+mpnet+gc_kmeans_k12/seed1,23,Robustness & cybersecurity,"Trustworthy and Secure AI Systems: Ensuring AI systems are safe, secure, and trustworthy throughout their life cycle.",0.39
+mpnet+gc_kmeans_k12/seed1,23,Monitoring & incidents,"Risk Management and Mitigation: Processes for identifying, evaluating, and mitigating risks associated with AI systems.",0.36
+mpnet+gc_kmeans_k12/seed1,23,Data governance & quality,Content Moderation and Transparency: Ensuring transparency and accountability in content moderation decisions and processes.,0.49
+mpnet+gc_kmeans_k12/seed1,23,Privacy & personal data,Data Privacy and Security: Regulations on the protection of personal data and ensuring secure handling of health information.,0.74
+mpnet+gc_kmeans_k12/seed1,23,Non-discrimination,"Fairness and Non-Discrimination: Designing AI systems to ensure fairness and non-discrimination, particularly in decision-making processes.",0.59
+mpnet+gc_kmeans_k12/seed1,23,Disclosure of AI use,"Legal and Ethical Governance: Establishing legal and ethical frameworks for the development, deployment, and use of AI systems.",0.57
+mpnet+gc_kmeans_k12/seed1,23,Labelling AI content,"Legal and Ethical Governance: Establishing legal and ethical frameworks for the development, deployment, and use of AI systems.",0.45
+mpnet+gc_kmeans_k12/seed1,23,Explainability,Legal Definition and Integration: Development of a legal definition of artificial intelligence and its integration into legal acts.,0.25
+mpnet+gc_kmeans_k12/seed1,23,Human oversight,Regulatory Compliance and Enforcement: Ensuring compliance with AI-related regulations and the enforcement of penalties for non-compliance.,0.43
+mpnet+gc_kmeans_k12/seed1,23,AI literacy,"Support for AI Industry: Government support for the AI industry, including investment and infrastructure development.",0.45
+mpnet+gc_kmeans_k12/seed1,23,Documentation & records,Data Privacy and Security: Regulations on the protection of personal data and ensuring secure handling of health information.,0.32
+mpnet+gc_kmeans_k12/seed1,23,Conformity & registration,Regulatory Compliance and Enforcement: Ensuring compliance with AI-related regulations and the enforcement of penalties for non-compliance.,0.44
+mpnet+gc_kmeans_k12/seed1,23,General-purpose models,"Support for AI Industry: Government support for the AI industry, including investment and infrastructure development.",0.21
+mpnet+gc_kmeans_k12/seed1,23,Copyright & IP,"Legal and Ethical Governance: Establishing legal and ethical frameworks for the development, deployment, and use of AI systems.",0.28
+mpnet+gc_kmeans_k12/seed1,23,Rights & redress,"Legal and Ethical Governance: Establishing legal and ethical frameworks for the development, deployment, and use of AI systems.",0.27
+mpnet+gc_kmeans_k12/seed1,23,Liability for harm,"Risk Management and Mitigation: Processes for identifying, evaluating, and mitigating risks associated with AI systems.",0.27
+mpnet+gc_kmeans_k12/seed1,23,Supervisory authority & powers,Content Moderation and Transparency: Ensuring transparency and accountability in content moderation decisions and processes.,0.32
+mpnet+gc_kmeans_k12/seed1,23,Innovation & sandboxes,"Support for AI Industry: Government support for the AI industry, including investment and infrastructure development.",0.33
+mpnet+gc_kmeans_k12/seed1,23,"Employment, public sector, justice","Support for AI Industry: Government support for the AI industry, including investment and infrastructure development.",0.35
+mpnet+gc_kmeans_k12/seed1,23,Societal & environmental well-being,"Human-Centricity and Societal Impact: Ensuring AI systems are developed and used in a way that prioritizes human welfare and freedom, and considering the broader societal impact.",0.27
+mpnet+gc_kmeans_k12/seed2,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",Risk Management and Safety: Managing risks associated with AI systems and ensuring their safety and reliability.,0.37
+mpnet+gc_kmeans_k12/seed2,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents",Risk Management and Safety: Managing risks associated with AI systems and ensuring their safety and reliability.,0.56
+mpnet+gc_kmeans_k12/seed2,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination",Public Authority Processing Exemptions: Granting public authorities specific exemptions from certain obligations when processing personal data.,0.56
+mpnet+gc_kmeans_k12/seed2,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and Accountability: Ensuring transparency and accountability in AI systems and their decision-making processes.,0.76
+mpnet+gc_kmeans_k12/seed2,11,"Human oversight & literacy: Human oversight, AI literacy",Transparency and Accountability: Ensuring transparency and accountability in AI systems and their decision-making processes.,0.66
+mpnet+gc_kmeans_k12/seed2,11,"Documentation & conformity: Documentation & records, Conformity & registration",Public Authority Processing Exemptions: Granting public authorities specific exemptions from certain obligations when processing personal data.,0.35
+mpnet+gc_kmeans_k12/seed2,11,"GPAI models & copyright: General-purpose models, Copyright & IP",Regulatory Frameworks: Establishing the legal and policy structures to govern AI development and deployment.,0.52
+mpnet+gc_kmeans_k12/seed2,11,"Rights, redress & liability: Rights & redress, Liability for harm",Legal and Criminal Liability: Establishing legal and criminal liability for AI systems and their actions.,0.39
+mpnet+gc_kmeans_k12/seed2,11,Supervisory authority: Supervisory authority & powers,Public Authority Processing Exemptions: Granting public authorities specific exemptions from certain obligations when processing personal data.,0.38
+mpnet+gc_kmeans_k12/seed2,11,Innovation & sandboxes: Innovation & sandboxes,Regulatory Frameworks: Establishing the legal and policy structures to govern AI development and deployment.,0.36
+mpnet+gc_kmeans_k12/seed2,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Public Authority Processing Exemptions: Granting public authorities specific exemptions from certain obligations when processing personal data.,0.27
+mpnet+gc_kmeans_k12/seed2,23,Prohibited practices,Public Authority Processing Exemptions: Granting public authorities specific exemptions from certain obligations when processing personal data.,0.28
+mpnet+gc_kmeans_k12/seed2,23,Risk classification,Risk Management and Safety: Managing risks associated with AI systems and ensuring their safety and reliability.,0.44
+mpnet+gc_kmeans_k12/seed2,23,Risk & impact assessment,Risk Management and Safety: Managing risks associated with AI systems and ensuring their safety and reliability.,0.42
+mpnet+gc_kmeans_k12/seed2,23,Robustness & cybersecurity,Risk Management and Safety: Managing risks associated with AI systems and ensuring their safety and reliability.,0.36
+mpnet+gc_kmeans_k12/seed2,23,Monitoring & incidents,Risk Management and Safety: Managing risks associated with AI systems and ensuring their safety and reliability.,0.39
+mpnet+gc_kmeans_k12/seed2,23,Data governance & quality,Transparency and Accountability: Ensuring transparency and accountability in AI systems and their decision-making processes.,0.46
+mpnet+gc_kmeans_k12/seed2,23,Privacy & personal data,Data Protection and Privacy: Protecting personal data and ensuring privacy in AI systems and their operations.,0.65
+mpnet+gc_kmeans_k12/seed2,23,Non-discrimination,Public Authority Processing Exemptions: Granting public authorities specific exemptions from certain obligations when processing personal data.,0.45
+mpnet+gc_kmeans_k12/seed2,23,Disclosure of AI use,Transparency and Accountability: Ensuring transparency and accountability in AI systems and their decision-making processes.,0.63
+mpnet+gc_kmeans_k12/seed2,23,Labelling AI content,Transparency and Accountability: Ensuring transparency and accountability in AI systems and their decision-making processes.,0.49
+mpnet+gc_kmeans_k12/seed2,23,Explainability,Transparency and Accountability: Ensuring transparency and accountability in AI systems and their decision-making processes.,0.37
+mpnet+gc_kmeans_k12/seed2,23,Human oversight,Transparency and Accountability: Ensuring transparency and accountability in AI systems and their decision-making processes.,0.47
+mpnet+gc_kmeans_k12/seed2,23,AI literacy,Ethical and Responsible AI Development: Promoting the ethical and responsible development and deployment of AI systems.,0.48
+mpnet+gc_kmeans_k12/seed2,23,Documentation & records,Public Authority Processing Exemptions: Granting public authorities specific exemptions from certain obligations when processing personal data.,0.29
+mpnet+gc_kmeans_k12/seed2,23,Conformity & registration,Public Authority Processing Exemptions: Granting public authorities specific exemptions from certain obligations when processing personal data.,0.31
+mpnet+gc_kmeans_k12/seed2,23,General-purpose models,Regulatory Frameworks: Establishing the legal and policy structures to govern AI development and deployment.,0.23
+mpnet+gc_kmeans_k12/seed2,23,Copyright & IP,Legal and Criminal Liability: Establishing legal and criminal liability for AI systems and their actions.,0.27
+mpnet+gc_kmeans_k12/seed2,23,Rights & redress,Legal and Criminal Liability: Establishing legal and criminal liability for AI systems and their actions.,0.26
+mpnet+gc_kmeans_k12/seed2,23,Liability for harm,Legal and Criminal Liability: Establishing legal and criminal liability for AI systems and their actions.,0.44
+mpnet+gc_kmeans_k12/seed2,23,Supervisory authority & powers,Public Authority Processing Exemptions: Granting public authorities specific exemptions from certain obligations when processing personal data.,0.36
+mpnet+gc_kmeans_k12/seed2,23,Innovation & sandboxes,Regulatory Frameworks: Establishing the legal and policy structures to govern AI development and deployment.,0.35
+mpnet+gc_kmeans_k12/seed2,23,"Employment, public sector, justice",Public Authority Processing Exemptions: Granting public authorities specific exemptions from certain obligations when processing personal data.,0.37
+mpnet+gc_kmeans_k12/seed2,23,Societal & environmental well-being,Education and Awareness: Promoting education and awareness to foster an ethical mindset and informed participation.,0.38

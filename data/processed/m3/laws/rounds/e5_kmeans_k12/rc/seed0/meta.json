@@ -1,0 +1,13 @@
+{
+ "corpus": "laws",
+ "model": "e5",
+ "method": "kmeans",
+ "k": 12,
+ "merge_seed": 0,
+ "llm": "qwen2.5:7b",
+ "round": "rc",
+ "rules": 29,
+ "attempts": 1,
+ "problems": [],
+ "dropped": []
+}

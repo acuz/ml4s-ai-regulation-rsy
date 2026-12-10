@@ -1,0 +1,22 @@
+{
+ "corpus": "laws",
+ "model": "e5",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 0,
+ "llm": "qwen2.5:7b",
+ "round": "r1",
+ "rules": 49,
+ "attempts": 1,
+ "problems": [],
+ "dropped": [
+  {
+   "label": "Robustness and monitoring",
+   "support": 4
+  },
+  {
+   "label": "Registration and conformity",
+   "support": 3
+  }
+ ]
+}

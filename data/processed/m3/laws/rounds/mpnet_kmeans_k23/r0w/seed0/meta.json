@@ -1,0 +1,23 @@
+{
+ "corpus": "laws",
+ "model": "mpnet",
+ "method": "kmeans",
+ "k": 23,
+ "seed": 0,
+ "llm": "qwen2.5:7b",
+ "round": "r0w",
+ "wide": true,
+ "n_dims_target": [
+  30,
+  50
+ ],
+ "rules": 96,
+ "attempts": 1,
+ "problems": [],
+ "dropped": [
+  {
+   "label": "Evaluation of AI Bias",
+   "support": 0
+  }
+ ]
+}

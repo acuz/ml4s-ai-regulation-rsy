@@ -1,0 +1,4 @@
+corpus,run,round,n_seeds,ari,mean_dims,n_seeds_hers,ari_hers,mean_dims_hers
+laws,mpnet_kmeans_k12,r0,5,0.2,10.6,3,0.22,10.7
+laws,mpnet_kmeans_k12,r1,5,0.21,8.8,3,0.46,12.0
+laws,mpnet_kmeans_k12,rc,3,0.28,12.0,3,0.32,10.7

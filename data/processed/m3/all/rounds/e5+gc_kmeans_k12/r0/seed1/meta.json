@@ -1,0 +1,20 @@
+{
+ "corpus": "all",
+ "model": "e5+gc",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 1,
+ "llm": "qwen2.5:7b",
+ "round": "r0",
+ "rules": 53,
+ "attempts": 3,
+ "problems": [
+  "bad dimension 'Regulation for Economic Development'"
+ ],
+ "dropped": [
+  {
+   "label": "Regulation for Economic Development",
+   "support": 3
+  }
+ ]
+}

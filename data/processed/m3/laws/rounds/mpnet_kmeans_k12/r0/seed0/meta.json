@@ -1,0 +1,26 @@
+{
+ "corpus": "laws",
+ "model": "mpnet",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 0,
+ "llm": "qwen2.5:7b",
+ "round": "r0",
+ "rules": 38,
+ "attempts": 1,
+ "problems": [],
+ "dropped": [
+  {
+   "label": "AI System's Accuracy and Robustness",
+   "support": 3
+  },
+  {
+   "label": "Data Representation and Bias",
+   "support": 4
+  },
+  {
+   "label": "Complaint Handling and Reporting",
+   "support": 3
+  }
+ ]
+}

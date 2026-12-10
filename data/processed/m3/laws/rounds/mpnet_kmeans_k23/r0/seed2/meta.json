@@ -1,0 +1,22 @@
+{
+ "corpus": "laws",
+ "model": "mpnet",
+ "method": "kmeans",
+ "k": 23,
+ "seed": 2,
+ "llm": "qwen2.5:7b",
+ "round": "r0",
+ "rules": 90,
+ "attempts": 1,
+ "problems": [],
+ "dropped": [
+  {
+   "label": "Evaluation of AI Cyber Capabilities",
+   "support": 3
+  },
+  {
+   "label": "Stable Policy Environment",
+   "support": 3
+  }
+ ]
+}

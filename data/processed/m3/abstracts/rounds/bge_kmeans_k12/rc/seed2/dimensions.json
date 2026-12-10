@@ -1,0 +1,167 @@
+[
+ {
+  "label": "Accountability for AI Systems",
+  "definition": "Ensuring that AI systems are developed, deployed, and maintained in a manner that is transparent, explainable, and subject to accountability mechanisms.",
+  "subdimensions": [
+   {
+    "label": "Transparency",
+    "definition": "Requiring AI systems to be transparent in their decision-making processes, allowing for the identification and understanding of the factors influencing their outputs."
+   },
+   {
+    "label": "Explainability",
+    "definition": "Ensuring that AI systems are designed and developed in a way that their decision-making processes can be explained and understood by relevant stakeholders."
+   },
+   {
+    "label": "Accountability Mechanisms",
+    "definition": "Establishing mechanisms for holding developers, deployers, and users of AI systems accountable for their actions and the outcomes of these systems."
+   }
+  ],
+  "support": 295,
+  "clusters": [
+   6
+  ],
+  "rules": [
+   "Accountability for AI Systems"
+  ],
+  "n_units": 5264,
+  "examples": [
+   "[Nature Communications] The role of artificial intelligence in achieving the Sustainable Development Goals. The emergence of artificial intelligence (AI) and its progressively wider impact on many sectors requires an assessm",
+   "[BMC Medical Informatics and Decision Making] Explainability for artificial intelligence in healthcare: a multidisciplinary perspective. BACKGROUND: Explainability is one of the most heavily debated topics when it comes to the application of arti",
+   "[Information Fusion] Explainable Artificial Intelligence (XAI): What we know and what is left to attain Trustworthy Artificial Intelligence. Artificial intelligence (AI) is currently being utilized in a wide range of soph",
+   "[Harvard Data Science Review] A Unified Framework of Five Principles for AI in Society. Artificial Intelligence (AI) is already having a major impact on society. As a result, many organizations have launched a wide range of initia",
+   "[International Data Privacy Law] Why a Right to Explanation of Automated Decision-Making Does Not Exist in the General Data Protection Regulation. In recent months, researchers,1 government bodies,2 and the media3 have claimed that a"
+  ]
+ },
+ {
+  "label": "Algorithmic Bias Mitigation",
+  "definition": "Addressing and mitigating biases in AI algorithms to ensure fairness and prevent discrimination in the outcomes of AI systems.",
+  "subdimensions": [
+   {
+    "label": "Bias Identification",
+    "definition": "Requiring the identification and documentation of potential biases in AI algorithms and datasets used in their development."
+   },
+   {
+    "label": "Bias Mitigation Techniques",
+    "definition": "Promoting the use of techniques and methods to mitigate identified biases in AI algorithms, such as data preprocessing, algorithmic adjustments, and fairness constraints."
+   },
+   {
+    "label": "Continuous Monitoring",
+    "definition": "Implementing mechanisms for continuous monitoring of AI systems to detect and address biases that may arise over time."
+   }
+  ],
+  "support": 130,
+  "clusters": [
+   7
+  ],
+  "rules": [
+   "Algorithmic Bias Mitigation"
+  ],
+  "n_units": 8004,
+  "examples": [
+   "[International Journal of Information Management] Opinion Paper: “So what if ChatGPT wrote it?” Multidisciplinary perspectives on opportunities, challenges and implications of generative conversational AI for research, practice and policy. Transforma",
+   "[BMC Medicine] Key challenges for delivering clinical impact with artificial intelligence. BACKGROUND: Artificial intelligence (AI) research in healthcare is accelerating rapidly, with potential applications being d",
+   "[arXiv (Cornell University)] On the Opportunities and Risks of Foundation Models. AI is undergoing a paradigm shift with the rise of models (e.g., BERT, DALL-E, GPT-3) that are trained on broad data at scale and are adaptable to ",
+   "[unknown] Weapons of Math Destruction: How Big Data Increases Inequality and Threatens Democracy. A former Wall Street quant sounds an alarm on the mathematical models that pervade modern life and threaten to r",
+   "[AI Magazine] European Union Regulations on Algorithmic Decision Making and a “Right to Explanation”. We summarize the potential impact that the European Union's new General Data Protection Regulation will have on "
+  ]
+ },
+ {
+  "label": "Privacy Protection",
+  "definition": "Ensuring the protection of personal data and the privacy of individuals when using AI systems, including the secure handling and processing of data.",
+  "subdimensions": [
+   {
+    "label": "Data Collection",
+    "definition": "Regulating the collection and use of personal data, ensuring that it is done in a manner that respects the privacy of individuals."
+   },
+   {
+    "label": "Data Security",
+    "definition": "Ensuring the secure storage, transmission, and processing of personal data to prevent unauthorized access and breaches."
+   },
+   {
+    "label": "Data Anonymization",
+    "definition": "Promoting the use of data anonymization techniques to protect the privacy of individuals while still allowing for the use of data in AI systems."
+   }
+  ],
+  "support": 17,
+  "clusters": [
+   1
+  ],
+  "rules": [
+   "Privacy Protection"
+  ],
+  "n_units": 546,
+  "examples": [
+   "[Data Science Journal] The CARE Principles for Indigenous Data Governance. Concerns about secondary use of data and limited opportunities for benefit-sharing have focused attention on the tension that Indigenous communities",
+   "[SN Computer Science] Cybersecurity, Data Privacy and Blockchain: A Review. In this paper, we identify and review key challenges to bridge the knowledge-gap between SME's, companies, organisations, businesses, government i",
+   "[Science] Data, privacy, and the greater good. Large-scale aggregate analyses of anonymized data can yield valuable results and insights that address public health challenges and provide new avenues for scienti",
+   "[AAAI Publications (The Association for the Advancement of Artificial Intelligence (AAAI))] Amnesiac Machine Learning. The Right to be Forgotten is part of the recently enacted General Data Protection Regulation (GDPR) law that affects any data holder that has data on European Union resident",
+   "[Government Information Quarterly] Assessing behavioral data science privacy issues in government artificial intelligence deployment. In today's global culture where the Internet has established itself as the main tool for communicatio"
+  ]
+ },
+ {
+  "label": "Authenticity in Synthetic Media",
+  "definition": "Mitigating the risks of synthetic media by ensuring that the authenticity of content can be verified and that the use of such media is transparent and ethical.",
+  "subdimensions": [
+   {
+    "label": "Content Verification",
+    "definition": "Establishing mechanisms for verifying the authenticity of synthetic media content, ensuring that it can be distinguished from real content."
+   },
+   {
+    "label": "Transparency",
+    "definition": "Requiring the transparency of the creation and use of synthetic media, including the disclosure of when such content is being used."
+   },
+   {
+    "label": "Ethical Use",
+    "definition": "Promoting the ethical use of synthetic media, including the prevention of misinformation and the protection of individuals and organizations."
+   }
+  ],
+  "support": 6,
+  "clusters": [
+   4
+  ],
+  "rules": [
+   "Authenticity in Synthetic Media"
+  ],
+  "n_units": 506,
+  "examples": [
+   "[Artificial Intelligence and Law] Of, for, and by the people: the legal lacuna of synthetic persons. Conferring legal personhood on purely synthetic entities is a very real legal possibility, one under consideration presently by the E",
+   "[IEEE Transactions on Technology and Society] Artificial Intelligence in Digital Media: The Era of Deepfakes. The recent practical advances realized by artificial intelligence, have also given rise to the phenomenon of deepfakes, which can be con",
+   "[JMIR Mental Health] Ethical Issues for Direct-to-Consumer Digital Psychotherapy Apps: Addressing Accountability, Data Protection, and Consent. This paper focuses on the ethical challenges presented by direct-to-consumer ",
+   "[Policy & Internet] From content moderation to visibility moderation : A case study of platform governance on TikTok. Abstract TikTok, a short‐video app featuring video content typically between 15 and 60 s long, has bec",
+   "[Transport Reviews] Ethical issues in focus by the autonomous vehicles industry. The onset of autonomous driving has provided fertile ground for discussions about ethics in recent years. These discussions are heavily doc"
+  ]
+ },
+ {
+  "label": "Academic Integrity and Plagiarism",
+  "definition": "Addressing the ethical concerns of academic integrity and plagiarism in AI use, ensuring that AI systems are used in a manner that respects the integrity of academic work.",
+  "subdimensions": [
+   {
+    "label": "Plagiarism Detection",
+    "definition": "Implementing mechanisms for detecting plagiarism in academic work, including the use of AI systems to identify instances of plagiarism."
+   },
+   {
+    "label": "Integrity in Research",
+    "definition": "Ensuring that AI systems are used in a manner that respects the integrity of academic research, including the proper attribution of sources and the avoidance of unethical practices."
+   },
+   {
+    "label": "Ethical Use",
+    "definition": "Promoting the ethical use of AI systems in academic settings, including the prevention of misuse and the protection of the integrity of academic work."
+   }
+  ],
+  "support": 9,
+  "clusters": [
+   5
+  ],
+  "rules": [
+   "Academic Integrity and Plagiarism"
+  ],
+  "n_units": 4127,
+  "examples": [
+   "[Education Sciences] Shaping the Future of Education: Exploring the Potential and Consequences of AI and ChatGPT in Educational Settings. Over the last decade, technological advancements, especially artificial intelligenc",
+   "[Journal of Medical Internet Research] Your Robot Therapist Will See You Now: Ethical Implications of Embodied Artificial Intelligence in Psychiatry, Psychology, and Psychotherapy. BACKGROUND: Research in embodied artificial intelligence (",
+   "[Critical Care] Can artificial intelligence help for scientific writing?. This paper discusses the use of Artificial Intelligence Chatbot in scientific writing. ChatGPT is a type of chatbot, developed by OpenAI, that",
+   "[Journal of Medical Internet Research] Ethical Considerations of Using ChatGPT in Health Care. ChatGPT has promising applications in health care, but potential ethical issues need to be addressed proactively to prevent harm. ChatGPT presen",
+   "[Journal of Database Management] Artificial Intelligence (AI) Ethics. Artificial intelligence (AI)-based technology has achieved many great things, such as facial recognition, medical diagnosis, and self-driving cars. AI promises eno"
+  ]
+ }
+]

@@ -36,17 +36,33 @@ desktop.ini
 .idea/
 
 
-# Données locales : utilisées, jamais poussées sur GitHub
+# Local law texts: used, never pushed to GitHub
 data/eu_ai_act/
 data/national_laws/
-data/processed/
 data/local/
 
-# Fichiers générés
+# Generated files
 outputs/
 *.npy
 
-# Fichiers système / Python / Jupyter
-__pycache__/
-.ipynb_checkpoints/
-.DS_Store
+# Processed data NOT needed to reproduce the results: Colab re-runs (copies of the m3 runs; their small
+# comparison CSVs at the top level are kept), earlier individual approaches (t1, r4, tier1_*), superseded
+# Tier 2 versions, logs and LLM caches. Everything else in data/processed/ is pushed.
+data/processed/m3_colab*/*/
+data/processed/t1/
+data/processed/r4/
+data/processed/tier1_*.csv
+data/processed/tier2/provisions/
+data/processed/tier2/provisions_v2/
+data/processed/tier2/dev_sample/
+data/processed/tier2/scores_rules_v1/
+data/processed/tier2/validation_rules_v1/
+data/processed/tier2/scores_qwen_v1/
+data/processed/tier2/scores_qwen_v2/
+data/processed/tier2/scores_qwen_v3/
+data/processed/tier2/m1_dev_*/
+data/processed/tier2/retrieval_check*/
+data/processed/tier2/colab_upload/
+data/processed/**/*.log
+data/processed/**/tokens.jsonl
+data/processed/**/*.cache.jsonl

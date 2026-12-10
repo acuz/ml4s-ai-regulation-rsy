@@ -1,0 +1,15 @@
+{
+ "corpus": "laws",
+ "model": "e5",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 1,
+ "llm": "qwen2.5:7b",
+ "round": "r1",
+ "rules": 48,
+ "attempts": 3,
+ "problems": [
+  "0 dimensions"
+ ],
+ "dropped": "empty taxonomy"
+}

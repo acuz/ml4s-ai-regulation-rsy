@@ -1,0 +1,118 @@
+[
+  {
+    "label": "Prohibited practices",
+    "definition": "Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.",
+    "subdimensions": [
+      {"label": "Banned AI practices", "definition": "Lists of AI uses that are forbidden."},
+      {"label": "Narrow exceptions", "definition": "Limited, exhaustively listed exceptions to bans."}
+    ]
+  },
+  {
+    "label": "Risk assessment and management",
+    "definition": "Duties to identify, assess, document and mitigate risks of AI systems throughout their lifecycle.",
+    "subdimensions": [
+      {"label": "Risk identification", "definition": "Finding risks before and after deployment."},
+      {"label": "Risk mitigation", "definition": "Measures that reduce identified risks."},
+      {"label": "Impact assessment", "definition": "Assessing effects on people, rights or groups."}
+    ]
+  },
+  {
+    "label": "Robustness and monitoring",
+    "definition": "Requirements that AI systems remain accurate, secure and monitored after they are put into use.",
+    "subdimensions": [
+      {"label": "Technical robustness", "definition": "Accuracy, resilience and security of the system."},
+      {"label": "Post-deployment monitoring", "definition": "Ongoing checks and updates after deployment."}
+    ]
+  },
+  {
+    "label": "Privacy and personal data",
+    "definition": "Rules on collecting, processing and protecting personal data used in or by AI systems.",
+    "subdimensions": [
+      {"label": "Legal basis and consent", "definition": "Valid grounds for processing personal data."},
+      {"label": "Purpose limitation", "definition": "Limits on secondary uses of personal data."},
+      {"label": "Data subject rights", "definition": "Information and control rights of individuals."}
+    ]
+  },
+  {
+    "label": "Non-discrimination and vulnerable groups",
+    "definition": "Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.",
+    "subdimensions": [
+      {"label": "Bias mitigation", "definition": "Measures against discriminatory outputs or data."},
+      {"label": "Protection of vulnerable groups", "definition": "Extra safeguards for children or other vulnerable persons."}
+    ]
+  },
+  {
+    "label": "Transparency and explainability",
+    "definition": "Duties to disclose AI use and to provide meaningful information about how the system works or decides.",
+    "subdimensions": [
+      {"label": "Disclosure of AI use", "definition": "Telling people when they interact with an AI system."},
+      {"label": "Explainability", "definition": "Clear explanations of AI-derived outcomes to users or deployers."}
+    ]
+  },
+  {
+    "label": "Content provenance and labelling",
+    "definition": "Duties to mark or verify the origin and authenticity of AI-generated content.",
+    "subdimensions": [
+      {"label": "Labelling of AI content", "definition": "Marking synthetic or AI-generated content."},
+      {"label": "Provenance verification", "definition": "Technical means to check origin and integrity."}
+    ]
+  },
+  {
+    "label": "Human oversight and accountability",
+    "definition": "Requirements for human control over AI decisions and clear responsibility for outcomes.",
+    "subdimensions": [
+      {"label": "Human oversight", "definition": "Human review or intervention in AI decisions."},
+      {"label": "Accountability", "definition": "Clear assignment of responsibility for AI outcomes."}
+    ]
+  },
+  {
+    "label": "AI literacy and training",
+    "definition": "Duties to ensure providers, deployers or users have sufficient knowledge of AI systems.",
+    "subdimensions": [
+      {"label": "Literacy for providers and deployers", "definition": "Training pathways for professionals operating AI."},
+      {"label": "User awareness", "definition": "Information that helps end users understand AI."}
+    ]
+  },
+  {
+    "label": "Registration and conformity",
+    "definition": "Duties to register AI systems and to show conformity with applicable requirements before or during use.",
+    "subdimensions": [
+      {"label": "Registration", "definition": "Listing systems in an official register."},
+      {"label": "Conformity assessment", "definition": "Procedures showing the system meets legal requirements."}
+    ]
+  },
+  {
+    "label": "General-purpose models",
+    "definition": "Specific obligations for general-purpose or open-weight AI models, including transparency of training data and access conditions.",
+    "subdimensions": [
+      {"label": "GPAI transparency", "definition": "Information duties of general-purpose model providers."},
+      {"label": "Open-weight access", "definition": "Rules on releasing or restricting model weights."}
+    ]
+  },
+  {
+    "label": "Liability for harm",
+    "definition": "Rules that assign liability when AI systems or AI-enabled products cause damage, including presumptions and exemptions.",
+    "subdimensions": [
+      {"label": "Manufacturer and operator liability", "definition": "Who pays for harm caused by defective AI products."},
+      {"label": "Presumption of defectiveness", "definition": "Evidentiary presumptions that ease claims."},
+      {"label": "Exemptions", "definition": "Conditions under which operators are not liable."}
+    ]
+  },
+  {
+    "label": "Supervisory authority and powers",
+    "definition": "Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.",
+    "subdimensions": [
+      {"label": "Authority designation", "definition": "Which body monitors AI compliance."},
+      {"label": "Investigation and access to data", "definition": "Powers to investigate and obtain information."},
+      {"label": "Cross-authority cooperation", "definition": "Cooperation between supervisory and market-surveillance bodies."}
+    ]
+  },
+  {
+    "label": "Societal and environmental well-being",
+    "definition": "Duties to consider broader societal and environmental impacts of AI systems beyond individual harm.",
+    "subdimensions": [
+      {"label": "Societal impact", "definition": "Effects on society, democracy or public interests."},
+      {"label": "Environmental impact", "definition": "Energy use and environmental effects of AI."}
+    ]
+  }
+]

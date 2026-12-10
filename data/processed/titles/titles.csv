@@ -1,0 +1,215 @@
+id,law,jurisdiction,lang,level,number,title,title_en
+0,kr_ai_basic_act_2026,Korea,ko,law,,인공지능 발전과 신뢰 기반 조성 등에 관한 기본법,Framework Act on the Development of Artificial Intelligence and the Creation of a Foundation for Trust
+1,kr_ai_basic_act_2026,Korea,ko,chapter,1,총칙,General Provisions
+2,kr_ai_basic_act_2026,Korea,ko,article,1조,목적,Purpose
+3,kr_ai_basic_act_2026,Korea,ko,article,2조,정의,Definitions
+4,kr_ai_basic_act_2026,Korea,ko,article,3조,기본원칙 및 국가 등의 책무,Basic Principles and Responsibilities of the State
+5,kr_ai_basic_act_2026,Korea,ko,article,4조,적용범위,Scope of Application
+6,kr_ai_basic_act_2026,Korea,ko,article,5조,다른 법률과의 관계,Relationship with Other Laws
+7,kr_ai_basic_act_2026,Korea,ko,chapter,2,인공지능의 건전한 발전과 신뢰 기반 조성을 위한 추진체계,Promotion System for Healthy AI Development and Trustworthy Foundation
+8,kr_ai_basic_act_2026,Korea,ko,article,6조,인공지능 기본계획의 수립,Development of an AI Basic Plan
+9,kr_ai_basic_act_2026,Korea,ko,article,7조,국가인공지능전략위원회,National AI Strategy Committee
+10,kr_ai_basic_act_2026,Korea,ko,article,8조,위원회의 기능,Functions of the Committee
+11,kr_ai_basic_act_2026,Korea,ko,article,9조,위원의 제척ㆍ기피 및 회피,"Exclusion, Recusal, and Avoidance of Committee Members"
+12,kr_ai_basic_act_2026,Korea,ko,article,10조,분과위원회 등,Subcommittees and Other Bodies
+13,kr_ai_basic_act_2026,Korea,ko,article,11조,인공지능정책센터,AI Policy Center
+14,kr_ai_basic_act_2026,Korea,ko,article,12조,인공지능안전연구소,AI Safety Research Institute
+15,kr_ai_basic_act_2026,Korea,ko,chapter,3,인공지능기술 개발 및 산업 육성,Development and Promotion of AI Technology and Industry
+16,kr_ai_basic_act_2026,Korea,ko,section,1,인공지능산업 기반 조성,Foundation of AI Industry
+17,kr_ai_basic_act_2026,Korea,ko,article,13조,인공지능기술 개발 및 안전한 이용 지원,Support for AI Technology Development and Safe Use
+18,kr_ai_basic_act_2026,Korea,ko,article,14조,인공지능기술의 표준화,Standardization of AI Technology
+19,kr_ai_basic_act_2026,Korea,ko,article,15조,인공지능 학습용데이터 관련 시책의 수립 등,Policies on AI Learning Data
+20,kr_ai_basic_act_2026,Korea,ko,section,2,인공지능기술 개발 및 인공지능산업 활성화,Development and Promotion of AI Technology
+21,kr_ai_basic_act_2026,Korea,ko,article,16조,인공지능기술 도입ㆍ활용 시책 등,Policies for Introduction and Utilization of AI
+22,kr_ai_basic_act_2026,Korea,ko,article,17조,중소기업등을 위한 특별지원,Special Support for Small and Medium Enterprises
+23,kr_ai_basic_act_2026,Korea,ko,article,17조의2,인공지능제품 및 인공지능서비스 이용비용의 지원,Support for Costs of AI Products and Services
+24,kr_ai_basic_act_2026,Korea,ko,article,18조,창업의 활성화 등,Promotion of Entrepreneurship
+25,kr_ai_basic_act_2026,Korea,ko,article,19조,인공지능 융합의 촉진,Promotion of AI Integration
+26,kr_ai_basic_act_2026,Korea,ko,article,20조,제도개선 등,System Improvements
+27,kr_ai_basic_act_2026,Korea,ko,article,21조,전문인력의 확보,Acquisition of Professional Talent
+28,kr_ai_basic_act_2026,Korea,ko,article,22조,국제협력 및 해외시장 진출의 지원,Support for International Cooperation and Overseas Market Entry
+29,kr_ai_basic_act_2026,Korea,ko,article,22조의2,인공지능연구소의 설립 및 지원 등,Establishment and Support of AI Research Institutes
+30,kr_ai_basic_act_2026,Korea,ko,article,22조의3,인공지능기술 확보를 위한 연구기관의 설립ㆍ운영,Establishment and Operation of Research Institutes for AI Technology
+31,kr_ai_basic_act_2026,Korea,ko,article,23조,인공지능집적단지 지정 등,Designation of AI Clusters
+32,kr_ai_basic_act_2026,Korea,ko,article,24조,인공지능 실증기반 조성 등,Development of AI Demonstration Bases
+33,kr_ai_basic_act_2026,Korea,ko,article,25조,인공지능 데이터센터 관련 시책의 추진 등,Promotion of Policies Related to AI Data Centers
+34,kr_ai_basic_act_2026,Korea,ko,article,26조,한국인공지능진흥협회의 설립,Establishment of the Korean AI Promotion Association
+35,kr_ai_basic_act_2026,Korea,ko,chapter,4,인공지능윤리 및 신뢰성 확보,Ensuring Ethics and Reliability of AI
+36,kr_ai_basic_act_2026,Korea,ko,article,27조,인공지능 윤리원칙 등,AI Ethics Principles
+37,kr_ai_basic_act_2026,Korea,ko,article,28조,민간자율인공지능윤리위원회의 설치 등,Establishment of the Private Self-Regulatory AI Ethics Committee
+38,kr_ai_basic_act_2026,Korea,ko,article,29조,인공지능 신뢰 기반 조성을 위한 시책의 마련,Development of Policies to Build an AI Trust Foundation
+39,kr_ai_basic_act_2026,Korea,ko,article,30조,인공지능 안전성ㆍ신뢰성 검ㆍ인증등 지원,Support for Safety and Reliability Certification of AI
+40,kr_ai_basic_act_2026,Korea,ko,article,31조,인공지능 투명성 확보 의무,AI Transparency Obligations
+41,kr_ai_basic_act_2026,Korea,ko,article,32조,인공지능 안전성 확보 의무,AI Safety Obligations
+42,kr_ai_basic_act_2026,Korea,ko,article,33조,고영향 인공지능의 확인,Verification of High-Impact AI
+43,kr_ai_basic_act_2026,Korea,ko,article,34조,고영향 인공지능과 관련한 사업자의 책무,Business Responsibilities for High-Impact AI
+44,kr_ai_basic_act_2026,Korea,ko,article,35조,고영향 인공지능 영향평가,Impact Assessment of High-Impact AI
+45,kr_ai_basic_act_2026,Korea,ko,article,36조,국내대리인 지정,Designation of Domestic Agents
+46,kr_ai_basic_act_2026,Korea,ko,chapter,5,보칙,Supplementary Provisions
+47,kr_ai_basic_act_2026,Korea,ko,article,37조,인공지능산업의 진흥을 위한 재원의 확충 등,Enhancement of Funding for AI Industry Promotion
+48,kr_ai_basic_act_2026,Korea,ko,article,38조,"실태조사, 통계 및 지표의 작성","Conducting Surveys, Statistics, and Indicators"
+49,kr_ai_basic_act_2026,Korea,ko,article,39조,권한의 위임 및 업무의 위탁,Delegation of Powers and Transfer of Duties
+50,kr_ai_basic_act_2026,Korea,ko,article,40조,사실조사 등,"Fact Investigation, etc."
+51,kr_ai_basic_act_2026,Korea,ko,article,41조,벌칙 적용에서 공무원 의제,Provisions for Public Officials in Punishment Application
+52,kr_ai_basic_act_2026,Korea,ko,chapter,6,벌칙,Penalties
+53,kr_ai_basic_act_2026,Korea,ko,article,42조,벌칙,Penalties
+54,kr_ai_basic_act_2026,Korea,ko,article,43조,과태료,Fines
+55,jp_ai_promotion_act_2025,Japan,ja,law,,人工知能関連技術の研究開発及び活用の推進に関する法律,"Act on Promotion of Research and Development, and Utilization of Artificial Intelligence-related Technology"
+56,jp_ai_promotion_act_2025,Japan,ja,chapter,第一章,総則,General Provisions
+57,jp_ai_promotion_act_2025,Japan,ja,article,,目的,Purpose
+58,jp_ai_promotion_act_2025,Japan,ja,article,,定義,Definitions
+59,jp_ai_promotion_act_2025,Japan,ja,article,,基本理念,Basic Principles
+60,jp_ai_promotion_act_2025,Japan,ja,article,,国の責務,Responsibilities of the State
+61,jp_ai_promotion_act_2025,Japan,ja,article,,地方公共団体の責務,Responsibilities of Local Public Authorities
+62,jp_ai_promotion_act_2025,Japan,ja,article,,研究開発機関の責務等,Responsibilities of Research and Development Institutions
+63,jp_ai_promotion_act_2025,Japan,ja,article,,活用事業者の責務,Responsibilities of Utilization Businesses
+64,jp_ai_promotion_act_2025,Japan,ja,article,,国民の責務,Responsibilities of Citizens
+65,jp_ai_promotion_act_2025,Japan,ja,article,,連携の強化,Strengthening Coordination
+66,jp_ai_promotion_act_2025,Japan,ja,article,,法制上の措置等,Legal Measures and Other Provisions
+67,jp_ai_promotion_act_2025,Japan,ja,chapter,第二章,基本的施策,Basic Policies
+68,jp_ai_promotion_act_2025,Japan,ja,article,,研究開発の推進等,Promotion of Research and Development
+69,jp_ai_promotion_act_2025,Japan,ja,article,,施設及び設備等の整備及び共用の促進,Promotion of Establishment and Sharing of Facilities and Equipment
+70,jp_ai_promotion_act_2025,Japan,ja,article,,適正性の確保,Ensuring Appropriateness
+71,jp_ai_promotion_act_2025,Japan,ja,article,,人材の確保等,Securing Talent
+72,jp_ai_promotion_act_2025,Japan,ja,article,,教育の振興等,Promotion of Education
+73,jp_ai_promotion_act_2025,Japan,ja,article,,調査研究等,Conducting Surveys and Research
+74,jp_ai_promotion_act_2025,Japan,ja,article,,国際協力,International Cooperation
+75,jp_ai_promotion_act_2025,Japan,ja,chapter,第三章,人工知能基本計画,Artificial Intelligence Basic Plan
+76,jp_ai_promotion_act_2025,Japan,ja,chapter,第四章,人工知能戦略本部,Artificial Intelligence Strategy Headquarters
+77,jp_ai_promotion_act_2025,Japan,ja,article,,設置,Establishment
+78,jp_ai_promotion_act_2025,Japan,ja,article,,所掌事務,Functions
+79,jp_ai_promotion_act_2025,Japan,ja,article,,組織,Organization
+80,jp_ai_promotion_act_2025,Japan,ja,article,,人工知能戦略本部長,Head of Artificial Intelligence Strategy Headquarters
+81,jp_ai_promotion_act_2025,Japan,ja,article,,人工知能戦略副本部長,Deputy Head of Artificial Intelligence Strategy Headquarters
+82,jp_ai_promotion_act_2025,Japan,ja,article,,人工知能戦略本部員,Members of Artificial Intelligence Strategy Headquarters
+83,jp_ai_promotion_act_2025,Japan,ja,article,,資料の提出その他の協力,Submission of Documents and Other Cooperation
+84,jp_ai_promotion_act_2025,Japan,ja,article,,事務,Office
+85,jp_ai_promotion_act_2025,Japan,ja,article,,主任の大臣,Minister in Charge
+86,jp_ai_promotion_act_2025,Japan,ja,article,,政令への委任,Delegation to Regulations
+87,jp_ai_promotion_act_2025,Japan,ja,article,,施行期日,Effective Date
+88,jp_ai_promotion_act_2025,Japan,ja,article,,検討,Review
+89,cn_genai_measures_2023,China,zh,law,,生成式人工智能服务管理暂行办法,Interim Measures for the Management of Generative Artificial Intelligence Services
+90,cn_genai_measures_2023,China,zh,chapter,一,总则,General Provisions
+91,cn_genai_measures_2023,China,zh,chapter,二,技术发展与治理,Technological Development and Governance
+92,cn_genai_measures_2023,China,zh,chapter,三,服务规范,Service Standards
+93,cn_genai_measures_2023,China,zh,chapter,四,监督检查和法律责任,"Supervision, Inspection, and Legal Liability"
+94,cn_genai_measures_2023,China,zh,chapter,五,附则,Supplementary Provisions
+95,cn_labelling_measures_2025,China,zh,law,,人工智能生成合成内容标识办法,Measures for Labeling Artificial Intelligence-Generated Synthetic Content
+96,it_law_132_2025,Italy,it,law,,Disposizioni e deleghe al Governo in materia di intelligenza artificiale,Provisions and delegations to the Government on artificial intelligence
+97,it_law_132_2025,Italy,it,chapter,I,PRINCIPI E FINALITÀ,Principles and purposes
+98,it_law_132_2025,Italy,it,article,1,Finalità e ambito di applicazione,Purpose and Scope of Application
+99,it_law_132_2025,Italy,it,article,2,Definizioni,Definitions
+100,it_law_132_2025,Italy,it,article,3,Princìpi generali,General Principles
+101,it_law_132_2025,Italy,it,article,4,Princìpi in materia di informazione e di riservatezza dei dati personali,Principles on Information and Personal Data Privacy
+102,it_law_132_2025,Italy,it,article,5,Princìpi in materia di sviluppo economico,Principles on Economic Development
+103,it_law_132_2025,Italy,it,article,6,Disposizioni in materia di sicurezza e difesa nazionale,Security and National Defense
+104,it_law_132_2025,Italy,it,chapter,II,DISPOSIZIONI DI SETTORE,Sector-specific provisions
+105,it_law_132_2025,Italy,it,article,7,Uso dell’intelligenza artificiale in ambito sanitario e di disabilità,AI Use in Healthcare and Disability
+106,it_law_132_2025,Italy,it,article,8,Ricerca e sperimentazione scientifica nella realizzazione di sistemi di intelligenza artificiale in ambito sanitario,Scientific Research for AI Systems in Healthcare
+107,it_law_132_2025,Italy,it,article,9,Disposizioni in materia di trattamento di dati personali,Data Processing
+108,it_law_132_2025,Italy,it,article,10,"Disposizioni in materia di fascicolo sanitario elettronico, sistemi di sorveglianza nel settore sanitario e governo della sanità digitale","Electronic Health Records, Monitoring Systems, and Digital Health Governance"
+109,it_law_132_2025,Italy,it,article,11,Disposizioni sull’uso dell’intelligenza artificiale in materia di lavoro,AI Use in Employment
+110,it_law_132_2025,Italy,it,article,12,Osservatorio sull’adozione di sistemi di intelligenza artificiale nel mondo del lavoro,Labor Market Observatory on AI Adoption
+111,it_law_132_2025,Italy,it,article,13,Disposizioni in materia di professioni intellettuali,Intellectual Professions
+112,it_law_132_2025,Italy,it,article,14,Uso dell’intelligenza artificiale nella pubblica amministrazione,AI in Public Administration
+113,it_law_132_2025,Italy,it,article,15,Impiego dei sistemi di intelligenza artificiale nell’attività giudiziaria,Use of AI in Judicial Activities
+114,it_law_132_2025,Italy,it,article,16,"Delega al Governo in materia di dati, algoritmi e metodi matematici per l’addestramento di sistemi di intelligenza artificiale","Government Delegation on Data, Algorithms, and Mathematical Methods for AI Training"
+115,it_law_132_2025,Italy,it,article,17,Modifica al codice di procedura civile,Civil Procedure Code Amendment
+116,it_law_132_2025,Italy,it,article,18,Uso dell’intelligenza artificiale per il rafforzamento della cybersicurezza nazionale,AI Use for National Cybersecurity Enhancement
+117,it_law_132_2025,Italy,it,chapter,III,"STRATEGIA NAZIONALE, AUTORITÀ NAZIONALI E AZIONI DI PROMOZIONE","National strategy, national authorities, and promotional actions"
+118,it_law_132_2025,Italy,it,article,19,"Strategia nazionale per l’intelligenza artificiale e Comitato di coordinamento delle attività di indirizzo su enti, organismi e fondazioni che operano nel campo dell’innovazione digitale e dell’intelligenza artificiale",National AI Strategy and Coordination Committee
+119,it_law_132_2025,Italy,it,article,20,Autorità nazionali per l’intelligenza artificiale,National Authorities for AI
+120,it_law_132_2025,Italy,it,article,21,Applicazione sperimentale dell’intelligenza artificiale ai servizi forniti dal Ministero degli affari esteri e della cooperazione internazionale,Experimental Application of AI to Foreign Affairs and International Cooperation Services
+121,it_law_132_2025,Italy,it,article,22,Misure di sostegno ai giovani e allo sport,Support Measures for Youth and Sports
+122,it_law_132_2025,Italy,it,article,23,"Investimenti nei settori dell’intelligenza artificiale, della cybersicurezza e del calcolo quantistico","Investments in AI, Cybersecurity, and Quantum Computing"
+123,it_law_132_2025,Italy,it,article,24,Deleghe al Governo in materia di intelligenza artificiale,Government Delegations on AI
+124,it_law_132_2025,Italy,it,chapter,IV,DISPOSIZIONI A TUTELA DEGLI UTENTI E IN MATERIA DI DIRITTO D’AUTORE,User protection and copyright issues
+125,it_law_132_2025,Italy,it,article,25,Tutela del diritto d’autore delle opere generate con l’ausilio dell’intelligenza artificiale,Protection of Copyright in Works Generated with AI Assistance
+126,it_law_132_2025,Italy,it,chapter,V,DISPOSIZIONI PENALI,Criminal provisions
+127,it_law_132_2025,Italy,it,article,26,Modifiche al codice penale e ad ulteriori disposizioni penali,Amendments to the Penal Code and Additional Criminal Provisions
+128,it_law_132_2025,Italy,it,chapter,VI,DISPOSIZIONI FINANZIARIE E FINALI,Financial and conclusive provisions
+129,it_law_132_2025,Italy,it,article,27,Clausola di invarianza finanziaria,Financial Stability Clause
+130,it_law_132_2025,Italy,it,article,28,Disposizioni finali,Final Provisions
+131,br_pl2338_2024,Brazil,pt,law,,"Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana","Development, promotion and ethical and responsible use of AI based on the centrality of the human person"
+132,br_pl2338_2024,Brazil,pt,chapter,I,DISPOSIÇÕES PRELIMINARES,Preliminary Provisions
+133,br_pl2338_2024,Brazil,pt,chapter,II,DOS DIREITOS,On Rights
+134,br_pl2338_2024,Brazil,pt,section,I,Dos Direitos da Pessoa ou Grupo Afetado por Sistema de IA,Rights of Individuals or Groups Affected by AI Systems
+135,br_pl2338_2024,Brazil,pt,section,II,Dos Direitos da Pessoa ou Grupo Afetado por Sistema de IA de Alto Risco,Rights of Individuals or Groups Affected by High-Risk AI Systems
+136,br_pl2338_2024,Brazil,pt,chapter,III,DA CATEGORIZAÇÃO DOS RISCOS,Risk Categorization
+137,br_pl2338_2024,Brazil,pt,section,I,Da Avaliação Preliminar,Initial Assessment
+138,br_pl2338_2024,Brazil,pt,section,II,Do Risco Excessivo,Excessive Risk
+139,br_pl2338_2024,Brazil,pt,section,III,Do Alto Risco,High Risk
+140,br_pl2338_2024,Brazil,pt,chapter,IV,DA GOVERNANÇA DOS SISTEMAS DE INTELIGÊNCIA ARTIFICIAL,Governance of AI Systems
+141,br_pl2338_2024,Brazil,pt,section,I,Disposições Gerais,General Provisions
+142,br_pl2338_2024,Brazil,pt,section,II,Das Medidas de Governança para Sistemas de Alto Risco,Governance Measures for High-Risk Systems
+143,br_pl2338_2024,Brazil,pt,section,III,Das Medidas de Governança Aplicadas pelo Poder Público,Public Governance Measures
+144,br_pl2338_2024,Brazil,pt,section,IV,Da Avaliação de Impacto Algorítmico,Algorithmic Impact Assessment
+145,br_pl2338_2024,Brazil,pt,section,V,Das Medidas de Governança para Sistemas de Inteligência Artificial de Propósito Geral e Generativa,Governance Measures for General and Generative AI Systems
+146,br_pl2338_2024,Brazil,pt,section,VI,"Da Acreditação, Certificação e Avaliação de Conformidade","Accreditation, Certification, and Compliance Evaluation"
+147,br_pl2338_2024,Brazil,pt,chapter,V,DA RESPONSABILIDADE CIVIL,Civil Liability
+148,br_pl2338_2024,Brazil,pt,chapter,VI,DAS BOAS PRÁTICAS E GOVERNANÇA,Good Practices and Governance
+149,br_pl2338_2024,Brazil,pt,section,I,Do Código de Conduta,Code of Conduct
+150,br_pl2338_2024,Brazil,pt,section,II,Da Autorregulação,Self-Regulation
+151,br_pl2338_2024,Brazil,pt,chapter,VII,DA COMUNICAÇÃO DE INCIDENTE GRAVE,On the reporting of serious incidents
+152,br_pl2338_2024,Brazil,pt,chapter,VIII,DA BASE DE DADOS PÚBLICA DE INTELIGÊNCIA ARTIFICIAL DE ALTO RISCO,On the public high-risk artificial intelligence database
+153,br_pl2338_2024,Brazil,pt,chapter,IX,DA SUPERVISÃO E FISCALIZAÇÃO,On supervision and inspection
+154,br_pl2338_2024,Brazil,pt,section,I,Do Sistema Nacional de Regulação e Governança de Inteligência Artificial,On the national system for regulation and governance of artificial intelligence
+155,br_pl2338_2024,Brazil,pt,section,II,Das Atribuições e Poderes da Autoridade Competente,On the competent authority's responsibilities and powers
+156,br_pl2338_2024,Brazil,pt,section,III,Das Sanções Administrativas,On administrative sanctions
+157,br_pl2338_2024,Brazil,pt,section,IV,Do Conselho Permanente de Cooperação Regulatória de Inteligência Artificial,On the permanent regulatory cooperation council
+158,br_pl2338_2024,Brazil,pt,section,V,Do Comitê de Especialistas e Cientistas de Inteligência Artificial,On the expert and artificial intelligence scientist committee
+159,br_pl2338_2024,Brazil,pt,chapter,X,DO FOMENTO À INOVAÇÃO SUSTENTÁVEL,On sustainable innovation promotion
+160,br_pl2338_2024,Brazil,pt,section,I,Do Ambiente Regulatório Experimental (Sandbox Regulatório),On the regulatory experimental environment (regulatory sandbox)
+161,br_pl2338_2024,Brazil,pt,section,II,Das Diretrizes para proteção ao trabalho e aos trabalhadores,On guidelines for worker protection
+162,br_pl2338_2024,Brazil,pt,section,III,Das Medidas de Incentivo e Sustentabilidade,On incentive and sustainability measures
+163,br_pl2338_2024,Brazil,pt,section,IV,Dos Direitos de Autor e Conexos,On copyright and related rights
+164,br_pl2338_2024,Brazil,pt,section,V,"Do Incentivo a Microempresas, Empresas de Pequeno Porte e Startups","On incentives for microbusinesses, small and medium-sized enterprises and startups"
+165,br_pl2338_2024,Brazil,pt,chapter,XI,DA ATUAÇÃO DO PODER PÚBLICO,On the public sector's role
+166,br_pl2338_2024,Brazil,pt,section,II,"Da Formação, da Capacitação e da Educação","On training, capacity building and education"
+167,br_pl2338_2024,Brazil,pt,chapter,XII,DISPOSIÇÕES FINAIS E TRANSITÓRIAS,Final and transitional provisions
+168,us_tx_traiga_2025,US-Texas,en,law,,Texas Responsible Artificial Intelligence Governance Act,Texas Responsible Artificial Intelligence Governance Act
+169,us_tx_traiga_2025,US-Texas,en,chapter,551,GENERAL PROVISIONS,General provisions
+170,us_tx_traiga_2025,US-Texas,en,article,551.001,DEFINITIONS,Definitions
+171,us_tx_traiga_2025,US-Texas,en,article,551.002,APPLICABILITY OF SUBTITLE,Applicability of subtitle
+172,us_tx_traiga_2025,US-Texas,en,article,551.003,CONSTRUCTION AND APPLICATION OF SUBTITLE,Construction and application of subtitle
+173,us_tx_traiga_2025,US-Texas,en,chapter,552,ARTIFICIAL INTELLIGENCE PROTECTION,Artificial intelligence protection
+174,us_tx_traiga_2025,US-Texas,en,section,A,GENERAL PROVISIONS,General provisions
+175,us_tx_traiga_2025,US-Texas,en,article,552.001,DEFINITIONS,Definitions
+176,us_tx_traiga_2025,US-Texas,en,article,552.002,CONSTRUCTION OF CHAPTER,Construction of chapter
+177,us_tx_traiga_2025,US-Texas,en,article,552.003,LOCAL PREEMPTION,Local preemption
+178,us_tx_traiga_2025,US-Texas,en,section,B,DUTIES AND PROHIBITIONS ON USE OF ARTIFICIAL INTELLIGENCE,Duties and prohibitions on use of artificial intelligence
+179,us_tx_traiga_2025,US-Texas,en,article,552.051,DISCLOSURE TO CONSUMERS,Disclosure to consumers
+180,us_tx_traiga_2025,US-Texas,en,article,552.052,MANIPULATION OF HUMAN BEHAVIOR,Manipulation of human behavior
+181,us_tx_traiga_2025,US-Texas,en,article,552.053,SOCIAL SCORING,Social scoring
+182,us_tx_traiga_2025,US-Texas,en,article,552.054,CAPTURE OF BIOMETRIC DATA,Capture of biometric data
+183,us_tx_traiga_2025,US-Texas,en,article,552.055,CONSTITUTIONAL PROTECTION,Constitutional protection
+184,us_tx_traiga_2025,US-Texas,en,article,552.056,UNLAWFUL DISCRIMINATION,Unlawful discrimination
+185,us_tx_traiga_2025,US-Texas,en,article,552.057,CERTAIN SEXUALLY EXPLICIT CONTENT AND CHILD PORNOGRAPHY,Certain sexually explicit content and child pornography
+186,us_tx_traiga_2025,US-Texas,en,section,C,ENFORCEMENT,Enforcement
+187,us_tx_traiga_2025,US-Texas,en,article,552.101,ENFORCEMENT AUTHORITY,Enforcement authority
+188,us_tx_traiga_2025,US-Texas,en,article,552.102,INFORMATION AND COMPLAINTS,Information and complaints
+189,us_tx_traiga_2025,US-Texas,en,article,552.103,INVESTIGATIVE AUTHORITY,Investigative authority
+190,us_tx_traiga_2025,US-Texas,en,article,552.104,NOTICE OF VIOLATION; OPPORTUNITY TO CURE,Notice of violation; opportunity to cure
+191,us_tx_traiga_2025,US-Texas,en,article,552.105,CIVIL PENALTY; INJUNCTION,Civil penalty; injunction
+192,us_tx_traiga_2025,US-Texas,en,article,552.106,ENFORCEMENT ACTIONS BY STATE AGENCIES,Enforcement actions by state agencies
+193,us_tx_traiga_2025,US-Texas,en,chapter,553,ARTIFICIAL INTELLIGENCE REGULATORY SANDBOX PROGRAM,Artificial intelligence regulatory sandbox program
+194,us_tx_traiga_2025,US-Texas,en,article,553.001,DEFINITIONS,Definitions
+195,us_tx_traiga_2025,US-Texas,en,section,B,SANDBOX PROGRAM FRAMEWORK,Sandbox program framework
+196,us_tx_traiga_2025,US-Texas,en,article,553.051,ESTABLISHMENT OF SANDBOX PROGRAM,Establishment of sandbox program
+197,us_tx_traiga_2025,US-Texas,en,article,553.052,APPLICATION FOR PROGRAM PARTICIPATION,Application for program participation
+198,us_tx_traiga_2025,US-Texas,en,article,553.053,DURATION AND SCOPE OF PARTICIPATION,Duration and scope of participation
+199,us_tx_traiga_2025,US-Texas,en,article,553.054,EFFICIENT USE OF RESOURCES,Efficient use of resources
+200,us_tx_traiga_2025,US-Texas,en,section,C,OVERSIGHT AND COMPLIANCE,Oversight and compliance
+201,us_tx_traiga_2025,US-Texas,en,article,553.101,COORDINATION WITH APPLICABLE AGENCY,Coordination with applicable agency
+202,us_tx_traiga_2025,US-Texas,en,article,553.102,PERIODIC REPORT BY PROGRAM PARTICIPANT,Periodic report by program participant
+203,us_tx_traiga_2025,US-Texas,en,article,553.103,ANNUAL REPORT BY DEPARTMENT,Annual report by department
+204,us_tx_traiga_2025,US-Texas,en,chapter,554,TEXAS ARTIFICIAL INTELLIGENCE COUNCIL,Texas artificial intelligence council
+205,us_tx_traiga_2025,US-Texas,en,section,A,CREATION AND ORGANIZATION OF COUNCIL,Creation and organization of council
+206,us_tx_traiga_2025,US-Texas,en,article,554.001,CREATION OF COUNCIL,Creation of council
+207,us_tx_traiga_2025,US-Texas,en,article,554.002,COUNCIL MEMBERSHIP,Council membership
+208,us_tx_traiga_2025,US-Texas,en,article,554.003,QUALIFICATIONS,Qualifications
+209,us_tx_traiga_2025,US-Texas,en,article,554.004,STAFF AND ADMINISTRATION,Staff and administration
+210,us_tx_traiga_2025,US-Texas,en,section,B,POWERS AND DUTIES OF COUNCIL,Powers and duties of council
+211,us_tx_traiga_2025,US-Texas,en,article,554.101,ISSUANCE OF REPORTS,Issuance of reports
+212,us_tx_traiga_2025,US-Texas,en,article,554.102,TRAINING AND EDUCATIONAL OUTREACH,Training and educational outreach
+213,us_tx_traiga_2025,US-Texas,en,article,554.103,LIMITATION OF AUTHORITY,Limitation of authority

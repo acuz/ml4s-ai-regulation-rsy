@@ -1,0 +1,15 @@
+{
+ "corpus": "all",
+ "model": "bge+gc",
+ "method": "kmeans",
+ "k": 12,
+ "merge_seed": 0,
+ "llm": "qwen2.5:7b",
+ "round": "rc",
+ "rules": 8,
+ "attempts": 3,
+ "problems": [
+  "5 dimensions"
+ ],
+ "dropped": []
+}

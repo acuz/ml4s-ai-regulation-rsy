@@ -1,0 +1,20 @@
+{
+ "corpus": "abstracts",
+ "model": "e5",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 2,
+ "llm": "qwen2.5:7b",
+ "round": "r0",
+ "rules": 56,
+ "attempts": 3,
+ "problems": [
+  "9 dimensions"
+ ],
+ "dropped": [
+  {
+   "label": "Legal Liability",
+   "support": 0
+  }
+ ]
+}

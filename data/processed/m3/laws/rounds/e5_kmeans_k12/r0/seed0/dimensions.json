@@ -1,0 +1,462 @@
+[
+ {
+  "label": "Data Privacy and Security",
+  "definition": "Ensuring the privacy and security of data used in AI systems, including data management and governance.",
+  "subdimensions": [
+   {
+    "label": "Data Protection Policies",
+    "definition": "Obligations of data processors, such as confidentiality and compliance with data protection policies."
+   },
+   {
+    "label": "Data Subject Rights",
+    "definition": "Ensuring enforceable and effective data subject rights, such as access, rectification, and erasure."
+   },
+   {
+    "label": "Data Privacy and Security",
+    "definition": "Protecting the privacy and security of data used in AI systems."
+   },
+   {
+    "label": "Training and Data Risks",
+    "definition": "Regulation of risks related to the training process and the handling of sensitive data during use."
+   }
+  ],
+  "support": 54,
+  "clusters": [
+   2,
+   3,
+   5,
+   10,
+   11
+  ],
+  "rules": [
+   "Data Privacy and Security",
+   "Data Subject Rights",
+   "Training and Data Risks",
+   "Purpose and scope of data processing",
+   "Data subject's rights and freedoms",
+   "Obligations of data processors",
+   "Privacy and Data Governance"
+  ],
+  "n_units": 494,
+  "examples": [
+   "[eu_ai_act_2024] Regulation (EC) No 45/2001 and Decision No 1247/2002/EC (OJ L 295, 21.11.2018, p. 39). (13) Directive (EU) 2016/680 of the European Parliament and of the Council of 27 April 2016 on the protection of ",
+   "[eu_ai_act_2024] (19) For the purposes of this Regulation the notion of ‘publicly accessible space’ should be understood as referring to any physical space that is accessible to an undetermined number of natural perso",
+   "[eu_ai_act_2024] OJ L, 12.7.2024 EN of will by the person having the relevant authority over the space. The factual possibility of access alone, such as an unlocked door or an open gate in a fence, does not imply that",
+   "[eu_ai_act_2024] (34) In order to ensure that those systems are used in a responsible and proportionate manner, it is also important to establish that, in each of those exhaustively listed and narrowly defined situati",
+   "[eu_ai_act_2024] (39) Any processing of biometric data and other personal data involved in the use of AI systems for biometric identification, other than in connection to the use of real-time remote biometric identifi"
+  ]
+ },
+ {
+  "label": "Safety and Reliability of AI Systems",
+  "definition": "Ensuring AI systems are safe and reliable.",
+  "subdimensions": [
+   {
+    "label": "Risk Assessment and Management",
+    "definition": "Identifying and mitigating risks associated with AI systems."
+   },
+   {
+    "label": "Health and Safety Requirements",
+    "definition": "Health and safety requirements for AI systems classified as high-risk."
+   },
+   {
+    "label": "Technical Shortcomings and Reliability Issues",
+    "definition": "Addressing the unreliability and technical limitations of AI models, including hallucinations and errors in complex tasks."
+   },
+   {
+    "label": "AI System Definition",
+    "definition": "Clarifying the characteristics and functions of an AI system."
+   }
+  ],
+  "support": 25,
+  "clusters": [
+   4,
+   5,
+   6,
+   9,
+   11
+  ],
+  "rules": [
+   "AI System Definition",
+   "AI Reliability",
+   "Technical Shortcomings and Reliability Issues",
+   "Health and Safety Requirements for AI",
+   "Safety and Reliability of AI Systems",
+   "Transparency in AI Systems"
+  ],
+  "n_units": 998,
+  "examples": [
+   "[eu_ai_act_2024] Directives 2014/90/EU, (EU) 2016/797 and (EU) 2020/1828 (Artificial Intelligence Act) (Text with EEA relevance) THE EUROPEAN PARLIAMENT AND THE COUNCIL OF THE EUROPEAN UNION, Having regard to the Trea",
+   "[eu_ai_act_2024] (11) This Regulation should be without prejudice to the provisions regarding the liability of providers of intermediary services as set out in Regulation (EU) 2022/2065 of the European Parliament and ",
+   "[eu_ai_act_2024] (18) The notion of ‘emotion recognition system’ referred to in this Regulation should be defined as an AI system for the purpose of identifying or inferring emotions or intentions of natural persons o",
+   "[eu_ai_act_2024] EN OJ L, 12.7.2024 (30) Regulation (EU) 2018/1139 of the European Parliament and of the Council of 4 July 2018 on common rules in the field of civil aviation and establishing a European Union Aviation",
+   "[eu_ai_act_2024] (55) As regards the management and operation of critical infrastructure, it is appropriate to classify as high-risk the AI systems intended to be used as safety components in the management and operat"
+  ]
+ },
+ {
+  "label": "Regulatory Compliance and Reporting",
+  "definition": "Ensuring compliance with AI regulations and reporting requirements.",
+  "subdimensions": [
+   {
+    "label": "Compliance Reporting",
+    "definition": "Providers must report to the Digital Services Coordinator or Commission upon request, including providing explanations for their algorithmic systems."
+   },
+   {
+    "label": "Supervision and Enforcement of AI",
+    "definition": "Supervision, investigation, enforcement, and monitoring of AI systems."
+   },
+   {
+    "label": "Investigatory Powers",
+    "definition": "The Commission and Digital Services Coordinators can request information and conduct investigations to ensure compliance."
+   },
+   {
+    "label": "Delegated Acts for AI Regulation",
+    "definition": "Delegation of power to the Commission to adopt delegated acts concerning AI systems."
+   }
+  ],
+  "support": 17,
+  "clusters": [
+   2,
+   6,
+   7
+  ],
+  "rules": [
+   "User Feedback and Reporting",
+   "Delegated Acts for AI Regulation",
+   "Supervision and Enforcement of AI",
+   "Compliance Reporting",
+   "Access to Data for Monitoring",
+   "Investigatory Powers"
+  ],
+  "n_units": 431,
+  "examples": [
+   "[eu_ai_act_2024] Official Journal of the European Union EN L series 2024/1689 12.7.2024 (1) OJ C 517, 22.12.2021, p. 56. (2) OJ C 115, 11.3.2022, p. 5. (3) OJ C 97, 28.2.2022, p. 60. (4) Position of the European Parli",
+   "[eu_ai_act_2024] tasks assigned to ENISA under the Regulation (EU) 2019/881 of the European Parliament and of the Council (37), the Commission should cooperate with ENISA on issues related to cybersecurity of AI syste",
+   "[eu_ai_act_2024] OJ L, 12.7.2024 EN (40) Directive (EU) 2019/790 of the European Parliament and of the Council of 17 April 2019 on copyright and related rights in the Digital Single Market and amending Directives 96/9",
+   "[eu_ai_act_2024] (108) With regard to the obligations imposed on providers of general-purpose AI models to put in place a policy to comply with Union copyright law and make publicly available a summary of the content ",
+   "[eu_ai_act_2024] (149) In order to facilitate a smooth, effective and harmonised implementation of this Regulation a Board should be established. The Board should reflect the various interests of the AI eco-system and"
+  ]
+ },
+ {
+  "label": "Liability and Damage",
+  "definition": "Regulating the liability for damage caused by AI systems and economic operators.",
+  "subdimensions": [
+   {
+    "label": "Damage Caused by AI Systems",
+    "definition": "Regulates the liability for damage caused by AI systems."
+   },
+   {
+    "label": "Reduction of Liability Due to User Fault",
+    "definition": "Allows for the reduction of liability when the damage is caused by the fault of the injured person."
+   },
+   {
+    "label": "Liability of Economic Operators",
+    "definition": "Determines the liability of economic operators for defective products."
+   }
+  ],
+  "support": 10,
+  "clusters": [
+   0
+  ],
+  "rules": [
+   "Damage caused by AI systems",
+   "Exemption from liability for cybersecurity vulnerabilities",
+   "Liability of economic operators",
+   "Reduction of liability due to user fault"
+  ],
+  "n_units": 212,
+  "examples": [
+   "[eu_ai_act_2024] (5) At the same time, depending on the circumstances regarding its specific application, use, and level of technological development, AI may generate risks and cause harm to public interests and funda",
+   "[eu_ai_act_2024] (9) Harmonised rules applicable to the placing on the market, the putting into service and the use of high-risk AI systems should be laid down consistently with Regulation (EC) No 765/2008 of the Euro",
+   "[eu_ai_act_2024] (23) This Regulation should also apply to Union institutions, bodies, offices and agencies when acting as a provider or deployer of an AI system. (24) If, and insofar as, AI systems are placed on the ",
+   "[eu_ai_act_2024] (118) This Regulation regulates AI systems and AI models by imposing certain requirements and obligations for relevant market actors that are placing them on the market, putting into service or use in",
+   "[eu_ai_act_2024] thereby facilitating fulfilment of this obligation by the downstream provider of the AI system. To remain proportionate, it is appropriate to envisage that this marking obligation should not cover AI "
+  ]
+ },
+ {
+  "label": "Stakeholder Participation and Transparency",
+  "definition": "Involving stakeholders and ensuring transparency in AI systems.",
+  "subdimensions": [
+   {
+    "label": "Stakeholder Participation",
+    "definition": "Involving stakeholders throughout the AI system's lifecycle to ensure diverse perspectives are considered."
+   },
+   {
+    "label": "Transparency Measures for AI Systems",
+    "definition": "Regulations on the additional transparency measures required for certain AI systems."
+   },
+   {
+    "label": "Transparency and Information Provision",
+    "definition": "Providing necessary information to data subjects about data processing activities."
+   },
+   {
+    "label": "Content Provenance Verification",
+    "definition": "Ensuring the integrity and authenticity of AI-generated content."
+   }
+  ],
+  "support": 52,
+  "clusters": [
+   2,
+   6,
+   7,
+   10,
+   11
+  ],
+  "rules": [
+   "Content Provenance Verification",
+   "Transparency Measures for AI Systems",
+   "Data Sharing for Research",
+   "Transparency and information provision",
+   "Stakeholder Participation"
+  ],
+  "n_units": 167,
+  "examples": [
+   "[eu_ai_act_2024] industrial relations systems in Member States as well as the right to negotiate, to conclude and enforce collective agreements or to take collective action in accordance with national law. This Regula",
+   "[eu_ai_act_2024] (83) In light of the nature and complexity of the value chain for AI systems and in line with the New Legislative Framework, it is essential to ensure legal certainty and facilitate the compliance wit",
+   "[eu_ai_act_2024] (89) Third parties making accessible to the public tools, services, processes, or AI components other than general-purpose AI models, should not be mandated to comply with requirements targeting the r",
+   "[eu_ai_act_2024] (104) The providers of general-purpose AI models that are released under a free and open-source licence, and whose parameters, including the weights, the information on the model architecture, and the",
+   "[eu_ai_act_2024] (107) In order to increase transparency on the data that is used in the pre-training and training of general-purpose AI models, including text and data protected by copyright law, it is adequate that "
+  ]
+ },
+ {
+  "label": "Risk Management and Mitigation",
+  "definition": "Managing and mitigating risks associated with AI systems.",
+  "subdimensions": [
+   {
+    "label": "Risk Assessment and Management",
+    "definition": "Identifying and mitigating risks associated with AI systems."
+   },
+   {
+    "label": "Risk Tolerance",
+    "definition": "The level of risk an organization or AI actor is willing to bear to achieve its objectives."
+   },
+   {
+    "label": "Risk Identification and Assessment",
+    "definition": "The process of finding, recognizing, and describing risks associated with AI systems."
+   },
+   {
+    "label": "Risk Management Practices",
+    "definition": "Practices to manage and mitigate risks associated with AI systems, including monitoring and responding to safety incidents."
+   }
+  ],
+  "support": 32,
+  "clusters": [
+   2,
+   8
+  ],
+  "rules": [
+   "Risk Assessment and Management",
+   "Risk Identification and Assessment",
+   "Risk Management Practices",
+   "Risk Tolerance"
+  ],
+  "n_units": 197,
+  "examples": [
+   "[eu_ai_act_2024] performing that impact assessment, the deployer should notify the relevant market surveillance authority. Where appropriate, to collect relevant information necessary to perform the impact assessment,",
+   "[eu_ai_act_2024] intended purpose, and under conditions of reasonably foreseeable misuse; (c) the evaluation of other risks possibly arising, based on the analysis of data gathered from the post-market monitoring syst",
+   "[eu_ai_act_2024] 5. The risk management measures referred to in paragraph 2, point (d), shall be such that the relevant residual risk associated with each hazard, as well as the overall residual risk of the high-risk ",
+   "[eu_ai_act_2024] (a) identifying situations that may result in the high-risk AI system presenting a risk within the meaning of Article 79(1) or in a substantial modification; (b) facilitating the post-market monitorin",
+   "[eu_ai_act_2024] be used; (c) the categories of natural persons and groups likely to be affected by its use in the specific context; (d) the specific risks of harm likely to have an impact on the categories of natural"
+  ]
+ },
+ {
+  "label": "Supervisory Authority and Enforcement",
+  "definition": "Granting supervisory authorities powers and ensuring effective enforcement.",
+  "subdimensions": [
+   {
+    "label": "Supervisory Authority Powers",
+    "definition": "Granting supervisory authorities powers to bring infringements to judicial authorities."
+   },
+   {
+    "label": "Administrative Fines",
+    "definition": "Issuing administrative fines and ensuring their effectiveness, proportionality, and dissuasiveness."
+   },
+   {
+    "label": "Investigatory Powers",
+    "definition": "The Commission and Digital Services Coordinators can request information and conduct investigations to ensure compliance."
+   },
+   {
+    "label": "Delegated Acts for AI Regulation",
+    "definition": "Delegation of power to the Commission to adopt delegated acts concerning AI systems."
+   }
+  ],
+  "support": 5,
+  "clusters": [
+   3
+  ],
+  "rules": [
+   "Supervisory Authority Powers",
+   "Administrative Fines"
+  ],
+  "n_units": 154,
+  "examples": [
+   "[eu_ai_act_2024] and judicial cooperation with the Union or the Member States, provided that the relevant third country or international organisation provides adequate safeguards with respect to the protection of fund",
+   "[eu_ai_act_2024] rules of national law that may give effect to that authorisation.",
+   "[eu_ai_act_2024] (168) Compliance with this Regulation should be enforceable by means of the imposition of penalties and other enforcement measures. Member States should take all necessary measures to ensure that the ",
+   "[eu_ai_act_2024] The competent judicial authority or an independent administrative authority whose decision is binding shall grant the authorisation only where it is satisfied, on the basis of objective evidence or cl",
+   "[eu_ai_act_2024] safety or fundamental rights in relation to certificates affected by the suspension or restriction, and the notifying authority has outlined a timeline for actions to remedy the suspension or restrict"
+  ]
+ },
+ {
+  "label": "Ethical Principles and AI Safety",
+  "definition": "Establishing and implementing measures to ensure ethical principles and AI safety.",
+  "subdimensions": [
+   {
+    "label": "Ethical Principles and AI Safety",
+    "definition": "Establishing and implementing measures to ensure ethical principles and AI safety."
+   },
+   {
+    "label": "Respect for Human Dignity and Fundamental Rights",
+    "definition": "Ensuring AI development and use respect human dignity and fundamental rights."
+   },
+   {
+    "label": "Bias and Stereotype Evaluation",
+    "definition": "Evaluating and addressing biases and stereotypes in AI-generated content."
+   },
+   {
+    "label": "Harmful Behaviors of AI Systems",
+    "definition": "Regulation of behaviors such as assisting in malicious tasks, leaking private information, generating harmful content, and exhibiting biases."
+   }
+  ],
+  "support": 19,
+  "clusters": [
+   2,
+   5,
+   9,
+   11
+  ],
+  "rules": [
+   "Bias and Stereotype Evaluation",
+   "Harmful Behaviors of AI Systems",
+   "Respect for Human Dignity and Fundamental Rights",
+   "Ethical Principles and AI Safety",
+   "Accountability Mechanisms"
+  ],
+  "n_units": 851,
+  "examples": [
+   "[eu_ai_act_2024] (2) This Regulation should be applied in accordance with the values of the Union enshrined as in the Charter, facilitating the protection of natural persons, undertakings, democracy, the rule of law a",
+   "[eu_ai_act_2024] (8) A Union legal framework laying down harmonised rules on AI is therefore needed to foster the development, use and uptake of AI in the internal market that at the same time meets a high level of pr",
+   "[eu_ai_act_2024] (20) In order to obtain the greatest benefits from AI systems while protecting fundamental rights, health and safety and to enable democratic control, AI literacy should equip providers, deployers and",
+   "[eu_ai_act_2024] (21) In order to ensure a level playing field and an effective protection of rights and freedoms of individuals across the Union, the rules established by this Regulation should apply to providers of ",
+   "[eu_ai_act_2024] humanitarian purposes, law enforcement or public security purposes, such a system would fall within the scope of this Regulation. In that case, the entity using the AI system for other than military, "
+  ]
+ },
+ {
+  "label": "Systemic Risk Management and Environmental Impact",
+  "definition": "Managing broader systemic risks and considering the environmental impact of AI.",
+  "subdimensions": [
+   {
+    "label": "Systemic Risk Management",
+    "definition": "Managing risks that are broader and more complex, affecting society as a whole, beyond the capabilities of individual models."
+   },
+   {
+    "label": "Societal and Environmental Well-being",
+    "definition": "Considering the broader societal and environmental impact of AI systems throughout their lifecycle."
+   },
+   {
+    "label": "Technical Shortcomings and Reliability Issues",
+    "definition": "Addressing the unreliability and technical limitations of AI models, including hallucinations and errors in complex tasks."
+   },
+   {
+    "label": "Systemic Risks and Environmental Impact",
+    "definition": "Addressing broader systemic risks and the environmental impact of AI, including energy consumption and job displacement."
+   }
+  ],
+  "support": 12,
+  "clusters": [
+   5,
+   8,
+   11
+  ],
+  "rules": [
+   "Systemic Risks and Environmental Impact",
+   "Systemic Risk Management",
+   "Societal and Environmental Well-being"
+  ],
+  "n_units": 147,
+  "examples": [
+   "[eu_ai_act_2024] (4) AI is a fast evolving family of technologies that contributes to a wide array of economic, environmental and societal benefits across the entire spectrum of industries and social activities. By im",
+   "[eu_ai_act_2024] (64) ‘high-impact capabilities’ means capabilities that match or exceed the capabilities recorded in the most advanced general-purpose AI models; (65) ‘systemic risk’ means a risk that is specific to ",
+   "[eu_ai_act_2024] improvement of health care systems; (ii) a high level of protection and improvement of the quality of the environment, protection of biodiversity, protection against pollution, green transition measur",
+   "[eu_hleg_ethics_2019]  Acknowledge that, while bringing substantial benefits to individuals and society, AI systems also pose certain risks and may have a negative impact, including impacts which may be difficult to antic",
+   "[eu_hleg_ethics_2019] Over the past months, the 52 of us met, discussed and interacted, committed to the European motto: united in diversity. We believe that AI has the potential to significantly transform society. AI is n"
+  ]
+ },
+ {
+  "label": "Regulatory Framework and Standardization",
+  "definition": "Promoting regulatory frameworks and standardization of AI technology.",
+  "subdimensions": [
+   {
+    "label": "Promotion of AI Standardization",
+    "definition": "Promoting the standardization of AI technology and related matters."
+   },
+   {
+    "label": "Code of Conduct Approval",
+    "definition": "Approval and monitoring of codes of conduct by supervisory authorities."
+   },
+   {
+    "label": "Conformity Assessment for High-Risk AI Systems",
+    "definition": "Providers of high-risk AI systems must follow specific conformity assessment procedures as required by Union harmonisation legislation."
+   },
+   {
+    "label": "Promotion of AI Standardization",
+    "definition": "Promoting the standardization of AI technology and related matters."
+   }
+  ],
+  "support": 14,
+  "clusters": [
+   1,
+   3,
+   9
+  ],
+  "rules": [
+   "Conformity Assessment for High-Risk AI Systems",
+   "Code of Conduct Approval",
+   "Accreditation of Bodies",
+   "Promotion of AI Standardization",
+   "International Cooperation on AI"
+  ],
+  "n_units": 211,
+  "examples": [
+   "[eu_ai_act_2024] EN OJ L, 12.7.2024 (18) Council Framework Decision 2002/584/JHA of 13 June 2002 on the European arrest warrant and the surrender procedures between Member States (OJ L 190, 18.7.2002, p. 1). (19) Dire",
+   "[eu_ai_act_2024] (45) Practices that are prohibited by Union law, including data protection law, non-discrimination law, consumer protection law, and competition law, should not be affected by this Regulation. (46) Hi",
+   "[eu_ai_act_2024] by this Regulation should comply with the relevant procedural requirements set by the Regulation (EC) No 810/2009 of the European Parliament and",
+   "[eu_ai_act_2024] EN OJ L, 12.7.2024 requirements set out in the relevant Union harmonised legislation, as that sectoral law does not deal with risks specific to AI systems. This calls for a simultaneous and complement",
+   "[eu_ai_act_2024] OJ L, 12.7.2024 EN (35) Directive 2014/31/EU of the European Parliament and of the Council of 26 February 2014 on the harmonisation of the laws of the Member States relating to the making available on"
+  ]
+ },
+ {
+  "label": "Malicious Use of AI",
+  "definition": "Mitigating risks associated with the malicious use of AI.",
+  "subdimensions": [
+   {
+    "label": "Malicious Use of AI",
+    "definition": "Mitigation of risks associated with the malicious use of AI, including cyber capabilities and offensive cyber operations."
+   },
+   {
+    "label": "Vulnerability and Regulatory Experimental Environment",
+    "definition": "Addresses the concept of vulnerability and regulatory experimental environments for AI systems."
+   },
+   {
+    "label": "Technical Shortcomings and Reliability Issues",
+    "definition": "Addressing the unreliability and technical limitations of AI models, including hallucinations and errors in complex tasks."
+   }
+  ],
+  "support": 7,
+  "clusters": [
+   0,
+   5
+  ],
+  "rules": [
+   "Vulnerability and regulatory experimental environment",
+   "Malicious Use of AI"
+  ],
+  "n_units": 134,
+  "examples": [
+   "[eu_ai_act_2024] operation and use of AI.",
+   "[eu_ai_act_2024] (76) Cybersecurity plays a crucial role in ensuring that AI systems are resilient against attempts to alter their use, behaviour, performance or compromise their security properties by malicious third",
+   "[eu_ai_act_2024] (60) ‘deep fake’ means AI-generated or manipulated image, audio or video content that resembles existing persons, objects, places, entities or events and would falsely appear to a person to be authent",
+   "[eu_ai_act_2024] 6. Law enforcement, in so far as their use is permitted under relevant Union or national law: (a) AI systems intended to be used by or on behalf of law enforcement authorities, or by Union institution",
+   "[eu_hleg_ethics_2019] Ability to redress:  Did you establish an adequate set of mechanisms that allows for redress in case of the occurrence of any harm or adverse impact?  Did you put mechanisms in place both to provide"
+  ]
+ }
+]

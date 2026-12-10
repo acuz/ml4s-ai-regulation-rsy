@@ -1,0 +1,13 @@
+{
+ "corpus": "abstracts",
+ "model": "e5",
+ "method": "kmeans",
+ "k": 12,
+ "merge_seed": 2,
+ "llm": "qwen2.5:7b",
+ "round": "rc",
+ "rules": 17,
+ "attempts": 1,
+ "problems": [],
+ "dropped": []
+}

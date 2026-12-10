@@ -1,0 +1,15 @@
+{
+ "corpus": "abstracts",
+ "model": "e5",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 0,
+ "llm": "qwen2.5:7b",
+ "round": "r1",
+ "rules": 55,
+ "attempts": 3,
+ "problems": [
+  "8 dimensions"
+ ],
+ "dropped": []
+}

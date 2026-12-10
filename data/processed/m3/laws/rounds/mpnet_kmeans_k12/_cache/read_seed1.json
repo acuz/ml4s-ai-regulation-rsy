@@ -1,0 +1,671 @@
+{
+ "0": {
+  "rules": [
+   {
+    "label": "Lawful AI",
+    "definition": "Ensuring AI systems comply with all applicable laws and regulations.",
+    "support": [
+     3,
+     7,
+     14,
+     19,
+     20
+    ]
+   },
+   {
+    "label": "Ethical AI",
+    "definition": "Ensuring AI systems adhere to ethical principles and values.",
+    "support": [
+     3,
+     7,
+     14,
+     19,
+     20
+    ]
+   },
+   {
+    "label": "Robust AI",
+    "definition": "Ensuring AI systems are technically and socially robust, minimizing unintentional harm.",
+    "support": [
+     3,
+     7,
+     14,
+     19,
+     20
+    ]
+   },
+   {
+    "label": "Accountability",
+    "definition": "Ensuring mechanisms are in place for responsibility and redress in AI systems.",
+    "support": [
+     8,
+     14,
+     19,
+     20
+    ]
+   },
+   {
+    "label": "Societal and Environmental Well-being",
+    "definition": "Considering the broader society, other sentient beings, and the environment as stakeholders in AI systems.",
+    "support": [
+     5,
+     14,
+     19,
+     20
+    ]
+   }
+  ]
+ },
+ "1": {
+  "rules": [
+   {
+    "label": "Liability for Defective Products",
+    "definition": "Economic operators are liable for damage caused by defective products.",
+    "support": [
+     2,
+     6,
+     8,
+     10,
+     11
+    ]
+   },
+   {
+    "label": "Presumption of Defectiveness",
+    "definition": "Courts can presume the defectiveness of a product or the causal link between defectiveness and damage.",
+    "support": [
+     12,
+     14,
+     17
+    ]
+   },
+   {
+    "label": "Exemption from Liability",
+    "definition": "Economic operators can be exempted from liability under certain conditions.",
+    "support": [
+     9,
+     13,
+     18,
+     29
+    ]
+   },
+   {
+    "label": "Compensation for Damage",
+    "definition": "Injured persons are entitled to compensation for damage caused by defective products.",
+    "support": [
+     6,
+     22,
+     26
+    ]
+   },
+   {
+    "label": "Duration of Liability",
+    "definition": "Liability for defective products is subject to a reasonable length of time, typically 10 years, with an extension to 25 years in certain cases.",
+    "support": [
+     27,
+     36
+    ]
+   }
+  ]
+ },
+ "2": {
+  "rules": [
+   {
+    "label": "Explanation of AI outcomes",
+    "definition": "Requires clear and meaningful explanations for AI-derived outcomes.",
+    "support": [
+     2,
+     9,
+     14,
+     20,
+     30
+    ]
+   },
+   {
+    "label": "Ethical principles in AI",
+    "definition": "Promotes ethical principles in AI development and utilization.",
+    "support": [
+     14,
+     17,
+     24,
+     25,
+     36
+    ]
+   },
+   {
+    "label": "Regulation of AI systems",
+    "definition": "Regulates the use of AI systems, especially concerning personal data and legal compliance.",
+    "support": [
+     10,
+     14,
+     29,
+     30,
+     33
+    ]
+   },
+   {
+    "label": "Promotion of AI industry",
+    "definition": "Encourages the development and utilization of AI technology and industry.",
+    "support": [
+     2,
+     12,
+     16,
+     26,
+     32
+    ]
+   },
+   {
+    "label": "International cooperation on AI",
+    "definition": "Promotes international cooperation and the establishment of international norms for AI.",
+    "support": [
+     10,
+     14,
+     20,
+     22,
+     34
+    ]
+   }
+  ]
+ },
+ "3": {
+  "rules": [
+   {
+    "label": "Supervisory Authority Powers",
+    "definition": "Powers granted to supervisory authorities to monitor and enforce compliance with AI regulations.",
+    "support": [
+     2,
+     7,
+     10,
+     11,
+     18,
+     28,
+     39
+    ]
+   },
+   {
+    "label": "Enforcement and Fines",
+    "definition": "Enforcement mechanisms and fines for non-compliance with AI regulations.",
+    "support": [
+     3,
+     13,
+     19,
+     23,
+     34
+    ]
+   },
+   {
+    "label": "Market Surveillance Authority Cooperation",
+    "definition": "Cooperation between market surveillance authorities and other relevant bodies in enforcing AI regulations.",
+    "support": [
+     16,
+     25,
+     30
+    ]
+   },
+   {
+    "label": "Authority Designation",
+    "definition": "Designation of authorities to supervise and enforce AI regulations.",
+    "support": [
+     28,
+     35,
+     39
+    ]
+   }
+  ]
+ },
+ "4": {
+  "rules": [
+   {
+    "label": "Post-deployment monitoring and updates",
+    "definition": "Requires developers to monitor and update AI systems after deployment to address issues discovered in real-world use.",
+    "support": [
+     3,
+     0,
+     9
+    ]
+   },
+   {
+    "label": "Open-weight models",
+    "definition": "Promotes the release of model weights to enable research, innovation, and access to AI benefits, particularly for less well-resourced actors.",
+    "support": [
+     6,
+     9,
+     26
+    ]
+   },
+   {
+    "label": "Technical challenges for risk management and policymaking",
+    "definition": "Acknowledges the difficulty in managing risks from AI systems due to their complex and unpredictable nature.",
+    "support": [
+     11,
+     15,
+     27
+    ]
+   },
+   {
+    "label": "Explainability of AI decisions",
+    "definition": "Aims to improve the ability to understand and explain AI decisions to manage risks from malfunctions.",
+    "support": [
+     18,
+     23,
+     30
+    ]
+   },
+   {
+    "label": "Sustainability and environmental impact",
+    "definition": "Addresses the environmental impact of AI, particularly in terms of energy use and emissions, and the challenges in quantifying and forecasting these impacts.",
+    "support": [
+     29,
+     33,
+     34
+    ]
+   }
+  ]
+ },
+ "5": {
+  "rules": [
+   {
+    "label": "Data Subject Compliance",
+    "definition": "Controllers and processors must comply with decisions regarding processing activities.",
+    "support": [
+     0,
+     6,
+     12,
+     13,
+     29
+    ]
+   },
+   {
+    "label": "Supervisory Authority Cooperation",
+    "definition": "Supervisory authorities must cooperate and ensure consistency in the application of the Regulation.",
+    "support": [
+     7,
+     12,
+     19,
+     25
+    ]
+   },
+   {
+    "label": "Commitments Binding",
+    "definition": "Commitments offered by operators can be made binding by the AI Office.",
+    "support": [
+     2,
+     12,
+     29
+    ]
+   },
+   {
+    "label": "Supervisory Authority Competence",
+    "definition": "Competence of supervisory authorities in handling local cases involving multiple Member States.",
+    "support": [
+     12,
+     19,
+     25
+    ]
+   }
+  ]
+ },
+ "6": {
+  "rules": [
+   {
+    "label": "Requests for information",
+    "definition": "The Commission and Digital Services Coordinators can request information from providers of very large online platforms and online search engines.",
+    "support": [
+     3,
+     5,
+     6,
+     11,
+     12,
+     13,
+     14,
+     16,
+     17,
+     18,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ]
+   },
+   {
+    "label": "Investigatory and enforcement actions",
+    "definition": "The Commission and Digital Services Coordinators can take investigatory or enforcement actions with regard to providers under their competence.",
+    "support": [
+     0,
+     1,
+     2,
+     9,
+     19,
+     20,
+     29
+    ]
+   },
+   {
+    "label": "Access to data",
+    "definition": "Providers of very large online platforms and online search engines must provide access to data necessary to monitor and assess compliance with the Regulation.",
+    "support": [
+     5,
+     11,
+     15,
+     23
+    ]
+   },
+   {
+    "label": "Supervisory fee",
+    "definition": "The Commission should charge a supervisory fee on very large online platforms and online search engines.",
+    "support": [
+     18
+    ]
+   },
+   {
+    "label": "Complaint handling",
+    "definition": "Individuals or representative organizations can lodge complaints with the Digital Services Coordinator.",
+    "support": [
+     25,
+     30
+    ]
+   }
+  ]
+ },
+ "7": {
+  "rules": [
+   {
+    "label": "Consent for processing personal data",
+    "definition": "Personal data should be processed on the basis of the consent of the data subject or some other legitimate basis as laid down by law.",
+    "support": [
+     0,
+     1,
+     4,
+     9,
+     14
+    ]
+   },
+   {
+    "label": "Purpose limitation and compatibility",
+    "definition": "Processing of personal data for purposes other than those for which the data were initially collected should be allowed only where the processing is compatible with the initial purpose.",
+    "support": [
+     2,
+     6,
+     18
+    ]
+   },
+   {
+    "label": "Data protection impact assessment",
+    "definition": "A data protection impact assessment should be carried out where processing operations are likely to result in a high risk to the rights and freedoms of natural persons.",
+    "support": [
+     12,
+     18
+    ]
+   },
+   {
+    "label": "Transparency and notification",
+    "definition": "Controllers should be transparent about the processing of personal data and notify supervisory authorities in certain cases.",
+    "support": [
+     4,
+     16,
+     19
+    ]
+   },
+   {
+    "label": "Provision of personal data for public interest",
+    "definition": "Public authorities may process personal data for the exercise of their official mission, provided the data are necessary for a particular inquiry.",
+    "support": [
+     25,
+     31
+    ]
+   }
+  ]
+ },
+ "8": {
+  "rules": [
+   {
+    "label": "Transparency in Model Outputs",
+    "definition": "Organizations must provide clear and understandable information in transparency reports to enable users to interpret model outputs.",
+    "support": [
+     1,
+     7,
+     15
+    ]
+   },
+   {
+    "label": "Risk Management and Mitigation",
+    "definition": "Implement risk management practices to identify, assess, and mitigate risks associated with AI systems.",
+    "support": [
+     2,
+     8,
+     12
+    ]
+   },
+   {
+    "label": "Documentation of Risk Assessments",
+    "definition": "Preserve all supporting documents related to risk assessments for future reference and enforcement.",
+    "support": [
+     13,
+     21
+    ]
+   },
+   {
+    "label": "Red Teaming for Security",
+    "definition": "Conduct red-teaming exercises to evaluate the fitness of AI models for deployment.",
+    "support": [
+     1,
+     35
+    ]
+   },
+   {
+    "label": "Protection of Vulnerable Groups",
+    "definition": "Ensure that AI systems do not harm or discriminate against vulnerable groups such as the elderly, people with disabilities, and children.",
+    "support": [
+     7,
+     18,
+     20
+    ]
+   }
+  ]
+ },
+ "9": {
+  "rules": [
+   {
+    "label": "Content Provenance Verification",
+    "definition": "Ensuring the origin and integrity of AI-generated content and data.",
+    "support": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38
+    ]
+   },
+   {
+    "label": "Risk Management and Tiers",
+    "definition": "Determining the level of risk management activities based on risk tolerance.",
+    "support": [
+     1,
+     38
+    ]
+   },
+   {
+    "label": "Feedback and Incident Reporting",
+    "definition": "Establishing processes for feedback and incident reporting from end-users and impacted communities.",
+    "support": [
+     0,
+     8,
+     12,
+     17,
+     34
+    ]
+   },
+   {
+    "label": "Impact Assessment and Testing",
+    "definition": "Conducting impact assessments and pre-deployment testing of AI systems.",
+    "support": [
+     2,
+     13,
+     23
+    ]
+   },
+   {
+    "label": "Policies for GAI Systems",
+    "definition": "Establishing policies for the development, deployment, and use of GAI systems.",
+    "support": [
+     3,
+     4,
+     9,
+     19,
+     29,
+     30
+    ]
+   }
+  ]
+ },
+ "10": {
+  "rules": [
+   {
+    "label": "Risk assessment and identification",
+    "definition": "Identifying and assessing potential risks associated with general-purpose AI systems.",
+    "support": [
+     0,
+     3,
+     7,
+     9,
+     14,
+     19,
+     26
+    ]
+   },
+   {
+    "label": "Safeguards and monitoring",
+    "definition": "Implementing safeguards and continuous monitoring to mitigate risks from AI systems.",
+    "support": [
+     0,
+     3,
+     14,
+     19,
+     29
+    ]
+   },
+   {
+    "label": "Transparency and accountability",
+    "definition": "Publicly reporting advanced AI systems' capabilities, limitations, and domains of appropriate and inappropriate use.",
+    "support": [
+     23,
+     26
+    ]
+   },
+   {
+    "label": "Risk management practices",
+    "definition": "Developing and implementing risk management practices for general-purpose AI systems.",
+    "support": [
+     0,
+     7,
+     15,
+     26
+    ]
+   },
+   {
+    "label": "Security and resilience",
+    "definition": "Protecting AI systems against vulnerabilities and ensuring resilience to attacks.",
+    "support": [
+     28,
+     32
+    ]
+   }
+  ]
+ },
+ "11": {
+  "rules": [
+   {
+    "label": "Conformity Assessment of High-Risk AI Systems",
+    "definition": "Providers of high-risk AI systems must undergo a conformity assessment process to ensure compliance with the Regulation.",
+    "support": [
+     0,
+     1,
+     4,
+     6,
+     10,
+     14,
+     26
+    ]
+   },
+   {
+    "label": "Prohibition of Certain AI Practices",
+    "definition": "Certain AI practices are prohibited, and the prohibitions should apply from 2 February 2025.",
+    "support": [
+     0,
+     1,
+     5
+    ]
+   },
+   {
+    "label": "Registration and Compliance of AI Systems",
+    "definition": "AI systems, especially high-risk ones, must be registered and comply with the relevant requirements of the Regulation.",
+    "support": [
+     0,
+     27,
+     32
+    ]
+   },
+   {
+    "label": "Obligations for Providers of High-Risk AI Systems",
+    "definition": "Providers of high-risk AI systems have specific obligations, including cooperation and information sharing.",
+    "support": [
+     0,
+     10,
+     14,
+     22,
+     29
+    ]
+   },
+   {
+    "label": "Governance and Supervision of AI Systems",
+    "definition": "The AI Office is responsible for monitoring and supervising the compliance of AI systems with the Regulation.",
+    "support": [
+     0,
+     7,
+     24
+    ]
+   }
+  ]
+ }
+}

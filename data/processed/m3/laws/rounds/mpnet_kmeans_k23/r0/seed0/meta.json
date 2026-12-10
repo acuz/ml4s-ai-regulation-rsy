@@ -1,0 +1,13 @@
+{
+ "corpus": "laws",
+ "model": "mpnet",
+ "method": "kmeans",
+ "k": 23,
+ "seed": 0,
+ "llm": "qwen2.5:7b",
+ "round": "r0",
+ "rules": 96,
+ "attempts": 1,
+ "problems": [],
+ "dropped": []
+}

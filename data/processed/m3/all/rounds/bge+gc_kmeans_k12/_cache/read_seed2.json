@@ -1,0 +1,780 @@
+{
+ "0": {
+  "rules": [
+   {
+    "label": "Algorithmic bias and discrimination",
+    "definition": "Regulation of biases and discriminatory practices in algorithmic systems.",
+    "support": [
+     28,
+     19,
+     35
+    ]
+   },
+   {
+    "label": "Algorithmic transparency and accountability",
+    "definition": "Ensuring transparency and accountability in the development and use of algorithms.",
+    "support": [
+     38,
+     22,
+     29
+    ]
+   },
+   {
+    "label": "Algorithmic governance and social justice",
+    "definition": "Addressing social justice issues through algorithmic governance.",
+    "support": [
+     28,
+     23,
+     30
+    ]
+   },
+   {
+    "label": "Algorithmic control and democratic participation",
+    "definition": "Mitigating the risks of algorithmic control on democratic participation.",
+    "support": [
+     11,
+     20,
+     24
+    ]
+   },
+   {
+    "label": "Algorithmic invisibility and resistance",
+    "definition": "Understanding and addressing the invisibility of algorithmic power and fostering resistance.",
+    "support": [
+     5,
+     9,
+     30
+    ]
+   }
+  ]
+ },
+ "1": {
+  "rules": [
+   {
+    "label": "Equalized Odds for Classification",
+    "definition": "Ensuring that the true positive and false positive rates are equal across different demographic groups.",
+    "support": [
+     0,
+     5,
+     7,
+     10,
+     15,
+     25
+    ]
+   },
+   {
+    "label": "Individual Fairness",
+    "definition": "Ensuring that similar individuals are treated similarly, regardless of their group membership.",
+    "support": [
+     20,
+     26,
+     29
+    ]
+   },
+   {
+    "label": "Group Fairness",
+    "definition": "Ensuring that the outcomes are fair for different demographic groups as a whole.",
+    "support": [
+     6,
+     11,
+     16,
+     21,
+     27
+    ]
+   },
+   {
+    "label": "Fairness in Financial Decision-Making",
+    "definition": "Ensuring that credit scoring algorithms do not perpetuate or amplify existing biases against marginalized communities.",
+    "support": [
+     21,
+     23,
+     27
+    ]
+   },
+   {
+    "label": "Fairness Auditing via Influence Functions",
+    "definition": "Using influence functions to diagnose and address disparities in machine predictions.",
+    "support": [
+     18,
+     26
+    ]
+   }
+  ]
+ },
+ "2": {
+  "rules": [
+   {
+    "label": "Transparency in AI Algorithm Development",
+    "definition": "Ensuring that the development and functioning of AI algorithms are transparent to stakeholders, including patients and healthcare providers.",
+    "support": [
+     0,
+     6,
+     10,
+     22,
+     29
+    ]
+   },
+   {
+    "label": "Accountability for AI-Driven Decisions",
+    "definition": "Establishing clear lines of accountability for AI-driven decisions, ensuring that individuals or organizations are responsible for the outcomes of AI systems.",
+    "support": [
+     0,
+     6,
+     10,
+     22,
+     29
+    ]
+   },
+   {
+    "label": "Data Privacy and Security",
+    "definition": "Protecting patient data privacy and ensuring the security of data used in AI systems to prevent unauthorized access and misuse.",
+    "support": [
+     19,
+     25,
+     27,
+     29,
+     35
+    ]
+   },
+   {
+    "label": "Ethical Guidelines for AI in Healthcare",
+    "definition": "Developing and adhering to ethical guidelines to ensure the responsible and equitable use of AI in healthcare.",
+    "support": [
+     0,
+     1,
+     3,
+     8,
+     10
+    ]
+   },
+   {
+    "label": "Regulatory Oversight of AI Systems",
+    "definition": "Implementing regulatory frameworks to oversee the development, deployment, and use of AI systems in healthcare to ensure safety and ethical compliance.",
+    "support": [
+     1,
+     4,
+     11,
+     16,
+     21
+    ]
+   }
+  ]
+ },
+ "3": {
+  "rules": [
+   {
+    "label": "Platform Liability for Copyright Infringement",
+    "definition": "Regulations on the extent to which platforms can be held liable for copyright infringements committed by their users.",
+    "support": [
+     0,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8
+    ]
+   },
+   {
+    "label": "Online Dispute Resolution",
+    "definition": "Procedures and platforms for resolving disputes between users in e-commerce.",
+    "support": [
+     1,
+     7,
+     9
+    ]
+   },
+   {
+    "label": "Regulation of Very Large Online Platforms",
+    "definition": "New regulations for large online platforms, including content moderation and market behaviors.",
+    "support": [
+     8,
+     10,
+     13
+    ]
+   },
+   {
+    "label": "Legal Oversight and Enforcement",
+    "definition": "Authorities' powers to supervise and enforce the provisions of digital regulations.",
+    "support": [
+     7,
+     14,
+     26,
+     28,
+     29
+    ]
+   },
+   {
+    "label": "Consumer Protection in Digital Transactions",
+    "definition": "Legal protections for consumers in digital transactions, including terms of service and community guidelines.",
+    "support": [
+     6,
+     9,
+     12,
+     22
+    ]
+   }
+  ]
+ },
+ "4": {
+  "rules": [
+   {
+    "label": "Data Anonymization and Pseudonymization",
+    "definition": "Requirements for anonymizing and pseudonymizing personal data to protect individual privacy.",
+    "support": [
+     0,
+     5,
+     11,
+     15,
+     27
+    ]
+   },
+   {
+    "label": "Breach Notification Requirements",
+    "definition": "Obligations for controllers to notify supervisory authorities and data subjects in case of a data breach.",
+    "support": [
+     18,
+     21,
+     29
+    ]
+   },
+   {
+    "label": "Right to Object and Data Portability",
+    "definition": "Data subjects' rights to object to processing and to request the portability of their data.",
+    "support": [
+     15,
+     29,
+     30
+    ]
+   },
+   {
+    "label": "Sensitive Data Protection",
+    "definition": "Enhanced protection for sensitive data, including genetic, biometric, and health data.",
+    "support": [
+     7,
+     11,
+     22,
+     34
+    ]
+   },
+   {
+    "label": "Transparency in AI and Automated Decision-Making",
+    "definition": "Requirements for providing information and explanations regarding AI and automated decision-making processes.",
+    "support": [
+     9,
+     36
+    ]
+   }
+  ]
+ },
+ "5": {
+  "rules": [
+   {
+    "label": "Transparency in AI Systems",
+    "definition": "Ensuring that AI systems are transparent and explainable to users and stakeholders.",
+    "support": [
+     8,
+     22,
+     29,
+     31
+    ]
+   },
+   {
+    "label": "Bias Mitigation in AI Algorithms",
+    "definition": "Addressing and mitigating biases in AI algorithms to ensure fairness and equity.",
+    "support": [
+     8,
+     22,
+     29,
+     31
+    ]
+   },
+   {
+    "label": "Accountability for AI Decisions",
+    "definition": "Establishing accountability mechanisms for AI decisions and their impacts.",
+    "support": [
+     20,
+     25,
+     29,
+     31
+    ]
+   },
+   {
+    "label": "Ethical AI Development Frameworks",
+    "definition": "Developing and implementing ethical frameworks for AI development, deployment, and use.",
+    "support": [
+     16,
+     23,
+     25,
+     29
+    ]
+   },
+   {
+    "label": "Training and Education for Ethical AI",
+    "definition": "Providing training and education to ensure the ethical development, deployment, and use of AI.",
+    "support": [
+     7,
+     17,
+     25,
+     29
+    ]
+   }
+  ]
+ },
+ "6": {
+  "rules": [
+   {
+    "label": "Risk Management Frameworks for AI",
+    "definition": "Establishes comprehensive frameworks to manage risks associated with AI systems.",
+    "support": [
+     0,
+     2,
+     11,
+     22,
+     27
+    ]
+   },
+   {
+    "label": "Governance as Code for AI Pipelines",
+    "definition": "Expresses regulatory and organizational policies as machine-interpretable rules in AI development and operations pipelines.",
+    "support": [
+     14,
+     26
+    ]
+   },
+   {
+    "label": "Secure AI Agents in Compliance-Critical Environments",
+    "definition": "Ensures AI agents can access sensitive data without violating regulatory requirements.",
+    "support": [
+     10,
+     23
+    ]
+   },
+   {
+    "label": "Traceability and Explainability in Agentic AI",
+    "definition": "Ensures auditable and reproducible decision pipelines in agentic AI systems.",
+    "support": [
+     5,
+     13,
+     19
+    ]
+   },
+   {
+    "label": "Continuous AI Assurance through Audit-as-Code",
+    "definition": "Maps governance requirements to technically-auditable rules for continuous compliance enforcement.",
+    "support": [
+     16,
+     27
+    ]
+   }
+  ]
+ },
+ "7": {
+  "rules": [
+   {
+    "label": "Ethical Considerations in AI Development",
+    "definition": "Incorporating ethical principles into AI development and deployment to address societal concerns.",
+    "support": [
+     0,
+     9,
+     25,
+     35
+    ]
+   },
+   {
+    "label": "Global AI Governance Frameworks",
+    "definition": "Establishing international frameworks to regulate AI development and deployment.",
+    "support": [
+     0,
+     1,
+     2,
+     4,
+     12
+    ]
+   },
+   {
+    "label": "AI Standards and Regulations",
+    "definition": "Developing and enforcing standards and regulations for AI to ensure safety and ethical use.",
+    "support": [
+     5,
+     10,
+     11,
+     16,
+     22
+    ]
+   },
+   {
+    "label": "AI in Public Decision-Making for Sustainable Development",
+    "definition": "Using AI to support sustainable development and public decision-making.",
+    "support": [
+     16,
+     19,
+     26,
+     30
+    ]
+   },
+   {
+    "label": "AI Ethics Guidelines",
+    "definition": "Formulating and adhering to ethical guidelines for AI usage.",
+    "support": [
+     35,
+     38,
+     39
+    ]
+   }
+  ]
+ },
+ "8": {
+  "rules": [
+   {
+    "label": "Transparency in AI-generated legal arguments",
+    "definition": "Requiring AI systems to provide explainable and transparent reasoning behind legal arguments.",
+    "support": [
+     0,
+     2,
+     7,
+     13,
+     16
+    ]
+   },
+   {
+    "label": "Ethical considerations in AI legal applications",
+    "definition": "Addressing ethical challenges and ensuring AI systems are used responsibly in legal contexts.",
+    "support": [
+     0,
+     2,
+     5,
+     13,
+     16
+    ]
+   },
+   {
+    "label": "Regulation of AI in judicial decision-making",
+    "definition": "Establishing guidelines and standards for the use of AI in making judicial decisions.",
+    "support": [
+     4,
+     7,
+     11,
+     14,
+     17
+    ]
+   },
+   {
+    "label": "Accountability for AI-generated legal outcomes",
+    "definition": "Defining responsibilities and liabilities for errors or wrong decisions made by AI systems in legal contexts.",
+    "support": [
+     25,
+     30,
+     34,
+     35,
+     37
+    ]
+   },
+   {
+    "label": "Access to justice in the AI era",
+    "definition": "Ensuring equitable access to legal services and technologies, particularly for marginalized groups.",
+    "support": [
+     13,
+     18,
+     23,
+     26,
+     38
+    ]
+   }
+  ]
+ },
+ "9": {
+  "rules": [
+   {
+    "label": "Legal Definition of Artificial Intelligence",
+    "definition": "Establishing a clear and comprehensive definition of artificial intelligence for legal purposes.",
+    "support": [
+     0,
+     20,
+     24
+    ]
+   },
+   {
+    "label": "Ethical Principles for AI Systems",
+    "definition": "Developing and implementing ethical guidelines for the development and use of AI systems.",
+    "support": [
+     3,
+     16,
+     37
+    ]
+   },
+   {
+    "label": "Liability for AI-Related Damage",
+    "definition": "Determining legal liability for damage caused by AI systems and distributing responsibility among various parties.",
+    "support": [
+     13,
+     19,
+     27
+    ]
+   },
+   {
+    "label": "Regulation of AI in Labor Law",
+    "definition": "Addressing the legal issues arising from the use of AI in labor law, including employment and labor rights.",
+    "support": [
+     6,
+     21,
+     38
+    ]
+   },
+   {
+    "label": "International Legal Regulation of AI",
+    "definition": "Formulating international legal frameworks to regulate the development and application of artificial intelligence.",
+    "support": [
+     15,
+     25,
+     30
+    ]
+   }
+  ]
+ },
+ "10": {
+  "rules": [
+   {
+    "label": "Bias in AI Outputs",
+    "definition": "Regulation of biases in AI-generated content to ensure fairness and accuracy.",
+    "support": [
+     3,
+     5,
+     18,
+     29
+    ]
+   },
+   {
+    "label": "Uncertainty Expression by AI",
+    "definition": "Mandating AI systems to communicate their uncertainty to users.",
+    "support": [
+     17,
+     27
+    ]
+   },
+   {
+    "label": "Evaluation of Cultural Alignment in AI",
+    "definition": "Assessing and ensuring cultural alignment in AI systems.",
+    "support": [
+     20,
+     19
+    ]
+   },
+   {
+    "label": "AI-generated Content for Learning",
+    "definition": "Regulation of AI tools in educational settings to ensure appropriate use.",
+    "support": [
+     16,
+     27
+    ]
+   },
+   {
+    "label": "Regulation of AI in Human-AI Interactions",
+    "definition": "Guidelines for AI systems to avoid misleading users and maintain ethical standards.",
+    "support": [
+     26,
+     30
+    ]
+   }
+  ]
+ },
+ "11": {
+  "rules": [
+   {
+    "label": "Authorship of AI-generated works",
+    "definition": "Determines who can be considered the author of AI-generated content under copyright law.",
+    "support": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32
+    ]
+   },
+   {
+    "label": "Copyright protection for AI-generated works",
+    "definition": "Addresses whether AI-generated works can be protected by copyright and under what conditions.",
+    "support": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32
+    ]
+   },
+   {
+    "label": "Ownership of AI-generated works",
+    "definition": "Clarifies who owns the copyright of AI-generated works, whether it be the AI creator, the user, or the AI itself.",
+    "support": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32
+    ]
+   },
+   {
+    "label": "Legal challenges of AI-generated content",
+    "definition": "Examines the legal issues and challenges posed by AI-generated content, including authorship, ownership, and copyright protection.",
+    "support": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32
+    ]
+   },
+   {
+    "label": "Regulation of AI in copyright law",
+    "definition": "Discusses the need for and potential approaches to regulating AI in the context of copyright law.",
+    "support": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32
+    ]
+   }
+  ]
+ }
+}

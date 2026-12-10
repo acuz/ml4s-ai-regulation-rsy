@@ -1,0 +1,22 @@
+{
+ "corpus": "all",
+ "model": "e5+gc",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 0,
+ "llm": "qwen2.5:7b",
+ "round": "r1",
+ "rules": 50,
+ "attempts": 1,
+ "problems": [],
+ "dropped": [
+  {
+   "label": "Inclusive governance",
+   "support": 4
+  },
+  {
+   "label": "Societal and environmental well-being",
+   "support": 0
+  }
+ ]
+}

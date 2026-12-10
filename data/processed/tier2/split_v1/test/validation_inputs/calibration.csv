@@ -1,0 +1,9 @@
+provision_id,instrument_id,jurisdiction,dimension,rank,text_en,text_original,language,score_bm25,score_dense,score_hybrid
+CAL_p0001,CALIBRATION,none,D02,,"Providers shall report any serious incident to the market surveillance authorities of the Member States where that incident occurred, no later than 15 days after becoming aware of it.",,en,,,
+CAL_p0002,CALIBRATION,none,D06,,"Deployers shall take appropriate measures to ensure, to their best extent, a sufficient level of AI literacy of their staff.",,en,,,
+CAL_p0003,CALIBRATION,none,D05,,Organisations developing generative AI are encouraged to label synthetic content so that users can recognise it.,,en,,,
+CAL_p0004,CALIBRATION,none,D11,,"The placing on the market or use of AI systems that evaluate natural persons based on their social behaviour, leading to detrimental treatment, shall be prohibited.",,en,,,
+CAL_p0005,CALIBRATION,none,D09,,Infringements of the obligations of providers of general-purpose AI models shall be subject to fines of up to 3 % of their annual worldwide turnover.,,en,,,
+CAL_p0006,CALIBRATION,none,D09,,"Where the authority finds that an AI system does not comply, it shall require the operator to take corrective action or to withdraw the system from the market.",,en,,,
+CAL_p0007,CALIBRATION,none,D04,,"Credit institutions using automated scoring shall provide applicants, upon request, with an explanation of the main factors of the decision.",,en,,,
+CAL_p0008,CALIBRATION,none,D09,,The Board shall be composed of one representative per Member State and shall adopt its rules of procedure.,,en,,,

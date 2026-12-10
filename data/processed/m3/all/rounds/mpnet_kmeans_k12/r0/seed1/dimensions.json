@@ -1,0 +1,448 @@
+[
+ {
+  "label": "Transparency and Explainability",
+  "definition": "Ensuring that AI systems are transparent and their decision-making processes are understandable to stakeholders.",
+  "subdimensions": [
+   {
+    "label": "Explainability in AI Models",
+    "definition": "Ensuring AI models are transparent and understandable to stakeholders, particularly in high-stakes applications."
+   },
+   {
+    "label": "Transparency in Machine Learning Models",
+    "definition": "Making machine learning models transparent to ensure accountability and trustworthiness."
+   },
+   {
+    "label": "Transparency and Reporting of AI Systems",
+    "definition": "Organizations must publicly report the capabilities, limitations, and appropriate use of advanced AI systems to ensure transparency and accountability."
+   },
+   {
+    "label": "Documentation and Traceability of AI Systems",
+    "definition": "Maintain comprehensive technical documentation to ensure traceability and compliance with AI system requirements."
+   }
+  ],
+  "support": 147,
+  "clusters": [
+   1,
+   2,
+   6,
+   7,
+   9,
+   10
+  ],
+  "rules": [
+   "Transparency in AI Systems",
+   "Transparency and Explainability",
+   "Transparency and Explainability of AI Systems",
+   "Transparency in AI Decision-Making",
+   "Explainability in AI Models",
+   "Transparency in Machine Learning Models",
+   "Transparency and Reporting of AI Systems",
+   "Documentation and Traceability of AI Systems"
+  ],
+  "n_units": 848,
+  "examples": [
+   "[eu_ai_act_2024] (89) Third parties making accessible to the public tools, services, processes, or AI components other than general-purpose AI models, should not be mandated to comply with requirements targeting the r",
+   "[eu_ai_act_2024] thereby facilitating fulfilment of this obligation by the downstream provider of the AI system. To remain proportionate, it is appropriate to envisage that this marking obligation should not cover AI ",
+   "[eu_ai_act_2024] (11) ‘putting into service’ means the supply of an AI system for first use directly to the deployer or for own use in the Union for its intended purpose; (12) ‘intended purpose’ means the use for whic",
+   "[eu_ai_act_2024] No 1025/2012, providing means to comply with certain requirements established under this Regulation; (29) ‘training data’ means data used for training an AI system through fitting its learnable parame",
+   "[eu_ai_act_2024] parameters and its learning process in order, inter alia, to prevent underfitting or overfitting; (31) ‘validation data set’ means a separate data set or part of the training data set, either as a fix"
+  ]
+ },
+ {
+  "label": "Accountability in AI Development and Deployment",
+  "definition": "Ensuring that those responsible for AI systems are held accountable for their actions and decisions.",
+  "subdimensions": [
+   {
+    "label": "Liability and Accountability",
+    "definition": "Defining legal and ethical responsibilities for AI errors and ensuring accountability in AI-driven healthcare."
+   },
+   {
+    "label": "Accountability for AI-Driven Legal Decisions",
+    "definition": "Ensuring accountability for decisions made by AI systems in legal contexts, including the ability to trace and correct errors."
+   },
+   {
+    "label": "Provisional measures by supervisory authorities",
+    "definition": "Supervisory authorities can adopt provisional measures to protect data subjects' rights and freedoms."
+   },
+   {
+    "label": "Conformity assessments of high-risk AI systems",
+    "definition": "Conformity assessments and tests of high-risk AI systems must be performed by notified bodies before market placement."
+   }
+  ],
+  "support": 118,
+  "clusters": [
+   1,
+   2,
+   3,
+   6
+  ],
+  "rules": [
+   "Accountability in AI Development and Deployment",
+   "Liability and Accountability",
+   "Legal Liability for AI Actions",
+   "Accountability for AI-Driven Legal Decisions"
+  ],
+  "n_units": 3791,
+  "examples": [
+   "[eu_ai_act_2024] Directives 2014/90/EU, (EU) 2016/797 and (EU) 2020/1828 (Artificial Intelligence Act) (Text with EEA relevance) THE EUROPEAN PARLIAMENT AND THE COUNCIL OF THE EUROPEAN UNION, Having regard to the Trea",
+   "[eu_ai_act_2024] Official Journal of the European Union EN L series 2024/1689 12.7.2024 (1) OJ C 517, 22.12.2021, p. 56. (2) OJ C 115, 11.3.2022, p. 5. (3) OJ C 97, 28.2.2022, p. 60. (4) Position of the European Parli",
+   "[eu_ai_act_2024] (9) Harmonised rules applicable to the placing on the market, the putting into service and the use of high-risk AI systems should be laid down consistently with Regulation (EC) No 765/2008 of the Euro",
+   "[eu_ai_act_2024] industrial relations systems in Member States as well as the right to negotiate, to conclude and enforce collective agreements or to take collective action in accordance with national law. This Regula",
+   "[eu_ai_act_2024] (20) In order to obtain the greatest benefits from AI systems while protecting fundamental rights, health and safety and to enable democratic control, AI literacy should equip providers, deployers and"
+  ]
+ },
+ {
+  "label": "Ethical Considerations in AI",
+  "definition": "Ethical guidelines and considerations for the deployment of AI systems.",
+  "subdimensions": [
+   {
+    "label": "Ethical Frameworks for AI Governance",
+    "definition": "Establishing ethical guidelines and frameworks to ensure AI development aligns with societal values."
+   },
+   {
+    "label": "Ethical Considerations in AI-Enhanced Legal Processes",
+    "definition": "Addressing ethical concerns related to the use of AI in legal processes, including privacy, data security, and the role of human judgment."
+   },
+   {
+    "label": "Ethical Considerations in AI in Copyright",
+    "definition": "Addressing the ethical considerations and challenges posed by AI in the context of copyright law."
+   },
+   {
+    "label": "Ethical and Legal Regulation of AI",
+    "definition": "Exploring the need for ethical and legal regulation of AI to balance technological innovation and human rights protection."
+   }
+  ],
+  "support": 79,
+  "clusters": [
+   3,
+   5,
+   6,
+   7,
+   11
+  ],
+  "rules": [
+   "Ethical and Legal Regulation of AI",
+   "Authorship of AI-generated works",
+   "Legal status of AI-generated content",
+   "Ethical implications of AI in copyright",
+   "Ethical Considerations in AI-Enhanced Legal Processes",
+   "Ethical Frameworks for AI Governance",
+   "Ethical Considerations in AI"
+  ],
+  "n_units": 6143,
+  "examples": [
+   "[eu_ai_act_2024] (4) AI is a fast evolving family of technologies that contributes to a wide array of economic, environmental and societal benefits across the entire spectrum of industries and social activities. By im",
+   "[eu_ai_act_2024] (5) At the same time, depending on the circumstances regarding its specific application, use, and level of technological development, AI may generate risks and cause harm to public interests and funda",
+   "[eu_ai_act_2024] (8) A Union legal framework laying down harmonised rules on AI is therefore needed to foster the development, use and uptake of AI in the internal market that at the same time meets a high level of pr",
+   "[eu_ai_act_2024] (18) The notion of ‘emotion recognition system’ referred to in this Regulation should be defined as an AI system for the purpose of identifying or inferring emotions or intentions of natural persons o",
+   "[eu_ai_act_2024] accordance with privacy and data protection rules, while processing data that meets high standards in terms of quality and integrity. Transparency means that AI systems are developed and used in a way"
+  ]
+ },
+ {
+  "label": "Fairness and Bias Mitigation in AI",
+  "definition": "Addressing and mitigating biases in AI algorithms to ensure fair outcomes and prevent discrimination.",
+  "subdimensions": [
+   {
+    "label": "Algorithmic Fairness Metrics",
+    "definition": "Formal definitions and measures to ensure fairness in algorithmic decisions."
+   },
+   {
+    "label": "Causal Fairness Analysis",
+    "definition": "Analyzing and addressing fairness issues in decision-making systems through causal analysis."
+   },
+   {
+    "label": "Algorithmic Bias Regulation",
+    "definition": "Regulations aimed at addressing and mitigating biases in algorithms."
+   },
+   {
+    "label": "Bias Mitigation in AI Decision-Making",
+    "definition": "Ensuring AI systems are free from biases that could affect legal decision-making processes."
+   }
+  ],
+  "support": 151,
+  "clusters": [
+   0,
+   1,
+   4,
+   6,
+   9,
+   11
+  ],
+  "rules": [
+   "Algorithmic Bias Regulation",
+   "Fairness and Bias Mitigation in AI",
+   "Mitigating Bias in AI Models",
+   "Algorithmic Fairness Metrics",
+   "Fairness in Financial Decision-Making",
+   "Causal Fairness Analysis",
+   "Bias in AI Algorithms and Social Equity",
+   "Bias Mitigation in AI Decision-Making",
+   "Fairness and Bias Mitigation in AI",
+   "Bias in AI Models"
+  ],
+  "n_units": 1663,
+  "examples": [
+   "[eu_hleg_ethics_2019] Equality, non-discrimination and solidarity - including the rights of persons at risk of exclusion. Equal respect for the moral worth and dignity of all human beings must be ensured. This goes beyond ",
+   "[eu_hleg_ethics_2019]  The principle of fairness The development, deployment and use of AI systems must be fair. While we acknowledge that there are many different interpretations of fairness, we believe that fairness has",
+   "[eu_hleg_ethics_2019] 29 Harms can be individual or collective, and can include intangible harm to social, cultural and political environments. 30 This also encompasses the way of living of individuals and social groups, a",
+   "[eu_hleg_ethics_2019] 1.5 Diversity, non-discrimination and fairness In order to achieve Trustworthy AI, we must enable inclusion and diversity throughout the entire AI system’s life cycle. Besides the consideration and in",
+   "[eu_hleg_ethics_2019] Avoidance of unfair bias. Data sets used by AI systems (both for training and operation) may suffer from the inclusion of inadvertent historic bias, incompleteness and bad governance models. The conti"
+  ]
+ },
+ {
+  "label": "Regulation of AI Risks",
+  "definition": "Regulation to mitigate risks associated with AI, including misinformation and manipulation.",
+  "subdimensions": [
+   {
+    "label": "Regulation of AI in copyright law",
+    "definition": "Examining the need for and potential approaches to regulating AI within the framework of copyright law."
+   },
+   {
+    "label": "Regulation of AI in Business",
+    "definition": "Establishing and enforcing regulatory frameworks to govern the use of AI in business operations."
+   },
+   {
+    "label": "Regulation of AI-Driven Legal Research Tools",
+    "definition": "Establishing guidelines and regulations for the use of AI-driven legal research tools to ensure accuracy and reliability."
+   },
+   {
+    "label": "Regulation of AI Systems by Risk Level",
+    "definition": "AI systems are categorized by risk levels, with strict compliance required for high-risk applications."
+   }
+  ],
+  "support": 110,
+  "clusters": [
+   1,
+   3,
+   5,
+   6,
+   11
+  ],
+  "rules": [
+   "Regulation of AI in Business",
+   "AI Act Proposal for Harmonized Rules",
+   "Copyright protection for AI-generated works",
+   "Regulation of AI in copyright law",
+   "Regulation of AI-Driven Legal Research Tools",
+   "Regulation of AI Risks"
+  ],
+  "n_units": 2861,
+  "examples": [
+   "[eu_ai_act_2024] (2) This Regulation should be applied in accordance with the values of the Union enshrined as in the Charter, facilitating the protection of natural persons, undertakings, democracy, the rule of law a",
+   "[eu_ai_act_2024] (11) This Regulation should be without prejudice to the provisions regarding the liability of providers of intermediary services as set out in Regulation (EU) 2022/2065 of the European Parliament and ",
+   "[eu_ai_act_2024] operation and use of AI.",
+   "[eu_ai_act_2024] EN OJ L, 12.7.2024 (30) Regulation (EU) 2018/1139 of the European Parliament and of the Council of 4 July 2018 on common rules in the field of civil aviation and establishing a European Union Aviation",
+   "[eu_ai_act_2024] by Union institutions, bodies, offices, or agencies in support of law enforcement authorities for assessing the risk of a natural person to become a victim of criminal offences, as polygraphs and simi"
+  ]
+ },
+ {
+  "label": "Patient Autonomy and Informed Consent",
+  "definition": "Protecting patient rights and ensuring informed consent in AI-driven healthcare decisions.",
+  "subdimensions": [
+   {
+    "label": "Patient Autonomy and Informed Consent",
+    "definition": "Protecting patient rights and ensuring informed consent in AI-driven healthcare decisions."
+   },
+   {
+    "label": "Liability and Accountability",
+    "definition": "Defining legal and ethical responsibilities for AI errors and ensuring accountability in AI-driven healthcare."
+   },
+   {
+    "label": "Fairness and Bias Mitigation in AI",
+    "definition": "Addressing and mitigating biases in AI algorithms to ensure fair outcomes and prevent discrimination."
+   },
+   {
+    "label": "Algorithmic Bias and Fairness",
+    "definition": "Mitigation of biases in AI algorithms to ensure fair and equitable treatment of patients."
+   }
+  ],
+  "support": 39,
+  "clusters": [
+   2
+  ],
+  "rules": [
+   "Algorithmic Bias and Fairness",
+   "Patient Autonomy and Informed Consent"
+  ],
+  "n_units": 501,
+  "examples": [
+   "[eu_ai_act_2024] EN OJ L, 12.7.2024 (16) Directive (EU) 2019/882 of the European Parliament and of the Council of 17 April 2019 on the accessibility requirements for products and services (OJ L 151, 7.6.2019, p. 70). ",
+   "[eu_ai_act_2024] (58) ‘subject’, for the purpose of real-world testing, means a natural person who participates in testing in real-world conditions; (59) ‘informed consent’ means a subject’s freely given, specific, un",
+   "[eu_ai_act_2024] (f) examination in view of possible biases that are likely to affect the health and safety of persons, have a negative impact on fundamental rights or lead to discrimination prohibited under Union law",
+   "[eu_ai_act_2024] 5. The authorised representative shall terminate the mandate if it considers or has reason to consider the provider to be acting contrary to its obligations pursuant to this Regulation. In such a case",
+   "[eu_ai_act_2024] 9. The provider or prospective provider shall be liable under applicable Union and national liability law for any damage caused in the course of their testing in real world conditions. OJ L, 12.7.2024"
+  ]
+ },
+ {
+  "label": "Data Privacy and Protection",
+  "definition": "Legal frameworks ensuring the protection of personal data and privacy.",
+  "subdimensions": [
+   {
+    "label": "Data Privacy and Security",
+    "definition": "Regulations on the protection of patient data and ensuring secure data handling in AI applications."
+   },
+   {
+    "label": "Privacy Protection in AI",
+    "definition": "Protecting the privacy of individuals and ensuring that their data is handled securely and ethically."
+   },
+   {
+    "label": "Source Disclosure for AI",
+    "definition": "Mandatory disclosure of AI-generated content to enhance user awareness and caution."
+   },
+   {
+    "label": "Provision of information to supervisory authorities",
+    "definition": "Controllers and processors must provide necessary information to supervisory authorities for monitoring and enforcement."
+   }
+  ],
+  "support": 87,
+  "clusters": [
+   0,
+   1,
+   2,
+   8,
+   11
+  ],
+  "rules": [
+   "Data Privacy and Protection",
+   "Privacy Protection in AI",
+   "Data Privacy and Security",
+   "Provision of information to supervisory authorities",
+   "Provisional measures by supervisory authorities",
+   "Designation of Digital Services Coordinator",
+   "Source Disclosure for AI"
+  ],
+  "n_units": 2532,
+  "examples": [
+   "[eu_ai_act_2024] Regulation (EC) No 45/2001 and Decision No 1247/2002/EC (OJ L 295, 21.11.2018, p. 39). (13) Directive (EU) 2016/680 of the European Parliament and of the Council of 27 April 2016 on the protection of ",
+   "[eu_ai_act_2024] (19) For the purposes of this Regulation the notion of ‘publicly accessible space’ should be understood as referring to any physical space that is accessible to an undetermined number of natural perso",
+   "[eu_ai_act_2024] OJ L, 12.7.2024 EN of will by the person having the relevant authority over the space. The factual possibility of access alone, such as an unlocked door or an open gate in a fence, does not imply that",
+   "[eu_ai_act_2024] and judicial cooperation with the Union or the Member States, provided that the relevant third country or international organisation provides adequate safeguards with respect to the protection of fund",
+   "[eu_ai_act_2024] (34) In order to ensure that those systems are used in a responsible and proportionate manner, it is also important to establish that, in each of those exhaustively listed and narrowly defined situati"
+  ]
+ },
+ {
+  "label": "Inclusive Governance of AI",
+  "definition": "Involving diverse stakeholders in the governance of AI to ensure balanced and transparent decision-making.",
+  "subdimensions": [
+   {
+    "label": "Inclusive Governance of AI",
+    "definition": "Involving diverse stakeholders in the governance of AI to ensure balanced and transparent decision-making."
+   },
+   {
+    "label": "International Cooperation in AI Governance",
+    "definition": "The necessity for international collaboration to address the challenges posed by AI's borderless nature."
+   },
+   {
+    "label": "Regulatory Compliance through Explainability",
+    "definition": "Ensuring AI systems comply with legal and regulatory requirements, such as GDPR's right to explanation."
+   },
+   {
+    "label": "Balanced Regulation of AI",
+    "definition": "Creating a balanced regulatory approach that fosters innovation while mitigating risks."
+   }
+  ],
+  "support": 22,
+  "clusters": [
+   3,
+   7,
+   9,
+   11
+  ],
+  "rules": [
+   "International Cooperation in AI Governance",
+   "Inclusive Governance of AI",
+   "Regulatory Frameworks for AI",
+   "Balanced Regulation of AI",
+   "Regulatory Compliance through Explainability",
+   "Human-AI Collaboration"
+  ],
+  "n_units": 3002,
+  "examples": [
+   "[eu_ai_act_2024] with, this Regulation.",
+   "[eu_ai_act_2024] impact on their health, safety or fundamental rights. That explanation should be clear and meaningful and should provide a basis on which the affected persons are able to exercise their rights. The ri",
+   "[eu_ai_act_2024] 3. The participants in the standardisation process shall seek to promote investment and innovation in AI, including through increasing legal certainty, as well as the competitiveness and growth of the",
+   "[eu_ai_act_2024] OJ L, 12.7.2024 EN CHAPTER VI MEASURES IN SUPPORT OF INNOVATION Article 57 AI regulatory sandboxes 1. Member States shall ensure that their competent authorities establish at least one AI regulatory s",
+   "[eu_ai_act_2024] bodies and standardisation organisations, SMEs, including start-ups, enterprises, innovators, testing and experimenta­ tion facilities, research and experimentation labs and European Digital Innovatio"
+  ]
+ },
+ {
+  "label": "Standardization of Explainability Techniques",
+  "definition": "Developing and implementing standardized techniques for explaining AI model decisions.",
+  "subdimensions": [
+   {
+    "label": "Standardization of Explainability Techniques",
+    "definition": "Developing and implementing standardized techniques for explaining AI model decisions."
+   },
+   {
+    "label": "Algorithmic Bias Regulation",
+    "definition": "Regulations aimed at addressing and mitigating biases in algorithms."
+   },
+   {
+    "label": "Algorithmic Fairness Metrics",
+    "definition": "Formal definitions and measures to ensure fairness in algorithmic decisions."
+   },
+   {
+    "label": "Causal Fairness Analysis",
+    "definition": "Analyzing and addressing fairness issues in decision-making systems through causal analysis."
+   }
+  ],
+  "support": 6,
+  "clusters": [
+   9
+  ],
+  "rules": [
+   "Standardization of Explainability Techniques"
+  ],
+  "n_units": 238,
+  "examples": [
+   "[eu_ai_act_2024] 2. The specific interests and needs of the SME providers, including start-ups, shall be taken into account when setting the fees for conformity assessment under Article 43, reducing those fees proport",
+   "[eu_hleg_ethics_2019] Fairness is closely linked to the rights to Non-discrimination, Solidarity and Justice (reflected in Articles 21 and following). Explicability and Responsibility are closely linked to the rights relat",
+   "[eu_hleg_ethics_2019]  Did you assess whether there is any possible decision variability that can occur under the same conditions?  If so, did you consider what the possible causes of this could be?  In case of variabil",
+   "[eu_hleg_altai_2020] o Did you consult with the impacted communities about the correct definition of fairness, i.e. representatives of elderly persons or persons with disabilities? o Did you ensure a quantitative analysis",
+   "[eu_hleg_altai_2020] Redress by design: Redress by design relates to the idea of establishing, from the design phase, mechanisms to ensure redundancy, alternative systems, alternative procedures, etc. in order to be able "
+  ]
+ },
+ {
+  "label": "Risk Management for High-Risk AI Systems",
+  "definition": "Providers of high-risk AI systems must establish post-market monitoring systems and share impact assessments with regulatory authorities.",
+  "subdimensions": [
+   {
+    "label": "Risk Management for High-Risk AI Systems",
+    "definition": "Providers of high-risk AI systems must establish post-market monitoring systems and share impact assessments with regulatory authorities."
+   },
+   {
+    "label": "Proportionate Regulation of AI Systems",
+    "definition": "Implement a risk-based approach to regulate AI systems, prohibiting unacceptable practices and laying down requirements for high-risk systems."
+   },
+   {
+    "label": "Regulation of AI Systems by Risk Level",
+    "definition": "AI systems are categorized by risk levels, with strict compliance required for high-risk applications."
+   },
+   {
+    "label": "Conformity assessments of high-risk AI systems",
+    "definition": "Conformity assessments and tests of high-risk AI systems must be performed by notified bodies before market placement."
+   }
+  ],
+  "support": 17,
+  "clusters": [
+   3,
+   8,
+   10
+  ],
+  "rules": [
+   "Regulation of AI Systems by Risk Level",
+   "Conformity assessments of high-risk AI systems",
+   "Risk Management for High-Risk AI Systems",
+   "Proportionate Regulation of AI Systems",
+   "Ongoing Risk Management Practices"
+  ],
+  "n_units": 864,
+  "examples": [
+   "[eu_ai_act_2024] (26) In order to introduce a proportionate and effective set of binding rules for AI systems, a clearly defined risk-based approach should be followed. That approach should tailor the type and content",
+   "[eu_ai_act_2024] (55) As regards the management and operation of critical infrastructure, it is appropriate to classify as high-risk the AI systems intended to be used as safety components in the management and operat",
+   "[eu_ai_act_2024] (71) Having comprehensible information on how high-risk AI systems have been developed and how they perform throughout their lifetime is essential to enable traceability of those systems, verify compl",
+   "[eu_ai_act_2024] (76) Cybersecurity plays a crucial role in ensuring that AI systems are resilient against attempts to alter their use, behaviour, performance or compromise their security properties by malicious third",
+   "[eu_ai_act_2024] (93) Whilst risks related to AI systems can result from the way such systems are designed, risks can as well stem from how such AI systems are used. Deployers of high-risk AI system therefore play a c"
+  ]
+ }
+]

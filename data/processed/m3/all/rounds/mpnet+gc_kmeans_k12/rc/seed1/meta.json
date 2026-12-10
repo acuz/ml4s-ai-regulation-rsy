@@ -1,0 +1,20 @@
+{
+ "corpus": "all",
+ "model": "mpnet+gc",
+ "method": "kmeans",
+ "k": 12,
+ "merge_seed": 1,
+ "llm": "qwen2.5:7b",
+ "round": "rc",
+ "rules": 25,
+ "attempts": 3,
+ "problems": [
+  "bad dimension 'Regulation of AI in Judicial Decision-Making'",
+  "bad dimension 'Participatory Governance of AI'",
+  "bad dimension 'Prohibited Uses of AI'",
+  "bad dimension 'Algorithmic Content Moderation'",
+  "bad dimension 'Interoperability of Supervisory Authorities'",
+  "bad dimension 'Fines for Non-Compliance'"
+ ],
+ "dropped": []
+}

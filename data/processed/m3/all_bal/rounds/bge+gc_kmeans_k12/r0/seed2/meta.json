@@ -1,0 +1,13 @@
+{
+ "corpus": "all_bal",
+ "model": "bge+gc",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 2,
+ "llm": "qwen2.5:7b",
+ "round": "r0",
+ "rules": 53,
+ "attempts": 1,
+ "problems": [],
+ "dropped": []
+}

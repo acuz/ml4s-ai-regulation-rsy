@@ -1,0 +1,26 @@
+{
+ "corpus": "laws",
+ "model": "bge",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 2,
+ "llm": "qwen2.5:7b",
+ "round": "r1",
+ "rules": 43,
+ "attempts": 1,
+ "problems": [],
+ "dropped": [
+  {
+   "label": "Human oversight and accountability",
+   "support": 3
+  },
+  {
+   "label": "Registration and conformity",
+   "support": 3
+  },
+  {
+   "label": "General-purpose models",
+   "support": 0
+  }
+ ]
+}

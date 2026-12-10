@@ -1,0 +1,780 @@
+[
+ {
+  "cluster": 1,
+  "label": "Exemption from Liability",
+  "definition": "Economic operators can be exempted from liability under certain conditions.",
+  "seeds": 2,
+  "variants": [
+   "Exemption from Liability"
+  ],
+  "units": [
+   1773,
+   1789,
+   1801,
+   1841,
+   1844,
+   1859,
+   1861,
+   1863
+  ]
+ },
+ {
+  "cluster": 2,
+  "label": "Presumption of Defectiveness",
+  "definition": "Courts can presume the defectiveness of a product or the causal link between defectiveness and damage.",
+  "seeds": 3,
+  "variants": [
+   "Presumption of Defectiveness"
+  ],
+  "units": [
+   1732,
+   1785,
+   1834,
+   1854,
+   1857
+  ]
+ },
+ {
+  "cluster": 3,
+  "label": "Manufacturer Liability for Defective Products",
+  "definition": "Manufacturers and related parties are liable for damages caused by defective products.",
+  "seeds": 3,
+  "variants": [
+   "Liability for Defective Products",
+   "Manufacturer Liability for Defective Products"
+  ],
+  "units": [
+   1727,
+   1731,
+   1765,
+   1793,
+   1799,
+   1828,
+   1833,
+   1834,
+   1840,
+   1841,
+   1842,
+   1863,
+   1865,
+   1866,
+   1867
+  ]
+ },
+ {
+  "cluster": 5,
+  "label": "Content Provenance Verification",
+  "definition": "Ensuring the origin and integrity of AI-generated content and data.",
+  "seeds": 2,
+  "variants": [
+   "Content Provenance Verification",
+   "Technical safeguards for content authenticity"
+  ],
+  "units": [
+   2117,
+   2181,
+   2182,
+   2183,
+   2186,
+   2188,
+   2189,
+   2192,
+   2194,
+   2199,
+   2208,
+   2212,
+   2215,
+   2216,
+   2224,
+   2226,
+   2227,
+   2230,
+   2239,
+   2244,
+   2246,
+   2260,
+   2261,
+   2263,
+   2267,
+   2270,
+   2278,
+   2282,
+   2286,
+   2299,
+   2314,
+   2315,
+   2327,
+   2333,
+   2335,
+   2346,
+   2349,
+   2358,
+   2363,
+   3375,
+   3878,
+   3907
+  ]
+ },
+ {
+  "cluster": 8,
+  "label": "Continuous Monitoring of AI Systems",
+  "definition": "Implement continuous monitoring and evaluation of AI systems, particularly for third-party technologies.",
+  "seeds": 2,
+  "variants": [
+   "Continuous Monitoring of AI Systems",
+   "Post-deployment monitoring and updates"
+  ],
+  "units": [
+   2226,
+   2227,
+   2315,
+   3348,
+   3629,
+   3681
+  ]
+ },
+ {
+  "cluster": 9,
+  "label": "Explanation of AI outcomes",
+  "definition": "Requires clear and meaningful explanations for AI-derived outcomes.",
+  "seeds": 2,
+  "variants": [
+   "Explainability of AI decisions",
+   "Explanation of AI outcomes"
+  ],
+  "units": [
+   2523,
+   2535,
+   2554,
+   2581,
+   2806,
+   2888,
+   3064,
+   3330,
+   3790,
+   3817
+  ]
+ },
+ {
+  "cluster": 10,
+  "label": "Transparency in AI systems",
+  "definition": "Organizations must provide clear and understandable information about AI models/systems to enable appropriate use.",
+  "seeds": 2,
+  "variants": [
+   "AI system's communication and transparency",
+   "Transparency in AI Outputs",
+   "Transparency in AI systems"
+  ],
+  "units": [
+   379,
+   462,
+   485,
+   570,
+   881,
+   1448,
+   2986,
+   3036,
+   3220,
+   3474
+  ]
+ },
+ {
+  "cluster": 11,
+  "label": "Training and literacy pathways",
+  "definition": "Provides for literacy and training pathways for professionals and operators in AI systems.",
+  "seeds": 2,
+  "variants": [
+   "AI literacy for providers and users",
+   "Training and Literacy Pathways",
+   "Training and literacy pathways"
+  ],
+  "units": [
+   13,
+   239,
+   403,
+   617,
+   717,
+   2666,
+   2761,
+   2876,
+   3201
+  ]
+ },
+ {
+  "cluster": 13,
+  "label": "Prohibition of Certain AI Practices",
+  "definition": "Certain AI practices are prohibited, and the prohibitions should apply from 2 February 2025.",
+  "seeds": 3,
+  "variants": [
+   "Prohibition of Certain AI Practices"
+  ],
+  "units": [
+   89,
+   90,
+   121,
+   292,
+   713,
+   3064
+  ]
+ },
+ {
+  "cluster": 14,
+  "label": "Feedback Mechanisms for AI Impacts",
+  "definition": "Establish processes for collecting and considering feedback from external stakeholders regarding the impacts of AI systems.",
+  "seeds": 3,
+  "variants": [
+   "Feedback Mechanisms for AI Impacts",
+   "Impact Assessment and Testing"
+  ],
+  "units": [
+   2215,
+   2216,
+   2270,
+   2278,
+   2314,
+   2315,
+   2363
+  ]
+ },
+ {
+  "cluster": 15,
+  "label": "Societal and Environmental Well-being",
+  "definition": "Consider the broader societal and environmental impacts of AI systems.",
+  "seeds": 2,
+  "variants": [
+   "Societal and Environmental Well-being",
+   "Sustainability and environmental impact"
+  ],
+  "units": [
+   463,
+   575,
+   633,
+   881,
+   946,
+   1951,
+   3212,
+   3341,
+   3452,
+   3599
+  ]
+ },
+ {
+  "cluster": 16,
+  "label": "Protection of Vulnerable Groups",
+  "definition": "Ensure that AI systems do not harm or discriminate against vulnerable groups.",
+  "seeds": 3,
+  "variants": [
+   "Avoidance of Unfair Bias",
+   "Protection of Vulnerable Groups",
+   "Regulation of harmful bias in AI"
+  ],
+  "units": [
+   372,
+   453,
+   880,
+   2136,
+   2148,
+   2167,
+   2745,
+   2910,
+   2912,
+   2966,
+   3036,
+   3215
+  ]
+ },
+ {
+  "cluster": 17,
+  "label": "AI system's accountability and responsibility",
+  "definition": "Ensuring accountability and responsibility for the AI system's decisions and outcomes, including mechanisms for redress.",
+  "seeds": 3,
+  "variants": [
+   "AI system's accountability and responsibility",
+   "AI system's auditability and traceability",
+   "Accountability",
+   "Accountability mechanisms",
+   "Human Oversight and Agency"
+  ],
+  "units": [
+   462,
+   586,
+   623,
+   633,
+   880,
+   881,
+   924,
+   954,
+   955,
+   1951,
+   2917,
+   3002,
+   3201,
+   3212,
+   3258,
+   3799
+  ]
+ },
+ {
+  "cluster": 18,
+  "label": "Robust AI",
+  "definition": "Ensuring AI systems are technically and socially robust, minimizing unintentional harm.",
+  "seeds": 2,
+  "variants": [
+   "AI system's accuracy and robustness",
+   "Robust AI"
+  ],
+  "units": [
+   369,
+   401,
+   423,
+   445,
+   528,
+   558,
+   586,
+   633,
+   889,
+   911,
+   1910,
+   1951,
+   3145,
+   3212
+  ]
+ },
+ {
+  "cluster": 20,
+  "label": "Risk assessment and management for AI systems",
+  "definition": "Processes for identifying, assessing, and mitigating risks associated with AI systems.",
+  "seeds": 3,
+  "variants": [
+   "Conformity Assessment of High-Risk AI Systems",
+   "High-Risk AI Systems Regulation",
+   "Obligations for Providers of High-Risk AI Systems",
+   "Risk Management and Mitigation",
+   "Risk Mitigation Measures",
+   "Risk assessment and identification",
+   "Risk assessment and management for AI systems",
+   "Risk identification and assessment",
+   "Risk management practices",
+   "Safeguards and monitoring",
+   "Technical challenges for risk management and policymaking"
+  ],
+  "units": [
+   19,
+   44,
+   89,
+   90,
+   121,
+   125,
+   167,
+   185,
+   209,
+   322,
+   462,
+   475,
+   713,
+   744,
+   760,
+   762,
+   796,
+   957,
+   1365,
+   1442,
+   1908,
+   1915,
+   1920,
+   1929,
+   1964,
+   1989,
+   2083,
+   2323,
+   2467,
+   3005,
+   3008,
+   3036,
+   3219,
+   3223,
+   3278,
+   3279,
+   3308,
+   3320,
+   3328,
+   3418,
+   3424,
+   3486,
+   3488,
+   3503,
+   3587,
+   3809,
+   3832,
+   3833,
+   3835,
+   3847,
+   3867,
+   3881,
+   3926,
+   3943
+  ]
+ },
+ {
+  "cluster": 22,
+  "label": "Registration and Compliance of AI Systems",
+  "definition": "AI systems must be registered and comply with the requirements set out in this Regulation.",
+  "seeds": 2,
+  "variants": [
+   "Registration and Compliance of AI Systems"
+  ],
+  "units": [
+   89,
+   673,
+   688,
+   2797
+  ]
+ },
+ {
+  "cluster": 24,
+  "label": "Enforcement Cooperation",
+  "definition": "Ensuring cooperation between supervisory authorities and market surveillance authorities for consistent enforcement of AI regulations.",
+  "seeds": 3,
+  "variants": [
+   "Enforcement Cooperation",
+   "Market Surveillance Authority Cooperation",
+   "Post-Market Monitoring and Compliance"
+  ],
+  "units": [
+   89,
+   285,
+   291,
+   292,
+   684,
+   802,
+   1312
+  ]
+ },
+ {
+  "cluster": 25,
+  "label": "Lawful AI",
+  "definition": "Ensuring AI systems comply with all applicable laws and regulations.",
+  "seeds": 3,
+  "variants": [
+   "Lawful AI",
+   "Regulation and policy challenges",
+   "Regulation of AI systems",
+   "Regulatory Sandbox for AI"
+  ],
+  "units": [
+   369,
+   401,
+   423,
+   445,
+   528,
+   633,
+   675,
+   796,
+   889,
+   1910,
+   1951,
+   2309,
+   2523,
+   2542,
+   2554,
+   2716,
+   2806,
+   2851,
+   2888,
+   3145,
+   3212,
+   3285,
+   3316,
+   3320,
+   3358,
+   3484,
+   3658,
+   3754,
+   3812,
+   3937
+  ]
+ },
+ {
+  "cluster": 26,
+  "label": "International cooperation on AI",
+  "definition": "Encourages international cooperation on AI, including the establishment of international norms.",
+  "seeds": 2,
+  "variants": [
+   "International cooperation on AI"
+  ],
+  "units": [
+   2552,
+   2554,
+   2569,
+   2604,
+   2716,
+   2806,
+   3193,
+   3252
+  ]
+ },
+ {
+  "cluster": 27,
+  "label": "Ethical AI",
+  "definition": "Ensuring AI systems adhere to ethical principles and values.",
+  "seeds": 2,
+  "variants": [
+   "Ethical AI",
+   "Ethical principles in AI",
+   "Promotion of AI ethics"
+  ],
+  "units": [
+   369,
+   401,
+   423,
+   445,
+   528,
+   633,
+   889,
+   1910,
+   1951,
+   2534,
+   2552,
+   2639,
+   2705,
+   2790,
+   2806,
+   3145,
+   3212
+  ]
+ },
+ {
+  "cluster": 31,
+  "label": "Open-weight models and access",
+  "definition": "Discusses the benefits and risks associated with the open availability of model weights for general-purpose AI.",
+  "seeds": 2,
+  "variants": [
+   "Open-weight models",
+   "Open-weight models and access"
+  ],
+  "units": [
+   3348,
+   3365,
+   3466,
+   3629,
+   3917
+  ]
+ },
+ {
+  "cluster": 36,
+  "label": "Fines and Penalties",
+  "definition": "Laying down the enforceability of fines and periodic penalty payments for non-compliance with AI regulations.",
+  "seeds": 3,
+  "variants": [
+   "Enforcement and Fines",
+   "Fines and Enforcement",
+   "Fines and Penalties"
+  ],
+  "units": [
+   213,
+   802,
+   826,
+   1101,
+   1104,
+   1310,
+   1316,
+   1368,
+   1483
+  ]
+ },
+ {
+  "cluster": 37,
+  "label": "Binding Commitments",
+  "definition": "Commitments made by operators can be made binding by the AI Office to ensure compliance with the regulation.",
+  "seeds": 2,
+  "variants": [
+   "Binding Commitments",
+   "Commitments Binding",
+   "Compliance with Decisions"
+  ],
+  "units": [
+   229,
+   815,
+   820,
+   831,
+   1095,
+   1096,
+   1246,
+   1316,
+   1700
+  ]
+ },
+ {
+  "cluster": 39,
+  "label": "Supervisory Authority Cooperation",
+  "definition": "Supervisory authorities must cooperate and ensure consistency in the application of the Regulation.",
+  "seeds": 2,
+  "variants": [
+   "Information Sharing Among Authorities",
+   "Supervisory Authority Cooperation"
+  ],
+  "units": [
+   180,
+   1096,
+   1300,
+   1310,
+   1318,
+   1334,
+   1654
+  ]
+ },
+ {
+  "cluster": 42,
+  "label": "Enforcement and Investigation Powers",
+  "definition": "Grants the Commission and Digital Services Coordinators the power to conduct investigations and enforce compliance with the Regulation.",
+  "seeds": 3,
+  "variants": [
+   "Enforcement and Investigation Powers",
+   "Investigatory Powers of the Commission",
+   "Investigatory and enforcement actions"
+  ],
+  "units": [
+   1458,
+   1463,
+   1465,
+   1470,
+   1471,
+   1472,
+   1473,
+   1479,
+   1481,
+   1680,
+   1689,
+   1708
+  ]
+ },
+ {
+  "cluster": 43,
+  "label": "Supervisory Authority Powers",
+  "definition": "Powers granted to supervisory authorities to monitor and enforce compliance with AI regulations.",
+  "seeds": 3,
+  "variants": [
+   "Authority Designation",
+   "Supervisory Authority Powers"
+  ],
+  "units": [
+   666,
+   794,
+   802,
+   1088,
+   1095,
+   1098,
+   1101,
+   1271,
+   1310,
+   1316,
+   1368,
+   1458,
+   1475,
+   2873,
+   3939
+  ]
+ },
+ {
+  "cluster": 45,
+  "label": "Access to Data for Compliance",
+  "definition": "Providers of very large online platforms or search engines must provide data to Digital Services Coordinators or the Commission upon request.",
+  "seeds": 3,
+  "variants": [
+   "Access to Data for Compliance",
+   "Access to data",
+   "Information Request and Access",
+   "Requests for information"
+  ],
+  "units": [
+   1399,
+   1403,
+   1406,
+   1425,
+   1428,
+   1450,
+   1453,
+   1463,
+   1465,
+   1466,
+   1471,
+   1473,
+   1479,
+   1481,
+   1551,
+   1562,
+   1577,
+   1604,
+   1633,
+   1646,
+   1669,
+   1673,
+   1680,
+   1681,
+   1682,
+   1689,
+   1708,
+   1713,
+   2759
+  ]
+ },
+ {
+  "cluster": 46,
+  "label": "Purpose limitation and compatibility",
+  "definition": "Processing of personal data for purposes other than those for which the data were initially collected should be allowed only where the processing is compatible with the initial purpose.",
+  "seeds": 2,
+  "variants": [
+   "Compatibility for Secondary Processing",
+   "Purpose limitation and compatibility"
+  ],
+  "units": [
+   1045,
+   1046,
+   1151
+  ]
+ },
+ {
+  "cluster": 47,
+  "label": "Consent as Legal Basis",
+  "definition": "Consent of the data subject can be a legal basis for processing personal data.",
+  "seeds": 3,
+  "variants": [
+   "Consent as Legal Basis",
+   "Consent for processing personal data",
+   "Legal Basis for Processing Personal Data"
+  ],
+  "units": [
+   1034,
+   1035,
+   1038,
+   1042,
+   1045,
+   1063,
+   1078,
+   1150,
+   1151,
+   1169,
+   1230
+  ]
+ },
+ {
+  "cluster": 48,
+  "label": "Transparency and Communication",
+  "definition": "Requires transparency in processing personal data, including informing data subjects about data processing activities.",
+  "seeds": 3,
+  "variants": [
+   "Lawful, Fair, and Transparent Processing",
+   "Transparency and Communication",
+   "Transparency and notification"
+  ],
+  "units": [
+   1028,
+   1034,
+   1040,
+   1050,
+   1073,
+   1150,
+   1234
+  ]
+ }
+]

@@ -1,0 +1,1037 @@
+ANNEX TO OPINION NO. 208, 2024 – PLEN/SF *
+
+Redaction for the supplementary shift of Project of Law No. 2,338, of 2023, by Senator Rodrigo Pacheco, in accordance with Amendment No. 199 – CTIA (Substitutive).
+
+Regulates the development, promotion, and ethical and responsible use of artificial intelligence based on the centrality of the human person.
+
+THE NATIONAL CONGRESS decrees:
+
+CHAPTER I PRELIMINARY PROVISIONS
+
+Art. 1 This Law establishes general norms of national character for the responsible governance of artificial intelligence (AI) systems in Brazil, with the objective of protecting fundamental rights, stimulating responsible innovation and competitiveness, and ensuring the implementation of secure and reliable systems for the benefit of the human person, the democratic regime, and social, scientific, technological, and economic development.
+
+§ 1 This Law does not apply to the AI system:
+
+I – used by a natural person for exclusively private and non-economic purposes;
+
+II – developed and used solely for national defense purposes;
+
+III – used in activities of investigation, research, testing, and development of AI systems, applications, or models before they are placed in circulation in the market or put into service, provided that the applicable legislation, especially Law No. 8,078, of September 11, 1990 (Consumer Protection Code), Law No. 13,709, of August 14, 2018 (General Data Protection Law), Law No. 6,938, of August 31, 1981 (National Policy on the Environment), and Law No. 9,610, of February 19, 1998 (Copyright Law), is observed, and testing under real conditions must comply with the provisions of this Law.
+
+IV – used in services limited to the provision of data storage and transportation infrastructure employed in AI systems.
+
+§ 2º In order to promote national technological development, the National System of Regulation and Governance of Artificial Intelligence (SIA) will regulate simplified regimes, involving the relaxation of regulatory obligations provided for in this Law, in the following cases:
+
+I – open and free standards and formats, except those considered high-risk;
+
+II – encouragement of innovation and scientific and technological research in the productive environment, with a view to technological capability, technological autonomy, and the development of the national and regional productive system of the Country;
+
+III – public interest projects that meet the priorities of industrial and science, technology, and innovation policies and those aimed at solving Brazilian problems.
+
+Art. 2º The development, implementation, and use of an AI system in Brazil are based on:
+
+I – centrality of the human person;
+
+II – respect and promotion of human rights and democratic values;
+
+III – free development of personality and freedom of expression;
+
+IV – protection of the environment and ecologically balanced development;
+
+V – equality, non-discrimination, pluralism, and diversity;
+
+VI – social rights, especially the valorization of human labor;
+
+VII – socio-economic, scientific, and technological development and innovation;
+
+VIII – consumer protection, free enterprise, and free competition;
+
+IX – privacy, protection of personal data, and informational self-determination.
+
+X – promotion of research and development with the aim of stimulating social development, reduction of inequalities, and innovation in productive sectors, in the public power, and public-private partnerships;
+
+XI – access to information and dissemination of data, in an open, structured, and secure manner;
+
+XII – protection of cultural rights and promotion of artistic and historical goods;
+
+XIII – education and awareness about AI systems to promote full development and the exercise of citizenship;
+
+XIV – protection and promotion of rights of vulnerable groups, especially the elderly, people with disabilities, and children and adolescents, recognizing the aggravated vulnerability;
+
+XV – integrity of information through the protection and promotion of reliability, accuracy, and consistency of information to strengthen freedom of expression, access to information, and other fundamental rights;
+
+XVI – strengthening of the democratic process and political pluralism;
+
+XVII – protection of copyright and related rights, intellectual property rights, and trade and industrial secrets;
+
+XVIII – guarantee of information security and cybersecurity;
+
+XIX – insertion, integration, and competitiveness of Brazil in the international market;
+
+XX – international cooperation for development and compliance with technical standards and national and international regimes.
+
+Art. 3º The development, implementation, and use of AI systems shall observe good faith and the following principles:
+
+I – inclusive growth, sustainable development, and well-being, including the protection of labor and workers;
+
+II – autonomy and freedom of decision and choice;
+
+III – human supervision and effective and adequate human determination throughout the lifecycle of AI, considering the involved risk level;
+
+IV – unlawful or abusive discrimination;
+
+V – justice, equity, and inclusiveness;
+
+VI – transparency and explainability, taking into account commercial and industrial confidentiality, considering the participation of each agent in the AI value chain;
+
+VII – due diligence and auditability throughout the entire lifecycle of the AI system, according to the involved risk level and the state of the art in technological development;
+
+VIII – reliability and robustness of the AI system;
+
+IX – protection of fundamental rights and guarantees, including due process, contestability, and the right to be heard;
+
+X – accountability, responsibility, and full compensation for damages;
+
+XI – prevention, precaution, and mitigation of risks and damages;
+
+XII – non-maleficence and proportionality between the methods employed and the determined and legitimate purposes of the AI system;
+
+XIII – ethical and responsible development and use of AI;
+
+XIV – transparent, participatory, and rights-oriented governance, aimed at protecting individual, social, collective, and economic fundamental rights;
+
+XV – promotion of interoperability of AI systems to facilitate broader access and collaborative innovation;
+
+XVI – possibility and condition for the safe and autonomous use of systems and technologies by persons with disabilities, ensuring full accessibility to information and communication;
+
+XVII – comprehensive protection of children and adolescents.
+
+Art. 4º For the purposes of this Law, the following definitions are adopted:
+
+I – AI system: a machine-based system, with varying degrees of autonomy and for explicit or implicit objectives, that infers from
+
+I – set of data or information that receives, such as generating results, especially prediction, content, recommendation, or decision that may influence the virtual, physical, or real environment;
+
+II – lifecycle: series of phases, from conception, planning, development, training, retraining, testing, validation, deployment, and monitoring, for eventual modifications and adaptations of an AI system, whose discontinuity may occur at any of the referred steps;
+
+III – general-purpose artificial intelligence system (GP-AIS): an AI system based on an AI model trained with large-scale data sets, capable of performing a wide variety of distinct tasks and serving different purposes, including those for which it was not specifically developed and trained, and which can be integrated into various systems or applications;
+
+IV – generative artificial intelligence (generative AI): an AI model specifically designed to generate or significantly modify, with varying degrees of autonomy, text, images, audio, video, or software code;
+
+V – developer: a natural or legal person, public or private, that develops an AI system, directly or by commission, with the view to its placement on the market or its application in a service provided by it, under its own name or brand, for a fee or free of charge;
+
+VI – distributor: a natural or legal person, public or private, that makes available and distributes an AI system for a third party to apply, for a fee or free of charge.
+
+VII – applicator: natural or legal person, of public or private nature, who uses or utilizes, in their name or benefit, an AI system, including configuring, maintaining, or supporting the provision of data for the operation and monitoring of the AI system;
+
+VIII – AI agents: developers, distributors, and applicators who act in the value chain and internal governance of AI systems, as defined by regulation;
+
+IX – competent authority: a federal public administration entity, endowed with technical and decision-making autonomy, which will coordinate the National System of Regulation and Governance of Artificial Intelligence (SIA);
+
+X – National System of Regulation and Governance of Artificial Intelligence (SIA): a coordinated regulatory ecosystem overseen by the competent authority whose primary purpose is to promote and ensure cooperation and harmonization with other sectoral authorities and regulatory entities, without hierarchical subordination between them, and other national systems for the full implementation and enforcement of this Law throughout the national territory, with legal security;
+
+XI – abusive or unlawful discrimination: any distinction, exclusion, restriction, or preference, in any area of public or private life, whose purpose or effect is to nullify or restrict, in an abusive or unlawful manner, the recognition, enjoyment, or exercise, on an equal basis, of one or more rights or freedoms provided for in the legal order, on account of personal characteristics;
+
+XII – abusive or unlawful indirect discrimination: discrimination that occurs when apparently neutral normative, practice, or criterion has the capacity to result in
+
+XIII – disadvantage for persons or groups affected, or place them at a disadvantage, provided that such regulation, practice, or criterion is abusive or unlawful;
+
+XIV – text and data mining: process of extraction and analysis of large amounts of data, with a high degree of automation, carried out directly on primary data, or indirectly through another tool, from which patterns and correlations are extracted that will generate relevant information for research, development, or the use of AI systems;
+
+XV – affected person or group: natural person or group of persons who is directly or indirectly impacted by an AI system;
+
+XVI – preliminary assessment: simplified self-assessment process prior to the use or market placement of one or more AI systems, for risk classification, with the objective of determining compliance with the obligations defined in this Law;
+
+XVII – vulnerability: state of aggravated information or power asymmetry affecting natural persons or groups due to, among others, their cognitive, social, ethnic, economic, and age conditions, such as children and adolescents, the elderly, and people with disabilities;
+
+XVIII – regulatory experimental environment (sandbox regulation): a set of special conditions established to develop, train, validate, and test, for a limited time, an innovative AI system, as well as innovative business models and public policy techniques and experimental technologies involving AI, subject to predefined criteria and limits, and through a simplified procedure;
+
+XIX – state of the art in technological development: reasonable and available technical means, based on scientific, technological, and established good practices evidence;
+
+XX – relevant legal effects: legal consequences that modify, impede, or extinguish negative rights and fundamental freedoms;
+
+XXI – synthetic contents: information, such as images, videos, audio, and text, that have been significantly modified or generated by AI systems;
+
+XXII – information integrity: the result of an informational ecosystem that enables and provides reliable, diverse, and accurate information in a timely manner to promote freedom of expression;
+
+XXIII – biometric identification: a method involving the recognition of physical, physiological, and behavioral human characteristics, with the purpose of identifying an individual;
+
+XXIV – biometric authentication: the process of verifying or confirming the identity of an individual, with the objective of singling them out, through the comparison of their biometric characteristics obtained from a previously stored model;
+
+XXV – introduction or placing on the market: the initial provision or introduction for users of the AI system, either onerous or free of charge.
+
+XXVI – sectoral authorities: organs and entities of the federal executive power responsible for regulating specific sectors of economic and governmental activity, according to their legal competence;
+
+XXVII – autonomous weapon systems (AWS): systems that, once activated, can select and attack targets without additional human intervention;
+
+XXVIII – application programming interface (API): a set of protocols and functions that allow different systems to interact with each other;
+
+XXIX – use context: the specific use to which the system or AI application is intended, including the system to be used, the specific context and purpose, and its usage conditions;
+
+XXX – systemic risk: potential and adverse negative effects arising from a general and generative AI system with significant impact on individual and social fundamental rights.
+
+CHAPTER II OF RIGHTS
+
+Section I Of Rights of the Person or Group Affected by an AI System
+
+Art. 5 The person or group affected by an AI system, regardless of its risk level, has the following rights, to be exercised in the form and under the conditions described in this Chapter:
+
+I – right to information regarding their interactions with AI systems, in an accessible, free, and easily understandable manner, including the automated nature of the interaction, except in cases where the AI system is exclusively dedicated to cybersecurity and cyberdefense, as regulated;
+
+II – right to privacy and protection of personal data, in particular the rights of data subjects as provided by Law No. 13.709, of August 14, 2018 (General Data Protection Law), and relevant legislation.
+
+III – right to the prevention of unlawful or abusive discrimination and to the correction of unlawful or abusive discriminatory biases, whether direct or indirect.
+
+§ 1º The information referred to in the first item of the heading of this article shall be provided using standardized icons or symbols easily recognizable, without prejudice to other formats.
+
+§ 2º AI systems targeting vulnerable groups shall, at all stages of their lifecycle, be transparent and adopt simple, clear, and appropriate language for the age and cognitive capacity of such groups, and be implemented considering the best interest of these groups.
+
+Section II Of the Rights of the Person or Group Affected by a High-Risk AI System
+
+Art. 6º The person or group affected by a high-risk AI system has the following rights:
+
+I – right to an explanation of the decision, recommendation, or prediction made by the system;
+
+II – right to contest and to request a review of decisions, recommendations, or predictions of an AI system;
+
+III – right to human review of decisions, taking into account the context, risk, and state of the art of technological development.
+
+§ 1º The explanation referred to in the first item of the heading of this article, respecting commercial and industrial secrecy, shall include sufficient, appropriate, and intelligible information, in accordance with regulations.
+
+§ 2º The rights provided for in this Section shall be implemented considering the state of the art of technological development, and the high-risk AI system agent shall always implement effective and proportionate measures.
+
+Art. 7º The right to explanation provided for in this Section shall be provided free of charge, in simple, accessible, and appropriate language that facilitates the person's understanding of the result of the decision or the relevant forecast, within a reasonable time frame, depending on the complexity of the AI system and the number of involved agents.
+
+Paragraph 1. The competent authority shall regulate timeframes and procedures for the exercise of the right to explanation, including a simplified procedure, considering, among others, the following criteria:
+
+I – the complexity of the AI systems;
+
+II – the size of the agent, especially in the case of micro and small enterprises and startups.
+
+Art. 8º Human supervision of high-risk AI systems shall seek to prevent or minimize risks to rights and freedoms of persons or groups affected that may arise from their normal use or their use in conditions of reasonably foreseeable misuse, enabling persons responsible for human supervision to, in accordance with regulations, understand, interpret, decide, and intervene in AI systems, as well as prioritize risk and irreversible impact management.
+
+Paragraph 1. Human supervision shall not be required where its implementation is proven to be impossible or disproportionate, in which case the high-risk AI system agent shall implement effective alternative measures.
+
+Art. 9º High-risk AI agents shall inform, in sufficient, objective, clear, and accessible manner, the necessary procedures for the exercise of the rights described in this Chapter.
+
+Art. 10. The competent authority shall establish general guidelines on the form and conditions of exercising rights before each of the AI system agents, where applicable, always in formal institutional cooperation with the SIA sectoral authorities.
+
+Art. 11. The defense of the interests and rights provided for in this Law may be exercised:
+
+I – before the competent administrative body;
+
+II – in court, individually or collectively, in accordance with the provisions of the relevant legislation regarding individual, collective, and diffuse protective instruments.
+
+CAPÍTULO III OF THE RISK CATEGORIZATION
+
+Section I Of the Preliminary Assessment
+
+Art. 12. Before its introduction and circulation in the market, employment, or use, the AI agent may carry out a preliminary assessment to determine the level of risk of the system, based on the criteria provided for in this Chapter, according to the state of the art of technological development.
+
+§ 1º The performance of the preliminary assessment shall be considered as a good practice measure and may result in benefits for the AI agent for the purposes of the provisions of Art. 50, § 1º, potentially receiving priority treatment in conformity assessment procedures, in accordance with Art. 34 of this Law.
+
+§ 2º It shall be the duty of the sectoral authority to define the circumstances in which the preliminary assessment will be simplified or waived, observing the general rules of the competent authority.
+
+§ 3º The agent may request from other agents of the AI systems information that enables it to carry out a preliminary assessment, in accordance with this Law, respecting commercial and industrial secrets.
+
+§ 4 Garante-se o contraditório e a ampla defesa, e a autoridade competente poderá, em colaboração com as autoridades setoriais do SIA, determinar a reclassificação do sistema de IA, mediante notificação prévia, bem como determinar, de forma fundamentada, a realização de avaliação de impacto algorítmico.
+
+§ 5 O resultado da avaliação preliminar poderá ser utilizado pelo agente de IA para demonstrar conformidade com os requisitos de segurança, transparência e ética previstos nesta Lei.
+
+§ 6 A autoridade setorial poderá requerer a realização ou o acesso à avaliação preliminar do sistema de IA para fins de avaliação de risco do sistema, respeitados os segredos comercial e industrial.
+
+Seção II Do Risco Excessivo
+
+Art. 13. É vedado o desenvolvimento, a implementação e o uso de sistemas de IA:
+
+I – com o propósito de:
+
+a) instigar ou induzir o comportamento da pessoa natural ou de grupos de maneira que cause danos à saúde, à segurança ou a outros direitos fundamentais próprios ou de terceiros;
+
+b) explorar quaisquer vulnerabilidades da pessoa natural ou de grupos com o objetivo ou o efeito de induzir o seu comportamento de maneira que cause danos à saúde, à segurança ou outros a direitos fundamentais próprios ou de terceiros;
+
+c) avaliar os traços de personalidade, as características ou o comportamento passado, criminal ou não, de pessoas singulares ou grupos, para avaliação de risco de cometimento de crimes, de infrações ou de reincidência;
+
+d) possibilitar a produção ou disseminação ou facilitar a criação de material que caracterize ou represente abuso ou exploração sexual de crianças e adolescentes;
+
+II − by the public power, to evaluate, classify, or rank natural persons based on their social behavior or personality attributes through universal scoring, for access to goods and services and public policies, in an illegitimate or disproportionate manner;
+
+III – in autonomous weapon systems (AWS);
+
+IV – in remote, real-time biometric identification systems in public spaces, except for the following cases:
+
+a) investigation of an inquiry or criminal proceeding, with prior and justified judicial authorization, when there are reasonable grounds to suspect the authorship or participation in a criminal offense, and the evidence cannot be obtained by other available means and the investigated fact does not constitute a minor offense;
+
+b) search for victims of crimes and missing persons, or in circumstances involving a serious and imminent threat to the life or physical integrity of natural persons;
+
+c) arrest of crimes punishable by imprisonment exceeding 2 (two) years, with immediate communication to the judicial authority;
+
+d) recapture of escaped suspects and execution of arrest warrants and restrictive measures ordered by the judiciary.
+
+§ 1º Developers of AI systems must adopt measures to prevent the use of their systems for the scenarios described in the heading of this article.
+
+§ 2 The use of systems referred to in inciso IV of this article shall be proportional and strictly necessary to the service of the public interest, observing due legal process and judicial control, as well as the principles and rights provided for in this Law and, where applicable, in Law No. 13,709, of August 14, 2018 (General Law on the Protection of Personal Data), especially the guarantee against discrimination and the necessity of algorithmic inference review by the public official responsible.
+
+Section III Of High Risk
+
+Art. 14. It is considered of high risk the AI system employed for the following purposes and contexts of use, taking into account the probability and gravity of adverse impacts on individuals or affected groups, in accordance with the terms of regulation:
+
+I – application as security devices in the management and operation of critical infrastructures, such as traffic control and water and electricity supply networks, when there is a significant risk to the physical integrity of individuals and the interruption of essential services, in an illegal or abusive manner, and provided that they are determinative for the result or decision, operation or access to essential services;
+
+II – AI systems used as determinative factors in the decision-making process for student selection in the admission to educational institutions or vocational training, or for determinative evaluations in academic progress or student monitoring, except for the case of monitoring exclusively for security purposes.
+
+III – recruitment, selection, filtering, or evaluation of candidates, decision-making on promotions or termination of employment contracts, performance and behavior assessment of affected individuals in employment, management of workers, and access to self-employment in the areas of employment;
+
+IV – evaluation of criteria for access, eligibility, grant, review, reduction, or revocation of essential private and public services, including systems used to assess the eligibility of natural persons for public service assistance and social security services;
+
+V – evaluation and classification of calls or determination of priorities for essential public services, such as fire services and medical assistance;
+
+VI – administration of justice, in relation to the use of systems that assist judicial authorities in the investigation of facts and the application of the law when there is a risk to individual freedoms and the democratic rule of law, excluding systems that assist administrative acts and activities;
+
+VII – autonomous vehicles in public spaces, when their use may generate significant risk to the physical integrity of individuals;
+
+VIII – applications in the health area to assist in diagnostics and medical procedures, when there is a significant risk to the physical and mental integrity of individuals;
+
+IX – analytical study of crimes related to natural persons, allowing law enforcement authorities to research large sets of data available from different data sources or in different formats, in order to identify patterns and behavioral profiles.
+
+X – administrative authority investigation to assess the credibility of evidence elements during the investigation or repression of offenses, to predict the occurrence or recurrence of a real or potential offense based on the definition of individual profiles;
+
+XI – biometric identification and authentication systems for emotion recognition, excluding systems of biometric authentication whose sole objective is to confirm the identity of a specific individual;
+
+XII – immigration and border control management to evaluate the entry of persons or groups of persons into the national territory.
+
+Paragraph 1. High-risk use is not considered where the AI system is used as an intermediate technology that does not influence or determine a result or decision, or when it performs a restricted procedural task.
+
+Article 15. The SIA shall regulate the classification of the list of high-risk AI systems, as well as identify new high-risk application scenarios, taking into consideration the probability and gravity of adverse impacts on affected individuals or groups, and based on at least one of the following criteria:
+
+I – the system produces, in an illegal or abusive manner, significant legal effects that negatively impact access to public or essential services;
+
+II – high potential for material or moral harm, as well as illegal or abusive discriminatory bias;
+
+III – the system significantly affects vulnerable groups of people;
+
+IV – degree of reversibility of damages;
+
+V – harmful history, of significant material or moral relevance;
+
+VI – degree of transparency, explainability, and auditability of the AI system that significantly hinders its control or supervision.
+
+VII – high systemic harmful potential, such as cybersecurity, and violence against vulnerable groups;
+
+VIII – extent and probability of risks from the AI system, including the adopted mitigation measures and considering the expected benefits, in accordance with the principles and foundations of this Law;
+
+IX – the system posing significant risks to human integral health – physical, mental, and social – in individual and collective dimensions;
+
+X – the system having the potential to negatively impact the development and physical, psychological, or moral integrity of children and adolescents.
+
+Art. 16. The regulation of the list and classification of new high-risk applications of AI systems shall be preceded by a procedure ensuring social participation and regulatory impact analysis, with:
+
+I – the competent authority, as the coordinator of SIA, ensuring the harmonious application of this Law, by:
+
+a) issuing general normative guidelines regarding the impacts of AI systems on fundamental rights and freedoms or those producing significant legal effects;
+
+b) publishing the consolidated list of all high-risk systems defined by sectoral authorities;
+
+II – sectoral authorities, within their scope of authority and primarily, regulating technical and specific aspects of AI applications in the regulated market, by:
+
+a) establishing lists of classified or unclassified high-risk hypotheses within the purposes and contexts defined in Article 14;
+
+b) precisely establishing the list of high-risk systems under this Law;
+
+c) receiving and analyzing algorithmic impact assessments;
+
+d) listing cases of use of high-risk AI systems or applications of such systems.
+
+§ 1 The competent authority and sectoral authorities shall consider the state of the art of technological development and the evolution and harmonization of sectoral and non-sectoral good practices for the purposes of continuous monitoring and reclassification of high-risk AI systems.
+
+§ 2 The developer and user who consider that the AI system does not fit the high-risk classification may submit a substantiated petition to the sectoral authorities along with their preliminary assessment in accordance with regulations.
+
+§ 3 Distributors shall ensure that the AI system complies with the governance measures provided for in this Law before placing it on the market.
+
+§ 4 The competent authority and sectoral authorities may recognize conformity assessment bodies that offer AI agents services for the identification and risk classification of the use of AI systems, in accordance with applicable national and international technical standards.
+
+§ 5 In the classification of new applications of high-risk AI systems, sectoral authorities shall:
+
+I – explicitly indicate their legal and administrative consequences and the conditions for which regularization occurs proportionally and equitably, without imposing on affected subjects burdens or losses that, given the peculiarities of the case, are abnormal or excessive;
+
+II – consider the real obstacles and difficulties faced by AI agents and the requirements of the public policies under their jurisdiction, without prejudice to the rights of affected individuals and groups;
+
+III – provide for a transition regime so that new obligations and duties are fulfilled proportionally, equitably, and efficiently without prejudice to the interests of individuals and groups affected by AI systems.
+
+§ 6 The procedure referred to in the heading of this article shall provide for the expression of the views of the affected productive economic sectors.
+
+CHAPTER IV OF THE GOVERNANCE OF ARTIFICIAL INTELLIGENCE SYSTEMS
+
+Section I General Provisions
+
+Art. 17. The AI agents shall ensure the security of the systems and the observance of the rights of persons or groups affected, in accordance with regulations.
+
+Section II Measures for Governance of High-Risk Systems
+
+Art. 18. In addition to complying with the provisions of Section I of this Chapter, the developer and the user, when introducing or placing a high-risk system on the market, shall adopt, among others, the following governance measures and internal processes, in accordance with the state of the art of technological development and reasonable efforts:
+
+I – for the user:
+
+a) documentation in an appropriate format, considering all relevant stages in the system's lifecycle;
+
+b) use of tools or processes resulting from the use of the system, to allow for the assessment of its accuracy and robustness and to identify potential discriminatory and abusive results, and implementation of the adopted risk mitigation measures;
+
+c) documentation of the performance of tests for the evaluation of appropriate levels of reliability and security;
+
+d) documentation in an appropriate format of the degree of human supervision that has contributed to the results presented by the AI systems;
+
+e) measures to mitigate and prevent discriminatory biases, when the risk of discrimination arises from the application of the AI system.
+
+f) provision of adequate information that allows, respecting industrial and commercial confidentiality according to its technical capabilities, the interpretation of the results and the functioning of AI systems introduced or placed on the market;
+
+II – for the developer:
+
+a) maintenance of a record of the governance measures adopted in the development of the AI system, for providing the necessary information to the user so that the latter fulfills the obligations determined in the first inciso of the caput of this article, in accordance with the legal relationship established between the parties and subject to commercial and industrial confidentiality;
+
+b) use of tools or processes for recording the operation of the system, to allow the assessment of its accuracy and robustness;
+
+c) performance of tests for evaluating appropriate levels of security;
+
+d) adoption of technical measures to facilitate the applicability of the results of AI systems and the provision of adequate information that allows the interpretation of its results and its functioning, respecting industrial and commercial confidentiality;
+
+e) measures to mitigate and prevent discriminatory biases, when the risk of discrimination arises from the application of the AI system;
+
+f) transparency regarding the management and governance policies to promote social and sustainable responsibility within its activities.
+
+§ 1º It shall be up to the sectoral authorities to define the circumstances in which the obligations established in the regulation will be relaxed or waived, according to the context of the AI agent's operation in the value chain of the AI system.
+
+§ 2 The distributors shall support and verify that the AI system complies with the governance measures provided for in this Law before placing the system into circulation in the market, in accordance with regulations.
+
+§ 3 The agents of the AI system or application value chain must cooperate with each other, providing the necessary information and offering the technical access and reasonable assistance required for the fulfillment of the obligations established in this article, subject to the protection of industrial and commercial confidentiality.
+
+§ 4 The governance measures and internal processes provided for in this article, to be adopted by the agents, shall correspond to the respective phase of the AI system lifecycle that they are responsible for, according to the level of knowledge about the respective project, implementation, application, and use.
+
+§ 5 If the user or distributor makes substantial modifications or changes the purpose of an AI system, they shall be considered developers for the purposes of this Law.
+
+Art. 19 When the AI system generates synthetic content, it shall, considering the state of the art of technological development and the context of use, include an identifier in such contents for authenticity verification or characteristics of its provenance, modifications, or transmission, in accordance with regulations.
+
+§ 1 The presence of the identifier as provided in the heading does not fulfill other information and transparency requirements, as well as other parameters to be defined in regulations.
+
+§ 2 The competent authority, in collaboration with the Permanent Council of Artificial Intelligence Regulatory Cooperation (Cria), shall provide a software library to facilitate the fulfillment of the signaling obligation, ideally adopting an internationally recognized standard.
+
+§ 3. The use of synthetic content in works with artistic, cultural, or entertainment purposes may, whenever it does not represent a risk of spreading false information, be indicated by means that do not compromise the utility and quality of the work, such as in credits or metadata associated with such work, preserving its enjoyment by the public and its conventional uses.
+
+Art. 20. To mitigate risks related to the production and circulation of synthetic content, the public sector, in conjunction with the private sector, civil society, and research and development professionals, shall, through regulation, promote capabilities for identifying and labeling synthetic content produced by AI systems and establishing the authenticity and provenance of digital content produced.
+
+Art. 20. Para buscar a mitigação de riscos relacionados à produção e à circulação de conteúdo sintético, o poder público, em conjunto com a iniciativa privada, com a sociedade civil e com profissionais de pesquisa e desenvolvimento, deverá, na forma de regulamentação, promover capacidades para identificar e rotular conteúdo sintético produzido por sistemas de IA e estabelecer a autenticidade e a proveniência do conteúdo digital produzido.
+
+Art. 21. High-risk AI agents must ensure that their systems comply with the governance measures defined throughout Chapter IV of this Law, as well as in other relevant legislation, especially in their respective sectors.
+
+Section III Of Governance Measures Applied by the Public Sector
+
+Art. 22. When developing, contracting, or adopting high-risk AI systems, the public sector must ensure:
+
+I – access to data repositories and full data portability of Brazilian citizens and public administration, in accordance with Law No. 13.709, of August 14, 2018 (General Data Protection Law);
+
+II – minimum standardization of systems in terms of their data architecture and metadata, to promote interoperability between systems and good data governance.
+
+Art. 23. In addition to the governance measures established in this Chapter, all entities of direct and indirect public administration, when developing or utilizing high-risk AI systems, shall adopt the following measures:
+
+I – definition of access and use protocols of the system that allow the recording of who used it, for which specific situation, and with what purpose;
+
+II – facilitation and effective guarantee to the citizen, before the public authority, of the right to explanation and human review of decisions by AI systems that generate significant legal effects or significantly impact the interests of the affected party, to be promoted by the competent public authority;
+
+III – publication in easily accessible media, preferably on their websites, of the preliminary assessments of high-risk AI systems developed, implemented, or utilized by the Union, State, Federal District, and Municipal public powers.
+
+§ 1º The use of biometric systems for identification purposes shall observe the principles and governance measures provided for in this Law and shall be preceded by an algorithmic impact assessment, observing the guarantees for the exercise of rights of affected individuals or groups and protection against direct, indirect, illegal, or abusive discrimination.
+
+§ 2º In the event of the impossibility of eliminating or substantially mitigating the risks associated with the AI system identified in the algorithmic impact assessment provided for in Section IV of this Chapter, its use will be discontinued.
+
+§ 3º The measures provided for in this article also apply to AI systems utilized by companies responsible for the management or execution of public services.
+
+§ 4. Systems of high-risk AI already implemented by the public power at the time of the publication of this Law shall adjust within a reasonable period, to be defined by the competent authority.
+
+§ 5. The provisions set forth in the heading of this article apply to organs of the Legislative and Judicial Powers, when performing administrative functions, and private legal entities responsible for the management or execution of public services, when related to these activities.
+
+Art. 24. It shall be the federal executive power to establish minimum transparency standards for AI systems used by federal sectoral organs and entities, as well as to regularly monitor the fulfillment of these obligations.
+
+Paragraph 1. The federal executive power shall promote transparency in AI systems used by public organs and entities, aiming to foster and consolidate responsible and open governance practices.
+
+Section IV On Algorithmic Impact Assessment
+
+Art. 25. The algorithmic impact assessment of AI systems is the obligation of the developer or the user who introduces or places an AI system into circulation in the market, whenever the system or its use is of high risk, considering the role and participation of the agent in the chain.
+
+Paragraph 1. The developer of a high-risk AI system shall, in accordance with regulations, share with the sectoral authority preliminary and algorithmic impact assessments, whose methodology shall consider and record, at least, the assessment of risks and benefits to fundamental rights, measures of mitigation, and the effectiveness of these management measures.
+
+Paragraph 2. The AI agent may request, from other agents in the chain, respecting industrial and commercial secrets, the necessary information for the realization of the algorithmic impact assessment.
+
+§ 3 The evaluation shall be conducted at a prior time and in accordance with the specific context of the introduction or placement on the market of the AI system.
+
+§ 4 The sectoral authority shall define the circumstances in which algorithmic impact assessment will be flexibilized, taking into consideration the context of operation and the role of each AI agent, as well as the general rules of the competent authority.
+
+§ 5 The competent authority, based on the guidelines of Cria, shall establish general criteria and elements for the preparation of algorithmic impact assessment and the periodicity of its update, considering the lifecycle of high-risk AI systems.
+
+§ 6 The sectoral authority, based on the state of the art of technological development and best practices, shall regulate the criteria and periodicity of updating algorithmic impact assessments, considering the lifecycle of high-risk AI systems.
+
+§ 7 AI agents who, after the introduction of an AI system into the market or its use in service, become aware of any risk or unexpected and significant impact that the system may have on the rights of natural persons shall immediately communicate the fact to the sectoral authority and other agents in the chain so that all necessary measures may be taken, including, when necessary, notifying persons and groups affected by the AI system.
+
+§ 8 The competent authority and sectoral authorities shall establish the circumstances in which public participation will be necessary, as well as the circumstances in which it may be carried out in a simplified manner, indicating the criteria for such participation.
+
+Art. 26. The algorithmic impact assessment will be conducted at a time prior to the introduction or placement on the market of an AI system, and will consist of a continuous interactive process executed throughout the lifecycle of high-risk AI systems, requiring periodic updates.
+
+Paragraph 1. Considering any existing sector-specific regulations, the competent authority, in collaboration with other SIA entities, shall define:
+
+I – general parameters regarding the periodicity of updates to algorithmic impact assessments, which must be conducted at least when significant changes exist in the systems, in accordance with regulations;
+
+II – the circumstances in which the algorithmic impact assessment will be simplified, considering the type of AI system agents.
+
+Art. 27. Where the AI agent is required to prepare a data protection impact assessment report in accordance with Law No. 13.709, of August 14, 2018 (General Personal Data Protection Law), the algorithmic impact assessment may be carried out in conjunction with the aforementioned document.
+
+Art. 28. The conclusions of the algorithmic impact assessment will be public, subject to industrial and commercial confidentiality, in accordance with regulations.
+
+Section V Measures for Governance of General and Generative AI Systems
+
+Art. 29. The developer of general and generative AI systems shall, in addition to relevant documentation on the development of the system, conduct a preliminary assessment to identify their respective expected risk levels, including potential systemic risk.
+
+Paragraph 1. The preliminary assessment shall consider the reasonably expected use purposes and the criteria provided in Section III of Chapter III of this Law.
+
+Art. 30. The developer of general and generative AI systems with systemic risk must, before their availability or introduction into the market for commercial purposes, ensure the fulfillment of the following requirements:
+
+I – describe the general-purpose AI model;
+
+II – document the tests and analyses conducted to identify and manage reasonably predictable risks, as appropriate and technically feasible;
+
+III – document the remaining unmitigable risks after development;
+
+IV – process and incorporate only datasets collected and processed in compliance with legal requirements and subject to adequate data governance, especially when personal data is involved, in accordance with Law No. 13.709, of August 14, 2018 (General Personal Data Protection Law) and Chapter II of this Law;
+
+V – publish a summary of the datasets used in training the system in accordance with regulations;
+
+VI – design and develop general and generative AI systems referring to applicable standards to, considering the context of use, reduce energy consumption, resource usage, and waste, as well as to increase the energy efficiency and overall system efficiency;
+
+VII – prepare technical documentation and user instructions that are intelligible, to enable developers, distributors, and users to have clarity regarding the system's operation.
+
+§ 1 The fulfillment of the requirements established in this article is independent of whether the system is provided as an autonomous model or incorporated into another AI system or product, or provided under free and open-source licenses, as a service, as well as through other distribution channels.
+
+§ 2 General and generative AI system developers may formulate codes of best practices or adhere to them to demonstrate compliance with the obligations stipulated in this article.
+
+Art. 32. General and generative AI systems provided as resources for third-party service development, such as those provided through APIs or other integration models, shall cooperate, to the extent of their participation, with other AI agents throughout the period during which such service is provided and supported, to enable adequate risk mitigation and compliance with the rights established in this Law.
+
+Art. 33. The competent authority, in collaboration with other entities of the SIA, shall define in which circumstances the obligations provided in this Section shall be simplified or waived, according to the involved risk and the state of the art of technological development.
+
+Paragraph 1. The provisions of Chapter VI shall apply where applicable, with the competent authority responsible for approving codes of conduct and self-regulation for general-purpose AI systems.
+
+Section VI On Accreditation, Certification, and Conformity Assessment
+
+Art. 34. The competent authority and sectoral authorities may accredit national or international conformity assessment bodies specialized in AI system governance to evaluate the compliance with governance measures and internal processes required by regulatory bodies.
+
+§ 1 The SIA shall establish the validity period of accreditation and the requirements for its renewal in accordance with applicable national and international technical standards.
+
+§ 2 The assessment of compliance with the use of AI systems shall adopt an efficient procedure that is compatible with market dynamics without compromising the quality and reliability of the process.
+
+§ 3 General criteria for the accreditation of conformity assessment bodies shall be established by the competent authority, and specific criteria, jointly with sectoral authorities, in accordance with international technical standards and considering the specificities of AI systems.
+
+§ 4 The competent authority shall maintain a publicly available and up-to-date register of accredited conformity assessment bodies, including the scope of their accreditation.
+
+§ 5 Accredited conformity assessment bodies shall be subject to continuous monitoring and periodic re-evaluations to ensure the maintenance of their technical competence and compliance with accreditation requirements.
+
+§ 6 The assessment of compliance may be conducted at different levels, considering the complexity and potential risk of AI systems as defined in specific regulations.
+
+§ 7 The competent authority and sectoral authorities may, jointly, establish cooperation and mutual recognition agreements with international accreditation bodies to facilitate the recognition of conformity assessments conducted in other countries.
+
+CHAPTER V CIVIL LIABILITY
+
+Art. 35. The civil liability arising from damages caused by AI systems within the scope of consumer relations remains subject to the rules of liability provided for in Law No. 8.078, of September 11, 1990 (Consumer Protection Code), and in relevant legislation, without prejudice to the application of the other provisions of this Law.
+
+Art. 36. The civil liability arising from damages caused by AI systems exploited, employed, or used by AI agents remains subject to the rules of liability provided for in Law No. 10.406, of January 10, 2002 (Civil Code), and in special legislation, without prejudice to the application of the other provisions of this Law.
+
+Parágrafo único. The definition, in concrete terms, of the regime of civil liability applicable to damages caused by AI systems must take into consideration the following criteria, unless otherwise provided by law:
+
+I – the level of autonomy of the AI system and its degree of risk, as provided for by this Law;
+
+II – the nature of the parties involved and the consequent existence of a specific regime of civil liability in legislation.
+
+Art. 37. The judge shall reverse the burden of proof when the victim is underprivileged or when the characteristics of operation of the AI system make it excessively onerous for the victim to prove the requirements of civil liability.
+
+Art. 38. Participants in the regulatory testing environment of AI continue to be liable, in accordance with applicable legislation, for any damages inflicted on third parties as a result of experimentation that occurs in the testing environment.
+
+Art. 39. The specific provisions for attribution of responsibility remain in force.
+
+CHAPTER VI ON GOOD PRACTICES AND GOVERNANCE
+
+Section I On the Code of Conduct
+
+Art. 40. AI agents may, individually or through associations, formulate codes of good practices and governance that establish the conditions of organization, the operational regime, the procedures, including those on complaints from affected individuals, security standards, technical standards, specific obligations for each sectoral implementation context, educational actions, internal supervisory mechanisms and risk mitigation mechanisms, and appropriate technical and organizational security measures for the management of risks arising from the application of AI systems in their respective fields of activity.
+
+§ 1º When establishing good practice rules, due consideration shall be given to the purpose, the likelihood and gravity of the risks and benefits arising from the application of AI systems, and the possible impacts on vulnerable groups, as provided for in Section IV of Chapter IV.
+
+§ 2º Developers and users of AI systems may implement a governance program that, according to the state of the art in technological development:
+
+I – demonstrates their commitment to adopting internal processes and policies that ensure comprehensive compliance with norms and good practices related to non-maleficence and proportionality between the methods employed and the legitimate and determined purposes of AI systems;
+
+II – be adapted to the structure, scale, and volume of their operations, as well as to their potential for harm and benefits;
+
+III – aims to establish a relationship of trust with affected individuals and groups through transparent action and the provision of mechanisms for participation, as provided for in Section IV of Chapter IV of this Law.
+
+IV – be integrated into its overall governance structure and establish and apply internal and external supervision mechanisms;
+
+V – have response plans for reversing any potentially harmful outcomes of the AI system;
+
+VI – be continuously updated based on information obtained from continuous monitoring and periodic evaluations;
+
+VII – have internal integrity mechanisms, audit procedures, mechanisms for whistleblowing irregularities, and effective implementation of ethical codes.
+
+§ 3º Voluntary adherence to good practice codes and the development of governance measures may be considered an indicator of good faith by the agent and will be taken into account by the competent authority and other sectoral authorities for the purposes of applying administrative sanctions.
+
+§ 4º It is the duty of sectoral authorities:
+
+I – to approve good conduct codes within the scope of competence delegated by law, always informing the competent authority;
+
+II – to observe the guidelines and general rules for the procedure of analysis, publication, and periodic updating of the conduct code issued by the competent authority.
+
+Seção II Da Autorregulação
+
+Art. 41. Agents of AI may voluntarily associate in the form of a private law non-profit legal entity to promote self-regulation with the aim of encouraging and ensuring better governance practices throughout the lifecycle of AI systems.
+
+§ 1º Self-regulation may include the following functions:
+
+I – establishment of technical criteria for applied AI systems, including standardization, prudential, and coordinated actions among associated entities, provided that such functions do not
+
+II – prevent the technological development and shall comply with this Law and with the binding rules of the SIA;
+
+III – sharing of experiences on the use of AI, being prohibited the sharing of competitively sensitive information, in accordance with relevant legislation;
+
+IV – criteria to trigger the competent authority and other authorities integrated in the SIA to employ a precautionary measure;
+
+V – creation of a channel for receiving relevant information about risks of AI use by its associates or any interested party;
+
+VI – adoption of internationally recognized standards, best practices, and certification models.
+
+§ 2º The association between AI agents for the purpose of self-regulation shall observe the provisions of Law No. 12.529, of November 30, 2011 (Competition Defense Law), prohibiting any action that may restrict free competition.
+
+CHAPTER VII OF CRITICAL INCIDENT COMMUNICATION
+
+Art. 42. The AI agent shall communicate, within a timeframe to be established, to the sectoral authority the occurrence of a serious security incident, including when there is a risk to life and physical integrity of persons, interruption of critical infrastructure operations, severe damage to property or the environment, as well as severe violations of fundamental rights, integrity of information, freedom of expression, and democratic process, in accordance with regulations.
+
+§ 1º The communication shall be due after the sectoral authority defines the timeframe and criteria for determining the gravity of the incident, taking into account the characteristics of AI systems according to the state of the art of technological development.
+
+§ 2 The sectoral authority shall assess the severity of the incident and may, if necessary, order the agent to take actions and measures to reverse or mitigate the effects of the incident.
+
+Art. 43. In addition to the provisions of this Law, AI agents remain subject to specific legislation concerning cybersecurity and the protection of critical infrastructure, the life and physical integrity of persons, damage to property and the environment, fundamental rights, and democratic process.
+
+CHAPTER VIII OF THE PUBLIC HIGH-RISK ARTIFICIAL INTELLIGENCE DATABASE
+
+Art. 44. It is the duty of the competent authority, in collaboration with sectoral authorities, to create and maintain a public high-risk AI database containing public documents from impact assessments, respecting commercial and industrial secrets, in accordance with regulations and in compliance with relevant legislation, especially Law No. 13.709 of August 14, 2018 (General Data Protection Law), and Law No. 12.527 of November 18, 2011 (Access to Information Law).
+
+Paragraph 1. The creation of the central database does not preclude the creation of sectoral high-risk AI databases, which should be maintained in an interoperable format and with structured data to facilitate shared use.
+
+CHAPTER IX OF SUPERVISION AND INSPECTION
+
+Section I Of the National System for Regulation and Governance of Artificial Intelligence
+
+Art. 45. The Executive Power is authorized to establish the National System for Regulation and Governance of Artificial Intelligence (SIA).
+
+§ 1 The SIA comprises:
+
+I – the National Authority for Data Protection (ANPD), the competent authority that will coordinate the SIA;
+
+II – the sectoral authorities.
+
+III – the Permanent Council for Artificial Intelligence Regulatory Cooperation (Cria), subject to and limited by the provisions of Section IV of this Chapter;
+
+IV – the Artificial Intelligence Experts and Scientists Committee (Cecia), subject to and limited by the provisions of Section V of this Chapter.
+
+§ 2nd The federal executive act shall define the list of organs and entities that will integrate the SIA, in accordance with the items II, III, and IV of the 1st § of this article.
+
+§ 3rd The SIA has the following objectives and foundations:
+
+I – to value and reinforce the regulatory, sanctions, and normative competencies of sectoral authorities in harmony with the general competencies of the competent authority that coordinates the SIA; and
+
+II – to seek the harmonization and collaboration with regulatory bodies of cross-cutting themes.
+
+§ 4th The competent authority shall coordinate the Cria, as provided in Section IV of this Chapter, in order to harmonize and facilitate the regulatory, supervisory, and sanctions competencies.
+
+Article 46. In the capacity of coordinator of the SIA and without prejudice to the competencies provided for in Law No. 13.709, of August 14, 2018 (General Data Protection Law), it is incumbent upon the competent authority:
+
+I – to act in the representation of Brazil before international AI bodies, under the coordination of the Executive;
+
+II – to issue, in collaboration with the other members of the SIA, binding general norms on the following topics:
+
+a) form and requirements of the information to be published regarding the use of AI systems, respecting industrial and commercial secrets;
+
+b) procedures and requirements for the preparation of algorithmic impact assessments;
+
+c) procedures for the communication of serious incidents, notably when they affect fundamental rights.
+
+III – issue general rules on AI in the country, supporting sectoral agencies, which are responsible for issuing specific rules;
+
+IV – enter into regulatory agreements with members of the SIA to define specific coordination of competencies rules and procedures;
+
+V – issue general normative guidelines on certification and accreditation of certification bodies with the aim of promoting and ensuring the best governance practices throughout the lifecycle of AI systems;
+
+VI – encourage the adoption of recognized international standards, best practices, and certifications;
+
+VII – receive and handle anonymous complaints, establishing mechanisms for the preservation of the complainant’s identity;
+
+VIII – prepare annual reports on its activities.
+
+Paragraph 1. In regulatory sandbox environments involving AI systems, conducted by sectoral authorities, the competent authority shall be informed, and may express an opinion on the fulfillment of the purposes and principles of this Law.
+
+Article 47. As residual regulator, the competent authority shall exercise full normative, regulatory, supervisory, and punitive powers concerning the development, implementation, and use of AI systems for economic activities where there is no specific sectoral regulatory body.
+
+Article 48. The sectoral authority shall:
+
+I – exercise regulatory, supervisory, and punitive powers, as granted by law, concerning the development, implementation, and use of AI systems;
+
+II – issue specific rules for the application of AI, including aspects related to high-risk activities, in accordance with the general rules issued by the competent authority.
+
+III – to promote and encourage the provisions set forth in Chapter VI of this Law for AI systems that fall within its competence as delegated by law;
+
+IV – within its competence as delegated by law, to encourage the adoption of recognized international standards, best practices, and certification and accreditation models;
+
+V – to supervise appropriate governance measures for each application or use of AI systems classified as high-risk, in order to promote:
+
+a) the harmonization with national legislation and international standards to facilitate technical and jurisdictional interoperability of systems and applications developed and implemented in the country;
+
+b) the adoption of regulatory instruments that promote responsible innovation, such as regulatory sandboxes, self-regulation, and certification of good practices and governance;
+
+VI – to enter into agreements at any time with AI agents to eliminate irregularities, legal uncertainty, or contentious situations within administrative processes, in accordance with the provisions of Decree-Law No. 4,657, of September 4, 1942 (Brazilian Civil Code).
+
+Section II Of the Competent Authority's Duties and Powers
+
+Article 49. It is the duty of the competent authority to:
+
+I – ensure the protection of fundamental rights and other rights affected by the use of AI systems;
+
+II – promote and encourage the provisions set forth in Chapter VI of this Law;
+
+III – promote cooperation actions with protection authorities and promoters of the development and use of AI systems from other countries, of an international or transnational nature;
+
+IV – to request, at any time, from public entities that develop or use AI systems, a specific report on the scope and nature of the data and other details of the processing carried out, with the possibility of issuing a complementary technical opinion to ensure compliance with this Law;
+
+V – to jointly, at any time, enter into an agreement with sectoral authorities with AI agents to eliminate irregularities, legal uncertainty, or contentious situations within administrative procedures, in accordance with the provisions of Decree-Law No. 4,657, of September 4, 1942 (Brazilian Civil Code of Laws);
+
+VI – to prepare annual reports on its activities;
+
+VII – to conduct or order audits of high-risk AI systems or those producing significant legal effects when necessary for the verification of compliance with this Law, ensuring the confidential treatment of information, in accordance with commercial and industrial secrets;
+
+VIII – to credential institutions, through criteria established in a regulation subject to public consultation, for access to data for audit and research purposes, ensuring the confidentiality of information, in accordance with commercial and industrial secrets;
+
+IX – to credential research institutions, through criteria established in a regulation subject to public consultation, for access to data for research purposes, observing commercial and industrial secrets, anonymization, and personal data protection, in accordance with Law No. 13,709, of August 14, 2018 (General Data Protection Law).
+
+§ 1 The competent authority and any entities credentialed by it for the performance of audits and for research purposes must comply with security and confidentiality requirements of information and protection of personal data, in accordance with Law No. 13.709, of August 14, 2018 (General Data Protection Law), with regard to commercial and industrial secrets.
+
+§ 2 The competent authority, in conjunction with sectoral authorities, may conduct investigations into high-risk AI systems in the event of suspicion of violation of the principles, rights, and duties provided for in this Law or applicable sectoral legislation.
+
+§ 3 The organs and entities integrated into the SIA must immediately communicate to the Administrative Council for the Defense of Economic Rights (CADE) any information identified during the course of their inspection activities that may be of interest for the application of Law No. 12.529, of November 30, 2011 (Competition Defense Law).
+
+§ 4 In the exercise of its powers and always within the limits of what is pertinent and necessary for the determination of concrete indications of economic order violations, CADE may order developers to grant access to the training, validation, and test data sets used for the development of high-risk AI systems.
+
+Section III On Administrative Sanctions
+
+Art. 50. AI agents, in light of infractions committed against the provisions of this Law, are subject to the following administrative sanctions applicable:
+
+I – warning;
+
+II – simple fine, limited in total to R$ 50,000,000.00 (fifty million reais) per violation, being, in the case of a private legal person, up to 2% (two percent) of its gross revenue, of its group or conglomerate in Brazil in its last fiscal year, excluding taxes;
+
+III – publication of the violation after due investigation and confirmation of its occurrence;
+
+IV – prohibition or restriction to participate in the regulatory sandbox regime provided for in this Law, for up to 5 (five) years;
+
+V – partial or total, temporary or permanent, suspension of the development, supply, or operation of the AI system;
+
+VI – prohibition of processing certain databases.
+
+§ 1º The sanctions shall be applied after an administrative procedure that provides the opportunity for broad defense, gradually, individually, or cumulatively, according to the peculiarities of the concrete case and considering the following parameters and criteria:
+
+I – the gravity and nature of the violations and any eventual violation of rights;
+
+II – the good faith of the violator;
+
+III – the advantage gained or sought by the violator;
+
+IV – the economic condition of the violator;
+
+V – recidivism;
+
+VI – the degree of damage;
+
+VII – the cooperation of the violator;
+
+VIII – the repeated and demonstrated adoption of internal mechanisms and procedures capable of minimizing risks, including algorithmic impact analysis and the effective implementation of an ethics code;
+
+IX – the adoption of a good practices and governance policy;
+
+X – the prompt adoption of corrective measures;
+
+XI – the proportionality between the gravity of the offense and the intensity of the sanction;
+
+XII – the cumulation with other administrative sanctions that may have been definitively applied for the same unlawful act.
+
+§ 2 Before or during the administrative process referred to in § 1 of this article, the competent authority may adopt preventive measures, including a comminatory fine, provided that the total amount does not exceed the limit set forth in the second inciso of the caput, when there is an indication or well-founded fear that the AI agent:
+
+I – causes or may cause irreparable or difficult-to-repair damage; or
+
+II – renders ineffective the final result of the process.
+
+§ 3 The provisions of this article do not replace the application of administrative, civil, or penal sanctions defined in Law No. 8.078, of September 11, 1990 (Consumer Protection Code), Law No. 13.709, of August 14, 2018 (General Data Protection Law), and specific legislation.
+
+§ 4 In the case of the development, supply, or use of high-risk AI systems, there will be, at minimum, the application of a fine and, in the case of a legal person, partial or total, temporary or permanent, suspension of its activities.
+
+§ 5 The application of the sanctions provided for in this article does not exclude, in any case, the obligation to fully repair the damage.
+
+§ 6 The competent authority shall define, through its own regulation, the procedure for investigation and the criteria for applying administrative sanctions for infractions of this Law, which shall be subject to:
+
+I – public consultation and regulatory impact analysis, without prejudice to the provisions of Decree-Law No. 4,657, of September 4, 1942 (Brazilian Code of Civil Procedure), Law No. 9,784, of January 29, 1999 (General Administrative Procedure Law), and other relevant legal provisions.
+
+II – publication of methodologies that will objectively present the forms and dosimetry of sanctions, and must contain detailed justification of all its elements and demonstration of compliance with the criteria provided for in this Law.
+
+§ 7º The provisions of the items I, III, IV, V and VI of the heading of this article may be applied to entities and public organs, without prejudice to the provisions of Law No. 8.112, of December 11, 1990 (Federal Public Servant Statute), Law No. 8.429, of June 2, 1992 (Administrative Impropriety Law), and Law No. 12.527, of November 18, 2011 (Access to Information Law).
+
+Art. 51. The competent authority and sectoral authorities may conduct joint investigations on high-risk AI systems in cases of suspicion of violation of the principles, rights, and duties provided for in this Law or in applicable sectoral legislation.
+
+Art. 52. The organs and entities integrated into the SIA must immediately communicate to the Administrative Council for the Defense of Economic Rights (CADE) any information identified during the course of their inspection activities that may have potential interest for the application of Law No. 12.529, of November 30, 2011 (Competition Defense Law).
+
+Paragraph 1. In the exercise of its powers and always within the limits of what is pertinent and necessary for the investigation of concrete indications of economic order violations, CADE may order developers to grant access to the training, validation, and test data sets used for the development of high-risk AI systems.
+
+Section IV Of the Permanent Council for Regulatory Cooperation in Artificial Intelligence
+
+Art. 53. The Permanent Council for Artificial Intelligence Regulatory Cooperation (Cria) is hereby established, with the mandate to produce guidelines and will be a permanent forum for collaboration, including through technical cooperation agreements, with sectoral authorities and civil society, in order to harmonize and facilitate the exercise of the competent authority's powers.
+
+Paragraph 1. The Cria shall:
+
+I – suggest actions to be carried out by the SIA;
+
+II – prepare studies and conduct public debates on AI;
+
+III – disseminate knowledge about AI.
+
+Section V Of the Expert and Artificial Intelligence Scientists Committee
+
+Art. 54. The Expert and Artificial Intelligence Scientists Committee (Cecia) is hereby established with the objective of guiding and scientifically supervising the responsible development and application of AI, in accordance with regulations to be defined.
+
+Chapter X Of Sustainable Innovation Promotion
+
+Section I Of the Experimental Regulatory Environment (Regulatory Sandbox)
+
+Art. 55. The competent authority and the sectoral authorities that compose the SIA shall promote and authorize the operation of an experimental regulatory environment for innovation in artificial intelligence (AI regulatory sandbox) either on their own or for entities that request and meet the specific requirements set forth by this Law and in regulations, including in a public-private partnership regime.
+
+Section 1. The regulatory sandbox aims to facilitate the development, testing, and validation of innovative AI systems for a limited period before their market placement or service deployment in accordance with a specific plan, in order to safely develop innovative businesses.
+
+§ 2 The competent authority and sectoral authorities may, individually or in collaboration, within the scope of regulatory sandbox programs (experimental regulatory sandbox), exempt the application of rules under their competence in relation to the regulated entity or groups of regulated entities.
+
+Art. 56. The competent authority and the sectoral authorities that compose the Regulatory Sandbox Agency shall regulate the procedures for the request and authorization of the operation of regulatory sandboxes, being able to limit or suspend their operation and issue recommendations, considering, among other aspects, the preservation of fundamental rights and the rights of potentially affected consumers, safety, and protection.
+
+§ 1 Sectoral authorities shall provide priority access to testing environments for micro and small enterprises, startups, and public and private Scientific, Technological, and Innovation Institutes (STIs), provided they meet the eligibility conditions, selection criteria, and other regulations.
+
+§ 2 The competent authority and sectoral authorities may create mechanisms to reduce regulatory costs for qualified entities in the manner provided by § 1 of the caput of this article.
+
+Art. 57. Participants in the AI regulation testing environment shall continue to be responsible, in accordance with applicable legislation, for any damages inflicted on third parties as a result of experimentation that occurs in the testing environment.
+
+Section II Guidelines for Work and Worker Protection
+
+Art. 58. The competent authority, the sectoral authorities that compose the SIA and the Permanent Council for Artificial Intelligence Regulatory Cooperation (CRIA), in cooperation with the Ministry of Labor, shall develop guidelines for, among other objectives:
+
+I – mitigate the potential negative impacts on workers, especially the risks of job displacement and career opportunities related to AI;
+
+II – enhance the positive impacts on workers, especially for improving workplace health and safety;
+
+III – value negotiation and collective bargaining instruments;
+
+IV – promote the development of training programs and continuous worker training, promoting professional valorization and improvement.
+
+Section III On Incentive Measures and Sustainability
+
+Art. 59. The public administration within the Union, the States, the Federal District, and the Municipalities may promote innovation and productive and technological development in AI.
+
+Paragraph 1. The incentive measures referred to in the preceding paragraph shall be guided by the following guidelines:
+
+I – promotion of innovation in productive sectors, including through the procurement of innovative solutions by the State and the conclusion of public-private partnerships in accordance with Law No. 11,079, of December 30, 2004;
+
+II – investment in research for the development of AI in the country, oriented to the Brazilian socio-economic context, taking into account the technological and data autonomy of the country and its insertion and competitiveness in the domestic and international markets;
+
+III – financing of physical and technological resources of AI that are difficult to access for small and medium-sized enterprises and research centers that promote sustainable practices.
+
+IV – encouragement of the expansion of the availability of high-capacity data centers for AI systems, promoting the densification of this production chain and related digital services in Brazil, with the aim of supporting the productive sector and research and technical-scientific development;
+
+V – encouragement of the creation of multidisciplinary research, development, and innovation centers in AI.
+
+Art. 60. Public and private entities must prioritize the use of AI systems and applications aimed at energy efficiency and the rationalization of natural resource consumption.
+
+Art. 61. The Cria, in cooperation with the Ministry of Environment and Climate Change, will promote research and development of certification programs to reduce the environmental impact of AI systems.
+
+Sect. IV On Copyright and Related Rights
+
+Art. 62. The AI developer who uses content protected by copyright and related rights shall inform about the protected contents used in the development processes of AI systems, through the publication of a summary on an easily accessible website, observing commercial and industrial secrets, in accordance with a specific regulation.
+
+Paragraph 1. For the purposes of this Chapter, development includes the steps of mining, training, retraining, testing, validation, and application of AI systems.
+
+Art. 63. The automated use of protected content in text and data mining processes for the purposes of research and development of AI systems by organizations and scientific institutions, research and educational institutions, museums, public archives, and libraries does not constitute an infringement of copyright and related rights, provided that the following conditions are observed:
+
+I – the access was lawful;
+
+II – not have commercial purposes;
+
+III – the use of contents protected by copyright and related rights shall be made to the extent necessary to achieve the objective, without prejudice to the economic interests of the right holders and without competing with the normal exploitation of the works and protected contents.
+
+§ 1º Copies of contents protected by copyright and related rights used in AI systems shall be stored under secure conditions, and only for the necessary time to carry out the activity or for the specific purpose of verifying the results.
+
+§ 2º The display or dissemination of works and contents protected by copyright and related rights used in the development of AI systems is prohibited.
+
+§ 3º This article does not apply to institutions affiliated, associated, or controlled by a profit-making entity that provides AI systems or has, among them, a shareholding participation.
+
+§ 4º The provisions of the first paragraph of this article apply to data mining by public or private entities in the context of AI systems for combating civil and criminal offenses that infringe copyright and related rights.
+
+Art. 64. The holder of copyright and related rights may prohibit the use of their contents in the development of AI systems in the cases not covered by Article 63 of this Law.
+
+Paragraph 1. The prohibition of the use of works and contents protected in the databases of an AI system after the training process does not exempt the AI agent from liability for moral and material damages, in accordance with applicable legislation.
+
+Art. 65. The AI agent that uses copyrighted and related rights-protected content in mining, training, or development processes of AI systems must remunerate the holders of such content in virtue of this use, ensuring:
+
+I – that the holders of copyright and related rights have effective conditions to collectively negotiate, in accordance with the Title VI of Law No. 9.610, of February 19, 1998 (Copyright Law), or directly negotiate the use of the content they hold, which may be done freely or for remuneration;
+
+II – that the calculation of the remuneration referred to in the heading considers the principles of reasonableness and proportionality and relevant elements, such as the size of the AI agent and the competitive effects of the results in relation to the original contents used;
+
+III – free negotiation in the use of protected contents, aiming to promote a research and experimentation environment that facilitates the development of innovative practices and does not restrict the freedom of contract between the involved parties, in accordance with Arts. 156, 157, 421, 422, 478, and 479 of Law No. 10.406, of January 10, 2002 (Civil Code), and Art. 4 of Law No. 9.610, of February 19, 1998 (Copyright Law).
+
+§ 1º The remuneration referred to in the heading of this article is due only:
+
+I – to the holders of national or foreign copyright and related rights domiciled in Brazil;
+
+II – persons domiciled in a country that ensures reciprocity in the protection, in terms equivalent to this article, of the rights of authorship and related rights of Brazilians, as provided in Articles 2º, paragraph 1, and 97, § 4º, of Law No. 9.610, of February 19, 1998 (Copyright Law), shall be prohibited from charging fees where reciprocity is not assured.
+
+§ 2º The holder of the right to remuneration provided for in the caput who opts for negotiation and direct authorization, in accordance with the first inciso of the caput, may exercise such right independently of any subsequent regulation.
+
+Art. 66. The use of image, audio, voice, or video content depicting or identifying natural persons by AI systems shall respect personality rights, in accordance with the provisions of Law No. 10.406, of January 10, 2002 (Civil Code), and relevant legislation.
+
+Section V On the Incentive for Microenterprises, Small Enterprises, and Startups
+
+Art. 67. Sectoral authorities shall define differentiated criteria for AI systems offered by microenterprises, small enterprises, and startups that promote the development of the national technology industry.
+
+Paragraph 1. Differentiated criteria should consider the competitive impact of related economic activities, the number of affected users, and the nature of the economic activities exercised.
+
+Chapter XI On the Action of the Public Power
+
+Section I General Provisions
+
+Art. 68. The guidelines for the action of the Union, States, Federal District, and Municipalities in the development of AI in Brazil are:
+
+I – establishment of multiparticipative, multisectional governance mechanisms, transparent, collaborative, and democratic, involving the government, the business sector, the third sector, and the academic community, especially considering vulnerable groups;
+
+II – promotion of trust in AI technologies, with the dissemination of information and knowledge about their ethical and responsible uses;
+
+III – encouragement of capacity building and preparation of individuals for the restructuring of the labor market;
+
+IV – promotion of interoperability among AI systems, including between different levels of government and various sectors of society, with decisions aimed at avoiding technological dependence and ensuring the continuity of employment of developed or contracted systems;
+
+V – public disclosure and dissemination of data, in an open, structured, and secure manner;
+
+VI – protection of the environment and sustainable development;
+
+VII – promotion of international cooperation, through the encouragement of the sharing of knowledge about AI systems, to facilitate regulatory and technological interoperability;
+
+VIII – promotion of investment in AI aimed at solving the country's problems, promoting its socio-economic, cultural, and environmental development, and for the development of the national and regional productive system, with a focus on the technological autonomy of the country and its insertion and competitiveness in the domestic and international markets.
+
+Art. 69. Public sector AI systems should seek:
+
+I – accessibility for people, regardless of their physical, perceptual, sensory, intellectual, mental, cultural, and social capabilities, provided that confidentiality and administrative and legal restrictions are respected;
+
+II – compatibility both for human readability and for automated processing of information;
+
+III – ease of use of electronic government services that utilize AI systems;
+
+IV – transparency regarding the use of AI systems;
+
+V – promotion of Portuguese language and culture;
+
+VI – encouragement of the development of national AI systems, with special attention to national issues and cultural nuances, language, and socio-economic context.
+
+Section II On Training, Qualification, and Education
+
+Art. 70. The public administration, within the Union, States, Federal District, and Municipalities, shall implement programs for:
+
+I – education, training, qualification, and requalification in AI aligned with market and public sector demands;
+
+II – digital literacy for the significant, responsible, and equitable use of available AI systems, prioritizing basic education;
+
+III – support for workers impacted and potentially affected by the adoption of AI, with a focus on promoting well-being, requalification, adaptation to new market requirements, and professional reinsertion;
+
+IV – awareness and training in sustainability in the field of advanced digital technologies, with emphasis on responsible practices in the use of resources; and
+
+V – encouragement of educational institutions to include in their curricula disciplines on environmental impact and sustainability in the development and operation of AI systems and other advanced digital technologies.
+
+§ 1º The programs referred to in the heading shall seek to reduce inequalities, particularly between different regions of the Country.
+
+§ 2 The measures referred to in inciso II of the caput shall include basic notions and competencies regarding AI systems and their functioning, including different types of products and uses, their risks, and their benefits.
+
+Art. 71. The State shall, periodically, formulate and promote studies, as well as establish goals, strategies, plans, and timetables, concerning the use and development of AI in the Country.
+
+CAPÍTULO XII FINAL AND TRANSITIONAL PROVISIONS
+
+Art. 72. The rights and principles expressed in this Law shall not exclude others provided for in the domestic legal order or in international treaties of which the Federative Republic of Brazil is a party.
+
+Art. 73. In order to promote national technological development, the SIA shall regulate simplified regimes, involving the relaxation of regulatory obligations provided for in this Law, in the following cases:
+
+I – open and free standards and formats, except those considered high-risk or falling under Section V of Chapter IV of this Law;
+
+II – national promotion;
+
+III – encouragement of innovation and scientific and technological research in the productive environment, with a view to technological capability, technological autonomy, and the development of the national and regional productive system of the Country;
+
+IV – public interest projects and those that meet the priorities of industrial and science, technology, and innovation policies and are related to the solution of Brazilian problems;
+
+V – projects carried out in public-private partnership or in strategic partnerships in Scientific, Technological, and Innovation Institution (STII), Technology Innovation Nucleus (TIN), foundation of support, technology parks, or technological poles.
+
+Paragraph 1. The Executive Power shall provide for economic incentives in the cases provided for in the heading of this article.
+
+Art. 74. In accordance with Chapter IX of this Law, the Executive Power:
+
+I – shall provide, within a period of 2 (two) years, the necessary resources to the ANPD, including for its administrative reorganization, in order to ensure legal security and efficiency in the supervision and enforcement of this Law;
+
+II – shall define the list of organs and entities that will be considered sectoral authorities integrated into the SIA;
+
+III – shall define the detailed composition of the Cria;
+
+IV – shall define the role of the Mediation and Conciliation Chamber of the Federal Administration; and
+
+V – shall define the composition and competencies of the Cecia.
+
+Art. 75. The heading of Article 3 of Law No. 14.533, of January 11, 2023 (National Policy for Digital Education), shall come into force with the addition of the following Inciso VI:
+
+“Art. 3. ..................................................................
+
+...............................................................................
+
+VI – algorithmic critical literacy and critical computing, which involves reading about the social and human implications of technologies, considering especially artificial intelligence.
+
+....................................................................” (NR)
+
+Art. 76. Article 12 of Law No. 11.540, of November 12, 2007, shall come into force with the addition of the following § 6º:
+
+“Art. 12. ................................................................
+
+...............................................................................
+
+§ 6. In the cases provided for in the first item of the caput, letters “a”, “b” and “d”, the execution of research and projects involving artificial intelligence by various actors in the public and private sectors, or through public-private partnerships, shall be prioritized.
+
+Art. 77. The regulation of aspects related to the circulation of online content and that may affect freedom of expression, including the use of AI for moderation and content recommendation, shall only be done through specific legislation.
+
+Art. 78. The implementation of this Law shall observe the act of perfect juridical act, the acquired right, and the res judicata.
+
+Art. 79. Considering the impact of technological transformation, it shall be the responsibility of the SIA, every four years, to conduct studies and issue an advisory opinion to be sent to the National Congress regarding the necessity of improving the norms established in this Law.
+
+Art. 80. This Law shall enter into force after 730 (seven hundred and thirty) days from its official publication.
+
+§ 1. The following shall enter into force after 180 (one hundred and eighty) days from the publication of this Law:
+
+I – Article 13;
+
+II – the rules provided in Section V of Chapter IV; and
+
+III – the rules provided in Section IV of Chapter X, except for Article 62, which shall have immediate effect.
+
+§ 2. The following shall enter into force on the date of publication of this Law:
+
+I – the provisions of Chapter IX, except for Article 50;
+
+II – the following Sections of Chapter X:
+
+a) Section III; and
+
+b) Section V.

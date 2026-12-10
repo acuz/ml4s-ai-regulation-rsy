@@ -1,0 +1,30 @@
+{
+ "corpus": "laws",
+ "model": "mpnet",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 0,
+ "llm": "qwen2.5:7b",
+ "round": "r1",
+ "rules": 38,
+ "attempts": 1,
+ "problems": [],
+ "dropped": [
+  {
+   "label": "Content provenance and labelling",
+   "support": 0
+  },
+  {
+   "label": "AI literacy and training",
+   "support": 3
+  },
+  {
+   "label": "General-purpose models",
+   "support": 3
+  },
+  {
+   "label": "Societal and environmental well-being",
+   "support": 3
+  }
+ ]
+}

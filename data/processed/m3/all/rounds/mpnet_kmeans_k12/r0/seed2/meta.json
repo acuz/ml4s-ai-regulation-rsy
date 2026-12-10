@@ -1,0 +1,18 @@
+{
+ "corpus": "all",
+ "model": "mpnet",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 2,
+ "llm": "qwen2.5:7b",
+ "round": "r0",
+ "rules": 47,
+ "attempts": 1,
+ "problems": [],
+ "dropped": [
+  {
+   "label": "Human Oversight and Accountability",
+   "support": 3
+  }
+ ]
+}

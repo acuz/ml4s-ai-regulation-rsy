@@ -1,0 +1,307 @@
+run,level,grid,best_dimension,cosine
+bge_kmeans_k12/seed0,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.37
+bge_kmeans_k12/seed0,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents",Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.5
+bge_kmeans_k12/seed0,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination","Privacy and personal data: Protecting personal and sensitive data used by AI systems, and ensuring data protection compliance.",0.59
+bge_kmeans_k12/seed0,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.75
+bge_kmeans_k12/seed0,11,"Human oversight & literacy: Human oversight, AI literacy",Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.79
+bge_kmeans_k12/seed0,11,"Documentation & conformity: Documentation & records, Conformity & registration",Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.32
+bge_kmeans_k12/seed0,11,"GPAI models & copyright: General-purpose models, Copyright & IP","Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.64
+bge_kmeans_k12/seed0,11,"Rights, redress & liability: Rights & redress, Liability for harm",Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.46
+bge_kmeans_k12/seed0,11,Supervisory authority: Supervisory authority & powers,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.33
+bge_kmeans_k12/seed0,11,Innovation & sandboxes: Innovation & sandboxes,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.3
+bge_kmeans_k12/seed0,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.27
+bge_kmeans_k12/seed0,23,Prohibited practices,Disclosure of AI use: Duty to tell people when an AI system is used in a decision or interaction that affects them.,0.22
+bge_kmeans_k12/seed0,23,Risk classification,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.44
+bge_kmeans_k12/seed0,23,Risk & impact assessment,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.48
+bge_kmeans_k12/seed0,23,Robustness & cybersecurity,Robustness and safety: Technical and operational requirements so that AI systems work reliably and safely.,0.48
+bge_kmeans_k12/seed0,23,Monitoring & incidents,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.39
+bge_kmeans_k12/seed0,23,Data governance & quality,Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.46
+bge_kmeans_k12/seed0,23,Privacy & personal data,"Privacy and personal data: Protecting personal and sensitive data used by AI systems, and ensuring data protection compliance.",0.7
+bge_kmeans_k12/seed0,23,Non-discrimination,"Non-discrimination and bias mitigation: Ensuring AI systems do not perpetuate or exacerbate biases and discrimination, and require methods to reduce such biases.",0.59
+bge_kmeans_k12/seed0,23,Disclosure of AI use,Disclosure of AI use: Duty to tell people when an AI system is used in a decision or interaction that affects them.,0.83
+bge_kmeans_k12/seed0,23,Labelling AI content,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.54
+bge_kmeans_k12/seed0,23,Explainability,Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.54
+bge_kmeans_k12/seed0,23,Human oversight,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.65
+bge_kmeans_k12/seed0,23,AI literacy,Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.44
+bge_kmeans_k12/seed0,23,Documentation & records,Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.26
+bge_kmeans_k12/seed0,23,Conformity & registration,"Privacy and personal data: Protecting personal and sensitive data used by AI systems, and ensuring data protection compliance.",0.25
+bge_kmeans_k12/seed0,23,General-purpose models,Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.28
+bge_kmeans_k12/seed0,23,Copyright & IP,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.59
+bge_kmeans_k12/seed0,23,Rights & redress,Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.25
+bge_kmeans_k12/seed0,23,Liability for harm,Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.58
+bge_kmeans_k12/seed0,23,Supervisory authority & powers,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.33
+bge_kmeans_k12/seed0,23,Innovation & sandboxes,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.3
+bge_kmeans_k12/seed0,23,"Employment, public sector, justice",Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.34
+bge_kmeans_k12/seed0,23,Societal & environmental well-being,Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.17
+bge_kmeans_k12/seed1,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.37
+bge_kmeans_k12/seed1,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents",Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.5
+bge_kmeans_k12/seed1,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination",Privacy and personal data: Protection of personal and sensitive data used by AI systems.,0.54
+bge_kmeans_k12/seed1,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.75
+bge_kmeans_k12/seed1,11,"Human oversight & literacy: Human oversight, AI literacy",Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.79
+bge_kmeans_k12/seed1,11,"Documentation & conformity: Documentation & records, Conformity & registration",Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.32
+bge_kmeans_k12/seed1,11,"GPAI models & copyright: General-purpose models, Copyright & IP","Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.64
+bge_kmeans_k12/seed1,11,"Rights, redress & liability: Rights & redress, Liability for harm",Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.46
+bge_kmeans_k12/seed1,11,Supervisory authority: Supervisory authority & powers,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.33
+bge_kmeans_k12/seed1,11,Innovation & sandboxes: Innovation & sandboxes,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.3
+bge_kmeans_k12/seed1,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.27
+bge_kmeans_k12/seed1,23,Prohibited practices,Non-discrimination and bias mitigation: Regulations aimed at ensuring AI systems do not perpetuate or exacerbate biases and discrimination.,0.22
+bge_kmeans_k12/seed1,23,Risk classification,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.44
+bge_kmeans_k12/seed1,23,Risk & impact assessment,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.48
+bge_kmeans_k12/seed1,23,Robustness & cybersecurity,Robustness and safety: Technical and operational requirements so that AI systems work reliably and safely.,0.48
+bge_kmeans_k12/seed1,23,Monitoring & incidents,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.39
+bge_kmeans_k12/seed1,23,Data governance & quality,Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.46
+bge_kmeans_k12/seed1,23,Privacy & personal data,Privacy and personal data: Protection of personal and sensitive data used by AI systems.,0.71
+bge_kmeans_k12/seed1,23,Non-discrimination,Non-discrimination and bias mitigation: Regulations aimed at ensuring AI systems do not perpetuate or exacerbate biases and discrimination.,0.62
+bge_kmeans_k12/seed1,23,Disclosure of AI use,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.63
+bge_kmeans_k12/seed1,23,Labelling AI content,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.54
+bge_kmeans_k12/seed1,23,Explainability,Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.54
+bge_kmeans_k12/seed1,23,Human oversight,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.65
+bge_kmeans_k12/seed1,23,AI literacy,Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.44
+bge_kmeans_k12/seed1,23,Documentation & records,Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.26
+bge_kmeans_k12/seed1,23,Conformity & registration,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.25
+bge_kmeans_k12/seed1,23,General-purpose models,Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.28
+bge_kmeans_k12/seed1,23,Copyright & IP,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.59
+bge_kmeans_k12/seed1,23,Rights & redress,Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.25
+bge_kmeans_k12/seed1,23,Liability for harm,Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.58
+bge_kmeans_k12/seed1,23,Supervisory authority & powers,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.33
+bge_kmeans_k12/seed1,23,Innovation & sandboxes,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.3
+bge_kmeans_k12/seed1,23,"Employment, public sector, justice",Non-discrimination and bias mitigation: Regulations aimed at ensuring AI systems do not perpetuate or exacerbate biases and discrimination.,0.35
+bge_kmeans_k12/seed1,23,Societal & environmental well-being,Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.17
+bge_kmeans_k12/seed2,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.37
+bge_kmeans_k12/seed2,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents",Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.5
+bge_kmeans_k12/seed2,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination",Privacy and personal data: Regulations protecting personal and sensitive data used by AI systems.,0.58
+bge_kmeans_k12/seed2,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.75
+bge_kmeans_k12/seed2,11,"Human oversight & literacy: Human oversight, AI literacy",Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.79
+bge_kmeans_k12/seed2,11,"Documentation & conformity: Documentation & records, Conformity & registration",Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.32
+bge_kmeans_k12/seed2,11,"GPAI models & copyright: General-purpose models, Copyright & IP",Privacy and personal data: Regulations protecting personal and sensitive data used by AI systems.,0.49
+bge_kmeans_k12/seed2,11,"Rights, redress & liability: Rights & redress, Liability for harm",Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.46
+bge_kmeans_k12/seed2,11,Supervisory authority: Supervisory authority & powers,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.33
+bge_kmeans_k12/seed2,11,Innovation & sandboxes: Innovation & sandboxes,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.29
+bge_kmeans_k12/seed2,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.27
+bge_kmeans_k12/seed2,23,Prohibited practices,Privacy and personal data: Regulations protecting personal and sensitive data used by AI systems.,0.27
+bge_kmeans_k12/seed2,23,Risk classification,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.44
+bge_kmeans_k12/seed2,23,Risk & impact assessment,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.48
+bge_kmeans_k12/seed2,23,Robustness & cybersecurity,Robustness and safety: Technical and operational requirements so that AI systems work reliably and safely.,0.48
+bge_kmeans_k12/seed2,23,Monitoring & incidents,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.39
+bge_kmeans_k12/seed2,23,Data governance & quality,Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.46
+bge_kmeans_k12/seed2,23,Privacy & personal data,Privacy and personal data: Regulations protecting personal and sensitive data used by AI systems.,0.68
+bge_kmeans_k12/seed2,23,Non-discrimination,Non-discrimination and bias mitigation: Regulations aimed at ensuring AI systems do not perpetuate or exacerbate biases and are fair to all users.,0.61
+bge_kmeans_k12/seed2,23,Disclosure of AI use,Privacy and personal data: Regulations protecting personal and sensitive data used by AI systems.,0.61
+bge_kmeans_k12/seed2,23,Labelling AI content,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.53
+bge_kmeans_k12/seed2,23,Explainability,Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.54
+bge_kmeans_k12/seed2,23,Human oversight,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.65
+bge_kmeans_k12/seed2,23,AI literacy,Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.44
+bge_kmeans_k12/seed2,23,Documentation & records,Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.26
+bge_kmeans_k12/seed2,23,Conformity & registration,Non-discrimination and bias mitigation: Regulations aimed at ensuring AI systems do not perpetuate or exacerbate biases and are fair to all users.,0.25
+bge_kmeans_k12/seed2,23,General-purpose models,Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.28
+bge_kmeans_k12/seed2,23,Copyright & IP,Privacy and personal data: Regulations protecting personal and sensitive data used by AI systems.,0.23
+bge_kmeans_k12/seed2,23,Rights & redress,Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.25
+bge_kmeans_k12/seed2,23,Liability for harm,Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.58
+bge_kmeans_k12/seed2,23,Supervisory authority & powers,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.33
+bge_kmeans_k12/seed2,23,Innovation & sandboxes,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.3
+bge_kmeans_k12/seed2,23,"Employment, public sector, justice",Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.34
+bge_kmeans_k12/seed2,23,Societal & environmental well-being,Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.17
+e5_kmeans_k12/seed0,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification","Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI, and ensuring robustness and safety.",0.37
+e5_kmeans_k12/seed0,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents","Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI, and ensuring robustness and safety.",0.56
+e5_kmeans_k12/seed0,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination","Privacy and personal data: Protecting the confidentiality, integrity, and availability of personal and sensitive data used by AI systems, and ensuring data privacy and security.",0.56
+e5_kmeans_k12/seed0,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and explainability: Ensuring AI systems are transparent and their decision-making processes can be understood and explained to users and stakeholders.,0.79
+e5_kmeans_k12/seed0,11,"Human oversight & literacy: Human oversight, AI literacy","Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes, ensuring accountability and ethical oversight.",0.79
+e5_kmeans_k12/seed0,11,"Documentation & conformity: Documentation & records, Conformity & registration","Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI, and ensuring academic integrity.",0.34
+e5_kmeans_k12/seed0,11,"GPAI models & copyright: General-purpose models, Copyright & IP","Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI, and ensuring academic integrity.",0.63
+e5_kmeans_k12/seed0,11,"Rights, redress & liability: Rights & redress, Liability for harm","Disclosure of AI use: Duty to tell people when an AI system is used in a decision or interaction that affects them, and ensuring transparency in AI-driven legal decision-making.",0.27
+e5_kmeans_k12/seed0,11,Supervisory authority: Supervisory authority & powers,"Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes, ensuring accountability and ethical oversight.",0.32
+e5_kmeans_k12/seed0,11,Innovation & sandboxes: Innovation & sandboxes,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI, and ensuring academic integrity.",0.27
+e5_kmeans_k12/seed0,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being","Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon, and ensuring ethical principles and human rights are respected.",0.27
+e5_kmeans_k12/seed0,23,Prohibited practices,"Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon, and ensuring ethical principles and human rights are respected.",0.17
+e5_kmeans_k12/seed0,23,Risk classification,"Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI, and ensuring robustness and safety.",0.45
+e5_kmeans_k12/seed0,23,Risk & impact assessment,"Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI, and ensuring robustness and safety.",0.47
+e5_kmeans_k12/seed0,23,Robustness & cybersecurity,"Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI, and ensuring robustness and safety.",0.4
+e5_kmeans_k12/seed0,23,Monitoring & incidents,"Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes, ensuring accountability and ethical oversight.",0.38
+e5_kmeans_k12/seed0,23,Data governance & quality,"Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon, and ensuring ethical principles and human rights are respected.",0.44
+e5_kmeans_k12/seed0,23,Privacy & personal data,"Privacy and personal data: Protecting the confidentiality, integrity, and availability of personal and sensitive data used by AI systems, and ensuring data privacy and security.",0.72
+e5_kmeans_k12/seed0,23,Non-discrimination,"Non-discrimination and bias mitigation: Ensuring AI systems do not perpetuate or exacerbate existing biases and discrimination, and addressing and mitigating biases to ensure fair treatment and outcomes for all individuals.",0.66
+e5_kmeans_k12/seed0,23,Disclosure of AI use,"Disclosure of AI use: Duty to tell people when an AI system is used in a decision or interaction that affects them, and ensuring transparency in AI-driven legal decision-making.",0.74
+e5_kmeans_k12/seed0,23,Labelling AI content,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI, and ensuring academic integrity.",0.53
+e5_kmeans_k12/seed0,23,Explainability,Transparency and explainability: Ensuring AI systems are transparent and their decision-making processes can be understood and explained to users and stakeholders.,0.52
+e5_kmeans_k12/seed0,23,Human oversight,"Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes, ensuring accountability and ethical oversight.",0.63
+e5_kmeans_k12/seed0,23,AI literacy,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI, and ensuring academic integrity.",0.44
+e5_kmeans_k12/seed0,23,Documentation & records,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI, and ensuring academic integrity.",0.26
+e5_kmeans_k12/seed0,23,Conformity & registration,"Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes, ensuring accountability and ethical oversight.",0.23
+e5_kmeans_k12/seed0,23,General-purpose models,"Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI, and ensuring robustness and safety.",0.22
+e5_kmeans_k12/seed0,23,Copyright & IP,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI, and ensuring academic integrity.",0.55
+e5_kmeans_k12/seed0,23,Rights & redress,"Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon, and ensuring ethical principles and human rights are respected.",0.24
+e5_kmeans_k12/seed0,23,Liability for harm,"Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI, and ensuring robustness and safety.",0.27
+e5_kmeans_k12/seed0,23,Supervisory authority & powers,"Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes, ensuring accountability and ethical oversight.",0.32
+e5_kmeans_k12/seed0,23,Innovation & sandboxes,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI, and ensuring academic integrity.",0.27
+e5_kmeans_k12/seed0,23,"Employment, public sector, justice","Non-discrimination and bias mitigation: Ensuring AI systems do not perpetuate or exacerbate existing biases and discrimination, and addressing and mitigating biases to ensure fair treatment and outcomes for all individuals.",0.39
+e5_kmeans_k12/seed0,23,Societal & environmental well-being,"Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon, and ensuring ethical principles and human rights are respected.",0.21
+e5_kmeans_k12/seed1,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.37
+e5_kmeans_k12/seed1,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents",Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.5
+e5_kmeans_k12/seed1,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination",Privacy and personal data: Rules governing the protection of personal data used in AI systems and the security of AI-generated content.,0.54
+e5_kmeans_k12/seed1,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.75
+e5_kmeans_k12/seed1,11,"Human oversight & literacy: Human oversight, AI literacy",Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.79
+e5_kmeans_k12/seed1,11,"Documentation & conformity: Documentation & records, Conformity & registration",Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.32
+e5_kmeans_k12/seed1,11,"GPAI models & copyright: General-purpose models, Copyright & IP","Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.64
+e5_kmeans_k12/seed1,11,"Rights, redress & liability: Rights & redress, Liability for harm",Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.46
+e5_kmeans_k12/seed1,11,Supervisory authority: Supervisory authority & powers,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.33
+e5_kmeans_k12/seed1,11,Innovation & sandboxes: Innovation & sandboxes,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.3
+e5_kmeans_k12/seed1,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.27
+e5_kmeans_k12/seed1,23,Prohibited practices,Privacy and personal data: Rules governing the protection of personal data used in AI systems and the security of AI-generated content.,0.23
+e5_kmeans_k12/seed1,23,Risk classification,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.44
+e5_kmeans_k12/seed1,23,Risk & impact assessment,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.48
+e5_kmeans_k12/seed1,23,Robustness & cybersecurity,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.31
+e5_kmeans_k12/seed1,23,Monitoring & incidents,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.39
+e5_kmeans_k12/seed1,23,Data governance & quality,Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.46
+e5_kmeans_k12/seed1,23,Privacy & personal data,Privacy and personal data: Rules governing the protection of personal data used in AI systems and the security of AI-generated content.,0.69
+e5_kmeans_k12/seed1,23,Non-discrimination,Non-discrimination and bias mitigation: Regulations aimed at ensuring AI systems do not perpetuate or exacerbate biases and discrimination.,0.62
+e5_kmeans_k12/seed1,23,Disclosure of AI use,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.63
+e5_kmeans_k12/seed1,23,Labelling AI content,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.54
+e5_kmeans_k12/seed1,23,Explainability,Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.54
+e5_kmeans_k12/seed1,23,Human oversight,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.65
+e5_kmeans_k12/seed1,23,AI literacy,Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.44
+e5_kmeans_k12/seed1,23,Documentation & records,Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.26
+e5_kmeans_k12/seed1,23,Conformity & registration,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.25
+e5_kmeans_k12/seed1,23,General-purpose models,Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.28
+e5_kmeans_k12/seed1,23,Copyright & IP,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.59
+e5_kmeans_k12/seed1,23,Rights & redress,Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.25
+e5_kmeans_k12/seed1,23,Liability for harm,Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.58
+e5_kmeans_k12/seed1,23,Supervisory authority & powers,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.33
+e5_kmeans_k12/seed1,23,Innovation & sandboxes,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.3
+e5_kmeans_k12/seed1,23,"Employment, public sector, justice",Non-discrimination and bias mitigation: Regulations aimed at ensuring AI systems do not perpetuate or exacerbate biases and discrimination.,0.35
+e5_kmeans_k12/seed1,23,Societal & environmental well-being,Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.17
+e5_kmeans_k12/seed2,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",Regulatory Compliance: Adhering to existing and emerging regulations governing AI in high-stakes domains.,0.36
+e5_kmeans_k12/seed2,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents",Robustness and Safety: Technical and operational requirements so that AI systems work reliably and safely.,0.48
+e5_kmeans_k12/seed2,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination","Non-discrimination and Bias Mitigation: Duties to audit and reduce unfair bias in AI data, models, and predictions.",0.55
+e5_kmeans_k12/seed2,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and Explainability: Ensuring that AI systems are transparent and their decision-making processes can be understood by users and stakeholders.,0.8
+e5_kmeans_k12/seed2,11,"Human oversight & literacy: Human oversight, AI literacy",Human Oversight and Accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.79
+e5_kmeans_k12/seed2,11,"Documentation & conformity: Documentation & records, Conformity & registration",Regulatory Compliance: Adhering to existing and emerging regulations governing AI in high-stakes domains.,0.33
+e5_kmeans_k12/seed2,11,"GPAI models & copyright: General-purpose models, Copyright & IP","Copyright, IP and Content Disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.64
+e5_kmeans_k12/seed2,11,"Rights, redress & liability: Rights & redress, Liability for harm",Legal Liability for AI Actions: Determining who is responsible for damage caused by AI systems.,0.38
+e5_kmeans_k12/seed2,11,Supervisory authority: Supervisory authority & powers,Human Oversight and Accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.33
+e5_kmeans_k12/seed2,11,Innovation & sandboxes: Innovation & sandboxes,"Copyright, IP and Content Disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.3
+e5_kmeans_k12/seed2,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being","Non-discrimination and Bias Mitigation: Duties to audit and reduce unfair bias in AI data, models, and predictions.",0.19
+e5_kmeans_k12/seed2,23,Prohibited practices,Regulatory Compliance: Adhering to existing and emerging regulations governing AI in high-stakes domains.,0.26
+e5_kmeans_k12/seed2,23,Risk classification,Robustness and Safety: Technical and operational requirements so that AI systems work reliably and safely.,0.3
+e5_kmeans_k12/seed2,23,Risk & impact assessment,Robustness and Safety: Technical and operational requirements so that AI systems work reliably and safely.,0.29
+e5_kmeans_k12/seed2,23,Robustness & cybersecurity,Robustness and Safety: Technical and operational requirements so that AI systems work reliably and safely.,0.48
+e5_kmeans_k12/seed2,23,Monitoring & incidents,Human Oversight and Accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.39
+e5_kmeans_k12/seed2,23,Data governance & quality,Human Oversight and Accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.4
+e5_kmeans_k12/seed2,23,Privacy & personal data,Privacy and Personal Data Protection: Protection of personal and sensitive data used by AI systems.,0.69
+e5_kmeans_k12/seed2,23,Non-discrimination,"Non-discrimination and Bias Mitigation: Duties to audit and reduce unfair bias in AI data, models, and predictions.",0.52
+e5_kmeans_k12/seed2,23,Disclosure of AI use,Disclosure of AI Use: Duty to tell people when an AI system is used in a decision or interaction that affects them.,0.83
+e5_kmeans_k12/seed2,23,Labelling AI content,"Copyright, IP and Content Disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.54
+e5_kmeans_k12/seed2,23,Explainability,Transparency and Explainability: Ensuring that AI systems are transparent and their decision-making processes can be understood by users and stakeholders.,0.53
+e5_kmeans_k12/seed2,23,Human oversight,Human Oversight and Accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.65
+e5_kmeans_k12/seed2,23,AI literacy,Human Oversight and Accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.42
+e5_kmeans_k12/seed2,23,Documentation & records,Human Oversight and Accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.26
+e5_kmeans_k12/seed2,23,Conformity & registration,Regulatory Compliance: Adhering to existing and emerging regulations governing AI in high-stakes domains.,0.37
+e5_kmeans_k12/seed2,23,General-purpose models,Robustness and Safety: Technical and operational requirements so that AI systems work reliably and safely.,0.26
+e5_kmeans_k12/seed2,23,Copyright & IP,"Copyright, IP and Content Disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.59
+e5_kmeans_k12/seed2,23,Rights & redress,Legal Liability for AI Actions: Determining who is responsible for damage caused by AI systems.,0.24
+e5_kmeans_k12/seed2,23,Liability for harm,Legal Liability for AI Actions: Determining who is responsible for damage caused by AI systems.,0.49
+e5_kmeans_k12/seed2,23,Supervisory authority & powers,Human Oversight and Accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.33
+e5_kmeans_k12/seed2,23,Innovation & sandboxes,"Copyright, IP and Content Disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.29
+e5_kmeans_k12/seed2,23,"Employment, public sector, justice","Non-discrimination and Bias Mitigation: Duties to audit and reduce unfair bias in AI data, models, and predictions.",0.29
+e5_kmeans_k12/seed2,23,Societal & environmental well-being,"Non-discrimination and Bias Mitigation: Duties to audit and reduce unfair bias in AI data, models, and predictions.",0.11
+mpnet_kmeans_k12/seed0,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.37
+mpnet_kmeans_k12/seed0,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents",Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.5
+mpnet_kmeans_k12/seed0,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination",Privacy and personal data: Regulations protecting personal and sensitive data used by AI systems.,0.58
+mpnet_kmeans_k12/seed0,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.75
+mpnet_kmeans_k12/seed0,11,"Human oversight & literacy: Human oversight, AI literacy",Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.79
+mpnet_kmeans_k12/seed0,11,"Documentation & conformity: Documentation & records, Conformity & registration",Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.32
+mpnet_kmeans_k12/seed0,11,"GPAI models & copyright: General-purpose models, Copyright & IP","Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.64
+mpnet_kmeans_k12/seed0,11,"Rights, redress & liability: Rights & redress, Liability for harm",Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.46
+mpnet_kmeans_k12/seed0,11,Supervisory authority: Supervisory authority & powers,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.33
+mpnet_kmeans_k12/seed0,11,Innovation & sandboxes: Innovation & sandboxes,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.3
+mpnet_kmeans_k12/seed0,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.27
+mpnet_kmeans_k12/seed0,23,Prohibited practices,Privacy and personal data: Regulations protecting personal and sensitive data used by AI systems.,0.27
+mpnet_kmeans_k12/seed0,23,Risk classification,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.44
+mpnet_kmeans_k12/seed0,23,Risk & impact assessment,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.48
+mpnet_kmeans_k12/seed0,23,Robustness & cybersecurity,Robustness and safety: Technical and operational requirements so that AI systems work reliably and safely.,0.48
+mpnet_kmeans_k12/seed0,23,Monitoring & incidents,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.39
+mpnet_kmeans_k12/seed0,23,Data governance & quality,Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.46
+mpnet_kmeans_k12/seed0,23,Privacy & personal data,Privacy and personal data: Regulations protecting personal and sensitive data used by AI systems.,0.68
+mpnet_kmeans_k12/seed0,23,Non-discrimination,Non-discrimination and bias mitigation: Regulations aimed at ensuring AI systems do not discriminate against individuals or groups and are free from bias.,0.63
+mpnet_kmeans_k12/seed0,23,Disclosure of AI use,Disclosure of AI use: Duty to tell people when an AI system is used in a decision or interaction that affects them.,0.83
+mpnet_kmeans_k12/seed0,23,Labelling AI content,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.54
+mpnet_kmeans_k12/seed0,23,Explainability,Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.54
+mpnet_kmeans_k12/seed0,23,Human oversight,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.65
+mpnet_kmeans_k12/seed0,23,AI literacy,Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.44
+mpnet_kmeans_k12/seed0,23,Documentation & records,Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.26
+mpnet_kmeans_k12/seed0,23,Conformity & registration,Non-discrimination and bias mitigation: Regulations aimed at ensuring AI systems do not discriminate against individuals or groups and are free from bias.,0.26
+mpnet_kmeans_k12/seed0,23,General-purpose models,Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.28
+mpnet_kmeans_k12/seed0,23,Copyright & IP,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.59
+mpnet_kmeans_k12/seed0,23,Rights & redress,Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.25
+mpnet_kmeans_k12/seed0,23,Liability for harm,Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.58
+mpnet_kmeans_k12/seed0,23,Supervisory authority & powers,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.33
+mpnet_kmeans_k12/seed0,23,Innovation & sandboxes,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.3
+mpnet_kmeans_k12/seed0,23,"Employment, public sector, justice",Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.34
+mpnet_kmeans_k12/seed0,23,Societal & environmental well-being,Inclusive governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.17
+mpnet_kmeans_k12/seed1,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.37
+mpnet_kmeans_k12/seed1,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents",Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.5
+mpnet_kmeans_k12/seed1,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination",Privacy and personal data: Regulations protecting personal and sensitive data used by AI systems and ensuring privacy rights are respected.,0.62
+mpnet_kmeans_k12/seed1,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.75
+mpnet_kmeans_k12/seed1,11,"Human oversight & literacy: Human oversight, AI literacy",Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.79
+mpnet_kmeans_k12/seed1,11,"Documentation & conformity: Documentation & records, Conformity & registration",Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.32
+mpnet_kmeans_k12/seed1,11,"GPAI models & copyright: General-purpose models, Copyright & IP","Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.64
+mpnet_kmeans_k12/seed1,11,"Rights, redress & liability: Rights & redress, Liability for harm",Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.46
+mpnet_kmeans_k12/seed1,11,Supervisory authority: Supervisory authority & powers,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.33
+mpnet_kmeans_k12/seed1,11,Innovation & sandboxes: Innovation & sandboxes,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.3
+mpnet_kmeans_k12/seed1,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Non-discrimination and bias mitigation: Regulations aimed at ensuring AI systems do not discriminate against individuals based on protected characteristics and mitigate biases in data and algorithms.,0.21
+mpnet_kmeans_k12/seed1,23,Prohibited practices,Non-discrimination and bias mitigation: Regulations aimed at ensuring AI systems do not discriminate against individuals based on protected characteristics and mitigate biases in data and algorithms.,0.24
+mpnet_kmeans_k12/seed1,23,Risk classification,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.44
+mpnet_kmeans_k12/seed1,23,Risk & impact assessment,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.48
+mpnet_kmeans_k12/seed1,23,Robustness & cybersecurity,Robustness and safety: Technical and operational requirements so that AI systems work reliably and safely.,0.48
+mpnet_kmeans_k12/seed1,23,Monitoring & incidents,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.39
+mpnet_kmeans_k12/seed1,23,Data governance & quality,Privacy and personal data: Regulations protecting personal and sensitive data used by AI systems and ensuring privacy rights are respected.,0.42
+mpnet_kmeans_k12/seed1,23,Privacy & personal data,Privacy and personal data: Regulations protecting personal and sensitive data used by AI systems and ensuring privacy rights are respected.,0.7
+mpnet_kmeans_k12/seed1,23,Non-discrimination,Non-discrimination and bias mitigation: Regulations aimed at ensuring AI systems do not discriminate against individuals based on protected characteristics and mitigate biases in data and algorithms.,0.62
+mpnet_kmeans_k12/seed1,23,Disclosure of AI use,Disclosure of AI use: Duty to tell people when an AI system is used in a decision or interaction that affects them.,0.83
+mpnet_kmeans_k12/seed1,23,Labelling AI content,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.54
+mpnet_kmeans_k12/seed1,23,Explainability,Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.54
+mpnet_kmeans_k12/seed1,23,Human oversight,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.65
+mpnet_kmeans_k12/seed1,23,AI literacy,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.42
+mpnet_kmeans_k12/seed1,23,Documentation & records,Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.26
+mpnet_kmeans_k12/seed1,23,Conformity & registration,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.25
+mpnet_kmeans_k12/seed1,23,General-purpose models,Transparency and explainability: Requirements that AI decisions and models can be understood by users and stakeholders.,0.28
+mpnet_kmeans_k12/seed1,23,Copyright & IP,"Copyright, IP and content disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.59
+mpnet_kmeans_k12/seed1,23,Rights & redress,Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.25
+mpnet_kmeans_k12/seed1,23,Liability for harm,Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.58
+mpnet_kmeans_k12/seed1,23,Supervisory authority & powers,Human oversight and accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.33
+mpnet_kmeans_k12/seed1,23,Innovation & sandboxes,Risk assessment and management: Identifying and mitigating risks linked to the development and deployment of AI.,0.3
+mpnet_kmeans_k12/seed1,23,"Employment, public sector, justice",Non-discrimination and bias mitigation: Regulations aimed at ensuring AI systems do not discriminate against individuals based on protected characteristics and mitigate biases in data and algorithms.,0.33
+mpnet_kmeans_k12/seed1,23,Societal & environmental well-being,Liability for harm: Attribution of legal responsibility when AI systems cause harm.,0.12
+mpnet_kmeans_k12/seed2,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",Risk Assessment and Management: Identifying and mitigating risks linked to the development and deployment of AI.,0.37
+mpnet_kmeans_k12/seed2,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents",Risk Assessment and Management: Identifying and mitigating risks linked to the development and deployment of AI.,0.5
+mpnet_kmeans_k12/seed2,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination","Non-discrimination and Bias Mitigation: Duties to audit and reduce unfair bias in AI data, models, and predictions.",0.55
+mpnet_kmeans_k12/seed2,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and Explainability: Ensuring that AI systems are transparent and their decision-making processes are explainable to stakeholders.,0.81
+mpnet_kmeans_k12/seed2,11,"Human oversight & literacy: Human oversight, AI literacy",Human Oversight and Accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.79
+mpnet_kmeans_k12/seed2,11,"Documentation & conformity: Documentation & records, Conformity & registration",Human Oversight and Accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.32
+mpnet_kmeans_k12/seed2,11,"GPAI models & copyright: General-purpose models, Copyright & IP","Copyright, IP and Content Disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.64
+mpnet_kmeans_k12/seed2,11,"Rights, redress & liability: Rights & redress, Liability for harm",Liability for Harm: Attribution of legal responsibility when AI systems cause harm.,0.46
+mpnet_kmeans_k12/seed2,11,Supervisory authority: Supervisory authority & powers,Human Oversight and Accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.33
+mpnet_kmeans_k12/seed2,11,Innovation & sandboxes: Innovation & sandboxes,"Copyright, IP and Content Disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.3
+mpnet_kmeans_k12/seed2,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Inclusive Governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.27
+mpnet_kmeans_k12/seed2,23,Prohibited practices,Disclosure of AI Use: Duty to tell people when an AI system is used in a decision or interaction that affects them.,0.22
+mpnet_kmeans_k12/seed2,23,Risk classification,Risk Assessment and Management: Identifying and mitigating risks linked to the development and deployment of AI.,0.44
+mpnet_kmeans_k12/seed2,23,Risk & impact assessment,Risk Assessment and Management: Identifying and mitigating risks linked to the development and deployment of AI.,0.48
+mpnet_kmeans_k12/seed2,23,Robustness & cybersecurity,Robustness and Safety: Technical and operational requirements so that AI systems work reliably and safely.,0.48
+mpnet_kmeans_k12/seed2,23,Monitoring & incidents,Human Oversight and Accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.39
+mpnet_kmeans_k12/seed2,23,Data governance & quality,Inclusive Governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.46
+mpnet_kmeans_k12/seed2,23,Privacy & personal data,Privacy and Personal Data: Protection of personal and sensitive data used by AI systems.,0.71
+mpnet_kmeans_k12/seed2,23,Non-discrimination,"Non-discrimination and Bias Mitigation: Duties to audit and reduce unfair bias in AI data, models, and predictions.",0.52
+mpnet_kmeans_k12/seed2,23,Disclosure of AI use,Disclosure of AI Use: Duty to tell people when an AI system is used in a decision or interaction that affects them.,0.83
+mpnet_kmeans_k12/seed2,23,Labelling AI content,"Copyright, IP and Content Disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.54
+mpnet_kmeans_k12/seed2,23,Explainability,Transparency and Explainability: Ensuring that AI systems are transparent and their decision-making processes are explainable to stakeholders.,0.56
+mpnet_kmeans_k12/seed2,23,Human oversight,Human Oversight and Accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.65
+mpnet_kmeans_k12/seed2,23,AI literacy,Inclusive Governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.44
+mpnet_kmeans_k12/seed2,23,Documentation & records,Human Oversight and Accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.26
+mpnet_kmeans_k12/seed2,23,Conformity & registration,Human Oversight and Accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.25
+mpnet_kmeans_k12/seed2,23,General-purpose models,Robustness and Safety: Technical and operational requirements so that AI systems work reliably and safely.,0.26
+mpnet_kmeans_k12/seed2,23,Copyright & IP,"Copyright, IP and Content Disclosure: Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",0.59
+mpnet_kmeans_k12/seed2,23,Rights & redress,Liability for Harm: Attribution of legal responsibility when AI systems cause harm.,0.25
+mpnet_kmeans_k12/seed2,23,Liability for harm,Liability for Harm: Attribution of legal responsibility when AI systems cause harm.,0.58
+mpnet_kmeans_k12/seed2,23,Supervisory authority & powers,Human Oversight and Accountability: Human supervision of AI systems and clear lines of responsibility for their outcomes.,0.33
+mpnet_kmeans_k12/seed2,23,Innovation & sandboxes,Risk Assessment and Management: Identifying and mitigating risks linked to the development and deployment of AI.,0.3
+mpnet_kmeans_k12/seed2,23,"Employment, public sector, justice",Inclusive Governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.34
+mpnet_kmeans_k12/seed2,23,Societal & environmental well-being,Inclusive Governance: Involving diverse stakeholders in how AI is governed and decided upon.,0.17

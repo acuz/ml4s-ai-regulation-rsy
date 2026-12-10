@@ -1,0 +1,135 @@
+State Internet Information Office
+
+National Development and Reform Commission
+
+Ministry of Education
+
+Ministry of Science and Technology
+
+Ministry of Industry and Information Technology
+
+Ministry of Public Security
+
+State Administration of Radio, Film and Television
+
+Order No. 15
+
+The Interim Measures for the Administration of Generative Artificial Intelligence Services have been adopted at the 12th meeting of the 2023 State Internet Information Office Room on May 23, 2023, and have been approved by the National Development and Reform Commission, Ministry of Education, Ministry of Science and Technology, Ministry of Industry and Information Technology, Ministry of Public Security, and State Administration of Radio, Film and Television. They are hereby promulgated and shall take effect on August 15, 2023.
+
+Director of the State Internet Information Office Zhuang Rongwen
+
+Director of the National Development and Reform Commission Zheng Gangjie
+
+Minister of Education Huai Jinpeng
+
+Minister of Science and Technology Wang Zhaoguang
+
+Minister of Industry and Information Technology Jin Zhuanglong
+
+Minister of Public Security Wang Xiaohong
+
+Director of the State Administration of Radio, Film and Television Cao Shumin
+
+July 10, 2023
+
+Interim Measures for the Administration of Generative Artificial Intelligence Services
+
+Chapter I General Provisions
+
+Article 1 These Measures are formulated to promote the healthy development and standardized application of generative artificial intelligence, safeguard national security and public interests, protect the legitimate rights and interests of citizens, legal persons, and other organizations, and are based on the Cybersecurity Law of the People's Republic of China, the Data Security Law of the People's Republic of China, the Personal Information Protection Law of the People's Republic of China, and the Science and Technology Progress Law of the People's Republic of China, and other laws and administrative regulations.
+
+Article 2 The provision of generative artificial intelligence services, which include generating text, images, audio, video, and other content to the general public within the territory of the People's Republic of China (hereinafter referred to as generative artificial intelligence services), shall be subject to these Measures.
+
+Where the State has made separate provisions for the use of generative artificial intelligence services in activities such as news publishing, film and television production, and artistic creation, such provisions shall apply.
+
+Where industry organizations, enterprises, educational and research institutions, cultural and public welfare institutions, and other relevant professional institutions are researching and applying generative artificial intelligence technology but are not providing such services to the general public within the territory, these Measures shall not apply to them.
+
+Article 3 The State adheres to the principle of balancing development and security, and combining the promotion of innovation with law-based governance. Effective measures shall be taken to encourage the innovative development of generative artificial intelligence, and the provision of generative artificial intelligence services shall be subject to a cautious and classified regulatory approach.
+
+Article 4 The provision and use of generative artificial intelligence services shall comply with laws and administrative regulations, respect social morals and ethical standards, and comply with the following provisions:
+
+(1) Uphold the core socialist values, and shall not generate content that incites the subversion of the state's regime, the overthrow of the socialist system, endangers national security and interests, damages the national image, incites the division of the country, disrupts national unity and social stability, promotes terrorism and extremism, promotes ethnic hatred and discrimination, violence, pornography, as well as false and harmful information as prohibited by laws and administrative regulations;
+
+(2) In the process of algorithm design, selection of training data, model generation and optimization, and provision of services, effective measures shall be taken to prevent discrimination based on ethnicity, belief, country, region, gender, age, occupation, health, and other factors;
+
+(3) Respect intellectual property rights, business ethics, and keep trade secrets, and shall not use the advantages of algorithms, data, and platforms to implement monopolistic and unfair competitive behaviors;
+
+(4) Respect the legitimate rights and interests of others, and shall not endanger the physical and mental health of others, infringe upon the right to portrait, reputation, honor, privacy, and personal information rights of others;
+
+(5) Based on the characteristics of the service type, effective measures shall be taken to enhance the transparency of generative artificial intelligence services, and improve the accuracy and reliability of the generated content.
+
+Chapter II Development and Governance of Technology
+
+5. Encourage the innovative application of generative artificial intelligence (AI) technology across various industries and fields, generating positive, healthy, and virtuous content, exploring optimized application scenarios, and constructing an application ecosystem.
+
+Support collaboration among industry organizations, enterprises, educational and research institutions, cultural and public institutions, and relevant professional institutions in areas such as innovation in generative AI technology, data resource construction, conversion and application, and risk prevention.
+
+6. Encourage independent innovation in the foundational technologies of generative AI algorithms, frameworks, chips, and accompanying software platforms, and engage in equal and mutually beneficial international exchanges and cooperation, participating in the formulation of related international rules and regulations.
+
+Promote the construction of generative AI infrastructure and public training data resource platforms. Promote the coordinated sharing of computing power resources, enhancing the utilization efficiency of computing power resources. Promote the classified and orderly opening of public data, expanding high-quality public training data resources. Encourage the use of secure and trustworthy chips, software, tools, computing power, and data resources.
+
+7. Providers of generative AI services (hereinafter referred to as providers) shall lawfully conduct training data processing activities such as pre-training and optimized training, and comply with the following provisions:
+
+(1) Use data and foundational models with legitimate sources;
+
+(2) Where involving intellectual property rights, shall not infringe upon others' legally enjoyed intellectual property rights;
+
+(3) Where involving personal information, shall obtain the individual's consent or meet other circumstances stipulated by laws and administrative regulations;
+
+(4) Take effective measures to improve the quality of training data, enhancing the authenticity, accuracy, objectivity, and diversity of the training data;
+
+(5) Other provisions of the Cybersecurity Law of the People's Republic of China, the Data Security Law of the People's Republic of China, the Personal Information Protection Law of the People's Republic of China, and relevant regulatory requirements of relevant authorities.
+
+8. During the development and research process of generative AI technology, providers shall formulate clear, specific, and operable annotation rules in accordance with this regulation; conduct data annotation quality assessment, and sample verification of the accuracy of the annotated content; provide necessary training to annotation personnel, enhancing their awareness of abiding by the law, and supervising and guiding the standardized conduct of annotation work.
+
+Chapter III: Service Standards
+
+9. Providers shall lawfully bear the responsibilities of network information content producers and fulfill network information security obligations. Where involving personal information, they shall lawfully bear the responsibilities of personal information processors and fulfill personal information protection obligations.
+
+Providers shall enter into service agreements with the users of their generative AI services (hereinafter referred to as users) registered with their services, clarifying the rights and obligations of both parties.
+
+10. Providers shall clearly define and publicly disclose the applicable groups, occasions, and purposes of their services, guiding users to scientifically and rationally recognize and use generative AI technology in accordance with the law, and taking effective measures to prevent minor users from over-relying on or becoming addicted to generative AI services.
+
+11. Providers shall lawfully fulfill protection obligations for users' input information and usage records, not collecting unnecessary personal information, not illegally retaining input information and usage records that can identify users, and not illegally providing users' input information and usage records to others.
+
+Providers shall lawfully promptly handle and respond to personal requests to review, copy, correct, supplement, or delete their personal information.
+
+12. Providers shall mark images, videos, and other generated content in accordance with the Internet Information Service Deep Synthesis Management Regulations.
+
+13. During the provision of services, providers shall offer safe, stable, and continuous services, ensuring users' normal use.
+
+14. Upon discovering illegal content, providers shall promptly take measures such as stopping generation, stopping transmission, and eliminating such content, and take measures such as model optimization training for rectification, and report to relevant authorities.
+
+15. Providers shall establish and improve complaint and reporting mechanisms, set up convenient complaint and reporting channels, publish handling procedures and feedback deadlines, and promptly handle and feedback public complaints and reports.
+
+2. Chapter IV: Supervision, Inspection, and Legal Liability
+
+16. The Cyberspace Administration, Development and Reform, Education, Science and Technology, Industry and Information Technology, Public Security, Radio, Film and Television, and News Publishing departments, in accordance with their respective responsibilities, shall lawfully strengthen the management of generative artificial intelligence services.
+
+The relevant national authorities shall, based on the characteristics of generative artificial intelligence technology and its service applications in relevant industries and fields, improve scientific regulatory methods that are commensurate with innovation and development, and formulate corresponding classification and tiered regulatory rules or guidelines.
+
+17. Providers offering services with public opinion attributes or social mobilization capabilities shall, in accordance with national regulations, conduct safety assessments and fulfill the procedures for algorithmic filing and changes or cancellations as stipulated in the Measures for the Administration of Algorithmic Recommendation Services in Internet Information Services.
+
+18. Users have the right to report to relevant authorities if they find that generative artificial intelligence services do not comply with laws, administrative regulations, and this办法.
+
+19. Relevant authorities, in accordance with their respective responsibilities, shall conduct supervision and inspection of generative artificial intelligence services. Providers shall lawfully cooperate and, as required, explain the source, scale, type, annotation rules, and mechanism of the training data, and provide necessary technical and data support and assistance.
+
+20. If services originating from outside the People's Republic of China and provided to within its borders do not comply with laws, administrative regulations, and this办法, the Cyberspace Administration of China shall notify relevant institutions to take technical measures and other necessary measures to address the issue.
+
+21. If providers violate this办法, relevant authorities shall impose penalties in accordance with the provisions of the Cybersecurity Law of the People's Republic of China, the Data Security Law of the People's Republic of China, the Personal Information Protection Law of the People's Republic of China, and the Science and Technology Progress Law of the People's Republic of China. If no such provisions exist, relevant authorities shall, in accordance with their respective responsibilities, issue warnings, impose public censure, and order rectification within a specified period. If the provider refuses to rectify or the circumstances are serious, they shall be ordered to suspend related services.
+
+If the violation constitutes a public security offense, they shall be punished according to public security administration regulations; if it constitutes a crime, criminal responsibility shall be pursued.
+
+22. The meanings of the following terms in this办法 are as follows:
+
+(1) Generative artificial intelligence technology refers to models and related technologies with the ability to generate text, images, audio, video, etc.
+
+(2) Generative artificial intelligence service provider refers to an organization or individual who provides generative artificial intelligence services (including providing programmable interfaces for such services).
+
+(3) Generative artificial intelligence service user refers to an organization or individual who uses generative artificial intelligence services to generate content.
+
+23. Where laws or administrative regulations stipulate that providers of generative artificial intelligence services must obtain relevant administrative permits, providers shall lawfully obtain such permits.
+
+Foreign investment in generative artificial intelligence services shall comply with relevant laws and administrative regulations on foreign investment.
+
+24. This办法 shall take effect on August 15, 2023.

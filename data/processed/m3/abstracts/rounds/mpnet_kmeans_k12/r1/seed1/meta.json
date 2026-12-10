@@ -1,0 +1,15 @@
+{
+ "corpus": "abstracts",
+ "model": "mpnet",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 1,
+ "llm": "qwen2.5:7b",
+ "round": "r1",
+ "rules": 60,
+ "attempts": 3,
+ "problems": [
+  "9 dimensions"
+ ],
+ "dropped": []
+}

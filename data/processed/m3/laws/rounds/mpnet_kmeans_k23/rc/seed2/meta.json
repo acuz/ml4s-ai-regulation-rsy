@@ -1,0 +1,15 @@
+{
+ "corpus": "laws",
+ "model": "mpnet",
+ "method": "kmeans",
+ "k": 23,
+ "merge_seed": 2,
+ "llm": "qwen2.5:7b",
+ "round": "rc",
+ "rules": 47,
+ "attempts": 3,
+ "problems": [
+  "9 dimensions"
+ ],
+ "dropped": []
+}

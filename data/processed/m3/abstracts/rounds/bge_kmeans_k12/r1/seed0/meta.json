@@ -1,0 +1,13 @@
+{
+ "corpus": "abstracts",
+ "model": "bge",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 0,
+ "llm": "qwen2.5:7b",
+ "round": "r1",
+ "rules": 56,
+ "attempts": 1,
+ "problems": [],
+ "dropped": []
+}

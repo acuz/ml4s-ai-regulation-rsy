@@ -1,0 +1,20 @@
+{
+ "corpus": "abstracts",
+ "model": "bge",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 2,
+ "llm": "qwen2.5:7b",
+ "round": "r0",
+ "rules": 53,
+ "attempts": 3,
+ "problems": [
+  "bad dimension 'Technical Capabilities for AI Governance'"
+ ],
+ "dropped": [
+  {
+   "label": "Technical Capabilities for AI Governance",
+   "support": 3
+  }
+ ]
+}

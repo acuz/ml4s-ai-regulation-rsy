@@ -1,0 +1,7 @@
+Étape,Mac (son PDF),Colab T4 (ce run)
+Embed mpnet + BGE (7 992 unités),17 min,5 min
+Cluster (2 modèles × 5 seeds),<1 min,<1 min
+LLM read mpnet+gc (3 seeds),61 min,15 min
+Consensus mpnet+gc,13 min,9 min
+LLM read bge+gc (3 seeds),58 min,18 min
+Consensus bge+gc,14 min,3 min

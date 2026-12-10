@@ -1,0 +1,7 @@
+corpus,run,round,level,colab seeds,colab mean,colab sd,colab min–max,colab seeds 0–2,colab empty seeds,"colab mean, non-empty",hers mean,hers min–max,colab precision,hers precision,colab mean within her range,ARI colab (all seeds),ARI colab (seeds 0–2),ARI hers
+laws,mpnet_kmeans_k12,r0,11,5,4.8,0.9,4–6,5.0,0,4.8,6.0,5–7,0.83,0.79,True,0.2,0.21,0.22
+laws,mpnet_kmeans_k12,r0,23,5,5.8,1.1,4–7,6.3,0,5.8,7.3,4–10,0.66,0.83,True,,,
+laws,mpnet_kmeans_k12,rc,11,3,6.3,1.2,5–7,6.3,0,6.3,4.6,4–5,0.78,0.79,False,0.28,0.28,0.32
+laws,mpnet_kmeans_k12,rc,23,3,5.0,2.0,3–7,5.0,0,5.0,6.4,5–8,0.64,0.76,True,,,
+laws,mpnet_kmeans_k12,r1,11,5,3.8,2.3,0–6,3.3,1,4.7,6.7,6–7,0.88,0.91,False,0.21,0.38,0.46
+laws,mpnet_kmeans_k12,r1,23,5,6.2,4.2,0–11,4.7,1,7.8,11.0,10–12,0.84,0.97,False,,,

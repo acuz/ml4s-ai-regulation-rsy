@@ -1,0 +1,15 @@
+run,level,dims,coverage,precision
+bge_kmeans_k12/seed0,11,12,0.55,0.92
+bge_kmeans_k12/seed0,23,12,0.48,0.92
+bge_kmeans_k12/seed1,11,12,0.55,0.92
+bge_kmeans_k12/seed1,23,12,0.43,0.92
+bge_kmeans_k12/seed2,11,11,0.55,0.91
+bge_kmeans_k12/seed2,23,11,0.43,0.91
+e5_kmeans_k12/seed0,11,11,0.55,0.91
+e5_kmeans_k12/seed0,23,11,0.39,0.91
+mpnet_kmeans_k12/seed0,11,10,0.55,0.9
+mpnet_kmeans_k12/seed0,23,10,0.43,1.0
+mpnet_kmeans_k12/seed1,11,13,0.64,0.92
+mpnet_kmeans_k12/seed1,23,13,0.48,0.92
+mpnet_kmeans_k12/seed2,11,13,0.64,0.92
+mpnet_kmeans_k12/seed2,23,13,0.52,1.0

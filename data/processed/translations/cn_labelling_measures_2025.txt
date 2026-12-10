@@ -1,0 +1,83 @@
+NOTICE ON THE ISSUANCE OF THE REGULATIONS FOR THE IDENTIFICATION OF ARTIFICIALLY INTELLIGENCE GENERATED AND SYNTHESIZED CONTENT
+
+State Internet Information Office Communication Document No. 2 of 2025
+
+To the Internet Information Offices, Communications Administration Bureaus, Public Security Bureaus, and Radio and Television Bureaus of all provinces, autonomous regions, and municipalities; the Internet Information Office, Industrial and Information Technology Bureau, Public Security Bureau, and Culture, Sports, and Tourism Bureau of the Xinjiang Production and Construction Corps:
+
+In order to promote the healthy development of artificial intelligence, standardize the identification of artificially generated and synthesized content, protect the legitimate rights and interests of citizens, legal persons, and other organizations, and safeguard public interests, the State Internet Information Office, the Ministry of Industry and Information Technology, the Ministry of Public Security, and the State Administration of Radio, Film, and Television have formulated the Regulations for the Identification of Artificially Generated and Synthesized Content. This document is now issued to you for strict compliance and execution.
+
+State Internet Information Office
+
+Ministry of Industry and Information Technology
+
+Ministry of Public Security
+
+State Administration of Radio, Film, and Television
+
+March 7, 2025
+
+Regulations for the Identification of Artificially Generated and Synthesized Content
+
+Article 1: In order to promote the healthy development of artificial intelligence, standardize the identification of artificially generated and synthesized content, protect the legitimate rights and interests of citizens, legal persons, and other organizations, and safeguard public interests, these Regulations are formulated in accordance with the Cybersecurity Law of the People's Republic of China, the Regulations on the Management of Algorithmic Recommendation Services for Internet Information Services, the Regulations on the Management of Deep Synthesis Services for Internet Information Services, the Interim Measures for the Management of Generative Artificial Intelligence Services, and other laws, administrative regulations, and departmental rules.
+
+Article 2: Network information service providers (hereinafter referred to as "service providers") that meet the circumstances stipulated in the Regulations on the Management of Deep Synthesis Services for Internet Information Services, the Regulations on the Management of Deep Synthesis Services for Internet Information Services, and the Interim Measures for the Management of Generative Artificial Intelligence Services shall comply with these Regulations when conducting activities related to the identification of artificially generated and synthesized content.
+
+Article 3: Artificially generated and synthesized content refers to information such as text, images, audio, video, and virtual scenarios generated or synthesized using artificial intelligence technology.
+
+Artificially generated and synthesized content identification includes explicit and implicit identification.
+
+Explicit identification refers to identifiers added in the generated or synthesized content or interaction scene interface, presented in text, sound, graphics, or other ways, and perceptible to users.
+
+Implicit identification refers to identifiers added in the file data of generated or synthesized content through technical means, which are not easily perceptible to users.
+
+Article 4: When the generation and synthesis service provided by the service provider falls under the circumstances stipulated in Article 17, Paragraph 1 of the Regulations on the Management of Deep Synthesis Services for Internet Information Services, the service provider shall add explicit identification in accordance with the following requirements:
+
+(1) Add text prompts or general symbol prompts, or significant prompt identifiers in the text at appropriate positions at the beginning, end, or middle;
+
+(2) Add voice prompts or audio rhythm prompts, or significant prompt identifiers in the interaction scene interface, at appropriate positions at the beginning, end, or middle of the audio;
+
+(3) Add significant prompt identifiers at appropriate positions in the images;
+
+(4) Add significant prompt identifiers at appropriate positions in the initial frame of the video and the surrounding area of video playback, and can add significant prompt identifiers at appropriate positions at the end and middle of the video;
+
+(5) When presenting virtual scenarios, add significant prompt identifiers at appropriate positions in the initial frame, and can add significant prompt identifiers at appropriate positions during the continuous service process of the virtual scenario;
+
+(6) Other generation and synthesis service scenarios should add significant prompt identifiers according to their own application characteristics.
+
+When the service provider provides functions such as downloading, copying, and exporting of generated and synthesized content, it shall ensure that the files contain identifiers that meet the requirements.
+
+5. Service providers shall, in accordance with Article 16 of the Provisions on the Management of Deep-Synthetic Content in Internet Information Services, add implicit identifiers to the metadata of generated synthetic content, which shall include information on the attributes of the generated synthetic content, the name or code of the service provider, and other production elements such as content numbering.
+
+Encouragement is given to service providers to add digital watermarks or other forms of implicit identifiers to generated synthetic content.
+
+Metadata of a file refers to descriptive information embedded in the file header in a specific encoding format, used to record the source, attributes, and purpose of the file.
+
+6. Service providers offering network information content dissemination services shall take the following measures to regulate the dissemination activities of generated synthetic content:
+
+(1) Verify whether the metadata contains implicit identifiers. If the metadata clearly indicates that the content is a generated synthetic content, appropriate measures shall be taken to add conspicuous prompt identifiers around the published content to remind the public that the content is a generated synthetic content;
+
+(2) If no implicit identifiers are verified in the metadata but the user claims that the content is a generated synthetic content, appropriate measures shall be taken to add conspicuous prompt identifiers around the published content to remind the public that the content may be a generated synthetic content;
+
+(3) If no implicit identifiers are verified in the metadata, and the user also does not claim that the content is a generated synthetic content, but the service provider offering network information content dissemination services detects explicit identifiers or other signs of generated synthetic content, the content shall be recognized as a suspected generated synthetic content, and appropriate measures shall be taken to add conspicuous prompt identifiers around the published content to remind the public that the content is suspected to be a generated synthetic content;
+
+(4) Provide necessary identifier functions and remind users to actively declare whether the content contains generated synthetic content.
+
+In cases of the first, second, and third items above, the metadata shall be added with information on the attributes of the generated synthetic content, the name or code of the dissemination platform, and content numbering, etc.
+
+7. Internet application distribution platforms shall require internet application service providers to explain whether they provide artificial intelligence-generated synthetic services during the application upload or online launch review. If an internet application service provider offers artificial intelligence-generated synthetic services, the internet application distribution platform shall verify the relevant materials on the identifiers of the generated synthetic content.
+
+8. Service providers shall clearly specify in the user service agreement the methods, styles, and other normative contents for adding identifiers to generated synthetic content, and remind users to carefully read and understand the relevant identifier management requirements.
+
+9. When users apply for service providers to provide generated synthetic content without explicit identifiers, service providers may provide such content without explicit identifiers after clearly defining the user's obligations and responsibilities in the user agreement and legally retaining relevant log information for at least six months.
+
+10. Users using network information content dissemination services to publish generated synthetic content shall actively declare and use the identifier functions provided by the service provider to add identifiers.
+
+Any organization or individual shall not maliciously delete, tamper with, forge, or conceal the identifiers specified in this办法, nor provide tools or services for others to carry out such malicious actions, nor use improper identifier means to infringe upon the legitimate rights and interests of others.
+
+11. When service providers conduct identifier activities, they shall also comply with the requirements of relevant laws, administrative regulations, departmental rules, and mandatory national standards.
+
+12. When service providers fulfill the procedures for algorithm filing, safety assessment, etc., they shall provide relevant materials on generated synthetic content identifiers in accordance with this办法 and strengthen the sharing of identifier information to provide support and assistance for preventing and combating related criminal and illegal activities.
+
+13. Any violation of this Regulation shall be handled by the relevant principal authorities, including the Cyberspace Administration, telecommunications, public security, and radio and television, in accordance with their respective responsibilities, in accordance with relevant laws, administrative regulations, and departmental rules.
+
+14. This Regulation shall take effect as of September 1, 2025.

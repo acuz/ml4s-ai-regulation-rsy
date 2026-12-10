@@ -1,0 +1,95 @@
+step,corpus,model,seconds,llm_calls,tokens_in,tokens_out,when
+r0 read,laws,mpnet,477.6,36,162991,9588,2026-11-27 22:19
+r0 merge,laws,mpnet,339.0,5,6953,7775,2026-11-27 22:25
+rc,laws,mpnet,175.5,3,4215,4187,2026-11-27 22:28
+r1,laws,mpnet,315.2,5,8949,8409,2026-11-27 22:33
+clustering,laws,mpnet · kmeans · k23,10.7,0,0,0,2026-11-28 06:21
+wide read (k23),laws,mpnet,1074.7,69,303321,18322,2026-11-28 06:39
+wide merge r0w,laws,mpnet,1916.9,9,23643,42394,2026-11-28 07:11
+embeddings,abstracts,bge,459.7,0,0,0,2026-11-28 07:42
+embeddings,abstracts,e5,462.6,0,0,0,2026-11-28 07:50
+embeddings,abstracts,mpnet,483.7,0,0,0,2026-11-28 08:08
+embeddings,all,bge,0.4,0,0,0,2026-11-28 08:08
+embeddings,all,e5,0.7,0,0,0,2026-11-28 08:08
+embeddings,all,mpnet,0.4,0,0,0,2026-11-28 08:08
+embeddings,all_bal,bge,140.9,0,0,0,2026-11-28 08:10
+embeddings,all_bal,mpnet,150.4,0,0,0,2026-11-28 08:13
+clustering,abstracts,mpnet · kmeans,26.7,0,0,0,2026-11-28 08:19
+clustering,abstracts,mpnet · ward_km,85.2,0,0,0,2026-11-28 08:20
+clustering,abstracts,mpnet · hdbscan,158.9,0,0,0,2026-11-28 08:23
+clustering,abstracts,bge · kmeans,25.5,0,0,0,2026-11-28 08:23
+clustering,abstracts,bge · ward_km,79.4,0,0,0,2026-11-28 08:25
+clustering,abstracts,bge · hdbscan,101.2,0,0,0,2026-11-28 08:26
+clustering,abstracts,e5 · kmeans,19.1,0,0,0,2026-11-28 08:27
+clustering,abstracts,e5 · ward_km,78.3,0,0,0,2026-11-28 08:28
+clustering,abstracts,e5 · hdbscan,104.4,0,0,0,2026-11-28 08:30
+clustering,all,mpnet · kmeans,29.8,0,0,0,2026-11-28 08:30
+clustering,all,mpnet · ward_km,94.3,0,0,0,2026-11-28 08:32
+clustering,all,mpnet · hdbscan,126.7,0,0,0,2026-11-28 08:34
+clustering,all,bge · kmeans,67.0,0,0,0,2026-11-28 08:35
+clustering,all,bge · ward_km,96.1,0,0,0,2026-11-28 08:37
+clustering,all,bge · hdbscan,125.9,0,0,0,2026-11-28 08:39
+clustering,all,e5 · kmeans,61.9,0,0,0,2026-11-28 08:40
+clustering,all,e5 · ward_km,97.3,0,0,0,2026-11-28 08:41
+clustering,all,e5 · hdbscan,126.8,0,0,0,2026-11-28 08:43
+clustering,all,mpnet+gc · kmeans,30.1,0,0,0,2026-11-28 08:44
+clustering,all,mpnet+gc · ward_km,94.0,0,0,0,2026-11-28 08:45
+clustering,all,mpnet+gc · hdbscan,123.9,0,0,0,2026-11-28 08:48
+clustering,all,bge+gc · kmeans,31.5,0,0,0,2026-11-28 08:48
+clustering,all,bge+gc · ward_km,98.7,0,0,0,2026-11-28 08:50
+clustering,all,bge+gc · hdbscan,125.0,0,0,0,2026-11-28 08:52
+clustering,all,e5+gc · kmeans,33.4,0,0,0,2026-11-28 08:52
+clustering,all,e5+gc · ward_km,106.1,0,0,0,2026-11-28 08:54
+clustering,all,e5+gc · hdbscan,131.5,0,0,0,2026-11-28 08:56
+clustering,all_bal,mpnet+gc · kmeans,9.0,0,0,0,2026-11-28 08:56
+clustering,all_bal,bge+gc · kmeans,9.1,0,0,0,2026-11-28 08:57
+elbow,abstracts,,359.5,0,0,0,2026-11-28 09:04
+elbow,all,,426.3,0,0,0,2026-11-28 09:11
+elbow,all_bal,,49.9,0,0,0,2026-11-28 09:12
+r0 read,laws,bge,598.8,36,167257,10187,2026-11-28 09:22
+r0 merge,laws,bge,323.4,4,6350,7228,2026-11-28 09:27
+r0 read,laws,e5,623.9,36,160073,11362,2026-11-28 09:38
+r0 merge,laws,e5,237.3,3,4670,5097,2026-11-28 09:42
+r0 read,abstracts,mpnet,903.2,36,231759,15772,2026-11-28 09:57
+r0 merge,abstracts,mpnet,399.1,6,10506,9089,2026-11-28 10:03
+r0 read,abstracts,bge,645.9,36,231200,9828,2026-11-28 10:14
+r0 merge,abstracts,bge,388.7,5,8210,8539,2026-11-28 10:20
+r0 read,abstracts,e5,826.1,36,233380,14062,2026-11-28 10:34
+r0 merge,abstracts,e5,382.3,5,8616,8482,2026-11-28 10:41
+r0 read,all,mpnet,769.7,36,218189,12887,2026-11-28 10:53
+r0 merge,all,mpnet,239.5,3,5079,5156,2026-11-28 10:57
+r0 read,all,mpnet+gc,862.0,36,219169,15161,2026-11-28 11:12
+r0 merge,all,mpnet+gc,240.8,3,5194,5157,2026-11-28 11:16
+r0 read,all,bge+gc,657.0,36,224727,9922,2026-11-28 11:27
+r0 merge,all,bge+gc,503.3,7,10744,10803,2026-11-28 11:35
+r0 read,all,e5+gc,767.1,36,220183,12274,2026-11-28 11:48
+r0 merge,all,e5+gc,211.5,3,4826,3996,2026-11-28 11:51
+r0 read,all_bal,mpnet+gc,645.4,36,195456,10336,2026-11-28 12:02
+r0 merge,all_bal,mpnet+gc,278.0,3,4793,5589,2026-11-28 12:07
+r0 read,all_bal,bge+gc,626.8,36,195558,9931,2026-11-28 12:17
+r0 merge,all_bal,bge+gc,456.6,6,9353,9761,2026-11-28 12:25
+rc,laws,bge,428.6,7,8967,9889,2026-11-28 12:32
+rc,laws,e5,296.5,5,6365,6763,2026-11-28 12:37
+rc,abstracts,mpnet,267.7,4,3520,6107,2026-11-28 12:42
+LLM download (ollama pull),,qwen2.5:7b,47.2,0,0,0,2026-11-28 14:00
+clustering eval,laws,,13.0,0,0,0,2026-11-28 14:05
+clustering eval,abstracts,,20.4,0,0,0,2026-11-28 14:07
+clustering eval,all,,35.0,0,0,0,2026-11-28 14:10
+clustering eval,all_bal,,6.5,0,0,0,2026-11-28 14:10
+elbow,laws,,69.7,0,0,0,2026-11-28 14:11
+LLM load,,qwen2.5:7b,9.0,0,0,0,2026-11-28 14:29
+rc,abstracts,bge,288.3,6,4962,7150,2026-11-28 14:34
+rc,abstracts,e5,226.4,4,3248,5199,2026-11-28 14:37
+rc,all,mpnet+gc,160.4,3,3042,3651,2026-11-28 14:40
+rc,all,bge+gc,231.7,4,4444,5560,2026-11-28 14:44
+rc,all,e5+gc,195.9,3,3468,4498,2026-11-28 14:47
+rc,all_bal,mpnet+gc,569.5,7,7749,14560,2026-11-28 14:57
+rc,all_bal,bge+gc,163.2,3,3345,3723,2026-11-28 14:59
+r1,laws,bge,243.6,3,5596,5915,2026-11-28 15:04
+r1,laws,e5,449.1,5,9566,11349,2026-11-28 15:12
+r1,abstracts,mpnet,296.8,3,5873,7124,2026-11-28 15:17
+r1,abstracts,bge,550.8,7,13104,13776,2026-11-28 15:26
+r1,abstracts,e5,438.2,5,9896,10667,2026-11-28 15:33
+r1,all,mpnet+gc,210.7,3,5944,4974,2026-11-28 15:37
+r1,all,bge+gc,316.8,4,7266,7729,2026-11-28 15:42
+r1,all,e5+gc,192.4,3,5576,4423,2026-11-28 15:45

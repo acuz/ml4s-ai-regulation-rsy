@@ -1,0 +1,22 @@
+{
+ "corpus": "all_bal",
+ "model": "mpnet+gc",
+ "method": "kmeans",
+ "k": 12,
+ "merge_seed": 0,
+ "llm": "qwen2.5:7b",
+ "round": "rc",
+ "rules": 27,
+ "attempts": 3,
+ "problems": [
+  "bad dimension 'Promotion of AI Development and Utilization'",
+  "bad dimension 'Education and Awareness'",
+  "bad dimension 'International Cooperation'"
+ ],
+ "dropped": [
+  {
+   "label": "Education and Awareness",
+   "support": 4
+  }
+ ]
+}

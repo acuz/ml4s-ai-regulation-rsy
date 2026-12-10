@@ -1,0 +1,728 @@
+{
+ "0": {
+  "rules": [
+   {
+    "label": "Data Privacy and Security",
+    "definition": "Regulations on the protection of personal health data and ensuring secure handling of sensitive information.",
+    "support": [
+     0,
+     5,
+     6,
+     9,
+     10,
+     16,
+     26
+    ]
+   },
+   {
+    "label": "Algorithmic Bias and Fairness",
+    "definition": "Guidelines to prevent and mitigate biases in AI algorithms to ensure fair treatment of all patients.",
+    "support": [
+     0,
+     1,
+     3,
+     8,
+     12,
+     25
+    ]
+   },
+   {
+    "label": "Transparency and Explainability",
+    "definition": "Requirements for AI systems to be transparent and explainable to ensure accountability and trust.",
+    "support": [
+     0,
+     3,
+     8,
+     12,
+     25
+    ]
+   },
+   {
+    "label": "Ethical Considerations and Governance",
+    "definition": "Ethical principles and governance frameworks to ensure AI is developed and deployed responsibly.",
+    "support": [
+     0,
+     1,
+     3,
+     7,
+     8,
+     12,
+     25
+    ]
+   },
+   {
+    "label": "Regulatory Compliance and Legal Frameworks",
+    "definition": "Legal and regulatory requirements for the development, testing, and deployment of AI in healthcare.",
+    "support": [
+     3,
+     10,
+     13,
+     16,
+     26
+    ]
+   }
+  ]
+ },
+ "1": {
+  "rules": [
+   {
+    "label": "Purpose Limitation",
+    "definition": "Restricts processing of personal data for purposes other than those for which the data were initially collected, unless the processing is compatible with the initial purpose.",
+    "support": [
+     0,
+     14,
+     27
+    ]
+   },
+   {
+    "label": "Transparency Obligations",
+    "definition": "Requires controllers to inform data subjects about the purposes, categories of data, and recipients of personal data.",
+    "support": [
+     1,
+     5,
+     10,
+     11,
+     16
+    ]
+   },
+   {
+    "label": "Data Minimization",
+    "definition": "Requires controllers to process only the personal data necessary for each specific purpose of the processing.",
+    "support": [
+     6,
+     28
+    ]
+   },
+   {
+    "label": "Right to Erasure",
+    "definition": "Ensures data subjects have the right to have their personal data erased and no longer processed under certain conditions.",
+    "support": [
+     12,
+     20,
+     25
+    ]
+   },
+   {
+    "label": "Proportionality in Processing",
+    "definition": "Limits processing of personal data for public interest or official authority purposes to what is necessary and proportionate.",
+    "support": [
+     14,
+     27
+    ]
+   }
+  ]
+ },
+ "2": {
+  "rules": [
+   {
+    "label": "International Cooperation on AI",
+    "definition": "Promotion of international cooperation and development of international norms for AI governance.",
+    "support": [
+     0,
+     4,
+     8,
+     10,
+     15,
+     19,
+     20,
+     26
+    ]
+   },
+   {
+    "label": "Ethical Principles in AI",
+    "definition": "Ensuring the realization of ethical principles in the development and utilization of AI.",
+    "support": [
+     27,
+     7,
+     22,
+     29
+    ]
+   },
+   {
+    "label": "Support for AI Research and Development",
+    "definition": "Government support for the development and adoption of AI technology.",
+    "support": [
+     1,
+     2,
+     3,
+     6,
+     9,
+     11,
+     16,
+     22
+    ]
+   },
+   {
+    "label": "Standardization of AI",
+    "definition": "Promotion of standardization projects and cooperation with international standardization organizations.",
+    "support": [
+     29,
+     32
+    ]
+   },
+   {
+    "label": "Governance of AI Systems",
+    "definition": "Development of policies to ensure the safety, security, and trustworthiness of AI systems.",
+    "support": [
+     0,
+     20,
+     26,
+     30
+    ]
+   }
+  ]
+ },
+ "3": {
+  "rules": [
+   {
+    "label": "Bias in Large Language Models",
+    "definition": "Mitigation of inherent biases in LLMs to ensure fairness and ethical use.",
+    "support": [
+     12,
+     19,
+     25
+    ]
+   },
+   {
+    "label": "Reliability of LLMs",
+    "definition": "Strategies to enhance the reliability and accuracy of LLMs.",
+    "support": [
+     4,
+     18
+    ]
+   },
+   {
+    "label": "Data Augmentation for Legal Texts",
+    "definition": "Use of rule-based and generative techniques to augment legal training data.",
+    "support": [
+     18
+    ]
+   },
+   {
+    "label": "Rule-Based Legal Text Summarization",
+    "definition": "Improving legal case summarization using document-specific catchphrases.",
+    "support": [
+     15
+    ]
+   },
+   {
+    "label": "Explainability in Legal Text Processing",
+    "definition": "Exploring explainability techniques for legal text processing pipelines.",
+    "support": [
+     28,
+     32
+    ]
+   }
+  ]
+ },
+ "4": {
+  "rules": [
+   {
+    "label": "Explainability and Interpretability of AI Models",
+    "definition": "Ensuring AI systems can provide understandable explanations and insights into their operations and outputs.",
+    "support": [
+     10,
+     13,
+     31
+    ]
+   },
+   {
+    "label": "Post-Training Techniques for AI Models",
+    "definition": "Using techniques applied after initial training to refine and improve AI model capabilities.",
+    "support": [
+     26,
+     20,
+     27
+    ]
+   },
+   {
+    "label": "Reliability of AI Systems",
+    "definition": "Ensuring AI systems behave as expected, especially for novel inputs.",
+    "support": [
+     13,
+     18,
+     23
+    ]
+   },
+   {
+    "label": "General-Purpose AI Model Development",
+    "definition": "Improving general-purpose AI models through increased computational resources and new techniques.",
+    "support": [
+     2,
+     7,
+     16
+    ]
+   },
+   {
+    "label": "Market Supply of AI Systems",
+    "definition": "Regulating the supply of AI systems and models for commercial distribution.",
+    "support": [
+     38,
+     39
+    ]
+   }
+  ]
+ },
+ "5": {
+  "rules": [
+   {
+    "label": "Fairness in Algorithmic Decision-Making",
+    "definition": "Ensuring that algorithmic decisions do not unfairly discriminate against certain groups based on protected attributes.",
+    "support": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39
+    ]
+   },
+   {
+    "label": "Preventing Algorithmic Discrimination",
+    "definition": "Detecting and mitigating biases in algorithms to prevent unfair treatment of individuals or groups.",
+    "support": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     18,
+     34
+    ]
+   },
+   {
+    "label": "Ethical Considerations in AI",
+    "definition": "Addressing the ethical implications of AI, including human rights, social, and societal impacts.",
+    "support": [
+     34,
+     35,
+     36,
+     37,
+     38,
+     39
+    ]
+   },
+   {
+    "label": "Fairness Metrics and Definitions",
+    "definition": "Developing and applying metrics to measure and ensure fairness in algorithmic decision-making.",
+    "support": [
+     8,
+     17,
+     27,
+     28,
+     29,
+     30
+    ]
+   },
+   {
+    "label": "Structural Injustice and Algorithmic Fairness",
+    "definition": "Considering the broader structural issues that may affect the fairness of algorithmic decisions.",
+    "support": [
+     21,
+     30,
+     34
+    ]
+   }
+  ]
+ },
+ "6": {
+  "rules": [
+   {
+    "label": "Supervision and enforcement of AI regulations",
+    "definition": "Authorities have the power to supervise and enforce AI-related regulations.",
+    "support": [
+     0,
+     5,
+     8,
+     10,
+     11,
+     18,
+     20,
+     25
+    ]
+   },
+   {
+    "label": "Fines for non-compliance",
+    "definition": "Fines can be imposed for failure to comply with AI regulations.",
+    "support": [
+     20,
+     27,
+     30
+    ]
+   },
+   {
+    "label": "Annual reporting of fines",
+    "definition": "Member States must report annually on fines issued for AI-related violations.",
+    "support": [
+     7,
+     11
+    ]
+   },
+   {
+    "label": "Legal remedies for AI compliance",
+    "definition": "Effective judicial remedies are required for enforcing AI regulations.",
+    "support": [
+     6,
+     9,
+     20
+    ]
+   }
+  ]
+ },
+ "7": {
+  "rules": [
+   {
+    "label": "Labelling Synthetic Content",
+    "definition": "Requiring the identification and labelling of AI-generated content to prevent misinformation and protect individuals.",
+    "support": [
+     18,
+     23,
+     31
+    ]
+   },
+   {
+    "label": "Protection Against AI-Generated Sexual Content",
+    "definition": "Regulating the creation and distribution of AI-generated sexual content, particularly involving minors, to prevent exploitation and abuse.",
+    "support": [
+     13,
+     19,
+     25
+    ]
+   },
+   {
+    "label": "Mitigating Disinformation and Manipulation",
+    "definition": "Addressing the use of AI to spread disinformation and manipulate public opinion, including the need for transparency and fact-checking.",
+    "support": [
+     7,
+     14,
+     27
+    ]
+   },
+   {
+    "label": "Regulating AI-Generated Fake Content",
+    "definition": "Controlling the creation and dissemination of AI-generated fake content to prevent harm to individuals and organizations.",
+    "support": [
+     11,
+     22,
+     30
+    ]
+   },
+   {
+    "label": "Ensuring Content Authenticity",
+    "definition": "Evaluating and certifying the authenticity of AI-generated content to maintain information integrity and prevent misuse.",
+    "support": [
+     29,
+     32,
+     36
+    ]
+   }
+  ]
+ },
+ "8": {
+  "rules": [
+   {
+    "label": "Risk identification and assessment",
+    "definition": "The process of identifying and assessing potential risks associated with AI systems.",
+    "support": [
+     0,
+     2,
+     3,
+     5,
+     7,
+     11,
+     13,
+     17,
+     20,
+     26
+    ]
+   },
+   {
+    "label": "Risk mitigation and monitoring",
+    "definition": "Implementing measures to reduce the likelihood and severity of risks and continuously monitoring AI systems.",
+    "support": [
+     4,
+     10,
+     14,
+     28
+    ]
+   },
+   {
+    "label": "Technical safeguards and monitoring",
+    "definition": "Technical measures to ensure the safety and reliability of AI systems during development, deployment, and operation.",
+    "support": [
+     8,
+     9,
+     12,
+     29
+    ]
+   },
+   {
+    "label": "Human intervention in risk management",
+    "definition": "Involving human oversight and intervention in AI risk management processes to address unforeseen issues.",
+    "support": [
+     18,
+     24
+    ]
+   },
+   {
+    "label": "Transparency and documentation",
+    "definition": "Maintaining transparency and documenting the origin and history of AI training data and generated data.",
+    "support": [
+     35,
+     37
+    ]
+   }
+  ]
+ },
+ "9": {
+  "rules": [
+   {
+    "label": "Ethical Principles for AI",
+    "definition": "AI systems should adhere to ethical principles and values to ensure they are developed, deployed, and used in a trustworthy manner.",
+    "support": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27
+    ]
+   },
+   {
+    "label": "Lawful AI",
+    "definition": "AI systems must comply with all applicable laws and regulations.",
+    "support": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     14,
+     15,
+     16,
+     17,
+     18,
+     20,
+     21,
+     25
+    ]
+   },
+   {
+    "label": "Robust AI",
+    "definition": "AI systems should be robust, both from a technical and social perspective, to prevent unintentional harm.",
+    "support": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     14,
+     15,
+     16,
+     17,
+     18,
+     20,
+     21,
+     25
+    ]
+   },
+   {
+    "label": "Societal and Environmental Well-being",
+    "definition": "AI systems should consider the broader society, other sentient beings, and the environment as stakeholders.",
+    "support": [
+     16,
+     21
+    ]
+   },
+   {
+    "label": "Transparency and Accountability",
+    "definition": "AI systems should be transparent and accountable, providing notice and explanation for decisions impacting end-users.",
+    "support": [
+     36
+    ]
+   }
+  ]
+ },
+ "10": {
+  "rules": [
+   {
+    "label": "Legal Definition of Artificial Intelligence",
+    "definition": "Clarifying the concept of artificial intelligence to ensure consistent legal application.",
+    "support": [
+     1,
+     2,
+     7,
+     11,
+     17
+    ]
+   },
+   {
+    "label": "Legal Status of Artificial Intelligence",
+    "definition": "Determining whether artificial intelligence should have legal personality or be regulated as a legal entity.",
+    "support": [
+     4,
+     9,
+     13,
+     16,
+     28
+    ]
+   },
+   {
+    "label": "Criminal Liability for AI",
+    "definition": "Establishing who is responsible for criminal acts committed by artificial intelligence.",
+    "support": [
+     8,
+     14,
+     21,
+     28,
+     33
+    ]
+   },
+   {
+    "label": "Intellectual Property Rights for AI",
+    "definition": "Determining the ownership and protection of intellectual property created by artificial intelligence.",
+    "support": [
+     18,
+     23,
+     31
+    ]
+   },
+   {
+    "label": "Regulation of AI in Legal Services",
+    "definition": "Developing guidelines for the use of artificial intelligence in legal services to ensure compliance with legal standards.",
+    "support": [
+     10,
+     24,
+     26
+    ]
+   }
+  ]
+ },
+ "11": {
+  "rules": [
+   {
+    "label": "High-Risk AI System Classification",
+    "definition": "Identification and regulation of AI systems that pose significant risks to public health, safety, and fundamental rights.",
+    "support": [
+     0,
+     2,
+     4,
+     7,
+     11
+    ]
+   },
+   {
+    "label": "Prohibited AI Practices",
+    "definition": "Bans on certain AI methods that are considered unethical or harmful.",
+    "support": [
+     16,
+     21,
+     27,
+     31
+    ]
+   },
+   {
+    "label": "Conformity Assessments and Testing",
+    "definition": "Requirements for third-party conformity assessments and tests of high-risk AI systems before market entry.",
+    "support": [
+     11,
+     14,
+     20,
+     23,
+     27
+    ]
+   },
+   {
+    "label": "Obligations for High-Risk AI System Operators",
+    "definition": "Duties for operators of high-risk AI systems to comply with specific obligations and ensure system safety and trustworthiness.",
+    "support": [
+     11,
+     15,
+     21,
+     23,
+     27
+    ]
+   },
+   {
+    "label": "Regulatory Sandboxes and Proactive Tools",
+    "definition": "Proactive regulatory mechanisms like sandboxes to balance innovation with ethical oversight.",
+    "support": [
+     6,
+     21,
+     27
+    ]
+   }
+  ]
+ }
+}

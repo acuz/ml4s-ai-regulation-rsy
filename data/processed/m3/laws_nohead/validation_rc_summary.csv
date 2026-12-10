@@ -1,0 +1,10 @@
+config,level,threshold,seeds,recall_mean,recall_min,recall_max,precision_mean,precision_min,precision_max
+mpnet_kmeans_k12,11,0.4,3,0.303,0.182,0.545,1.0,1.0,1.0
+mpnet_kmeans_k12,11,0.5,3,0.273,0.182,0.455,0.82,0.75,0.909
+mpnet_kmeans_k12,11,0.6,3,0.121,0.091,0.182,0.272,0.182,0.333
+mpnet_kmeans_k12,18,0.4,3,0.296,0.278,0.333,0.878,0.818,0.917
+mpnet_kmeans_k12,18,0.5,3,0.148,0.111,0.222,0.327,0.182,0.5
+mpnet_kmeans_k12,18,0.6,3,0.019,0.0,0.056,0.056,0.0,0.167
+mpnet_kmeans_k12,23,0.4,3,0.217,0.13,0.348,1.0,1.0,1.0
+mpnet_kmeans_k12,23,0.5,3,0.13,0.087,0.217,0.601,0.5,0.667
+mpnet_kmeans_k12,23,0.6,3,0.072,0.043,0.13,0.18,0.091,0.25

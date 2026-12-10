@@ -1,0 +1,26 @@
+{
+ "corpus": "all",
+ "model": "e5+gc",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 1,
+ "llm": "qwen2.5:7b",
+ "round": "r1",
+ "rules": 53,
+ "attempts": 1,
+ "problems": [],
+ "dropped": [
+  {
+   "label": "Inclusive governance",
+   "support": 3
+  },
+  {
+   "label": "Societal and environmental well-being",
+   "support": 3
+  },
+  {
+   "label": "Liability for harm",
+   "support": 3
+  }
+ ]
+}

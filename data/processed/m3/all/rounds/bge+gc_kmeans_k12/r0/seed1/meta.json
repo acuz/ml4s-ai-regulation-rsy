@@ -1,0 +1,20 @@
+{
+ "corpus": "all",
+ "model": "bge+gc",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 1,
+ "llm": "qwen2.5:7b",
+ "round": "r0",
+ "rules": 51,
+ "attempts": 3,
+ "problems": [
+  "bad dimension 'User Experience and Perception'"
+ ],
+ "dropped": [
+  {
+   "label": "User Experience and Perception",
+   "support": 3
+  }
+ ]
+}

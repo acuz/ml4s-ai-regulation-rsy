@@ -1,0 +1,22 @@
+{
+ "corpus": "abstracts",
+ "model": "e5",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 2,
+ "llm": "qwen2.5:7b",
+ "round": "r1",
+ "rules": 56,
+ "attempts": 1,
+ "problems": [],
+ "dropped": [
+  {
+   "label": "Risk Assessment and Management",
+   "support": 4
+  },
+  {
+   "label": "Inclusive Governance",
+   "support": 0
+  }
+ ]
+}

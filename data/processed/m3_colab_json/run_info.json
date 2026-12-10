@@ -1,0 +1,20 @@
+{
+ "llm": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+ "engine": "vLLM",
+ "temperature": 0,
+ "json_mode": true,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "rc_seeds": [
+  0,
+  1,
+  2
+ ],
+ "k": 12,
+ "start": "scratch"
+}

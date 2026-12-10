@@ -1,0 +1,467 @@
+LAW AND OTHER REGULATORY DOCUMENTS
+
+LAW 23 September 2025, No. 132.
+
+Provisions and delegation to the Government on artificial intelligence.
+
+The Chamber of Deputies and the Senate of the Republic have approved;
+
+BY THE PRESIDENT OF THE REPUBLIC
+
+PROMULGATES the following law:
+
+Title I PRINCIPLES AND PURPOSES
+
+Art. 1.
+
+Purpose and scope
+
+1. The present law introduces principles concerning research, experimentation, development, adoption, and application of artificial intelligence systems and models. It promotes a correct, transparent, and responsible use of artificial intelligence in an anthropocentric dimension, aimed at harnessing its opportunities. It ensures vigilance over economic and social risks and the impact on fundamental rights of artificial intelligence.
+
+2. The provisions of the present law shall be interpreted and applied in accordance with Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024.
+
+Art. 2.
+
+Definitions
+
+1. For the purposes of this law, the following are meant by:
+
+a) artificial intelligence system: the system defined in Article 3, point 1), of Regulation (EU) 2024/1689; b) data: any digital representation of acts, facts, or information and any collection of such acts, facts, or information, including audio, visual, or audiovisual recordings;
+
+c) artificial intelligence models: the models defined in Article 3, point 63), of Regulation (EU) 2024/1689.
+
+2. Where not expressly provided, reference is made to the definitions of Regulation (EU) 2024/1689.
+
+Art. 3.
+
+General principles
+
+1. The research, experimentation, development, adoption, application, and use of artificial intelligence systems and models for general purposes take place in compliance with fundamental rights and freedoms provided by the Constitution, European Union law, and the principles of transparency, proportionality, security, data protection, privacy, accuracy, non-discrimination, gender equality, and sustainability.
+
+2. The development of artificial intelligence systems and models for general purposes occurs on the basis of data and through processes where the correctness, reliability, security, quality, appropriateness, and transparency must be guaranteed and monitored in relation to the sectors in which they are used, according to the principle of proportionality.
+
+3. Artificial intelligence systems and models for general purposes must be developed and applied in respect of human autonomy and decision-making power, prevention of harm, knowability, transparency, explainability, and the principles mentioned in paragraph 1, ensuring monitoring and human intervention.
+
+4. The use of artificial intelligence systems must not prejudice the democratic conduct of institutional and political life and the exercise of competencies and functions of territorial institutions based on the principles of autonomy and subsidiarity, and must not also prejudice the freedom of democratic debate from illegal interference, caused by anyone, safeguarding the interests of the State's sovereignty as well as the fundamental rights of every citizen recognized by national and European law.
+
+5. This law does not create new obligations with respect to those provided for in Regulation (UE) 2024/1689 for artificial intelligence systems and artificial intelligence models for general purposes.
+
+6. In order to ensure the respect for the rights and principles set forth in this article, which is an essential precondition, cybersecurity throughout the lifecycle of artificial intelligence systems and models for general purposes must be guaranteed, according to a proportional and risk-based approach, as well as the adoption of specific security controls, also to ensure their resilience against attempts to alter their use, intended behavior, performance, or security settings.
+
+7. This law guarantees persons with disabilities full access to artificial intelligence systems and their functionalities or extensions, on a basis of equality and without any form of discrimination or prejudice, in accordance with the provisions of the United Nations Convention on the Rights of Persons with Disabilities, adopted in New York on December 13, 2006, ratified and made executory in Italy pursuant to Law No. 18 of March 3, 2009.
+
+Art. 4.
+
+Principles on Information and Privacy of Personal Data
+
+1. The use of artificial intelligence systems in information shall not prejudice the freedom and pluralism of media, the freedom of expression, and the objectivity, completeness, impartiality, and integrity of information.
+
+2. The use of artificial intelligence systems ensures lawful, fair, and transparent processing of personal data and compatibility with the purposes for which they were collected, in accordance with the Union European data protection and privacy rights.
+
+3. Information and communications related to the processing of data connected to the use of artificial intelligence systems are provided in clear and simple language to ensure that users are aware of the associated risks and have the right to object to the processing of their personal data authorized.
+
+4. Access to artificial intelligence technologies by persons under fourteen years of age, and the subsequent processing of personal data, require the consent of the person exercising parental responsibility, in accordance with the European Parliament and Council Regulation (EU) 2016/679 of 27 April 2016, and the personal data protection code, as provided by Legislative Decree of 30 June 2003, no. 196. Persons who have reached eighteen years of age but have completed fourteen years can express their consent for the processing of personal data related to the use of artificial intelligence systems, provided that the information and communications referred to in paragraph 3 are easily accessible and understandable.
+
+Art. 5.
+
+Principles in matters of economic development
+
+1. The State and other public authorities:
+
+a) promote the development and use of artificial intelligence as a tool to enhance human-machine interaction, including through the application of robotics, in productive sectors, productivity across all value chains and organizational functions, as well as as a useful tool for the start-up of new economic activities and support for the national productive fabric, mainly composed of micro-enterprises and small and medium-sized enterprises, with the aim of increasing the competitiveness of the national economic system and the technological sovereignty of the Nation within the framework of the European strategy;
+
+b) foster the creation of an innovative, fair, open, and competitive artificial intelligence market and innovative ecosystems;
+
+c) facilitate the availability and access to high-quality data for businesses developing or using artificial intelligence systems and for the scientific and innovation community;
+
+d) direct the e-procurement platforms of public administrations referred to in Article 1, paragraph 2, of Decree-Law No. 165 of 30 March 2001, so that, in the selection of suppliers of artificial intelligence systems and models, those solutions that guarantee the localization and processing of strategic data at data centers located within the national territory can be favored, whose disaster recovery and business continuity procedures are implemented in data centers located within the national territory, as well as models capable of ensuring high standards in terms of security and transparency in the methods of training and development of applications based on generative artificial intelligence, in compliance with competition law and the principles of non-discrimination and proportionality.
+
+e) Promote collaborative research among businesses, research organizations, and technology transfer centers in the field of artificial intelligence with the aim of encouraging the economic and commercial valorization of research results.
+
+Art. 6.
+
+Provisions on security and national defense
+
+1. The activities referred to in Article 3, paragraph 1, carried out for national security purposes in accordance with the purposes and methods provided for in Law No. 124 of 3 August 2007, as performed by the bodies referred to in Articles 4, 6, and 7 of the same law, those of cybersecurity and resilience referred to in paragraph 1, letters a) and b) of Decree-Law No. 82 of 14 June 2021, converted and amended by Law No. 109 of 4 August 2021, performed by the National Cybersecurity Agency for the protection of national security in the cyber space, those carried out for national defense purposes by the Armed Forces, as well as those carried out by the Police Forces aimed at preventing and combating, for national security purposes, the crimes referred to in paragraph 1, letters b) and b-ter) of Law No. 163 of 16 March 2006, n. 146, are excluded from the scope of application of this law. These same activities are nevertheless carried out in compliance with the fundamental rights and freedoms provided for by the Constitution and as provided for in Article 3, paragraph 4, of this law.
+
+2. The development of artificial intelligence systems and models takes place in compliance with the conditions and purposes set forth in Article 3, paragraph 2. The processing of personal data through the use of artificial intelligence systems carried out by the bodies referred to in Articles 4, 6, and 7 of Law No. 124 of 2007 is governed by the provisions of Article 58, paragraphs 1 and 3, of the Personal Data Protection Code, as provided for by Legislative Decree of 30 June 2003, No. 196. The processing of personal data through the use of artificial intelligence systems carried out by the National Cybersecurity Agency is governed by the provisions of Article 13 of the aforementioned Legislative Decree No. 82 of 2021.
+
+3. By means of a regulation adopted pursuant to Article 43 of Law No. 124 of 2007, the methods of applying the principles and provisions of this article to the activities referred to in Article 3, paragraph 1, of this law carried out by the bodies referred to in Articles 4, 6, and 7 of Law No. 124 of 2007, as well as to similar activities related to artificial intelligence systems, functional to the activities of the bodies themselves and to the same activities carried out by other public and private subjects exclusively for national security purposes, are defined. Similarly, for the National Cybersecurity Agency, a regulation is adopted according to the procedures set forth in Article 11, paragraph 4, of the aforementioned Legislative Decree No. 82 of 2021.
+
+Head II SECTORAL PROVISIONS
+
+Art. 7.
+
+Use of artificial intelligence in the health and disability sectors
+
+1. The use of artificial intelligence systems contributes to the improvement of the healthcare system, prevention, diagnosis, and treatment of diseases, respecting the rights, freedoms, and interests of the person, including in matters of personal data protection.
+
+2. The introduction of artificial intelligence systems into the healthcare system cannot select and condition access to healthcare services according to discriminatory criteria.
+
+3. The interested party has the right to be informed about the use of artificial intelligence technologies.
+
+4. This law promotes the development, study, and dissemination of artificial intelligence systems that improve the quality of life of people with disabilities, facilitate accessibility, independent mobility, and autonomy, safety, and social inclusion processes for the same persons, also for the purposes of the elaboration of the life project referred to in Article 2, paragraph 1, letter n), of the Legislative Decree of May 3, 2024, No. 62.
+
+5. Artificial intelligence systems in the healthcare field constitute support in the prevention, diagnosis, treatment, and therapeutic choice processes, leaving the decision unprejudiced, which is always left to the medical profession practitioners.
+
+6. Artificial intelligence systems used in the healthcare field and the related data employed must be reliable, periodically verified, and updated to minimize the risk of errors and improve patient safety.
+
+Art. 8.
+
+Scientific research and experimentation in the development
+
+of artificial intelligence systems in the healthcare field
+
+1. The processing of data, including personal data, carried out by public and non-profit private subjects, by Institutes of Hospital and Care with Scientific Character (IRCCS), as provided for in Legislative Decree of 288, dated 16 October 2003, as well as by private subjects operating in the healthcare sector within research projects to which public and non-profit private subjects or IRCCS participate, for the purpose of scientific research and experimentation in the development of artificial intelligence systems for the purposes of prevention, diagnosis, and treatment of diseases, drug, therapy, and rehabilitation technology development, medical device realization, including prostheses and interfaces between the body and support devices for patient conditions, public health, personal safety, healthcare and safety, as well as the study of physiology, biomechanics, and human biology, also in non-healthcare sectors, where necessary for the purposes of the realization and utilization of data banks and basic models, are declared of significant public interest in the implementation of Articles 32 and 33 of the Constitution and in accordance with what is provided for in Article 9, paragraph 2, letter g), of Regulation (EU) 2016/679 of the European Parliament and of the Council, of 27 April 2016.
+
+2. For the same purposes, while maintaining the obligation of informing the interested party, which can be fulfilled through a general notice made available on the website of the data controller without further consent from the interested party where initially required by law, it is still authorized the secondary use of personal data lacking direct identifying elements, even belonging to the categories indicated in Article 9 of Regulation (EU) 2016/679, by the subjects referred to in paragraph 1, except in cases where the knowledge of the identity of the interested parties is inevitable or necessary for the purpose of protecting their health.
+
+3. In the areas referred to in paragraph 1 or for the purposes referred to in Article 2 -sexies, paragraph 2, letter v), of the Personal Data Protection Code, as provided by Legislative Decree of 30 June 2003, no. 196, it is always permitted, after informing the interested party in accordance with Article 13 of Regulation (EU) 2016/679, the processing for the purposes of anonymization, pseudonymization, or summarization of personal data, even belonging to the particular categories referred to in Article 9, paragraph 1, of the same Regulation (EU) 2016/679. It is also permitted the aforementioned processing aimed at the study and research on athletic gestures, movements, and performances in all their forms, in compliance with the general principles of this law and the economic exploitation rights of the data related to competitive activities that belong to those who organize them.
+
+4. The National Agency for Regional Health Services (AGENAS), after the opinion of the Data Protection Authority, taking into account international standards and the state of the art and technology, may establish and update guidelines for the procedures of anonymization of personal data, as referred to in paragraph 3, and for the creation of synthetic data, also for categories of data and purposes of processing.
+
+5. The processing of data referred to in paragraphs 1 and 2 must be communicated to the Data Protection Authority with the indication of all the information provided for in articles 24, 25, 32 and 35 of Regulation (EU) 2016/679, as well as with the explicit indication, where present, of the subjects identified under article 28 of the same Regulation (EU) 2016/679. They may be initiated thirty days after the said communication, unless a blocking measure has been ordered by the Data Protection Authority.
+
+6. The inspection, prohibitory, and penal powers of the Data Protection Authority remain in force.
+
+Art. 9.
+
+Provisions on the processing of personal data
+
+1. The processing of personal data, as particularly defined in article 9 of Regulation (EU) 2016/679, with the maximum of simplified methods allowed by the said regulation for research and experimental purposes, also through intelligent systems,
+
+Art. 9.
+
+Regulations on artificial intelligence and machine learning, including the establishment and use of special experimentation spaces for research purposes, even through the secondary use of personal data, is regulated by a decree of the Minister of Health to be issued within 120 days from the date of entry into force of this law, after consultation with the Data Protection Authority, research entities, health boards, as well as authorities and operators in the sector.
+
+Art. 10.
+
+Provisions on electronic health record, health surveillance systems, and digital health governance
+
+1. The Decree-Law of October 18, 2012, No. 179, converted, with amendments, by Law No. 221 of December 17, 2012, after Article 12, the following is inserted:
+
+"Art. 12-bis (Artificial Intelligence in the Health Sector). — 1. To ensure advanced tools and technologies in the health sector, by one or more decrees of the Minister of Health, in conjunction with the Authority delegated for technological innovation and digital transition and with the Authority for the Security of the Republic and Cybersecurity, and after consultation with the Permanent Conference for State-Region-Autonomous Province of Trento and Bolzano relations, the solutions of artificial intelligence with a supporting function for the purposes of Article 12, paragraph 2, are regulated. By the decrees referred to in the first paragraph, the subjects that, in the exercise of their functions, access artificial intelligence solutions according to the modes defined therein are identified."
+
+2. For the purposes of care, and in particular for territorial assistance, an artificial intelligence platform is established. The design, implementation, commissioning, and ownership of the platform referred to in the first paragraph are attributed to AGENAS in its capacity as the National Agency for Digital Health. The platform referred to in the first paragraph provides support services:
+
+a) to healthcare professionals in taking charge of the assisted population with non-binding suggestions;
+
+b) to doctors in daily clinical practice with non-binding suggestions;
+
+c) to users for accessing the health services of Community Homes.
+
+3. Prior to agreement at the Permanent Conference for State, regional, and autonomous provinces of Trento and Bolzano relations, AGENAS, by its own decision, explicitly defines the support services referred to in paragraph 2.
+
+4. The platform referred to in paragraph 2 is supplied with the strictly necessary data for the provision of the services referred to in the same paragraph 2, transmitted by the respective data controllers. AGENAS is the data controller of the data collected and generated within the platform.
+
+5. Prior to the opinion of the Ministry of Health, the Personal Data Protection Authority, and the National Cybersecurity Agency, AGENAS, by its own decision, evaluates the impact of the processing, specifies the types of data processed and the operations carried out within the platform, as well as the technical and organizational measures to ensure an appropriate level of security in line with the risk and to protect the fundamental rights and interests of the data subject, in accordance with the provisions of Regulation (EU) 2016/679.
+
+2. The implementation of this article must not result in new or greater burdens on public finances. The AGENAS shall carry out the activities provided for in this article with the human, instrumental, and financial resources available under current legislation.
+
+Art. 11.
+
+Provisions on the Use of Artificial Intelligence in the Field of Work
+
+1. Artificial intelligence is employed to improve working conditions, protect the psychophysical integrity of workers, enhance the quality of work performance, and increase the productivity of people in accordance with European Union law.
+
+2. The use of artificial intelligence in the workplace must be safe, reliable, transparent, and cannot be carried out in contravention of human dignity or the privacy of personal data. The employer or client is required to inform the worker of the use of artificial intelligence in the cases and manner provided for in Article 1-bis of the Legislative Decree of 26 May 1997, No. 152.
+
+3. Artificial intelligence in the organization and management of the employment relationship guarantees the observance of the inviolable rights of the worker without discrimination based on gender, age, ethnic origin, religious belief, sexual orientation, political opinions, and personal, social, and economic conditions, in accordance with European Union law.
+
+Art. 12.
+
+Observatory on the Adoption of Artificial Intelligence Systems in the Workplace
+
+1. In order to maximize the benefits and contain the risks arising from the use of artificial intelligence systems in the workplace, the Observatory on the Adoption of Artificial Intelligence Systems in the Labour Market is established within the Ministry of Labour and Social Policies, with the task of defining a strategy for the use of artificial intelligence in the workplace, monitoring the impact on the labour market, and identifying the sectors of employment most affected by the advent of artificial intelligence. The Observatory promotes the training of workers and employers in the field of artificial intelligence.
+
+2. The Observatory is chaired by the Minister of Labour and Social Policies or a representative thereof. By decree of the Minister of Labour and Social Policies, to be adopted within ninety days from the date of the entry into force of this law, the components, operational procedures, and additional tasks and functions of the Observatory itself are established. No remuneration, attendance fees, reimbursement of expenses, or any other emoluments are due to the members of the Observatory.
+
+3. The establishment and functioning of the Observatory are provided for within the framework of human, instrumental, and financial resources available under current legislation.
+
+Art. 13.
+
+Provisions on Intellectual Professions
+
+1. The use of artificial intelligence systems in intellectual professions is aimed solely at the performance of auxiliary and support activities for professional activity, with a predominance of intellectual work subject to the performance of work.
+
+2. To ensure the fiduciary relationship between professional and client, the information regarding the artificial intelligence systems used by the professional is communicated to the recipient of the intellectual service in clear, simple, and exhaustive language.
+
+Art. 14.
+
+Use of artificial intelligence in public administration
+
+1. Public administrations use artificial intelligence to increase the efficiency of their activities, reduce the time of procedure definition, and increase the quality and quantity of services provided to citizens and businesses, ensuring that interested parties have knowledge of its functioning and traceability of its use.
+
+2. The use of artificial intelligence occurs as a functional and supportive tool for the decision-making activity, respecting the autonomy and decision-making power of the person who remains the sole responsible for the decisions and procedures in which artificial intelligence has been used.
+
+3. Public administrations adopt technical, organizational, and training measures aimed at ensuring responsible use of artificial intelligence and developing the transversal skills of users.
+
+4. Public administrations fulfill the obligations provided for in this article with the human, instrumental, and financial resources available under current legislation.
+
+Art. 15.
+
+Use of artificial intelligence systems
+
+in judicial activity
+
+1. In cases of use of artificial intelligence systems in judicial activity, it is always reserved to the judge every decision on the interpretation and application of the law, the evaluation of facts and evidence, and the adoption of measures.
+
+2. The Ministry of Justice regulates the employment of artificial intelligence systems for the organization of services related to justice, for the simplification of judicial work, and for accessory administrative activities.
+
+3. Until the full implementation of Regulation (UE) 2024/1689, the experimentation and use of artificial intelligence systems in ordinary judicial offices are authorized by the Ministry of Justice, with the involvement of the national authorities referred to in Article 20.
+
+4. The Minister of Justice, in the elaboration of the training guidelines for judges referred to in Article 12, paragraph 1, letter a) of Legislative Decree of January 30, 2006, no. 26, promotes educational activities on the topic of artificial intelligence and the employment of artificial intelligence systems in judicial activities, aimed at basic and advanced digital training, the acquisition and sharing of digital competencies, as well as awareness of the benefits and risks, within the regulatory framework referred to in paragraphs 2 and 3 of this article. For the same purposes as the first period, the Minister also oversees the training of administrative personnel.
+
+Art. 16.
+
+Delegation to the Government on matters of data, algorithms, and mathematical methods for the training of artificial intelligence systems
+
+1. The Government is delegated to adopt, within twelve months from the date of entry into force of this law, one or more legislative decrees to define an organic disciplinary framework for the use of data, algorithms, and mathematical methods for the training of artificial intelligence systems without additional obligations, in the sectors subject to Regulation (UE) 2024/1689, in relation to what has already been established therein.
+
+2. The schemes of the legislative decrees referred to in paragraph 1 are adopted upon the proposal of the President of the Council of Ministers and the Minister of Justice and are subsequently transmitted to the Chambers for the expression of the opinion of the competent parliamentary committees. Sixty days having elapsed from the date of transmission, the decrees may be issued even in the absence of the opinions. Should said term expire within the thirty days preceding the expiry of the term provided for the exercise of the delegation or subsequently, the latter is extended by sixty days.
+
+3. In the exercise of the delegation referred to in paragraph 1, the Government adheres to the following principles and guiding criteria:
+
+a) identify hypotheses for which it appears necessary to establish the legal regime for the use of data, algorithms, and mathematical methods for the training of artificial intelligence systems, as well as the rights and obligations incumbent upon the party that intends to carry out the aforementioned use;
+
+b) provide for remedial or deterrent instruments and identify a sanctioning apparatus in the case of violation of the provisions introduced in accordance with the letter a);
+
+c) assign specialized sections on enterprise matters to disputes related to the discipline introduced in accordance with the letters a) and b).
+
+Art. 17.
+
+Amendment to the Civil Procedure Code
+
+1. After the words "execution in rem" in Article 9, second comma, of the Civil Procedure Code, the following are inserted: ", for cases that have as their object the functioning of an artificial intelligence system".
+
+Art. 18.
+
+Use of artificial intelligence for strengthening
+
+national cybersecurity
+
+1. Article 7, paragraph 1, of Decree-Law No. 82 of 14 June 2021, as converted and amended by Law No. 109 of 4 August 2021, after the letter m-ter) is inserted the following:
+
+"m-quaderno) promotes and develops every initiative, also through the conclusion of collaboration agreements with the private sector, however denominated, as well as public-private partnerships, aimed at valuing artificial intelligence as a resource for the enhancement of national cybersecurity."
+
+3. Chapter III NATIONAL STRATEGY, NATIONAL AUTHORITIES
+
+AND PROMOTION ACTIONS
+
+Art. 19.
+
+National strategy for artificial intelligence and
+
+Coordination Committee for the activities directed at entities, bodies, and foundations operating in the field of digital innovation and artificial intelligence.
+
+1. The national strategy for artificial intelligence is prepared and updated by the structure of the Council of Ministers' Presidency competent in matters of technological innovation and digital transition, in coordination with the artificial intelligence authorities referred to in Article 20, with the input of the Minister for Enterprises and Made in Italy for industrial policy and incentive profiles, the Minister for Universities and Research for the higher education and research-related profiles, and the Minister of Defense for aspects related to artificial intelligence systems that can be used in a dual sense, and is approved at least biennially by the Interministerial Committee for Digital Transition (CITD) referred to in Article 8, paragraph 2, of Decree-Law 1 March 2021, No. 22, converted, with amendments, by Law 55 of 22 April 2021.
+
+2. The strategy referred to in paragraph 1 promotes collaboration between public administrations and private subjects regarding the development and adoption of artificial intelligence systems, coordinates the activities of the public administration in this matter, promotes research and the dissemination of knowledge in the field of artificial intelligence, and directs measures and incentives aimed at the development of artificial intelligence in the entrepreneurial and industrial sectors.
+
+3. The strategy referred to in paragraph 1 takes into account the principles of international humanitarian law with the aim of developing and promoting artificial intelligence systems that protect human rights.
+
+4. The structure of the Presidency of the Council of Ministers competent in matters of technological innovation and digital transition shall coordinate and monitor the implementation of the strategy referred to in paragraph 1, relying on the Agency for Digital Italy, in cooperation, for the aspects of competence, with the National Cybersecurity Agency, and consulting the Bank of Italy, the National Commission for Securities and the Stock Exchange (CONSOB), and the Institute for Insurance Supervision (IVASS) as market supervision authorities. The results of the monitoring are transmitted annually to the Chambers.
+
+5. In article 8, paragraph 3, first part, of Decree-law 1 March 2021, no. 22, converted, with amendments, by law 22 April 2021, no. 55, after the words: "of enterprises and made in Italy", the following are inserted: ", of universities and research" and the following words are added at the end: "as well as from the Authority for the Republic's Security and Cybersecurity, where applicable".
+
+6. The Coordination Committee for the direction activities of entities, bodies, and foundations operating in the field of digital innovation and artificial intelligence is established, presided over by the President of the Council of Ministers or the delegated political authority, and composed of the Minister of Economy and Finance, the Minister of Enterprises and Made in Italy, the Minister of University and Research, the Minister of Health, the Minister for Public Administration, the Authority delegated for the Security of the Republic and Cybersecurity, and the Authority delegated for technological innovation and digital transition or their delegates. Representatives of the national authorities referred to in Article 20 may be invited to the Committee meetings as well as other interested parties concerning the topics discussed. No compensation, attendance fees, reimbursement of expenses, or any other remuneration shall be due for participation in the Committee.
+
+7. The Committee referred to in paragraph 6, in order to ensure the best implementation of the strategy referred to in paragraph 1, performs coordination functions for the direction and promotion of research, experimentation, development, adoption, and application activities of artificial intelligence systems and models carried out by national public or private entities or organizations subject to supervision or recipients of public funding, including public or private foundations supervised or funded by the State, which operate in the field of digital innovation and artificial intelligence. The entities, organizations, and foundations referred to in the preceding period are identified by the same Committee. The Committee also performs coordination functions for the direction of activities on the formation policies in digital skills and artificial intelligence carried out by the same entities.
+
+8. The establishment and functioning of the Committee referred to in paragraph 6 shall not result in new or greater financial burdens on the public finances. The competent administrations provide for it within the human, financial, and instrumental resources available under the current legislation.
+
+Art. 20.
+
+National Authorities for Artificial Intelligence
+
+1. In order to ensure the application and implementation of national and European Union regulations on artificial intelligence, the Agency for Digital Italy (AgID) and the National Cybersecurity Agency (ACN) are designated as National Authorities for Artificial Intelligence, with the exception of the role of market surveillance authorities as assigned to the Bank of Italy, CONSOB, and IVASS under Article 74, paragraph 6, of Regulation (UE) 2024/1689. Consequently, in accordance with the principles set forth in this law and without prejudice to the functions already assigned:
+
+a) AgID is responsible for promoting innovation and development of artificial intelligence, except as provided in point b). AgID shall also define procedures and exercise functions and duties related to notification, evaluation, accreditation, and monitoring of entities tasked with verifying the conformity of artificial intelligence systems, in accordance with national and European Union regulations;
+
+b) ACN, also for the purpose of ensuring cybersecurity, as defined in Article 1, paragraph 1, of Decree-Law 14 June 2021, No. 82, converted and amended by Law 4 August 2021, No. 109, is responsible for the supervision, including inspection and enforcement activities, of artificial intelligence systems, in accordance with national and European Union regulations. ACN is also responsible for the promotion and development of artificial intelligence in relation to cybersecurity profiles.
+
+c) the AGID and the ACN, each insofar as concerns their respective competence, ensure the establishment and joint management of experimentation spaces aimed at the realization of artificial intelligence systems compliant with national and European Union legislation, with the Ministry of Defense consulted on aspects related to dual-use artificial intelligence systems and the Ministry of Justice on artificial intelligence models and systems applicable to judicial activities. It remains unchanged what is provided for in Article 36, paragraphs 2-bis to 2-novies, of Decree-Law of April 30, 2019, No. 34, converted, with amendments, by Law of June 28, 2019, No. 58, concerning the experimentation of artificial intelligence systems intended for market release, deployment, or use by financial institutions.
+
+2. Remaining unchanged the attribution to the Bank of Italy, CONSOB, and IVASS of the role of market supervision authority under and in accordance with the provisions of Article 74, paragraph 6, of Regulation (EU) 2024/1689, the AGID is designated as the notification authority under Article 70 of the same regulation and the ACN is designated as the market supervision authority and the single point of contact with European Union institutions under the same Article 70.
+
+3. The National Authorities for Artificial Intelligence referred to in paragraph 1 ensure the coordination and collaboration with other public administrations and independent authorities, as well as any appropriate interlinking among them for the performance of the functions provided for in this article. For this purpose, a Coordination Committee has been established under the Presidency of the Council of Ministers, composed of the directors general of the two aforementioned Agencies and the head of the Department for Digital Transformation of the same Presidency of the Council of Ministers. Representatives from the Bank of Italy, CONSOB, and IVASS participate in the said Committee when dealing with matters within their respective competencies. The members of the Committee are not entitled to compensation, attendance fees, reimbursement of expenses, or any other remuneration of any kind.
+
+4. The competencies, tasks, and powers of the Data Protection Authority and the Authority for Guarantees in Communications remain unchanged, as Coordinator of Digital Services under Article 15 of Decree-Law 15 September 2023, No. 123, converted with amendments by Law 13 November 2023, No. 159.
+
+5. After the words: "Presidency of the Council of Ministers" in the first period of Article 8, paragraph 2, of Decree-Law 14 June 2021, No. 82, converted with amendments by Law 4 August 2021, No. 109, the following are added: "as well as the Agency for Digital Italy (AgID)."
+
+Art. 21.
+
+Experimental application of artificial intelligence to
+
+services provided by the Ministry of Foreign Affairs and International Cooperation
+
+1. Authorization is given for the expenditure of 300,000 euros annually for each of the years 2025 and 2026 for the realization of experimental projects aimed at the application of artificial intelligence to the services provided by the Ministry of Foreign Affairs and International Cooperation to citizens and enterprises.
+
+2. For the charges arising from paragraph 1, amounting to 300,000 euros annually for each of the years 2025 and 2026, provision is made by corresponding reduction of the allocation of the special fund for current expenditure, for the purposes of the triennial budget 2025-2027, within the framework of the program "Reserve and Special Funds" of the mission "Reallocatable Funds" of the Ministry of Economy and Finance's budget forecast for the year 2025, with the partial use of the provision related to the Ministry of Foreign Affairs and International Cooperation.
+
+Art. 22.
+
+Support measures for young people and sports
+
+1. To article 5, paragraph 1, letter d) of the Decree-Law of December 27, 2023, no. 209, the following words are added at the end: ", or have performed an applied research activity within the scope of artificial intelligence technologies".
+
+2. In the personalized teaching plan (PDP) adopted by the secondary school of the second degree within the scope of its autonomy, for students with high cognitive potential, activities aimed at acquiring additional competencies through learning experiences at higher education institutions may be included, in derogation of what is provided for in Article 6 of the regulation referred to in the Minister of Education, University and Research Decree of October 22, 2004, No. 270, concerning prior possession of the title, in coherence with the profile of the study pathway. The credits acquired within the activities of the first period are evaluated within the framework of the higher education training pathways undertaken after the attainment of the title of the same first period.
+
+3. The State promotes the accessibility to artificial intelligence systems for the improvement of psychological and physical well-being through sports activities, also for the development of innovative solutions aimed at greater inclusion of people with disabilities in the sporting field. In accordance with the general principles provided for in this law, artificial intelligence systems may also be used for the organization of sports activities.
+
+Art. 23.
+
+Investments in the sectors of artificial intelligence,
+
+cybersecurity, and quantum computing.
+
+1. In line with the national strategy referred to in Article 19, with the aim of supporting the development of companies operating in the sectors of artificial intelligence and cybersecurity and the technologies enabling them, including quantum technologies and telecommunications systems, also through the creation of technology transfer hubs and acceleration programs operating in the same sectors, availing itself of the operability of the savings management company referred to in Article 1, paragraph 116, of Law No. 145 of 30 December 2018, is authorized, up to a total amount of one billion euros, the investment, in the form of equity and quasi-equity, in venture capital directly or indirectly of:
+
+a) small and medium-sized enterprises (SMEs) with high development potential and innovative, headquartered in Italy, operating in the sectors of artificial intelligence and cybersecurity and the technologies enabling them, including quantum technologies and telecommunications systems, with particular reference to 5G and its evolutions, mobile edge computing, open architecture based on software solutions, Web 3, signal processing, also in relation to the security and integrity profiles of electronic communication networks, and which are in the experimentation phase (seed financing), startup financing, early-stage financing, or product development phase (expansion, scale-up financing).
+
+b) enterprises, having an operational seat in Italy, even different from those referred to in letter a), operating in the sectors and technologies referred to in the same letter a), with high development potential and highly innovative, to promote their development as national technology champions.
+
+2. The investments referred to in paragraph 1 are carried out by using the resources of the Venture Capital Support Fund referred to in Article 1, paragraph 209, of Law No. 145 of 30 December 2018, according to the provisions of the Minister of Economic Development Decree of 27 June 2019, published in the Official Gazette No. 176 of 29 July 2019, both directly or indirectly subscribing to shares or equity of one or more venture capital funds specifically established and managed by the savings management company referred to in paragraph 1, and by co-investing from other venture capital funds established and managed by the same savings management company. The implementing provisions of the Minister of Economic Development Decree of 27 June 2019 are updated to the provisions of this article, with appropriate adjustments for the investments in the enterprises referred to in paragraph 1, letter b), not falling within the definition of SMEs.
+
+3. In addition to the Ministry of Enterprises and Made in Italy as investor, the structure of the Council of Ministers' Presidency competent in matters of technological innovation and digital transition and the National Cybersecurity Agency participate with their representatives in the governance bodies of the venture capital funds referred to in this article, in proportion to their competencies, without any compensation or allowances.
+
+Art. 24.
+
+Delegations to the Government on matters of artificial intelligence
+
+1. The Government is delegated to adopt, within twelve months from the date of entry into force of this law, pursuant to the procedures set forth in Article 31 of Law No. 234 of 24 December 2012, after obtaining the opinions of the relevant parliamentary committees, the Unified Conference referred to in Article 8 of Decree-Law No. 281 of 28 August 1997, and the Data Protection Authority, one or more legislative decrees for the adaptation of national legislation to Regulation (EU) 2024/1689.
+
+2. In the exercise of the delegation referred to in paragraph 1, the Government adheres, in addition to the general principles and guiding criteria set forth in Article 32 of Law No. 234 of 24 December 2012, to the following specific principles and guiding criteria:
+
+a) confer to the authorities referred to in Article 20, within the limits of the designation made in accordance with the same Article 20, all the powers of supervision, inspection, and sanctions provided for in Regulation (EU) 2024/1689 for the verification of compliance with the rules of the said Regulation and the Union legislation implementing the same Regulation;
+
+b) make the necessary amendments, integrations, and repeals to the existing legislation, including that in the field of banking, financial, insurance, and payment services, to ensure a correct and complete adaptation to Regulation (EU) 2024/1689;
+
+c) resort to the secondary legislation adopted by the authorities identified under Article 20, where appropriate and in accordance with the competencies vested in them, within the scope and for the specific purposes provided for by Regulation (EU) 2024/1689 and the Union legislation implementing the same Regulation.
+
+d) attribute to the authorities referred to in Article 20 the power to impose sanctions and other administrative measures provided for in Article 99 of Regulation (UE) 2024/1689 for the violation of the provisions of the said Regulation and of the implementing acts, in compliance with the limits and procedures set forth in the same Article 99 and in national provisions that regulate the imposition of sanctions and the application of other administrative measures by the aforementioned authorities;
+
+e) provision for literacy and training pathways on the use of artificial intelligence systems;
+
+f) provision, by the professional orders and the most representative category associations, as well as by the aggregative forms of associations referred to in Article 3 of Law No. 4 of 14 January 2013, of literacy and training pathways for professionals and operators in the specific sector on the use of artificial intelligence systems; provision of the possibility of recognition of a fair remuneration modulable on the basis of the responsibilities and risks associated with the use of artificial intelligence systems;
+
+g) strengthening, within school curricula, the development of scientific, technological, engineering, and mathematical competencies related to STEM disciplines, as well as artistic competencies, in order to promote the choice by female and male students, also through targeted personalized guidance activities, of higher education training pathways related to the aforementioned disciplines;
+
+h) provision for a specific regulation on the use of artificial intelligence systems for police activities;
+
+i) provision in university courses and those of high-level artistic, musical, and choreographic education (AFAM), as well as in the advanced technological education pathways offered by the superior technological institutes (ITS Academy), consistently with their respective cultural and professional profiles, for the technical understanding and conscious use, also from a legal perspective, of technologies, including reference to artificial intelligence systems as defined by European discipline, as well as for the correct interpretation of the production of such systems in terms of predictions, content, recommendations, or decisions;
+
+l) valorization of research and technology transfer activities in the field of artificial intelligence carried out by universities, AFAM institutions, ITS Academy, and public research bodies, through provisions aimed at achieving the following objectives:
+
+1) facilitating the involvement of the university and research system in the promotion, realization, and use of normative experimentation spaces in collaboration with the productive world;
+
+2) encouraging support activities and simplifying the tools of collaboration between the university and research system and the ITS Academy and the national authorities referred to in Article 20;
+
+m) definition of the supervisory authority's powers that grant the authority the power to require suppliers and potential suppliers to transmit information, to conduct remote or on-site inspections, even without prior notice, and to carry out checks on the conduct of tests under real conditions and on their high-risk artificial intelligence systems.
+
+n) adequation of the sanctions framework, also derogating from the criteria and limits set out in Article 32, paragraph 1, letter d) of Law No. 234 of 24 December 2012, and Law No. 689 of 24 November 1981, including the definition of enforcement measures applicable under the terms of Regulation (EU) 2024/1689, as well as the procedure applicable for the imposition of sanctions or the application of enforcement measures, in coherence with what is provided for in Article 17, paragraph 4-quater, of Decree-Law No. 82 of 14 June 2021, converted, with amendments, by Law No. 109 of 4 August 2021.
+
+3. The Government is also delegated to adopt, within twelve months from the date of entry into force of this law, one or more legislative decrees to adapt and specify the rules governing cases of the realization and illicit use of artificial intelligence systems.
+
+4. The drafts of the legislative decrees referred to in paragraph 3 are adopted upon proposal by the President of the Council of Ministers and the Minister of Justice, in consultation with the Minister of the Interior, and are subsequently transmitted to the Chambers for the expression of the opinion of the relevant parliamentary committees. Sixty days after the transmission, the decrees may be issued in the absence of opinions. Should this term expire within the thirty days preceding the expiry of the term for the exercise of the delegation or subsequently, the latter is extended by sixty days.
+
+5. In the exercise of the delegation referred to in paragraph 3, the Government adheres to the following principles and guiding criteria:
+
+a) provision of tools, even precautionary, aimed at inhibiting the spread and removing illicitly generated content, including with artificial intelligence systems, supported by an effective, proportionate, and deterrent system of sanctions;
+
+b) introduction of autonomous criminal offenses, punished as either intentional or negligent offenses, focused on the omission of adopting or inadequately adapting security measures for the production, circulation, and professional use of artificial intelligence systems, when such omissions result in a concrete danger to life or public or individual safety, or to state security;
+
+c) clarification of the criteria for attributing criminal liability to natural and legal persons, and administrative responsibility of entities for offenses related to artificial intelligence systems, taking into account the actual level of control of the systems by the agent;
+
+d) in cases of civil liability, provision of tools for the protection of the injured party, including through specific regulation of the criteria for the allocation of the burden of proof, taking into account the classification of artificial intelligence systems and their obligations as identified by Regulation (EU) 2024/1689;
+
+e) regulation of the use of artificial intelligence systems in preliminary investigations, in compliance with the guarantees related to the right to defense and third-party personal data, as well as the principles of proportionality, non-discrimination, and transparency;
+
+f) modification, for the purpose of coordination and rationalization of the system, of the substantive and procedural law currently in force, in accordance with the principles and criteria outlined in points a), b), c), d) and e).
+
+6. From the implementation of this article, no new or greater burdens shall be imposed on public finances. The competent administrations shall carry out the relevant duties with the human, instrumental, and financial resources available under current legislation.
+
+IV. Chapter IV PROVISIONS FOR THE PROTECTION OF USERS
+
+AND ON THE RIGHT OF AUTHORSHIP
+
+Art. 25.
+
+Protection of the right of authorship of works generated
+
+with the aid of artificial intelligence
+
+1. The law no. 633 of 22 April 1941 is amended as follows:
+
+a) in article 1, first comma, after the words: "works of the mind" the following is inserted: "human" and after the words: "form of expression" the following is added: ", also where created with the aid of artificial intelligence tools, provided that they constitute the result of the author's intellectual work";
+
+b) after article 70-sexies, the following is inserted:
+
+"Art. 70-septies. — 1. Notwithstanding what is provided for by the Bern Convention for the Protection of Literary and Artistic Works, ratified and brought into force pursuant to law no. 399 of 20 June 1978, reproductions and extractions from works or other materials contained in networks or databases to which one has legitimate access, for the purpose of text and data extraction through models and systems of artificial intelligence, including generative, are permitted in accordance with the provisions of articles 70-ter and 70-quater."
+
+V. Chapter V CRIMINAL PROVISIONS
+
+Art. 26.
+
+Amendments to the criminal code and additional criminal provisions
+
+1. The criminal code is amended as follows:
+
+a) in article 61, after number 11-novies) the following is added:
+
+11-decies) where the act was committed through the use of artificial intelligence systems, when such systems, by their nature or mode of use, have constituted a deceptive means, or when their use has hindered public or private defense, or aggravated the consequences of the crime;
+
+b) to article 294, the following comma is added at the end:
+
+"The penalty is imprisonment from two to six years if the deception is carried out through the use of artificial intelligence systems";
+
+c) after article 612-ter, the following is inserted:
+
+"Art. 612-quater (Illicit dissemination of contents generated or altered with artificial intelligence systems). — Whoever causes unjust damage to a person by ceding, publishing, or otherwise disseminating, without their consent, images, videos, or voices falsified or altered through the use of artificial intelligence systems and capable of misleading on their authenticity, is punished with imprisonment from one to five years. The crime is punishable upon complaint of the person offended. However, proceedings are instituted ex officio if the act is connected to another crime for which proceedings must be instituted ex officio or if it is committed against a person incapable, by age or illness, or against a public authority due to the functions exercised";
+
+2. to article 2637 of the civil code, the following period is added at the end:
+
+"The penalty is imprisonment from two to seven years if the act is committed through the use of artificial intelligence systems".
+
+3. Article 171, first paragraph, of the law of April 22, 1941, no. 633, after the letter a-bis) the following is inserted: "a-ter) reproduces or extracts text or data from works or other materials available on the network or in databases in violation of articles 70-ter and 70-quater, also through artificial intelligence systems."
+
+4. Article 185, first paragraph, of the single text of financial intermediation provisions, as provided by the decree-law of February 24, 1998, no. 58, is added at the end the following period: "The penalty is imprisonment from two to seven years and a fine from twenty-five thousand euros to six million euros if the act is committed through the use of artificial intelligence systems."
+
+Chapter VI FINANCIAL AND CONCLUSIVE PROVISIONS
+
+Article 27.
+
+Financial Invariance Clause
+
+1. From the implementation of this law, except for article 21, no new or greater financial burdens shall arise. The concerned public administrations ensure the compliance with the provisions of this law with the human, instrumental, and financial resources available under the current legislation.
+
+Article 28.
+
+Final Provisions
+
+1. Article 7, first paragraph, of the decree-law of June 14, 2021, no. 82, converted, with amendments, by the law of August 4, 2021, no. 109, the letter z) is replaced by the following:
+
+"z) for the purposes of this article, may conclude cooperation agreements, regardless of their denomination, with private subjects, establish and participate in partnerships"
+
+public-private partnerships within the national territory, as well as, upon authorization from the President of the Council of Ministers, with consortia, foundations, or companies involving public and private subjects, Italian or from countries belonging to the European Union. Based on national interest and upon authorization from the President of the Council of Ministers, it may also participate in consortia, foundations, or companies with public and private subjects from NATO countries or extra-European countries with which cooperation or partnership agreements for the development of artificial intelligence systems have been signed.
+
+2. The law no. 90 of 28 June 2024 is amended as follows:
+
+a) In article 1, paragraph 1, the words: «as provided for in article 1, paragraph 3-bis, of the decree-law 21 September 2019, no. 105, converted, with modifications, by law 18 November 2019, no. 133, as amended by article 3 of the present law» are replaced by the following: «adopted with the technical determination of the director general of the National Cybersecurity Agency»;
+
+b) In part I, after article 15, the following is added:
+
+«Art. 15-bis (Coordination Provisions) . — 1. Any reference to the legislative decree no. 65 of 18 May 2018 is to be understood as referring to the corresponding provisions of the legislative decree no. 138 of 4 September 2024, as of the date on which the latter acquire effect».
+
+The present law, sealed with the state seal, will be inserted in the Official Collection of Normative Acts of the Italian Republic. It is obligatory for anyone to observe and enforce it as a law of the State.
+
+Rome, 23 September 2025
+
+MATTARELLA
+
+MELONI, President of the Council of Ministers
+
+NORDIO, Minister of Justice
+
+Vice President, Minister of Justice: NORDIO

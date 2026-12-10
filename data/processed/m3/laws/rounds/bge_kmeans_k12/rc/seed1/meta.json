@@ -1,0 +1,20 @@
+{
+ "corpus": "laws",
+ "model": "bge",
+ "method": "kmeans",
+ "k": 12,
+ "merge_seed": 1,
+ "llm": "qwen2.5:7b",
+ "round": "rc",
+ "rules": 19,
+ "attempts": 3,
+ "problems": [
+  "16 dimensions"
+ ],
+ "dropped": [
+  {
+   "label": "Burden of Proof",
+   "support": 4
+  }
+ ]
+}

@@ -1,0 +1,462 @@
+[
+ {
+  "label": "Non-discrimination and bias mitigation",
+  "definition": "Regulations aimed at ensuring AI systems do not perpetuate or exacerbate biases and discrimination.",
+  "subdimensions": [
+   {
+    "label": "Algorithmic fairness in predictions",
+    "definition": "Ensuring that machine learning predictions do not systematically discriminate against certain groups."
+   },
+   {
+    "label": "Bias mitigation in machine learning",
+    "definition": "Addressing and reducing biases in the data and algorithms used for decision-making."
+   },
+   {
+    "label": "Algorithmic bias and fairness",
+    "definition": "Mitigation of biases in AI algorithms to ensure fairness and equity."
+   },
+   {
+    "label": "Causal fairness analysis",
+    "definition": "Using causal inference to analyze and ensure fairness in machine learning models."
+   },
+   {
+    "label": "Fairness and non-discrimination",
+    "definition": "Preventing AI systems from perpetuating or exacerbating biases and discrimination."
+   },
+   {
+    "label": "Fairness and justice",
+    "definition": "Ensuring AI systems are fair and just, avoiding harm and promoting equality."
+   }
+  ],
+  "support": 50,
+  "clusters": [
+   1,
+   4,
+   5,
+   7,
+   8,
+   9,
+   11
+  ],
+  "rules": [
+   "Fairness and Non-Discrimination",
+   "Algorithmic Bias Regulation",
+   "Algorithmic Bias and Fairness",
+   "Algorithmic Bias and Fairness",
+   "Algorithmic Fairness in Predictions",
+   "Bias Mitigation in Machine Learning",
+   "Causal Fairness Analysis",
+   "Bias in AI Algorithms",
+   "Fairness and Justice",
+   "Algorithmic Bias Mitigation"
+  ],
+  "n_units": 2085,
+  "examples": [
+   "[unknown] Weapons of Math Destruction: How Big Data Increases Inequality and Threatens Democracy. A former Wall Street quant sounds an alarm on the mathematical models that pervade modern life and threaten to r",
+   "[Information Communication & Society] Thinking critically about and researching algorithms. More and more aspects of our everyday lives are being mediated, augmented, produced and regulated by software-enabled technologies. Software is fu",
+   "[Auerbach Publications eBooks] Amazon Scraps Secret AI Recruiting Tool that Showed Bias against Women *. Automation has been key to Amazon's e-commerce dominance, be it inside warehouses or driving pricing decisions. The company's ",
+   "[Wiley Interdisciplinary Reviews Data Mining and Knowledge Discovery] Bias in data‐driven artificial intelligence systems—An introductory survey. Abstract Artificial Intelligence (AI)‐based systems are widely employed nowadays to make decisions that have far‐reaching im",
+   "[arXiv (Cornell University)] Counterfactual Fairness. Machine learning can impact people with legal or ethical consequences when it is used to automate decisions in areas such as insurance, lending, hiring, and predictive policin"
+  ]
+ },
+ {
+  "label": "Privacy and personal data",
+  "definition": "Protection of personal and sensitive data used by AI systems.",
+  "subdimensions": [
+   {
+    "label": "Privacy protection",
+    "definition": "Protecting the privacy of individuals and ensuring their data is handled securely."
+   },
+   {
+    "label": "Data privacy and protection",
+    "definition": "Regulations on the handling and protection of personal data in AI applications."
+   },
+   {
+    "label": "Data privacy and security",
+    "definition": "Regulations on the protection of patient data and ensuring data security in AI applications."
+   },
+   {
+    "label": "Privacy and data protection",
+    "definition": "Regulations on the privacy and data protection in AI systems."
+   },
+   {
+    "label": "Data privacy and AI",
+    "definition": "Protection of personal data in the context of AI development and use."
+   }
+  ],
+  "support": 32,
+  "clusters": [
+   1,
+   3,
+   4,
+   5,
+   7,
+   9
+  ],
+  "rules": [
+   "Privacy Protection",
+   "Data privacy and security in legal AI",
+   "Data Privacy and AI",
+   "Data Privacy and Protection",
+   "Data Privacy and Security",
+   "Privacy and Data Protection"
+  ],
+  "n_units": 1118,
+  "examples": [
+   "[BMC Medical Ethics] Privacy and artificial intelligence: challenges for protecting health information in a new era. BACKGROUND: Advances in healthcare artificial intelligence (AI) are occurring rapidly and there is a gro",
+   "[PLoS Medicine] Machine learning in medicine: Addressing ethical challenges. A recent United Kingdom survey reports that 63% of the adult population is uncomfortable with allowing personal data to be used to improve ",
+   "[The Lancet Digital Health] Approval of artificial intelligence and machine learning-based medical devices in the USA and Europe (2015–20): a comparative analysis. There has been a surge of interest in artificial intelligence an",
+   "[Insights into Imaging] Artificial intelligence as a medical device in radiology: ethical and regulatory issues in Europe and the United States. Worldwide interest in artificial intelligence (AI) applications is growing rapi",
+   "[unknown] A Right to Reasonable Inferences: Re-Thinking Data Protection Law in the Age of Big Data and AI. Big Data analytics and artificial intelligence (AI) draw non-intuitive and unverifiable inferences and "
+  ]
+ },
+ {
+  "label": "Transparency and explainability",
+  "definition": "Requirements that AI decisions and models can be understood by users and stakeholders.",
+  "subdimensions": [
+   {
+    "label": "Transparency in AI",
+    "definition": "Ensuring transparency in AI decision-making processes."
+   },
+   {
+    "label": "Explainability and trustworthiness",
+    "definition": "Ensuring AI systems are transparent and their outputs can be understood and trusted."
+   },
+   {
+    "label": "Transparency and explainability",
+    "definition": "Ensuring that AI systems are transparent and their decision-making processes are explainable."
+   },
+   {
+    "label": "Transparency in AI-generated legal advice",
+    "definition": "Requiring AI systems to provide clear explanations for their legal advice."
+   },
+   {
+    "label": "Transparency in AI decision-making",
+    "definition": "Ensuring that AI systems used in legal decision-making are transparent and explainable to maintain accountability and fairness."
+   }
+  ],
+  "support": 67,
+  "clusters": [
+   1,
+   3,
+   4,
+   5,
+   6,
+   7,
+   9,
+   10,
+   11
+  ],
+  "rules": [
+   "Transparency and Explainability",
+   "Transparency in AI-generated legal advice",
+   "Transparency in AI",
+   "Transparency and Explainability",
+   "Explainability and Trustworthiness",
+   "Transparency and Explainability",
+   "Transparency and Explainability",
+   "Transparency in AI Decision-Making",
+   "Transparency and Explainability"
+  ],
+  "n_units": 684,
+  "examples": [
+   "[Electronics] Machine Learning Interpretability: A Survey on Methods and Metrics. Machine learning systems are becoming increasingly ubiquitous. These systems’s adoption has been expanding, accelerating the shift t",
+   "[Information Fusion] Explainable Artificial Intelligence (XAI): What we know and what is left to attain Trustworthy Artificial Intelligence. Artificial intelligence (AI) is currently being utilized in a wide range of soph",
+   "[ACM Computing Surveys] Trustworthy AI: From Principles to Practices. The rapid development of Artificial Intelligence (AI) technology has enabled the deployment of various systems based on it. However, many current AI syste",
+   "[Big Data & Society] Transparency you can trust: Transparency requirements for artificial intelligence between legal norms and contextual concerns. Transparency is now a fundamental principle for data processing under the",
+   "[Frontiers in Human Dynamics] Transparency and accountability in AI systems: safeguarding wellbeing in the age of algorithmic decision-making. The rapid integration of artificial intelligence (AI) systems into various domains has "
+  ]
+ },
+ {
+  "label": "Human oversight and accountability",
+  "definition": "Human supervision of AI systems and clear lines of responsibility for their outcomes.",
+  "subdimensions": [
+   {
+    "label": "Human oversight in AI systems",
+    "definition": "Maintaining human oversight and intervention in AI systems to ensure they do not undermine human judgment and ethical standards."
+   },
+   {
+    "label": "Accountability mechanisms",
+    "definition": "Establishing mechanisms to hold AI systems and their developers accountable for their actions."
+   },
+   {
+    "label": "Accountability and auditability",
+    "definition": "Establishing mechanisms for accountability and auditability of AI systems to ensure they operate as intended."
+   },
+   {
+    "label": "Regulatory compliance",
+    "definition": "Ensuring AI systems comply with relevant laws, regulations, and standards."
+   },
+   {
+    "label": "Guardrails for AI outputs",
+    "definition": "Implementing mechanisms to steer and align AI outputs with ethical and legal standards."
+   }
+  ],
+  "support": 42,
+  "clusters": [
+   1,
+   9,
+   10
+  ],
+  "rules": [
+   "Regulatory Compliance",
+   "Accountability and Auditability",
+   "Accountability Mechanisms",
+   "Human Oversight in AI Systems"
+  ],
+  "n_units": 968,
+  "examples": [
+   "[California Management Review] Artificial Intelligence in Human Resources Management: Challenges and a Path Forward. There is a substantial gap between the promise and reality of artificial intelligence in human resource (HR) manag",
+   "[Information Fusion] Connecting the dots in trustworthy Artificial Intelligence: From AI principles, ethics, and key requirements to responsible AI systems and regulation. Trustworthy Artificial Intelligence (AI) is based",
+   "[Digital Journalism] Algorithmic Accountability. Every day automated algorithms make decisions that can amplify the power of businesses and governments. Yet as algorithms come to regulate more aspects of our lives, the co",
+   "[Frontiers in Robotics and AI] Meaningful Human Control over Autonomous Systems: A Philosophical Account. Debates on lethal autonomous weapon systems have proliferated in the past 5 years. Ethical concerns have been voiced about a ",
+   "[AI & Society] Accountability in Artificial Intelligence: What It Is and How It Works. Abstract Accountability is a cornerstone of the governance of artificial intelligence (AI). However, it is often defined too imp"
+  ]
+ },
+ {
+  "label": "Risk assessment and management",
+  "definition": "Identifying and mitigating risks linked to the development and deployment of AI.",
+  "subdimensions": [
+   {
+    "label": "Risk assessment and management",
+    "definition": "Identifying and mitigating risks linked to the development and deployment of AI."
+   },
+   {
+    "label": "Pluralistic AI alignment",
+    "definition": "Designing AI systems to align with diverse human values and perspectives."
+   },
+   {
+    "label": "Regulatory frameworks for AI",
+    "definition": "Creating legal and regulatory structures to govern AI applications and their impacts."
+   },
+   {
+    "label": "Ethical governance frameworks",
+    "definition": "Development of ethical guidelines and frameworks for AI in education."
+   },
+   {
+    "label": "Ethical principles for AI",
+    "definition": "Establishment of ethical guidelines for the development and use of AI systems."
+   }
+  ],
+  "support": 36,
+  "clusters": [
+   0,
+   2,
+   4,
+   5,
+   6,
+   11
+  ],
+  "rules": [
+   "Regulation of Generative AI",
+   "Ethical principles for AI",
+   "AI and Cybersecurity",
+   "Ethical Governance Frameworks",
+   "Pluralistic AI Alignment",
+   "Regulatory Frameworks for AI"
+  ],
+  "n_units": 2699,
+  "examples": [
+   "[arXiv (Cornell University)] On the Opportunities and Risks of Foundation Models. AI is undergoing a paradigm shift with the rise of models (e.g., BERT, DALL-E, GPT-3) that are trained on broad data at scale and are adaptable to ",
+   "[Education Sciences] Shaping the Future of Education: Exploring the Potential and Consequences of AI and ChatGPT in Educational Settings. Over the last decade, technological advancements, especially artificial intelligenc",
+   "[Journal of Medical Internet Research] Your Robot Therapist Will See You Now: Ethical Implications of Embodied Artificial Intelligence in Psychiatry, Psychology, and Psychotherapy. BACKGROUND: Research in embodied artificial intelligence (",
+   "[Computers in Human Behavior Reports] Initial validation of the general attitudes towards Artificial Intelligence Scale. A new General Attitudes towards Artificial Intelligence Scale (GAAIS) was developed. The scale underwent initial stat",
+   "[Entrepreneurial Business and Economics Review] The dark side of generative artificial intelligence: A critical analysis of controversies and risks of ChatGPT. Objective: The objective of the article is to provide a comprehensive identification and"
+  ]
+ },
+ {
+  "label": "Inclusive governance",
+  "definition": "Involving diverse stakeholders in how AI is governed and decided upon.",
+  "subdimensions": [
+   {
+    "label": "Inclusive governance",
+    "definition": "Involving diverse stakeholders in how AI is governed and decided upon."
+   },
+   {
+    "label": "Ethical considerations in AI",
+    "definition": "Addressing ethical concerns related to AI, such as bias, privacy, and the protection of fundamental rights in legal proceedings."
+   },
+   {
+    "label": "Ethical considerations in legal AI",
+    "definition": "Addressing ethical concerns related to the use of AI in legal decision-making."
+   },
+   {
+    "label": "Ethical AI guidelines",
+    "definition": "Establishing ethical principles and guidelines for the development and deployment of AI systems."
+   },
+   {
+    "label": "Legal personality of AI",
+    "definition": "Recognition of AI as a legal subject with limited rights."
+   }
+  ],
+  "support": 50,
+  "clusters": [
+   2,
+   3,
+   10,
+   11
+  ],
+  "rules": [
+   "Legal personality of AI",
+   "Ethical considerations in legal AI",
+   "Ethical Considerations in AI",
+   "Ethical AI Guidelines",
+   "Global AI Governance"
+  ],
+  "n_units": 5267,
+  "examples": [
+   "[International Journal of Information Management] Opinion Paper: “So what if ChatGPT wrote it?” Multidisciplinary perspectives on opportunities, challenges and implications of generative conversational AI for research, practice and policy. Transforma",
+   "[Nature Communications] The role of artificial intelligence in achieving the Sustainable Development Goals. The emergence of artificial intelligence (AI) and its progressively wider impact on many sectors requires an assessm",
+   "[Harvard Data Science Review] A Unified Framework of Five Principles for AI in Society. Artificial Intelligence (AI) is already having a major impact on society. As a result, many organizations have launched a wide range of initia",
+   "[Data Science Journal] The CARE Principles for Indigenous Data Governance. Concerns about secondary use of data and limited opportunities for benefit-sharing have focused attention on the tension that Indigenous communities",
+   "[AI and Ethics] Sustainable AI: AI for sustainability and the sustainability of AI. Abstract While there is a growing effort towards AI for Sustainability (e.g. towards the sustainable development goals) it is time t"
+  ]
+ },
+ {
+  "label": "Robustness and safety",
+  "definition": "Technical and operational requirements so that AI systems work reliably and safely.",
+  "subdimensions": [
+   {
+    "label": "Robustness and safety",
+    "definition": "Technical and operational requirements so that AI systems work reliably and safely."
+   },
+   {
+    "label": "Accuracy and reliability of legal AI models",
+    "definition": "Ensuring that legal AI models are accurate and reliable in their predictions and recommendations."
+   },
+   {
+    "label": "Patient consent and confidentiality",
+    "definition": "Obtaining informed consent from patients and maintaining confidentiality in AI-driven healthcare."
+   },
+   {
+    "label": "Guardrails for AI outputs",
+    "definition": "Implementing mechanisms to steer and align AI outputs with ethical and legal standards."
+   },
+   {
+    "label": "Bias in AI outputs",
+    "definition": "Regulation of biases in AI-generated content to ensure fairness and avoid discrimination."
+   }
+  ],
+  "support": 22,
+  "clusters": [
+   0,
+   3,
+   6,
+   7
+  ],
+  "rules": [
+   "Algorithmic Bias and Media Manipulation",
+   "Accuracy and reliability of legal AI models",
+   "Bias in AI Outputs",
+   "Guardrails for AI Outputs",
+   "Patient Consent and Confidentiality"
+  ],
+  "n_units": 1400,
+  "examples": [
+   "[BMC Medical Informatics and Decision Making] Explainability for artificial intelligence in healthcare: a multidisciplinary perspective. BACKGROUND: Explainability is one of the most heavily debated topics when it comes to the application of arti",
+   "[Heliyon] Ethical and regulatory challenges of AI technologies in healthcare: A narrative review. Over the past decade, there has been a notable surge in AI-driven research, specifically geared toward enhancing",
+   "[npj Digital Medicine] The imperative for regulatory oversight of large language models (or generative AI) in healthcare. The rapid advancements in artificial intelligence (AI) have led to the development of sophisticated l",
+   "[Journal of the American Medical Informatics Association] A governance model for the application of AI in health care. As the efficacy of artificial intelligence (AI) in improving aspects of healthcare delivery is increasingly becoming evident, it becomes li",
+   "[The Lancet] Artificial intelligence and the future of global health. Concurrent advances in information technology infrastructure and mobile computing power in many low and middle-income countries (LMICs) have ra"
+  ]
+ },
+ {
+  "label": "Liability for harm",
+  "definition": "Attribution of legal responsibility when AI systems cause harm.",
+  "subdimensions": [
+   {
+    "label": "Liability for AI damage",
+    "definition": "Regulations on who is responsible for damages caused by AI systems."
+   },
+   {
+    "label": "Liability and accountability",
+    "definition": "Defining liability and accountability for AI errors and ensuring responsible use of AI in healthcare."
+   },
+   {
+    "label": "Fairness in high-stakes decisions",
+    "definition": "Ensuring fairness in decisions with significant impact on individuals, such as credit granting or criminal justice."
+   },
+   {
+    "label": "Accountability for AI-driven decisions",
+    "definition": "Ensuring that those responsible for AI-driven decisions in legal contexts are held accountable for their outcomes."
+   },
+   {
+    "label": "Regulation of AI in criminal justice",
+    "definition": "Establishing legal frameworks to regulate the use of AI in criminal justice, including predictive policing and sentencing recommendations."
+   }
+  ],
+  "support": 42,
+  "clusters": [
+   2,
+   7,
+   8,
+   10
+  ],
+  "rules": [
+   "Liability for AI damage",
+   "Liability and Accountability",
+   "Fairness in High-Stakes Decisions",
+   "Regulation of AI in Criminal Justice",
+   "Accountability for AI-Driven Decisions"
+  ],
+  "n_units": 2007,
+  "examples": [
+   "[BMC Medicine] Key challenges for delivering clinical impact with artificial intelligence. BACKGROUND: Artificial intelligence (AI) research in healthcare is accelerating rapidly, with potential applications being d",
+   "[Science] The social dilemma of autonomous vehicles. Autonomous vehicles (AVs) should reduce traffic accidents, but they will sometimes have to choose between two evils, such as running over pedestrians or sacr",
+   "[Frontiers in Surgery] Legal and Ethical Consideration in Artificial Intelligence in Healthcare: Who Takes Responsibility?. The legal and ethical issues that confront society due to Artificial Intelligence (AI) include priv",
+   "[Regulation & Governance] Algorithmic regulation: A critical interrogation. Abstract Innovations in networked digital communications technologies, including the rise of “Big Data,” ubiquitous computing, and cloud storage syste",
+   "[JAMA] Potential Liability for Physicians Using Artificial Intelligence. Artificial intelligence (AI) is quickly making inroads into medical practice, especially in forms that rely on machine learning, with "
+  ]
+ },
+ {
+  "label": "Copyright, IP and content disclosure",
+  "definition": "Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",
+  "subdimensions": [
+   {
+    "label": "Regulation of AI-generated works",
+    "definition": "Legal frameworks for protecting intellectual property rights in AI-generated content."
+   },
+   {
+    "label": "Authenticity in synthetic media",
+    "definition": "Mitigating the risks of synthetic media by ensuring content authenticity."
+   },
+   {
+    "label": "AI source disclosure",
+    "definition": "Requiring the disclosure of AI-generated content to enhance user awareness and caution."
+   },
+   {
+    "label": "Explainability of legal AI decisions",
+    "definition": "Ensuring that legal AI decisions can be explained and understood by legal professionals."
+   },
+   {
+    "label": "AI-generated content moderation",
+    "definition": "Regulating and moderating AI-generated content to maintain platform integrity."
+   }
+  ],
+  "support": 24,
+  "clusters": [
+   0,
+   2,
+   3,
+   5,
+   6
+  ],
+  "rules": [
+   "Trustworthy AI in Social Media",
+   "Authenticity in Synthetic Media",
+   "AI-Generated Content Moderation",
+   "Regulation of AI-generated works",
+   "Explainability of legal AI decisions",
+   "Academic Integrity and Plagiarism",
+   "AI Source Disclosure"
+  ],
+  "n_units": 2219,
+  "examples": [
+   "[AI Magazine] European Union Regulations on Algorithmic Decision Making and a “Right to Explanation”. We summarize the potential impact that the European Union's new General Data Protection Regulation will have on ",
+   "[International Data Privacy Law] Why a Right to Explanation of Automated Decision-Making Does Not Exist in the General Data Protection Regulation. In recent months, researchers,1 government bodies,2 and the media3 have claimed that a",
+   "[Big Data & Society] Algorithmic content moderation: Technical and political challenges in the automation of platform governance. As government pressure on major technology companies builds, both firms and legislators are",
+   "[Critical Care] Can artificial intelligence help for scientific writing?. This paper discusses the use of Artificial Intelligence Chatbot in scientific writing. ChatGPT is a type of chatbot, developed by OpenAI, that",
+   "[PeerJ Computer Science] Predicting judicial decisions of the European Court of Human Rights: a Natural Language Processing perspective. Recent advances in Natural Language Processing and Machine Learning provide us with the "
+  ]
+ }
+]

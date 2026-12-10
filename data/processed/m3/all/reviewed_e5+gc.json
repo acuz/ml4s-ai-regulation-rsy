@@ -1,0 +1,98 @@
+[
+  {
+    "label": "Prohibited practices",
+    "definition": "Specific AI applications that are forbidden because of ethical or safety concerns.",
+    "subdimensions": [
+      {"label": "Banned uses", "definition": "AI applications that must not be deployed."},
+      {"label": "Restricted high-risk uses", "definition": "Uses allowed only under strict conditions."}
+    ]
+  },
+  {
+    "label": "Risk assessment and management",
+    "definition": "Practices to identify, assess and reduce risks from AI systems.",
+    "subdimensions": [
+      {"label": "Risk assessment", "definition": "Identifying and evaluating AI risks."},
+      {"label": "Risk mitigation", "definition": "Reducing identified risks."}
+    ]
+  },
+  {
+    "label": "Technical safeguards and monitoring",
+    "definition": "Technical controls and continuous monitoring that keep AI systems operating safely.",
+    "subdimensions": [
+      {"label": "Technical safeguards", "definition": "Built-in safety and security measures."},
+      {"label": "Continuous monitoring", "definition": "Ongoing checks after deployment."}
+    ]
+  },
+  {
+    "label": "Privacy and personal data",
+    "definition": "Protection of personal data and privacy rights in AI systems, including anonymisation where relevant.",
+    "subdimensions": [
+      {"label": "Privacy protection", "definition": "Respecting privacy rights in AI applications."},
+      {"label": "Anonymisation and pseudonymisation", "definition": "Transforming personal data to reduce privacy risk."}
+    ]
+  },
+  {
+    "label": "Non-discrimination and bias mitigation",
+    "definition": "Preventing AI systems from producing or amplifying unfair bias against demographic groups.",
+    "subdimensions": [
+      {"label": "Bias mitigation", "definition": "Reducing bias in models and data."},
+      {"label": "Fair treatment", "definition": "Ensuring equitable outcomes across groups."}
+    ]
+  },
+  {
+    "label": "Transparency and explainability",
+    "definition": "Making AI models interpretable and their decision processes transparent to users and overseers.",
+    "subdimensions": [
+      {"label": "Explainability", "definition": "Interpretable decision processes."},
+      {"label": "Transparency", "definition": "Openness about model behaviour and use."}
+    ]
+  },
+  {
+    "label": "Human oversight and accountability",
+    "definition": "Human-in-the-loop control and clear responsibility for AI decisions.",
+    "subdimensions": [
+      {"label": "Human-in-the-loop", "definition": "Human review or intervention in AI decisions."},
+      {"label": "Accountability", "definition": "Clear responsibility for outcomes."}
+    ]
+  },
+  {
+    "label": "Copyright and AI-generated content",
+    "definition": "Conditions under which AI-generated works are protected and how such content must be identified.",
+    "subdimensions": [
+      {"label": "Copyright in AI outputs", "definition": "Legal protection of AI-generated works."},
+      {"label": "Content identification", "definition": "Marking or tracing AI-generated content."}
+    ]
+  },
+  {
+    "label": "Supervisory authority and powers",
+    "definition": "Authorities that supervise AI and data rules, including cross-border cooperation; excludes fines as a dimension.",
+    "subdimensions": [
+      {"label": "Supervisory powers", "definition": "Investigation and corrective powers."},
+      {"label": "Cross-border cooperation", "definition": "Joint supervision across jurisdictions."}
+    ]
+  },
+  {
+    "label": "Inclusive governance",
+    "definition": "Involving civil society and diverse stakeholders in AI governance.",
+    "subdimensions": [
+      {"label": "Stakeholder participation", "definition": "Including affected groups in decisions."},
+      {"label": "Public engagement", "definition": "Open processes for AI policy."}
+    ]
+  },
+  {
+    "label": "Societal and environmental well-being",
+    "definition": "Ensuring AI development takes account of societal goals and environmental impacts.",
+    "subdimensions": [
+      {"label": "Societal impact", "definition": "Effects on society and public interests."},
+      {"label": "Environmental sustainability", "definition": "Environmental effects of AI development and use."}
+    ]
+  },
+  {
+    "label": "Liability for harm",
+    "definition": "Legal responsibility when AI systems cause damage.",
+    "subdimensions": [
+      {"label": "Liability allocation", "definition": "Who is liable for AI-related harm."},
+      {"label": "Redress", "definition": "Remedies for affected persons."}
+    ]
+  }
+]

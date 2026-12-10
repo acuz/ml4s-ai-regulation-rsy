@@ -61,12 +61,17 @@ go in a dated changelog at the top of `codebook.yaml`, never silently.
   integer scores 0–3, evidence is a substring of the provision.
 - Laptop: MacBook Air (use `mps` or CPU locally); heavy runs (bge-m3 on all texts, Qwen) on Colab T4.
 
-## Data (local only, never pushed)
-- `data/eu_ai_act/`, `data/national_laws/` (SharePoint texts) and `data/processed/` are in
-  `.gitignore`. They contain the law texts: never `git add -f` them, never print whole files in commits.
+## Data
+- Raw law texts (`data/raw/`, `data/eu_ai_act/`, `data/national_laws/`, SharePoint texts) are in `.gitignore`
+  and never pushed: never `git add -f` them, never print whole files in commits.
+- `data/processed/` IS pushed (changed 2026-12-10), so that everyone has the same inputs and can reproduce the
+  results: Tier 1 runs (`m3/`), final Tier 2 inputs (`tier2/provisions_v3`, `split_v1`, `units`,
+  `validation_inputs`, `v10_segments`, ...), translations and titles. What is not needed for reproducibility is
+  listed in `.gitignore`: Colab re-runs (`m3_colab*` sub-folders), earlier individual approaches (`t1/`, `r4/`,
+  `tier1_*.csv`), superseded Tier 2 versions, logs, LLM caches and `*.npy` embeddings (recomputed).
 - Tier 1 saved runs: `data/processed/m3/laws_nohead/` and `data/processed/m3/all_notitles/`
   (`corpus.csv`, `rounds/<cfg>/r1/seed0/labels.npy` and `dimensions.json`, cfg = `mpnet_kmeans_k12` for laws).
-- Tier 2 outputs go to `data/processed/tier2/` (ignored) and are shared with the team on Drive.
+- New Tier 2 outputs go to a new folder under `data/processed/tier2/` or `results/tier2/`.
 
 ## Git
 - Sara commits and pushes herself. Do not commit or push unless asked.

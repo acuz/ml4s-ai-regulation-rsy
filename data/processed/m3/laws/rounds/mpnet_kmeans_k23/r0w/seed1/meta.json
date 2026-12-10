@@ -1,0 +1,27 @@
+{
+ "corpus": "laws",
+ "model": "mpnet",
+ "method": "kmeans",
+ "k": 23,
+ "seed": 1,
+ "llm": "qwen2.5:7b",
+ "round": "r0w",
+ "wide": true,
+ "n_dims_target": [
+  30,
+  50
+ ],
+ "rules": 90,
+ "attempts": 2,
+ "problems": [],
+ "dropped": [
+  {
+   "label": "Micro and Small Enterprise Support",
+   "support": 0
+  },
+  {
+   "label": "Micro and Small Enterprise Support",
+   "support": 0
+  }
+ ]
+}

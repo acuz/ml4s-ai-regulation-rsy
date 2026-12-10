@@ -1,0 +1,18 @@
+{
+ "corpus": "all_bal",
+ "model": "bge+gc",
+ "method": "kmeans",
+ "k": 12,
+ "merge_seed": 2,
+ "llm": "qwen2.5:7b",
+ "round": "rc",
+ "rules": 27,
+ "attempts": 3,
+ "problems": [
+  "bad dimension 'Intellectual Property and Innovation'",
+  "bad dimension 'International Cooperation and Standards'",
+  "bad dimension 'Training and Awareness'",
+  "bad dimension 'Post-Training Techniques'"
+ ],
+ "dropped": []
+}

@@ -1,0 +1,751 @@
+Law on the Development of Artificial Intelligence and the Establishment of a Trustworthy Foundation
+
+Law on the Development of Artificial Intelligence and the Establishment of a Trustworthy Foundation (Abbreviation: AI Basic Law)
+
+[Effective from 2026. 7. 21.] [Law No. 21311, 2026. 1. 20., Partially Amended]
+
+Office of Artificial Intelligence Safety and Trust Policy, Ministry of Science and Information and Communications Technology (044-202-6293)
+
+Chapter 1 General Provisions
+
+Article 1 (Purpose) This law aims to protect the rights and dignity of citizens and enhance the quality of life and national competitiveness by establishing basic provisions necessary for the healthy development of artificial intelligence and the establishment of a trustworthy foundation.
+
+Article 2 (Definitions) The terms used in this law shall have the following meanings, as amended on 2026. 1. 20.
+
+1. "Artificial Intelligence" means the implementation of intellectual abilities such as learning, inference, perception, judgment, and understanding of language through electronic means.
+
+2. "Artificial Intelligence System" means an artificial intelligence-based system that can infer predictions, recommendations, decisions, etc., affecting real and virtual environments for a given objective, possessing various levels of autonomy and adaptability.
+
+3. "Artificial Intelligence Technology" means the hardware, software technologies, or their application technologies required to implement artificial intelligence.
+
+4. "High-Impact Artificial Intelligence" means an artificial intelligence system that may have a significant impact or pose a threat to human life, physical safety, and fundamental rights, and is used in any of the following areas: a. Supply of energy as defined in Article 2, Item 1 of the Energy Law; b. Production process of drinking water as defined in Article 3, Item 1 of the Drinking Water Management Law; c. Establishment and operation of healthcare provision and utilization systems as defined in Article 3, Item 1 of the Basic Healthcare Law; d. Development and utilization of medical devices as defined in Article 2, Item 1 of the Medical Device Law and digital medical devices as defined in Article 2, Item 2 of the Digital Medical Product Law; e. Safe management and operation of nuclear facilities as defined in Article 2, Item 1, Sub-item 1 and Sub-item 2 of the Law on the Protection and Countermeasures against Radioactive Contamination of Nuclear Facilities; f. Analysis and utilization of biometric information (personal information related to physical, physiological, or behavioral characteristics such as facial recognition, fingerprints, iris, and palm veins used for identification) for criminal investigation or arrest operations; g. Recruitment, loan approval, and other judgments or evaluations that significantly affect the rights and obligations of individuals; h. Major elements of transportation means, transportation facilities, and transportation systems as defined in Article 2, Items 1 to 3 of the Traffic Safety Law.
+
+Article 1. Operation and Management of Artificial Intelligence (AI) Development and Trust Building
+
+Paragraph A. The decision-making and determination of qualifications for providing public services, including the verification and decision-making of qualifications or the collection of costs that affect citizens, by national, local self-governing bodies, and public institutions as defined in Article 4 of the Act on the Operation of Public Institutions (hereinafter referred to as "national institutions and entities").
+
+Paragraph B. The evaluation of students in early childhood, elementary, and secondary education as stipulated in Paragraph 1 of Article 9 of the Basic Act on Education.
+
+Paragraph C. Other areas that significantly affect the safety of life and the protection of basic rights of people, as determined by presidential decree.
+
+Basic Law on the Development and Trust Building of Artificial Intelligence
+
+Paragraph 5. "Generated AI" refers to an artificial intelligence system that generates various outputs such as text, sound, images, and videos by imitating the structure and characteristics of the input data (hereinafter referred to as "data" as defined in Paragraph 1 of Article 2 of the Basic Act on the Promotion and Utilization of the Data Industry).
+
+Paragraph 6. "AI Industry" refers to the industry that develops, manufactures, produces, or distributes AI products (hereinafter referred to as "AI products") or provides related services (hereinafter referred to as "AI services").
+
+Paragraph 7. "AI Business Operator" refers to a corporation, organization, individual, or national institution that engages in business related to the AI industry, as defined in any of the following:
+
+Subparagraph A. AI Development Operator: An entity that develops and provides AI.
+
+Subparagraph B. AI Utilization Operator: An entity that provides AI products or AI services by utilizing the AI provided by the AI Development Operator.
+
+Paragraph 8. "User" refers to a person who receives AI products or AI services.
+
+Paragraph 9. "Affected Person" refers to a person who is significantly affected in their life, physical safety, or basic rights by the AI products or AI services.
+
+Paragraph 10. "AI Society" refers to a society that creates and drives development in all fields, including industry and economy, social and cultural life, and administration, through the use of AI.
+
+Paragraph 11. "AI Ethics" refers to ethical standards that all members of society should adhere to in the development, provision, and use of AI to realize a safe and trustworthy AI society based on the respect for the dignity of human beings and the protection of citizens' rights, life, and property.
+
+Paragraph 12. "Learning Data" refers to data used in the development, application, and other uses of AI.
+
+Article 3 (Basic Principles and Obligations of the State and Others) ① The development of AI technology and the AI industry should be oriented towards enhancing safety and trust, thereby improving the quality of life for citizens.
+
+② The affected party shall be entitled to receive a clear and meaningful explanation, to the extent technically and reasonably possible, regarding the major criteria and principles utilized in the ultimate outcome derived from the artificial intelligence.
+
+③ The national and local governments shall respect the creative spirit of artificial intelligence businesses and make efforts to create a safe environment for the use of artificial intelligence.
+
+④ The national and local governments shall endeavor to develop policies to respond to changes in all areas, including social, economic, cultural, and the daily lives of citizens, brought about by artificial intelligence, ensuring that all citizens can adapt in a stable manner.
+
+⑤ The national and local governments shall ensure the participation of the disadvantaged groups, as defined by the presidential decree, including persons with disabilities and the elderly, in the development and formulation process of artificial intelligence-related policies, and make efforts to ensure that their opinions are reflected. <Amended on January 20, 2026.>
+
+Article 4 (Scope of Application) ① This law shall apply to acts carried out abroad if they affect the domestic market or users.
+
+② This law shall not apply to artificial intelligence developed or used solely for national defense or national security purposes as specified by presidential decree.
+
+Article 5 (Relationship with Other Laws) ① Except where otherwise provided by special provisions in other laws, this law shall apply in accordance with the basic law on the development of artificial intelligence and the establishment of a trust-based framework.
+
+② When establishing or amending other laws related to artificial intelligence, they shall be consistent with the purpose of this law.
+
+Chapter 2 Framework for Promoting the Healthy Development and Trustworthy Foundation of Artificial Intelligence
+
+Article 6 (Development of Basic Plan for Artificial Intelligence) ① The Minister of Science and Information and Communications shall, after hearing the opinions of the heads of relevant central administrative agencies and local government authorities, develop a basic plan for artificial intelligence technology and industry, and the strengthening of national competitiveness every three years. This plan shall be established, amended, and implemented after the review and approval by the National Artificial Intelligence Strategy Committee as stipulated in Article 7. However, minor matters specified by presidential decree may be changed without such procedures. <Amended on January 20, 2026.>
+
+② The basic plan shall include the following items: <Amended on January 20, 2026> 1. Matters concerning the basic direction and strategy of policies related to artificial intelligence (AI) and other related technologies. 2. Matters concerning the systematic development of the AI industry, including the cultivation of specialized human resources and the establishment of a foundation for promoting AI development and utilization. 3. Matters concerning the promotion of AI ethics, and the establishment of a healthy AI society through laws, systems, and culture. 4. Matters concerning the securing of funds and investment directions for AI technology development and the promotion of the AI industry. 4.2. Matters concerning the scope and criteria for the creation of learning data using public data and the provision of public data, as stipulated by the Law on the Promotion and Utilization of Public Data. 5. Matters concerning the establishment of a trust foundation through the assurance of fairness, transparency, accountability, safety, and accessibility of AI. 6. Matters concerning the direction of the development of AI technology and the corresponding changes and responses in various social sectors such as education, labor, economy, and culture. 6.2. Matters concerning the support and promotion of education for the understanding and utilization of AI technology. 7. Matters concerning the assurance of access and use of AI products or AI services for vulnerable groups in AI technology. 8. Other matters deemed necessary for the promotion of AI technology and AI industry, and the enhancement of national competitiveness through international cooperation, as recognized by the Minister of Science and Technology Information and Communications. ③ When preparing the basic plan, the Minister of Science and Technology Information and Communications shall consider the comprehensive plan and the implementation plan stipulated in Article 6, Paragraph 1 and Article 7, Paragraph 1 of the Basic Law on Intelligent Informationization, respectively. In regard to matters concerning learning data under Article 4, Paragraph 2, the Minister shall consult with the Minister of the Interior and Administration to determine the provisions for providing public data as learning data under the Law on the Promotion and Utilization of Public Data. <Amended on January 20, 2026> ④ The Minister of Science and Technology Information and Communications may request relevant central administrative agencies, local self-governing bodies, and public institutions (hereinafter referred to as "public institutions") to submit necessary data for the preparation of the basic plan. In such cases, the heads of the institutions shall comply with the request unless there are special circumstances. ⑤ The basic plan shall be regarded as a sector-specific implementation plan for the promotion of AI and the AI industry under Article 13, Paragraph 1 of the Basic Law on Intelligent Informationization. Law on the Basic Framework for AI Development and Trust Building
+
+⑥ The heads of central administrative agencies and local self-governing bodies shall consider the basic plan when formulating and implementing policies under their jurisdiction. ⑦ Matters concerning the preparation, amendment, and implementation of the basic plan shall be prescribed by an order of the President.
+
+Article 7 (National Artificial Intelligence Strategy Committee) ① A National Artificial Intelligence Strategy Committee (hereinafter referred to as "the Committee") is established under the President for deliberation and decision-making on important policies related to the development of artificial intelligence and the establishment of a trust foundation, etc. <Amended on January 20, 2026.>
+
+② The Committee consists of a chairman, up to one vice-chairman, and up to 60 members. In this case, the number of members designated under paragraph 4, item 4, shall constitute more than half of the total members, and the Committee shall not be composed of members of a specific gender only. <Amended on January 20, 2026.> ③ The chairman of the Committee is appointed by the President, and the vice-chairman is appointed by the President from among persons who meet the criteria specified in paragraph 4, items 1 or 4. <Amended on January 20, 2026.> ④ Members of the Committee are as follows: 1. Heads of relevant central administrative agencies designated by an order of the President; 2. Deputy heads responsible for artificial intelligence-related duties at the National Security Office; 3. Senior advisors assisting the Chief of the Presidential Secretariat in artificial intelligence-related duties; 4. Persons with extensive knowledge and experience in artificial intelligence, appointed by the President. ⑤ The chairman of the Committee represents the Committee and oversees its operations. ⑥ The chairman of the Committee may delegate his duties to a vice-chairman as necessary. ⑦ The term of office for members designated under paragraph 4, item 4, is two years, but they may be reappointed for one term. ⑧ The Committee has one secretary, who is a member designated under paragraph 4, item 3. ⑨ Members of the Committee shall not disclose secrets learned in the course of their duties or use them for purposes other than those for which they were intended, except as otherwise provided by other laws. ⑩ The chairman of the Committee convenes and presides over the meetings of the Committee. ⑪ The Committee's meetings are convened with the attendance of more than half of the members, and decisions are made by a majority vote of the attending members. ⑫ To support the operations and management of the Committee, a support team is established. ⑬ The Committee shall exist for five years from the date of the implementation of this law. ⑭ Other matters concerning the establishment and operation of the Committee and the support team under paragraph 12 shall be prescribed by an order of the President.
+
+[Title Amendment on January 20, 2026]
+
+Article 8 (Functions of the Committee) ① The Committee deliberates and decides on the following matters. <Amended on January 20, 2026.>
+
+1. Matters concerning the formulation, revision, and implementation review and analysis of the basic plan.
+
+2. Matters concerning the formulation of the national vision and long-term strategy related to artificial intelligence (AI) and other technologies.
+
+2.2 Matters concerning the formulation, adjustment, and coordination of AI-related policies and projects, and inter-departmental coordination.
+
+2.3 Matters concerning the implementation review and performance management of AI-related policies and projects.
+
+3. Matters concerning the formulation of R&D strategy related to AI and other technologies.
+
+4. Matters concerning the setting of investment directions and the formulation of investment strategies related to AI and other technologies.
+
+Law on the Development and Trust Infrastructure of Artificial Intelligence
+
+5. Matters concerning the identification and improvement of regulations that may hinder the development of the AI industry and competitiveness.
+
+5.2 Matters concerning the improvement of systems related to technology, human resources, and locations for AI and other technologies.
+
+5.3 Matters concerning the cultivation and support of specialized personnel related to AI and AI technology.
+
+6. Matters concerning the expansion plan for AI data centers (as defined in Article 40, Paragraph 1 of the Basic Law on Intelligent Informationization, and hereinafter referred to as such).
+
+6.2 Matters concerning the promotion of data collection, management, and utilization for the development of AI, including learning data.
+
+7. Matters concerning the promotion of the use of AI in sectors such as manufacturing, services, and the public sector.
+
+8. Matters concerning international cooperation on AI, including the establishment of international norms for AI.
+
+9. Matters concerning the expression of recommendations or opinions under Article 2.
+
+10. Matters concerning the regulation of high-impact AI.
+
+11. Matters concerning the social changes and policy responses related to high-impact AI.
+
+12. Matters concerning the deliberations of the committee as specified in this law or other laws.
+
+13. Other matters deemed necessary by the chairman of the committee to be brought to the committee meeting.
+
+② The committee may express recommendations or opinions on the proper use of AI and the practice of AI ethics, and on the safety and reliability of AI technology to national agencies and AI business operators.
+
+③ When the committee expresses recommendations or opinions on the improvement or implementation of laws and systems to national agencies and other entities under Article 2, the relevant national agencies and other entities shall formulate plans for the improvement and implementation of laws and systems, etc.
+
+Article 9 (Exclusion, Recusal, and Avoidance of Committee Members) ① A committee member shall be excluded from the deliberation and voting on a matter if any of the following applies.
+
+1. A committee member or an entity to which a committee member belongs shall not participate in the deliberation if there is a direct interest relationship.
+
+2. If a committee member's family (as defined in Article 779 of the Civil Code) is an interested party, the party involved (including the directors and employees of an entity) in the deliberation subject matter may apply to the committee for recusal on the grounds that it is difficult to expect fair performance of duties. The committee shall decide on the recusal by resolution if it deems the application to be justified.
+
+3. A committee member shall recuse themselves if they fall under the circumstances specified in paragraph 1 or 2.
+
+10. Subdivision Committees, etc. ① The committee may establish subdivision committees when necessary to perform its duties in a specialized field.
+
+② The committee may establish a special committee when necessary to discuss specific issues related to artificial intelligence.
+
+③ The committee may establish an advisory board composed of relevant experts for the specialized examination of matters related to artificial intelligence.
+
+④ The committee may operate an artificial intelligence task force consisting of an artificial intelligence officer appointed by the government for the formulation of key government policies on artificial intelligence and the efficient promotion of related projects, as prescribed by an ordinance of the president. <Newly established 2026.1.20.>
+
+Basic Law on the Development of Artificial Intelligence and the Establishment of a Trustworthy Foundation
+
+⑤ Other matters concerning the establishment and operation of subdivision committees, special committees, advisory boards, and artificial intelligence task forces shall be prescribed by an ordinance of the president. <Amended 2026.1.20.>
+
+11. Artificial Intelligence Policy Center ① The Minister of Science and Information and Communications may designate an Artificial Intelligence Policy Center (hereinafter referred to as the "Center") for the comprehensive performance of tasks related to the development of artificial intelligence policies and the establishment and dissemination of international norms.
+
+② The Center shall perform the following tasks:
+
+1. Provide specialized technical support for the formulation and implementation of basic plans.
+
+2. Provide specialized technical support for the development of policies and the planning and implementation of related projects.
+
+3. Conduct investigations and analyses of the social, economic, cultural, and daily life impacts of the application and diffusion of artificial intelligence.
+
+4. Analyze trends, social and cultural changes, and future predictions, and conduct investigations and research on laws and systems related to the development of policies on artificial intelligence and artificial intelligence technology.
+
+5. Perform tasks designated as the Center's duties under other laws or tasks delegated to the Center.
+
+6. Other tasks entrusted by the heads of national agencies.
+
+③ Other matters concerning the designation of the Center shall be prescribed by an ordinance of the president.
+
+12. Artificial Intelligence Safety Research Institute ① The Minister of Science and Information and Communications may establish an Artificial Intelligence Safety Research Institute for matters related to artificial intelligence.
+
+① For the purpose of ensuring artificial intelligence safety (hereinafter referred to as "AI safety") to protect the lives, bodies, and properties of citizens from risks and to maintain the trust foundation of an artificial intelligence society, it may operate an AI Safety Research Institute (hereinafter referred to as "Safety Research Institute") to perform such tasks in a professional and efficient manner.
+
+② The Safety Research Institute shall perform the following businesses:
+
+1. Definition and analysis of AI safety-related risks
+
+2. Research on AI safety policies
+
+3. Research on evaluation criteria and methods for AI safety
+
+4. Research on AI safety technologies and standardization
+
+5. International exchanges and cooperation related to AI safety
+
+6. Support for ensuring the safety of artificial intelligence systems as stipulated in Article 32
+
+7. Other businesses related to AI safety as specified in presidential decrees
+
+③ The government may contribute or support the operating expenses of the Safety Research Institute and the promotion of its businesses within the budget range.
+
+④ Other matters concerning the operation of the Safety Research Institute shall be specified in presidential decrees.
+
+Article 3, Section 1, Chapter 3: Development of Artificial Intelligence Technology and Industry Promotion
+
+Article 13 (Support for the Development of Artificial Intelligence Technology and Safe Utilization) ① The government may support the following businesses to actively promote the development of artificial intelligence technology:
+
+1. Investigation of the trends and levels of artificial intelligence technology both domestically and internationally, as well as related systems and regulations
+
+2. Research, development, testing, and evaluation of artificial intelligence technology, as well as the utilization of developed technologies
+
+3. Basic law for the development of artificial intelligence and the establishment of a trust foundation
+
+3. Promotion of the diffusion of artificial intelligence (AI) technology, cooperation and transfer of AI technology, and support for the practical application and commercialization of technology
+
+4. Facilitation of the implementation of AI technology through the smooth flow of information and industry-academia cooperation
+
+5. Other businesses related to the development, research, and investigation of AI technology as specified in presidential decrees
+
+② The government may support the following businesses to ensure safe and convenient use of AI technology:
+
+1. Research and development projects implementing the matters stipulated in Article 60, Paragraph 1, Item 1 of the Basic Law on Intelligent Informationization
+
+2. Technical research support for implementing the emergency stop function as stipulated in Article 60, Paragraph 3 of the Basic Law on Intelligent Informationization, and businesses for the diffusion of such technology
+
+3. Research and development and dissemination of technology in line with design standards for protecting privacy and other rights as stipulated in Article 61, Paragraph 2 of the Basic Law on Intelligent Informationization in the development of AI technology
+
+4. Research and development businesses for the implementation and application of social impact assessment as stipulated in Article 56, Paragraph 1 of the Basic Law on Intelligent Informationization
+
+5. Research and development and dissemination of technology or standards ensuring the development and use of AI in a manner respecting human dignity and fundamental rights
+
+6. Education and publicity businesses for the improvement of awareness of safe development and use of AI, and the creation of a safe environment for proper use
+
+7. Other businesses necessary for the protection of citizens' fundamental rights, physical and property safety in the development and use of AI
+
+③ The government shall make the results of the businesses specified in Paragraph 2 available for easy use by anyone. In cases where it is necessary to protect the developer of the technology, it may set a protection period and collect technology usage fees, or take other measures for protection.
+
+Article 14 (Standardization of AI Technology) ① The government may promote the standardization of AI technology, learning data, safety and reliability of AI, and related matters through the implementation of the following businesses. (Amended January 20, 2026)
+
+1. The establishment, revision, and abolition of standards related to artificial intelligence technology, and their dissemination.
+
+2. The investigation, research, and development of domestic and international standards related to artificial intelligence technology.
+
+3. Other standardization projects related to artificial intelligence technology.
+
+② The government may notify the standards established under paragraph 1, item 1, and recommend their compliance to relevant businesses.
+
+③ The government may provide necessary support for standardization projects related to artificial intelligence technology being promoted in the private sector.
+
+④ The government shall maintain and strengthen a cooperative framework with international standardization organizations or bodies related to artificial intelligence technology standards.
+
+⑤ Other matters related to the promotion and support of standardization projects under paragraphs 1 and 3 shall be determined by presidential decree.
+
+Article 15 (Formulation of Policies on Artificial Intelligence Learning Data, etc.) ① The Minister of Science and Information and Communications shall, in consultation with the heads of relevant central administrative agencies, promote policies necessary for the production, collection, management, circulation, and utilization of learning data, as well as the assurance of their quality standards. <Amended on January 20, 2026.>
+
+Basic Law on the Development and Trust Foundation of Artificial Intelligence
+
+② The government may select and support target projects and provide budgetary support to efficiently promote policies related to the production, collection, management, circulation, and utilization of learning data. ③ The government may implement projects to produce and provide various learning data for the active promotion of the production, collection, management, circulation, and utilization of learning data (hereinafter referred to as "learning data construction projects"). ④ The Minister of Science and Information and Communications shall establish and manage a system that can provide and manage learning data in an integrated manner (hereinafter referred to as "integrated provision system") to ensure that it is freely available for use by the private sector for the efficient execution of learning data construction projects. ⑤ The Minister of Science and Information and Communications may collect fees from users of the integrated provision system. ⑥ Other matters related to the selection and support of target projects under paragraph 2, the implementation of learning data construction projects, the establishment and management of the integrated provision system, and the collection of fees under paragraph 5 shall be determined by presidential decree.
+
+Section 2: Development of Artificial Intelligence Technology and Promotion of the Artificial Intelligence Industry
+
+Article 16 (Policies on the Introduction and Utilization of Artificial Intelligence Technology, etc.) ① The national and local governments shall establish and implement policies to promote the introduction and utilization of artificial intelligence technology by enterprises and public institutions. <Added on January 20, 2026.>
+
+② The national and local governments may provide the following support to promote the adoption and utilization of artificial intelligence (AI) technology by enterprises and public institutions as needed:
+
+1. Support for the development of AI technology, products, or services, and the expansion of research and development achievements.
+
+2. Consulting support for enterprises and public institutions that wish to adopt and utilize AI technology.
+
+2.2. Support for the creation and provision of public institution-held or managed data as training data, and necessary support to ensure an appropriate quality level.
+
+3. Support for the education of employees of small and medium-sized enterprises (SMEs), venture enterprises, and small and micro businesses (hereinafter referred to as "SMEs and others") on the introduction and utilization of AI technology, as defined in Article 2, Paragraph 1 of the Small and Medium-sized Enterprises Basic Law, Article 2, Paragraph 1 of the Special Law on the Promotion of Venture Enterprises, and Article 2, Paragraph 1 of the Small and Micro Business Basic Law, respectively.
+
+4. Support for funds used by SMEs and others in the introduction and utilization of AI technology.
+
+5. Other matters concerning the promotion of the introduction and utilization of AI technology by enterprises and public institutions as prescribed by regulations made by the President.
+
+③ When a national institution or organization is purchasing products or services or issuing a contract for services for the purpose of performing its duties, it shall give priority consideration to AI products or AI services as prescribed by regulations. However, this does not apply if the use of AI technology is not suitable due to the nature of the work.
+
+④ The person responsible for the procurement or use of AI products or services as prescribed by regulations under paragraph 3 shall not be liable for damages incurred to the institution. However, this does not apply if the damages are caused by the intentional act or gross negligence of the person responsible for the work.
+
+⑤ The matters concerning support under paragraph 2 shall be prescribed by regulations.
+
+③ This law concerning the promotion of artificial intelligence and the establishment of a trust foundation
+
+[Title amendment on January 20, 2026]
+
+Article 17 (Special Support for SMEs and Others) ① When implementing various support policies related to AI technology and the AI industry in accordance with this law, priority should be given to SMEs and others.
+
+② The government shall make efforts to actively promote the participation of SMEs and others in the AI industry and reflect related matters in the basic plan.
+
+③ The Minister of Science and Technology Information and Communications may provide support for SMEs and others to comply with measures prescribed in Article 34 and to conduct impact assessments as prescribed in Article 35 for the purpose of ensuring the safety and reliability of AI.
+
+Article 17-2 (Support for Costs of Artificial Intelligence Products and Services) ① The national government and local self-governing bodies may provide support for the full or partial costs of artificial intelligence products and services to individuals who find it difficult to use such products and services due to economic conditions within the scope of the budget.
+
+② The conditions and targets for cost support as provided in paragraph 1 shall be determined by an order of the President.
+
+[New Article 2026.1.20.]
+
+Article 18 (Stimulation of Entrepreneurship, etc.) ① The government may promote entrepreneurship in the artificial intelligence industry by carrying out the following businesses:
+
+1. Businesses related to the identification, cultivation, and support of entrepreneurs in the artificial intelligence industry.
+
+2. Businesses related to the education and training for the promotion of entrepreneurship in the artificial intelligence industry.
+
+3. Support for the commercialization of advanced artificial intelligence technologies as provided for in Article 21.
+
+4. Valuation of artificial intelligence technologies and financial support for startup funds.
+
+5. Provision of research and technological development achievements related to artificial intelligence.
+
+6. Cultivation of institutions and organizations supporting entrepreneurship in the artificial intelligence industry.
+
+7. Other businesses necessary for the promotion of entrepreneurship in the artificial intelligence industry. ② Local self-governing bodies may make contributions or investments in public institutions or public bodies that support entrepreneurship in the artificial intelligence industry. ③ The head of a central administrative agency may provide support by utilizing a venture capital seed fund as provided for in Article 70 of the Law on the Promotion of Venture Investment, in consultation with the Minister of Small and Medium-sized Enterprises and Startups, to promote entrepreneurship in the artificial intelligence industry. [New 2026.1.20.] ④ The funds for the support as provided in paragraph 3 shall be established from the following sources: 1. Capital contributions from the national government, local self-governing bodies, or public institutions. 2. Capital contributions from entities other than the national government, local self-governing bodies, or public institutions that wish to make capital contributions to the venture capital seed fund related to the artificial intelligence industry. 3. Other incidental revenues. ⑤ The matters related to the capital contributions to the venture capital seed fund as provided in paragraph 3 shall be determined by an order of the President. [New 2026.1.20.]
+
+[Title Amendment 2026.1.20.]
+
+Article 19 (Promotion of Artificial Intelligence Integration) ① The government shall formulate and implement policies necessary to promote the integration of the artificial intelligence industry with other industries and to actively promote the use of artificial intelligence across all fields.
+
+② The government may support the development of integrated artificial intelligence products and services when necessary by conducting research and development related to such products and services under the national research and development programs as provided for in the National Research and Development Innovation Law.
+
+Note: The last sentence of the provided text seems to be incomplete or out of context, so it is not included in the translation.
+
+Article ③ The government may promote the development of artificial intelligence (AI) integrated products and services by prioritizing the reflection of the pilot project. The government shall actively support the implementation of temporary permits and regulatory exemptions for the purpose of validation under Article 37 and Article 38-2 of the Special Law on the Promotion of Information and Communication and the Activation of Convergence, respectively, for the AI integrated products and services developed under Article 2 of this section.
+
+Article 20(Improvement of Systems, etc.) The government shall make efforts to improve relevant systems, including the amendment of laws and regulations, to promote the development of the AI industry and the establishment of a trust-based environment.
+
+Paragraph ① The government may provide administrative and financial support for the research and solicitation of opinions from various sectors to promote the system improvements specified in Paragraph 1.
+
+Article 21(Acquisition of Professional Talent) ① The Minister of Science and Information and Communications may promote the following initiatives to train and support professional talent in AI and AI technologies in accordance with the policies stipulated in Article 23, Paragraph 1, of the Basic Law on Intelligent Informationization:
+
+- Development and utilization of training programs to enhance the professional skills and career development of professionals.
+
+- Promotion of employment support and the attraction of new talent to boost employment.
+
+- Expansion of opportunities for professionals to enter public service to diversify their career paths.
+
+- Support for overseas training and the enhancement of international exchanges.
+
+- Improvement of working conditions and welfare for professionals.
+
+- Other initiatives to train and support professional talent in AI and AI technologies.
+
+Paragraph ② The government may promote the following policies to secure overseas professional talent in AI and AI technologies:
+
+- Investigation and analysis of overseas professionals in AI and AI technologies, including universities, research institutions, and companies.
+
+- Construction of an international network for the attraction of overseas professionals.
+
+- Support for the employment of overseas professionals in Korea.
+
+- Support for the overseas expansion of Korean AI research institutions and the attraction of overseas AI research institutions to Korea.
+
+- Support for the hosting of international organizations and events related to AI and AI technologies in Korea.
+
+- Other measures necessary for the acquisition of overseas professional talent.
+
+Article 22(Support for International Cooperation and Overseas Market Entry) The government shall monitor international trends related to AI and actively promote international cooperation.
+
+② The government may provide support to individuals, enterprises, or organizations engaged in the artificial intelligence (AI) industry to enhance its competitiveness and promote its overseas market entry as follows:
+
+1. International exchange of AI-related information, technology, and human resources
+
+2. Collection, analysis, and provision of information related to overseas entry into the AI industry
+
+3. Joint research and development and international standardization of AI technologies, AI products, or AI services across countries
+
+4. Attraction of foreign capital investment in the AI industry
+
+5. Promotion and overseas marketing, including participation in foreign specialized academic conferences and exhibitions related to AI patents
+
+6. Establishment of sales systems, distribution systems, and cooperative systems necessary for the export of AI products or AI services
+
+Law on the Development of Artificial Intelligence and the Establishment of a Trustworthy Foundation
+
+7. Monitoring of international trends in AI ethics and international cooperation
+
+8. Other matters necessary for enhancing the competitiveness of the AI industry and promoting its overseas market entry
+
+③ The government may, in order to efficiently carry out the support provided under paragraph 2, delegate or entrust such support to public institutions or other organizations as prescribed by a presidential decree and may provide subsidies for the necessary costs.
+
+Article 22-2 (Establishment and Support of AI Research Institutes)
+
+① Universities, enterprises, or other entities as prescribed by a presidential decree may establish and operate research institutes (hereinafter referred to as "AI research institutes") for the development and application of AI either independently or jointly.
+
+② Paragraph 1 of Article 2 stipulates that when a university, corporation, or other entity as designated by the presidential decree intends to establish an artificial intelligence research institute, it must meet the following conditions and obtain approval from the Minister of Science and Information Technology:
+
+1. There shall be three or more initiators.
+
+2. It shall possess the capacity to perform the business as specified in Paragraph 5.
+
+3. It shall meet other conditions as may be prescribed by presidential decree for the establishment and operation of an artificial intelligence research institute.
+
+③ An artificial intelligence research institute shall have a director. The director of the artificial intelligence research institute shall represent the institute and oversee its operations.
+
+④ The bylaws of an artificial intelligence research institute shall include the following matters:
+
+1. Purpose
+
+2. Name
+
+3. Place of business
+
+4. Regulations concerning assets
+
+5. Qualifications and appointment of the director
+
+6. Responsibilities and authority of the director
+
+⑤ An artificial intelligence research institute shall carry out the following businesses according to the type and function:
+
+1. Research and development of artificial intelligence technology
+
+2. Research and development of artificial intelligence technology and other technologies and interdisciplinary integration
+
+3. Management, transfer, utilization, and commercialization of achievements in artificial intelligence technology research and development
+
+4. Training of specialized human resources for artificial intelligence technology research and development
+
+5. International exchange and international cooperation related to research and development of artificial intelligence technology
+
+6. Other matters necessary for the research and development of artificial intelligence technology
+
+⑥ Within the scope of the budget, the government and local self-governing bodies may support the operating expenses and expenses for the promotion of the business of the artificial intelligence research institute.
+
+⑦ An artificial intelligence research institute may raise the necessary funds for operation by receiving subsidies or donations from entities other than the government and local self-governing bodies, or by engaging in profit-making activities as prescribed in the bylaws.
+
+⑧ In cases where the director of the artificial intelligence research institute deems it necessary for the research and development of artificial intelligence technology, he may dispatch or arrange part-time employment of staff from universities, corporations, or other entities as designated by the presidential decree, and provide necessary support to the staff's affiliated institution. In such cases, if necessary, he may request the Minister of Science and Information Technology for support for the purpose of consultation.
+
+Article 2 on the Basic Law for the Development of Artificial Intelligence and the Establishment of a Trustworthy Foundation
+
+⑨ Except as provided in this Law with respect to the Artificial Intelligence Research Institute, the provisions of the Civil Law concerning public benefit corporations shall apply.
+
+⑩ The Minister of Science and Information Technology may order rectification or revoke the establishment permit of an Artificial Intelligence Research Institute in any of the following cases, provided that the permit shall be revoked in the case of the first or second item:
+
+1. Where the establishment permit was obtained by false or other improper means;
+
+2. Where the purpose cannot be achieved;
+
+3. Where the permit conditions set forth in paragraph 2 have not been met;
+
+4. Where business other than the purpose business is conducted;
+
+5. Where laws, bylaws, or orders under this Law are violated;
+
+6. Where actions detrimental to public interest are committed;
+
+7. Where, within six months from the date of obtaining the establishment permit, the purpose business is not commenced, or where there is no business record for one year or more.
+
+⑪ When the Minister of Science and Information Technology intends to revoke the establishment permit of an Artificial Intelligence Research Institute under paragraph 10, a hearing shall be held.
+
+⑫ Other matters concerning the establishment, operation, support, etc., of an Artificial Intelligence Research Institute shall be prescribed by an order of the President. [New Article 2026.1.20.]
+
+Article 22-3 (Establishment and Operation of Research Institutes for Artificial Intelligence Technology Acquisition) The Minister of Science and Information Technology may establish and operate an institution performing research on the development and application of artificial intelligence, as necessary for the acquisition of innovative artificial intelligence technology, in accordance with provisions set forth by an order of the President. [New Article 2026.1.20.]
+
+Article 23 (Designation of Artificial Intelligence Clusters, etc.) ① The national and local governments may promote the functional, physical, and regional clustering of enterprises, institutions, or organizations performing research and development of artificial intelligence and artificial intelligence technology in order to promote the development and application of artificial intelligence and enhance its competitiveness.
+
+② The national and local governments may, in cases where necessary for the concentration as provided in paragraph 1, designate an artificial intelligence concentration zone (hereinafter referred to as "artificial intelligence concentration zone") in accordance with regulations set by the president and provide administrative, financial, and technical support.
+
+③ The national and local governments may cancel the designation of an artificial intelligence concentration zone in any of the following cases. However, the designation must be canceled in the case of the first item. 1. Where the designation was received through false or other improper means. 2. Where the national or local government authority responsible for designating the artificial intelligence concentration zone determines that it is difficult to achieve the purpose of the designation of the artificial intelligence concentration zone.
+
+④ The government may establish or designate a specialized agency to comprehensively support related tasks to effectively settle the concentration as provided in paragraph 1 in regions.
+
+⑤ The government may contribute or provide subsidies for the costs necessary for the operation and performance of the specialized agency as provided in paragraph 4.
+
+⑥ Other matters concerning the designation and cancellation of artificial intelligence concentration zones and the establishment or designation of the specialized agency as provided in paragraph 4 shall be determined by regulations set by the president.
+
+Artificial Intelligence Development and Trust Foundation Establishment Act
+
+Article 24 (Establishment of Artificial Intelligence Demonstration Bases, etc.) ① The national and local governments may construct and operate facilities, equipment, and installations (hereinafter referred to as "demonstration bases") necessary for the testing, evaluation, etc., as provided in paragraph 30, to support the demonstration, performance testing, and other activities of artificial intelligence businesses.
+
+② The national and local governments may open the demonstration bases held by institutions designated by regulations to artificial intelligence businesses to promote the demonstration testing, etc.
+
+③ Other matters concerning the construction, operation, and opening of demonstration bases, etc., shall be determined by regulations set by the president.
+
+Article 25 (Promotion of Policies Related to Artificial Intelligence Data Centers, etc.) ① The government shall promote necessary policies to actively activate the construction and operation of data centers (hereinafter referred to as "artificial intelligence data centers") used for the development and application of artificial intelligence.
+
+② The government may perform the following tasks to promote the policies as provided in paragraph 1: 1. Administrative and financial support for the construction and operation of artificial intelligence data centers. 2. Support for the use of artificial intelligence data centers by small and medium-sized enterprises, research institutions, etc. 3. Support for the balanced regional development of artificial intelligence-related infrastructure facilities such as artificial intelligence data centers.
+
+Article 26 (Establishment of the Korean Artificial Intelligence Promotion Association) ① Persons engaged in research and work related to artificial intelligence and other related fields may
+
+Article 1 Paragraph 1: The establishment or designation as the Korean Artificial Intelligence Promotion Association (hereinafter referred to as "the Association") may be made upon obtaining the approval of the Minister of Science and Information Technology in accordance with the provisions set forth in an order of the President for the promotion of the development and utilization of artificial intelligence, the advancement of the artificial intelligence industry and technology, and education and promotion concerning artificial intelligence.
+
+Paragraph 2: The Association shall be a corporation.
+
+Paragraph 3: The Association shall perform the following duties:
+
+1. Promotion and diffusion of the use of artificial intelligence technology, products, or services.
+
+2. Investigation of the status and related statistics of artificial intelligence.
+
+3. Establishment and operation of shared facilities for artificial intelligence business operators and education for the cultivation of specialized personnel.
+
+4. Support for the overseas expansion of artificial intelligence business operators and specialized personnel related to artificial intelligence.
+
+5. Education and promotion for the development and utilization of safe and reliable artificial intelligence.
+
+6. Businesses entrusted to the Association in accordance with this law or other laws.
+
+7. Other businesses necessary for the achievement of the Association's establishment purpose as determined in the articles of association.
+
+Paragraph 4: In cases where the development of the artificial intelligence industry and the establishment of a trust base are necessary, the national and local governments may support the Association's business operations with funds within the scope of their budgets or assist in the operation with necessary expenses.
+
+Paragraph 5: The qualifications of the Association's members and its officers, the Association's business, and other matters that should be included in the articles of association shall be determined in the articles of association. Other matters that should be included in the articles of association shall be determined by an order of the President.
+
+Paragraph 6: The Minister of Science and Information Technology shall publish the fact of the approval in accordance with the provisions of paragraph 1 of this article.
+
+Paragraph 7: Except for the provisions of this law concerning the Association, the provisions of the Civil Code concerning public interest corporations shall be applied to the Association.
+
+Article 2 Paragraph 1: The government may establish artificial intelligence ethics principles (hereinafter referred to as "the Ethics Principles") that include the following matters by promulgating them in accordance with an order of the President for the promotion of the dissemination of artificial intelligence ethics.
+
+1. Matters concerning the safety and reliability to ensure that harm to human life, body, and mental health is not caused during the process of developing and utilizing artificial intelligence.
+
+2. Matters concerning accessibility to ensure that products and services utilizing artificial intelligence technology can be freely and conveniently used by all people.
+
+3. Matters concerning the development and utilization of artificial intelligence to contribute to people's lives and prosperity.
+
+② The Minister of Science and Information Technology shall, after consulting with various sectors of society, establish and implement practical measures to ensure that the ethical principles are realized by all people involved in the development and utilization of artificial intelligence, and shall publicly disclose and promote and educate on these measures.
+
+③ In the case of the establishment or revision of an artificial intelligence ethics standard (regardless of its name or form, it refers to laws, standards, guidelines, or guidelines related to artificial intelligence ethics), the Minister of Science and Information Technology may provide recommendations or express opinions on the relevance and consistency with the ethical principles and the practical measures established under paragraph 2.
+
+Article 28 (Establishment of a Private Self-regulatory Artificial Intelligence Ethics Committee, etc.) ① The following institutions or organizations may establish a private self-regulatory artificial intelligence ethics committee (hereinafter referred to as "Private Self-regulatory Committee") to comply with the ethical principles:
+
+1. Educational institutions or research institutions where individuals engaged in the research and development of artificial intelligence technology are affiliated.
+
+2. Artificial intelligence business operators.
+
+3. Other institutions related to artificial intelligence technology as specified by an ordinance of the President.
+
+② The Private Self-regulatory Committee shall independently perform the following tasks:
+
+1. Confirmation of compliance with ethical principles in the research, development, and utilization of artificial intelligence technology.
+
+2. Investigation and research on safety and human rights violations related to the research, development, and utilization of artificial intelligence technology.
+
+3. Investigation and supervision of the procedures and results of the research, development, and utilization of artificial intelligence technology.
+
+4. Education on ethical principles for researchers and staff of the relevant institution or organization.
+
+5. Establishment of sector-specific guidelines for artificial intelligence ethics suitable for research, development, and utilization.
+
+6. Other tasks necessary for the implementation of ethical principles.
+
+③ The composition, operation, and other matters necessary for the establishment and operation of the Private Self-regulatory Committee shall be determined autonomously by the relevant institution or organization. However, it shall not be composed solely of a specific gender, and shall include people with experience and knowledge to evaluate social and ethical appropriateness, as well as people who do not engage in the activities of such institutions or organizations.
+
+④ The Minister of Science and Information Technology may establish and disseminate standard guidelines to ensure the fair and impartial composition and operation of the Private Self-regulatory Committee.
+
+Article 29 (Establishment of Policies for Building a Foundation of Trust in Artificial Intelligence) The government shall establish policies to build a foundation of trust in artificial intelligence, which affects the lives of citizens.
+
+To minimize potential risks and establish a foundation for the safe use of artificial intelligence (AI), the following policies should be established.
+
+1. Creation of a safe and reliable environment for the use of AI.
+
+2. Forecasting and prediction of the impact of AI use on the daily lives of citizens, as well as the improvement of related laws and systems.
+
+Law on the Promotion of AI Development and Foundation of Trust
+
+3. Support for the development and diffusion of safety and certification technologies to ensure the safety and reliability of AI.
+
+4. Education and promotion for the realization of a safe and reliable AI society and the practice of AI ethics.
+
+5. Support for the establishment and implementation of self-regulatory agreements related to safety and reliability by AI businesses.
+
+6. Support and promotion of autonomous cooperation, ethical guidelines, and other private sector activities by AI-related groups (hereinafter referred to as "groups and others") to enhance the safety and reliability of AI.
+
+7. Other matters concerning the establishment of safety and reliability of AI as determined by presidential decree.
+
+Article 30 (Support for AI Safety and Reliability Inspection and Certification) ① The Minister of Science and Information and Communications may promote the following projects to support the autonomous verification and certification activities (hereinafter referred to as "inspection and certification") that groups and others undertake to ensure the safety and reliability of AI.
+
+1. Distribution of guidelines for the development of AI.
+
+2. Support for research related to inspection and certification.
+
+3. Support for the construction and operation of equipment and systems used for inspection and certification.
+
+4. Support for the training of specialized personnel required for inspection and certification.
+
+5. Other matters concerning the support of inspection and certification as determined by presidential decree. ② The Minister of Science and Information and Communications may provide relevant information to small and medium-sized enterprises and others who wish to receive inspection and certification, or provide administrative and financial support in accordance with presidential decree. ③ AI businesses should make efforts to receive inspection and certification in advance when providing high-impact AI. ④ When national agencies and others wish to use high-impact AI, they should prioritize products or services based on AI that has received inspection and certification.
+
+Article 31 (Obligation to Ensure Transparency of AI) ① AI businesses must notify users in advance that the product or service provided is based on a high-impact AI or generative AI.
+
+② When an artificial intelligence (AI) business provides a result generated by a generative AI or a product or service utilizing such technology, it shall indicate that the result was generated by a generative AI.
+
+③ When an AI business provides a result that is difficult to distinguish from actual audio, images, or videos generated by an AI system, it shall disclose or indicate in a manner that users can clearly recognize that the result was generated by an AI system. In the case where the result constitutes or is part of an artistic or creative expression, such disclosure or indication may be made in a manner that does not hinder exhibition or enjoyment.
+
+④ The method and exceptions for the pre-disclosures required by paragraph 1, the indications required by paragraph 2, and the disclosures required by paragraph 3, as well as other necessary matters, shall be determined by an order of the President.
+
+Article 32 (Obligation to Ensure Safety of AI) ① An AI business shall implement the following items to ensure the safety of an AI system that has accumulated a computational load exceeding the standard set by an order of the President, throughout the entire lifecycle of the AI:
+
+1. Identification, evaluation, and mitigation of risks throughout the AI's lifecycle.
+
+2. Establishment of a risk management system for monitoring and responding to AI-related safety incidents.
+
+Basic Law on AI Development and Trust Building
+
+② An AI business shall submit the results of implementing the items specified in paragraph 1 to the Minister of Science and Technology Information and Communications.
+
+③ The Minister of Science and Technology Information and Communications shall promulgate the specific implementation methods for the items specified in paragraph 1 and the submission of results as required by paragraph 2.
+
+Article 33 (Confirmation of High-Impact AI) ① An AI business shall conduct a prior review to determine whether the AI or the product or service utilizing such technology is a high-impact AI and, if necessary, request confirmation from the Minister of Science and Technology Information and Communications regarding whether it is a high-impact AI.
+
+② Upon receiving a request under paragraph 1, the Minister of Science and Technology Information and Communications shall confirm whether the AI is a high-impact AI and, if necessary, may establish a specialized committee to seek related advice.
+
+③ The Minister of Science and Technology Information and Communications may develop and disseminate guidelines on the criteria and examples for high-impact AI.
+
+④ Other necessary matters concerning the confirmation procedures under paragraph 1 shall be determined by an order of the President.
+
+Article 34 (Business Obligations Related to High-Impact AI) ① An AI business shall...
+
+In providing products or services utilizing such, measures including, but not limited to, the following, shall be implemented in accordance with the provisions set forth in an order of the president to ensure the safety and reliability of high-impact artificial intelligence:
+
+1. Establishment and operation of risk management measures
+
+2. Establishment and implementation of a disclosure plan for explanations regarding the final results derived by artificial intelligence, the key criteria used in deriving the final results, an overview of the learning data used in the development and utilization of artificial intelligence, etc., within the technical scope possible
+
+3. Establishment and operation of measures for protecting users
+
+4. Management and supervision of people over high-impact artificial intelligence
+
+5. Preparation and preservation of documents that can verify the measures taken for ensuring safety and reliability
+
+6. Other measures determined by the committee for ensuring the safety and reliability of high-impact artificial intelligence
+
+The Minister of Science and Information Technology may promulgate specific details of the measures stipulated in paragraph 1 and recommend that artificial intelligence operators comply with them. If an artificial intelligence operator has implemented measures similar to those stipulated in paragraph 1 in accordance with an order of the president, such measures shall be deemed to have been implemented under paragraph 1.
+
+Article 35 (Evaluation of Impact of High-Impact Artificial Intelligence)
+
+1. An artificial intelligence operator shall make efforts to conduct an impact assessment (hereinafter referred to as "impact assessment") on the impact on the basic rights of people before providing a product or service utilizing high-impact artificial intelligence. Such impact assessment shall take into account the characteristics of the artificial intelligence vulnerable groups when considering the nature of the product or service utilizing high-impact artificial intelligence. (Amended: January 20, 2026)
+
+2. When a state agency or other entity intends to use a product or service utilizing high-impact artificial intelligence, it shall prioritize products or services that have undergone an impact assessment.
+
+3. Other specific matters concerning the content, methods, etc., of the impact assessment shall be determined by an order of the president.
+
+Basic Law on the Development of Artificial Intelligence and the Establishment of a Trustworthy Foundation
+
+Article 36 (Designation of Domestic Agent)
+
+1. An artificial intelligence operator without a registered office or business premises in the country, whose number of users or revenue, etc., correspond to the standards set forth in an order of the president, shall designate a person or entity (hereinafter referred to as "domestic agent") to handle the matters listed below in writing and report such designation to the Minister of Science and Information Technology.
+
+1. Submission of Execution Results Pursuant to Article 32 Paragraph 2
+
+2. Request for Confirmation of Whether Artificial Intelligence is of High Impact Pursuant to Article 33 Paragraph 1
+
+3. Support for Implementation of Measures to Ensure Safety and Reliability Pursuant to Article 34 Paragraph 1 (Includes checking the latest and accuracy of documents as per Paragraph 5 of the same article)
+
+② A domestic agent shall be a person with a registered office or place of business in the domestic territory.
+
+③ Where a domestic agent violates this law in connection with the matters stipulated in Paragraph 1, the artificial intelligence business entity that designated such domestic agent shall be deemed to have committed such act.
+
+Chapter 5: Supplementary Provisions
+
+Article 37 (Enhancement of Funds for the Promotion of the Artificial Intelligence Industry) ① The State shall establish measures to continuously and stably enhance funds necessary for the effective promotion of basic plans and policies under this law and other relevant measures.
+
+② The Minister of Science and Technology Information and Communications may recommend public institutions to provide support for projects related to the promotion of the artificial intelligence industry when necessary.
+
+③ The State and local self-governing bodies shall take measures to ensure that businesses and the private sector can actively invest in projects related to the promotion of the artificial intelligence industry.
+
+④ The State and local self-governing bodies shall make efforts to efficiently allocate investment resources by considering the development stage of the artificial intelligence industry and other factors.
+
+Article 38 (Compilation of Surveys, Statistics, and Indicators) ① The Minister of Science and Technology Information and Communications, in consultation with the Director of the National Data Center, shall compile and manage surveys, statistics, and indicators related to artificial intelligence and other matters for the planning, establishment, and implementation of basic plans and related policies and projects, linking them with statistics as stipulated in Article 26-2 of the Basic Science and Technology Law, and publish them. (Amended on October 1, 2025)
+
+② The Minister of Science and Technology Information and Communications may request relevant heads of central administrative agencies, local self-governing bodies, and public institutions to provide data and other cooperation for the compilation of statistics and indicators as per Paragraph 1. In such cases, the heads of the requested institutions shall comply with such requests unless there are special circumstances.
+
+③ Other matters concerning the compilation, management, and publication of surveys, statistics, and indicators as per Paragraph 1 shall be determined by an order of the President.
+
+Article 39 (Delegation of Authority and Outsourcing of Duties) ① The Minister of Science and Technology Information and Communications or the head of a relevant central administrative agency
+
+Article 1: Part of the authority provided for in this law may be delegated to the head of an affiliated agency, or to the mayor of a special city, a provincial governor, a special municipal governor, or a provincial governor of a special autonomous province (hereinafter referred to as "provincial or municipal governors"). In such cases, provincial or municipal governors may, in part, delegate the authority received to the mayor (including an administrative mayor as provided in Article 11, Paragraph 2 of the Special Law on the Establishment of Jeju Special Self-Governing Province and the Creation of an International Free City), the head of a county, or the head of a district (referring to the head of a district in an autonomous district).
+
+Article 2: Basic Law on the Development and Trust Foundation for Artificial Intelligence
+
+Paragraph 2: The government may, in accordance with an order by the President, delegate the following tasks to relevant agencies or organizations:
+
+1. Support for business related to the development and utilization of artificial intelligence technology as stipulated in Article 13.
+
+2. Selection, support, and promotion of projects related to the production, collection, management, and utilization of learning data as stipulated in Article 15, Paragraphs 2 and 3.
+
+3. Establishment, operation, and management of an integrated provision system.
+
+4. Matters deemed necessary by the Minister of Science and Technology Information and Communications for the promotion of entrepreneurship as stipulated in Article 18.
+
+5. Support related to inspection and certification as stipulated in Article 30, Paragraph 2.
+
+6. Conducting surveys, statistics, and indicators as stipulated in Article 38.
+
+7. Other matters as specified in an order by the President for the development of the artificial intelligence industry and the spread of artificial intelligence ethics.
+
+Article 40: Fact Investigation, etc.
+
+Paragraph 1: The Minister of Science and Technology Information and Communications may require an artificial intelligence business to submit relevant documents or may have a subordinate civil servant conduct necessary investigations in the following circumstances:
+
+1. When a violation of Article 31, Paragraphs 2 and 3, Article 32, Paragraphs 1 and 2, or Article 34, Paragraph 1 is discovered or suspicion arises.
+
+2. When a report of a violation of Article 31, Paragraphs 2 and 3, Article 32, Paragraphs 1 and 2, or Article 34, Paragraph 1 is received or a complaint is filed.
+
+Paragraph 2: The Minister of Science and Technology Information and Communications may, for the purpose of conducting an investigation as provided in Paragraph 1, have a subordinate civil servant enter the office or business premises of an artificial intelligence business to inspect ledgers, documents, or other materials and items, provided that, except for matters concerning the content, method, and procedure of the investigation as specified in this law, the provisions of the Basic Law on Administrative Investigation shall apply.
+
+Paragraph 3: If the Minister of Science and Technology Information and Communications, based on the results of the investigation conducted under Paragraphs 1 and 2, determines that an artificial intelligence business has violated this law, he may order the business to cease or rectify the violation.
+
+Article 41 (Application of Punishment to Non-Officials) ① A member of the committee who is not a public official shall be deemed to be a public official when applying the penalties provided in Articles 129 to 132 of the Criminal Code. ② An employee of an institution or organization that performs work entrusted under Paragraph 2, Article 39, shall be deemed to be a public official when applying the penalties provided in Articles 127 and 129 to 132 of the Criminal Code.
+
+Chapter 6: Penalties
+
+Article 42 (Penalty) A person who, in violation of Paragraph 9, Article 7, discloses a secret learned in the course of their duties to others or uses it for purposes other than those of their duties shall be punished with imprisonment for not more than three years or a fine not exceeding 30 million won.
+
+Article 43 (Fines) ① A person who falls under any of the following shall be subject to a fine not exceeding 30 million won:
+
+1. A person who violates Paragraph 1, Article 31, and fails to perform the notification.
+
+2. A person who violates Paragraph 1, Article 36, and fails to designate a domestic agent.
+
+3. A person who fails to comply with a cease and desist order or a corrective order as provided in Paragraph 3, Article 40. ② Fines provided for in Paragraph 1 shall be imposed and collected by the Minister of Science and Technology Information and Communications in accordance with the provisions of the Presidential Decree.
+
+Article 41 (Application of Punishment to Non-Officials) ① A member of the committee who is not a public official shall be deemed to be a public official when applying the penalties provided in Articles 129 to 132 of the Criminal Code. ② An employee of an institution or organization that performs work entrusted under Paragraph 2, Article 39, shall be deemed to be a public official when applying the penalties provided in Articles 127 and 129 to 132 of the Criminal Code.
+
+Chapter 6: Penalties
+
+Article 42 (Penalty) A person who, in violation of Paragraph 9, Article 7, discloses a secret learned in the course of their duties to others or uses it for purposes other than those of their duties shall be punished with imprisonment for not more than three years or a fine not exceeding 30 million won.
+
+Article 43 (Fines) ① A person who falls under any of the following shall be subject to a fine not exceeding 30 million won:
+
+1. A person who violates Paragraph 1, Article 31, and fails to perform the notification.
+
+2. A person who violates Paragraph 1, Article 36, and fails to designate a domestic agent.
+
+3. A person who fails to comply with a cease and desist order or a corrective order as provided in Paragraph 3, Article 40. ② Fines provided for in Paragraph 1 shall be imposed and collected by the Minister of Science and Technology Information and Communications in accordance with the provisions of the Presidential Decree.
+
+Article 41 (Application of Punishment to Non-Officials) ① A member of the committee who is not a public official shall be deemed to be a public official when applying the penalties provided in Articles 129 to 132 of the Criminal Code. ② An employee of an institution or organization that performs work entrusted under Paragraph 2, Article 39, shall be deemed to be a public official when applying the penalties provided in Articles 127 and 129 to 132 of the Criminal Code.
+
+Chapter 6: Penalties
+
+Article 42 (Penalty) A person who, in violation of Paragraph 9, Article 7, discloses a secret learned in the course of their duties to others or uses it for purposes other than those of their duties shall be punished with imprisonment for not more than three years or a fine not exceeding 30 million won.
+
+Article 43 (Fines) ① A person who falls under any of the following shall be subject to a fine not exceeding 30 million won:
+
+1. A person who violates Paragraph 1, Article 31, and fails to perform the notification.
+
+2. A person who violates Paragraph 1, Article 36, and fails to designate a domestic agent.
+
+3. A person who fails to comply with a cease and desist order or a corrective order as provided in Paragraph 3, Article 40. ② Fines provided for in Paragraph 1 shall be imposed and collected by the Minister of Science and Technology Information and Communications in accordance with the provisions of the Presidential Decree.
+
+Article 1 (Commencement) This Act shall come into force one year after the date of its promulgation. However, the provisions concerning digital medical devices in Paragraph 4, Item 2 of Article 2 shall come into force on January 24, 2026.
+
+Article 2 (Preparatory Measures for the Implementation of this Act) The appointment of committee members, the establishment of subcommittees, special committees, advisory groups, and support teams, etc., necessary for the implementation of this Act, may be carried out before the implementation of this Act.
+
+Article 3 (Special Provisions for Designated Agencies) At the time of the implementation of this Act, an institution that has been operating with the support of relevant budgets from the government to effectively establish aggregation in regions under Paragraph 1, Article 23, and has met the conditions prescribed by Presidential Decree, shall be deemed to have been designated as a designated agency under Paragraph 4, Article 23, notwithstanding the provisions of Paragraph 4, Article 23.
+
+Article 1 (Commencement) This Act shall come into force on the day of its promulgation. However, the provisions of Article 7, Paragraph 7, that are amended in accordance with the provisions of Article 7 of the preceding article shall come into force on the day of the promulgation of the respective laws, respectively. Omitted.
+
+Article 2 to Article 6 omitted.
+
+Article 7 (Amendments to Other Laws) Omitted from <95> to <96>.
+
+<96> Part of the Basic Law on the Development of Artificial Intelligence and the Establishment of a Trustworthy Foundation shall be amended as follows.
+
+Article 38 Paragraph 1: "통계청장" is changed to "국가데이터처장".
+
+Omitted from <97> to <626>
+
+Article 8 is omitted
+
+Provisional Regulations <No. 21311, 2026. 1. 20.>
+
+This law shall come into force on January 22, 2026. However, the amended provisions of Article 3 Paragraph 5, Article 6 Paragraph 2 Items 7 and 8, Article 16 Paragraphs 3 to 5 (limited to the part concerning the amendment of Item 2 of Paragraph 2 of Article 2), Article 17 Paragraph 2, Article 18, Article 22 Paragraph 3, and the latter part of Article 35 Paragraph 1 shall come into force six months after the date of promulgation.

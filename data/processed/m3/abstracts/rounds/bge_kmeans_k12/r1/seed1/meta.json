@@ -1,0 +1,18 @@
+{
+ "corpus": "abstracts",
+ "model": "bge",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 1,
+ "llm": "qwen2.5:7b",
+ "round": "r1",
+ "rules": 57,
+ "attempts": 1,
+ "problems": [],
+ "dropped": [
+  {
+   "label": "Disclosure of AI use",
+   "support": 0
+  }
+ ]
+}

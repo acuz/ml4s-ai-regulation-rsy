@@ -1,0 +1,30 @@
+{
+ "corpus": "abstracts",
+ "model": "mpnet",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 2,
+ "llm": "qwen2.5:7b",
+ "round": "r0",
+ "rules": 54,
+ "attempts": 3,
+ "problems": [
+  "bad dimension 'Academic Integrity and Plagiarism'",
+  "bad dimension 'Digital Constitutionalism'",
+  "bad dimension 'Integration of Human Expertise'"
+ ],
+ "dropped": [
+  {
+   "label": "Academic Integrity and Plagiarism",
+   "support": 4
+  },
+  {
+   "label": "Digital Constitutionalism",
+   "support": 3
+  },
+  {
+   "label": "Integration of Human Expertise",
+   "support": 3
+  }
+ ]
+}

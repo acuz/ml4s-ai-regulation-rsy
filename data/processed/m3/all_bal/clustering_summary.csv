@@ -1,0 +1,3 @@
+model,method,k,seeds,stability_ari,source_purity,largest,genre_purity,nmi_other_models
+bge+gc,kmeans,12,5,0.58,0.18,0.12,0.72,0.53
+mpnet+gc,kmeans,12,5,0.58,0.18,0.15,0.71,0.53

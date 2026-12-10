@@ -1,0 +1,13 @@
+{
+ "corpus": "laws",
+ "model": "bge",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 1,
+ "llm": "qwen2.5:7b",
+ "round": "r0",
+ "rules": 52,
+ "attempts": 1,
+ "problems": [],
+ "dropped": []
+}

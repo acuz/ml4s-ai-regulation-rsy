@@ -1,0 +1,18 @@
+{
+ "corpus": "laws",
+ "model": "mpnet",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 1,
+ "llm": "qwen2.5:7b",
+ "round": "r1",
+ "rules": 48,
+ "attempts": 1,
+ "problems": [],
+ "dropped": [
+  {
+   "label": "Non-discrimination and vulnerable groups",
+   "support": 3
+  }
+ ]
+}

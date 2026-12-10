@@ -1,0 +1,767 @@
+{
+ "0": {
+  "rules": [
+   {
+    "label": "Data Subject's Right to Be Forgotten",
+    "definition": "The right of individuals to request the removal of their personal data from search engine results and other online repositories.",
+    "support": [
+     10,
+     11,
+     20
+    ]
+   },
+   {
+    "label": "Data Protection and Privacy in E-commerce",
+    "definition": "Regulations and challenges in protecting personal data and privacy in the e-commerce environment.",
+    "support": [
+     26,
+     28,
+     34
+    ]
+   },
+   {
+    "label": "Data Privacy and Security in AI",
+    "definition": "Security and privacy risks associated with AI-powered library recommender systems.",
+    "support": [
+     38
+    ]
+   },
+   {
+    "label": "Data Protection and Research Exemption",
+    "definition": "Processing and further use of personal data for research purposes under the GDPR.",
+    "support": [
+     23,
+     29
+    ]
+   },
+   {
+    "label": "Data Protection and Blockchain",
+    "definition": "Legal obligations and challenges in the use of blockchain for data protection.",
+    "support": [
+     25,
+     37
+    ]
+   }
+  ]
+ },
+ "1": {
+  "rules": [
+   {
+    "label": "Data Privacy and Security",
+    "definition": "Ensuring the protection of patient data and maintaining confidentiality in AI applications.",
+    "support": [
+     0,
+     5,
+     10,
+     14,
+     19,
+     23,
+     29
+    ]
+   },
+   {
+    "label": "Algorithmic Bias and Fairness",
+    "definition": "Mitigating biases in AI algorithms to ensure equitable treatment and outcomes.",
+    "support": [
+     0,
+     4,
+     7,
+     12,
+     14,
+     22,
+     27
+    ]
+   },
+   {
+    "label": "Transparency and Explainability",
+    "definition": "Ensuring that AI decisions are understandable and can be explained to stakeholders.",
+    "support": [
+     4,
+     12,
+     27,
+     37
+    ]
+   },
+   {
+    "label": "Regulatory Compliance",
+    "definition": "Adhering to legal and ethical guidelines for the deployment of AI in healthcare.",
+    "support": [
+     3,
+     9,
+     13,
+     16,
+     20,
+     26,
+     30
+    ]
+   },
+   {
+    "label": "Patient Consent and Informed Decision-Making",
+    "definition": "Obtaining informed consent from patients and ensuring they understand AI involvement in their care.",
+    "support": [
+     18,
+     24,
+     28
+    ]
+   }
+  ]
+ },
+ "2": {
+  "rules": [
+   {
+    "label": "Regulation of AI in Legal Practice",
+    "definition": "Establishing legal frameworks and guidelines for the use of AI in legal services and the justice system.",
+    "support": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ]
+   },
+   {
+    "label": "Ethical Considerations in AI",
+    "definition": "Ensuring that the use of AI in legal and judicial systems aligns with ethical principles and human rights.",
+    "support": [
+     11,
+     27,
+     28,
+     29,
+     31,
+     32,
+     33
+    ]
+   },
+   {
+    "label": "Legal Principles and AI",
+    "definition": "Defining the legal status and responsibilities of AI in various legal contexts.",
+    "support": [
+     2,
+     10,
+     19,
+     26,
+     30
+    ]
+   },
+   {
+    "label": "Data Privacy and AI",
+    "definition": "Protecting personal data and ensuring privacy when using AI in legal and judicial processes.",
+    "support": [
+     24,
+     32
+    ]
+   },
+   {
+    "label": "AI and Criminal Law",
+    "definition": "Developing criminal laws and regulations to address the use of AI in the legal and judicial systems.",
+    "support": [
+     10,
+     27,
+     34
+    ]
+   }
+  ]
+ },
+ "3": {
+  "rules": [
+   {
+    "label": "Reliability of LLM Outputs",
+    "definition": "Ensuring that LLMs provide accurate and trustworthy information.",
+    "support": [
+     0,
+     9,
+     26,
+     36
+    ]
+   },
+   {
+    "label": "Contextual Grounding for LLMs",
+    "definition": "Enhancing LLMs to understand and respond based on contextual information.",
+    "support": [
+     9,
+     19,
+     24
+    ]
+   },
+   {
+    "label": "Evaluation Metrics for LLMs",
+    "definition": "Developing appropriate metrics to evaluate the performance of LLMs.",
+    "support": [
+     12,
+     16,
+     21
+    ]
+   },
+   {
+    "label": "Bias Mitigation in LLMs",
+    "definition": "Addressing and reducing biases in LLM outputs.",
+    "support": [
+     23,
+     31
+    ]
+   },
+   {
+    "label": "Legal Reasoning with LLMs",
+    "definition": "Using LLMs for legal reasoning and decision-making.",
+    "support": [
+     4,
+     8,
+     10,
+     20
+    ]
+   }
+  ]
+ },
+ "4": {
+  "rules": [
+   {
+    "label": "Explainability of AI systems",
+    "definition": "Ensuring AI systems can be understood and their decisions can be interpreted by humans.",
+    "support": [
+     0,
+     5,
+     9,
+     18,
+     27
+    ]
+   },
+   {
+    "label": "Reliability and reproducibility of AI systems",
+    "definition": "Ensuring AI systems consistently perform as intended and can be tested and verified.",
+    "support": [
+     0,
+     6,
+     10,
+     28
+    ]
+   },
+   {
+    "label": "Risk management for AI systems",
+    "definition": "Implementing practices to identify, measure, and mitigate risks associated with AI systems.",
+    "support": [
+     1,
+     4,
+     14,
+     24
+    ]
+   },
+   {
+    "label": "Security and resilience of AI systems",
+    "definition": "Protecting AI systems from adversarial attacks and ensuring they can operate safely under unexpected conditions.",
+    "support": [
+     16,
+     22,
+     29
+    ]
+   },
+   {
+    "label": "Trustworthiness characteristics of AI systems",
+    "definition": "Balancing various trustworthiness characteristics such as safety, security, and transparency in AI systems.",
+    "support": [
+     3,
+     13,
+     26
+    ]
+   }
+  ]
+ },
+ "5": {
+  "rules": [
+   {
+    "label": "Transparency in AI interactions",
+    "definition": "Requires providers of AI systems intended for direct interaction with natural persons to inform users about the interaction with an AI system.",
+    "support": [
+     33,
+     1,
+     7,
+     11
+    ]
+   },
+   {
+    "label": "Liability for AI systems",
+    "definition": "Addresses the issue of identifying and assigning liability for damages caused by AI systems, especially in cases where the complexity and non-transparency of AI make it difficult to determine the responsible party.",
+    "support": [
+     37,
+     4,
+     20,
+     29
+    ]
+   },
+   {
+    "label": "Ethical considerations in AI development",
+    "definition": "Emphasizes the need to consider ethical principles and values in the development and deployment of AI technologies.",
+    "support": [
+     14,
+     7,
+     17,
+     27
+    ]
+   },
+   {
+    "label": "Regulation of AI in public administration",
+    "definition": "Identifies the need for legal and regulatory frameworks to govern the use of AI in public administration to ensure transparency, accountability, and the protection of individual rights.",
+    "support": [
+     23,
+     12,
+     26,
+     20
+    ]
+   },
+   {
+    "label": "Risk assessment for AI in criminal proceedings",
+    "definition": "Requires conducting risk-benefit assessments with regard to the use of AI in criminal proceedings to minimize risks and protect ethical values.",
+    "support": [
+     16,
+     4,
+     20,
+     29
+    ]
+   }
+  ]
+ },
+ "6": {
+  "rules": [
+   {
+    "label": "Standard Contractual Clauses for AI",
+    "definition": "Establishing standard contractual clauses for AI-related matters.",
+    "support": [
+     2,
+     7,
+     11
+    ]
+   },
+   {
+    "label": "Supervisory Authority Powers",
+    "definition": "Granting supervisory authorities the power to enforce AI regulations.",
+    "support": [
+     9,
+     14,
+     29
+    ]
+   },
+   {
+    "label": "Delegated Acts Approval",
+    "definition": "Requiring approval for delegated acts related to AI regulations.",
+    "support": [
+     5,
+     7,
+     18
+    ]
+   },
+   {
+    "label": "Notification of AI Measures",
+    "definition": "Notifying the Commission of national laws related to AI measures.",
+    "support": [
+     2,
+     12
+    ]
+   },
+   {
+    "label": "Enforcement Powers of Digital Services Coordinators",
+    "definition": "Granting Digital Services Coordinators enforcement powers for AI-related infringements.",
+    "support": [
+     14,
+     29
+    ]
+   }
+  ]
+ },
+ "7": {
+  "rules": [
+   {
+    "label": "High-Risk AI System Classification",
+    "definition": "Identification and regulation of AI systems based on their risk levels.",
+    "support": [
+     14,
+     16,
+     23,
+     26,
+     39
+    ]
+   },
+   {
+    "label": "Data Protection Compliance",
+    "definition": "Ensuring AI systems comply with data protection regulations, particularly the GDPR.",
+    "support": [
+     20,
+     27,
+     35,
+     36
+    ]
+   },
+   {
+    "label": "Enforcement and Compliance Framework",
+    "definition": "Establishing mechanisms for enforcement and compliance with AI regulations.",
+    "support": [
+     18,
+     25,
+     31,
+     37
+    ]
+   },
+   {
+    "label": "Human Oversight Requirement",
+    "definition": "Mandatory human oversight for high-risk AI systems to ensure ethical and safe use.",
+    "support": [
+     36,
+     37,
+     38
+    ]
+   },
+   {
+    "label": "Risk-Based Regulation",
+    "definition": "Regulating AI systems based on a risk-based approach to avoid over-regulation.",
+    "support": [
+     7,
+     10,
+     22,
+     32
+    ]
+   }
+  ]
+ },
+ "8": {
+  "rules": [
+   {
+    "label": "Transparency in AI Systems",
+    "definition": "Requiring clear explanations of how AI systems make decisions and operate.",
+    "support": [
+     4,
+     7,
+     14,
+     24,
+     36
+    ]
+   },
+   {
+    "label": "Ethical Considerations in AI",
+    "definition": "Ensuring AI development and deployment align with ethical standards and human rights.",
+    "support": [
+     0,
+     1,
+     4,
+     7,
+     12
+    ]
+   },
+   {
+    "label": "Regulation of AI in Public Administration",
+    "definition": "Establishing guidelines for the use of AI in government to ensure accountability and transparency.",
+    "support": [
+     4,
+     6,
+     14,
+     19,
+     24
+    ]
+   },
+   {
+    "label": "Inclusive AI Policies",
+    "definition": "Promoting policies that ensure AI benefits all societal groups and addresses disparities.",
+    "support": [
+     2,
+     9,
+     19,
+     25
+    ]
+   },
+   {
+    "label": "International Cooperation on AI Governance",
+    "definition": "Collaborating globally to develop and enforce AI regulatory frameworks.",
+    "support": [
+     1,
+     11,
+     12,
+     23,
+     30
+    ]
+   }
+  ]
+ },
+ "9": {
+  "rules": [
+   {
+    "label": "Authorship in Scholarly Publications",
+    "definition": "Clarifies the roles and responsibilities of human authors and AI-generated content in scholarly works.",
+    "support": [
+     0,
+     16,
+     21,
+     27,
+     37
+    ]
+   },
+   {
+    "label": "Data Privacy and Ownership",
+    "definition": "Regulates the handling and protection of personal data used in AI-generated content.",
+    "support": [
+     6,
+     16,
+     25,
+     29
+    ]
+   },
+   {
+    "label": "Ethical Oversight and Governance",
+    "definition": "Establishes frameworks for ethical use and governance of AI in education and research.",
+    "support": [
+     11,
+     12,
+     20,
+     30
+    ]
+   },
+   {
+    "label": "Academic Integrity and Misuse Prevention",
+    "definition": "Addresses the risks of academic dishonesty and misuse of AI tools in educational settings.",
+    "support": [
+     9,
+     14,
+     20,
+     30
+    ]
+   },
+   {
+    "label": "Copyright and Fair Use",
+    "definition": "Determines the legal status and usage rights of AI-generated content.",
+    "support": [
+     6,
+     28,
+     37
+    ]
+   }
+  ]
+ },
+ "10": {
+  "rules": [
+   {
+    "label": "Fairness in Machine Learning Models",
+    "definition": "Ensuring that machine learning models do not exhibit unfairness towards different demographic groups.",
+    "support": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ]
+   },
+   {
+    "label": "Algorithmic Unfairness Quantification",
+    "definition": "Developing methods to measure and compare the degree of unfairness in different algorithms.",
+    "support": [
+     0,
+     1,
+     29
+    ]
+   },
+   {
+    "label": "Fairness in Credit Scoring",
+    "definition": "Addressing bias in credit scoring systems to ensure fair treatment of different demographic groups.",
+    "support": [
+     2,
+     24
+    ]
+   },
+   {
+    "label": "Fairness in Toxic Language Detection",
+    "definition": "Mitigating racial biases in toxic language detection models.",
+    "support": [
+     14
+    ]
+   },
+   {
+    "label": "Fairness and Explainability in Supervised Learning",
+    "definition": "Ensuring that machine learning models are fair and their decisions are explainable.",
+    "support": [
+     15,
+     38
+    ]
+   }
+  ]
+ },
+ "11": {
+  "rules": [
+   {
+    "label": "Bias Mitigation in AI",
+    "definition": "Ensuring AI systems are free from biases that could perpetuate discrimination or inequality.",
+    "support": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     19,
+     20,
+     21,
+     23,
+     25,
+     27,
+     28
+    ]
+   },
+   {
+    "label": "Transparency and Explainability",
+    "definition": "Ensuring AI systems are transparent and their decision-making processes are explainable to stakeholders.",
+    "support": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     12,
+     13,
+     14,
+     16,
+     19,
+     20,
+     25,
+     26
+    ]
+   },
+   {
+    "label": "Accountability in AI",
+    "definition": "Establishing clear accountability mechanisms for AI systems and their developers.",
+    "support": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     12,
+     13,
+     14,
+     16,
+     19,
+     20,
+     21,
+     25
+    ]
+   },
+   {
+    "label": "Ethical Frameworks for AI",
+    "definition": "Developing and adhering to ethical frameworks to guide the development and deployment of AI systems.",
+    "support": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     12,
+     13,
+     14,
+     16,
+     17,
+     18,
+     21,
+     22,
+     23,
+     25,
+     27,
+     28
+    ]
+   },
+   {
+    "label": "Privacy in AI",
+    "definition": "Protecting the privacy of individuals and ensuring the ethical use of personal data in AI systems.",
+    "support": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     12,
+     13,
+     14,
+     16,
+     19,
+     22,
+     26,
+     29,
+     32
+    ]
+   }
+  ]
+ }
+}

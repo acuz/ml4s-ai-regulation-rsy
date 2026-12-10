@@ -1,0 +1,18 @@
+{
+ "corpus": "all",
+ "model": "mpnet+gc",
+ "method": "kmeans",
+ "k": 12,
+ "merge_seed": 2,
+ "llm": "qwen2.5:7b",
+ "round": "rc",
+ "wide": false,
+ "n_dims_target": [
+  10,
+  15
+ ],
+ "rules": 22,
+ "attempts": 2,
+ "problems": [],
+ "dropped": []
+}

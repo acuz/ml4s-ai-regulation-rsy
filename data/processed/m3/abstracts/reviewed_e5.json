@@ -1,0 +1,82 @@
+[
+  {
+    "label": "Non-discrimination and bias mitigation",
+    "definition": "Duties to audit and reduce unfair bias in AI data, models and predictions.",
+    "subdimensions": [
+      {"label": "Bias auditing", "definition": "Checking models and data for discriminatory patterns."},
+      {"label": "Fairness of predictions", "definition": "Ensuring outcomes do not unfairly harm demographic groups."}
+    ]
+  },
+  {
+    "label": "Privacy and personal data",
+    "definition": "Protection of personal and sensitive data used by AI systems.",
+    "subdimensions": [
+      {"label": "Data protection", "definition": "Safeguards for personal data in AI applications."},
+      {"label": "Security of AI systems", "definition": "Keeping AI systems and their data secure."}
+    ]
+  },
+  {
+    "label": "Transparency and explainability",
+    "definition": "Requirements that AI decisions and models can be understood by users and stakeholders.",
+    "subdimensions": [
+      {"label": "Explainability", "definition": "Meaningful explanations of AI decisions."},
+      {"label": "Algorithmic transparency", "definition": "Visibility into how algorithms operate."}
+    ]
+  },
+  {
+    "label": "Human oversight and accountability",
+    "definition": "Human supervision of AI systems and clear lines of responsibility for their outcomes.",
+    "subdimensions": [
+      {"label": "Human oversight", "definition": "Human control or review of AI decisions."},
+      {"label": "Accountability", "definition": "Identifying who is responsible for AI outcomes."}
+    ]
+  },
+  {
+    "label": "Risk assessment and management",
+    "definition": "Identifying and mitigating risks linked to the development and deployment of AI.",
+    "subdimensions": [
+      {"label": "Risk assessment", "definition": "Evaluating potential harms of AI systems."},
+      {"label": "Risk mitigation", "definition": "Measures that reduce those risks."}
+    ]
+  },
+  {
+    "label": "Copyright, IP and content disclosure",
+    "definition": "Rules on copyright in AI-generated works and on disclosing that content was produced by AI.",
+    "subdimensions": [
+      {"label": "Copyright in AI-generated works", "definition": "Whether and how AI outputs are protected."},
+      {"label": "Source disclosure", "definition": "Duty to state that content was AI-generated."}
+    ]
+  },
+  {
+    "label": "Disclosure of AI use",
+    "definition": "Duty to tell people when an AI system is used in a decision or interaction that affects them.",
+    "subdimensions": [
+      {"label": "Interaction disclosure", "definition": "Informing users they are interacting with AI."},
+      {"label": "Decision disclosure", "definition": "Informing people that AI contributed to a decision."}
+    ]
+  },
+  {
+    "label": "Inclusive governance",
+    "definition": "Involving diverse stakeholders in how AI is governed and decided upon.",
+    "subdimensions": [
+      {"label": "Stakeholder participation", "definition": "Including affected groups in AI governance."},
+      {"label": "Interdisciplinary input", "definition": "Drawing on several disciplines for AI policy."}
+    ]
+  },
+  {
+    "label": "Robustness and safety",
+    "definition": "Technical and operational requirements so that AI systems work reliably and safely.",
+    "subdimensions": [
+      {"label": "Reliability", "definition": "Stable and accurate system behaviour."},
+      {"label": "Safety controls", "definition": "Safeguards against harmful failures."}
+    ]
+  },
+  {
+    "label": "Liability for harm",
+    "definition": "Attribution of legal responsibility when AI systems cause harm.",
+    "subdimensions": [
+      {"label": "Liability allocation", "definition": "Who is liable for AI-related damage."},
+      {"label": "Redress", "definition": "Means for affected persons to obtain remedy."}
+    ]
+  }
+]

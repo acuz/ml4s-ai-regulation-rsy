@@ -1,0 +1,18 @@
+{
+ "corpus": "all_bal",
+ "model": "bge+gc",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 0,
+ "llm": "qwen2.5:7b",
+ "round": "r0",
+ "rules": 46,
+ "attempts": 1,
+ "problems": [],
+ "dropped": [
+  {
+   "label": "Disinformation and Manipulation",
+   "support": 3
+  }
+ ]
+}

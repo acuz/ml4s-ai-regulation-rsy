@@ -1,0 +1,1182 @@
+{
+ "0": {
+  "rules": [
+   {
+    "label": "Disclosure of AI-generated content",
+    "definition": "Requires clear labeling and disclosure of AI-generated content to prevent misattribution and misinformation.",
+    "support": [
+     0,
+     5,
+     19,
+     29
+    ]
+   },
+   {
+    "label": "Content authentication and provenance",
+    "definition": "Promotes the development and use of mechanisms to authenticate and track the origin of AI-generated content.",
+    "support": [
+     2,
+     7,
+     14,
+     30
+    ]
+   },
+   {
+    "label": "Protection of intellectual property",
+    "definition": "Limits access to proprietary and unreleased model weights to protect intellectual property and trade secrets.",
+    "support": [
+     2,
+     7,
+     14
+    ]
+   },
+   {
+    "label": "Regulation of non-consensual content",
+    "definition": "Prohibits the creation and distribution of non-consensual intimate material and child sexual abuse material by AI systems.",
+    "support": [
+     12,
+     22
+    ]
+   },
+   {
+    "label": "User surveys and feedback",
+    "definition": "Encourages organizations to conduct user surveys to gather feedback on the authenticity and provenance of AI-generated content.",
+    "support": [
+     4,
+     11
+    ]
+   }
+  ]
+ },
+ "1": {
+  "rules": [
+   {
+    "label": "Human Agency and Oversight",
+    "definition": "AI systems should support human agency and decision-making, with human oversight.",
+    "support": [
+     12,
+     16,
+     25
+    ]
+   },
+   {
+    "label": "Technical Robustness and Safety",
+    "definition": "AI systems should be technically robust and safe.",
+    "support": [
+     12,
+     16,
+     25
+    ]
+   },
+   {
+    "label": "Privacy and Data Governance",
+    "definition": "AI systems should respect privacy and data governance.",
+    "support": [
+     12,
+     16,
+     25
+    ]
+   },
+   {
+    "label": "Transparency",
+    "definition": "AI systems should be transparent in their design, development, and deployment.",
+    "support": [
+     12,
+     16,
+     25
+    ]
+   },
+   {
+    "label": "Accountability",
+    "definition": "Mechanisms should be in place to ensure accountability for the development, deployment, and use of AI systems.",
+    "support": [
+     16,
+     25,
+     29
+    ]
+   }
+  ]
+ },
+ "2": {
+  "rules": [
+   {
+    "label": "Decision-making by the Board",
+    "definition": "Processes for the Board to make decisions on matters referred to it.",
+    "support": [
+     0,
+     1,
+     6,
+     7,
+     23
+    ]
+   },
+   {
+    "label": "Confidentiality of Information",
+    "definition": "Requirements for notified bodies to maintain confidentiality of information.",
+    "support": [
+     8,
+     12,
+     28
+    ]
+   },
+   {
+    "label": "Supervisory Authority Actions",
+    "definition": "Actions that supervisory authorities can take regarding notified bodies.",
+    "support": [
+     4,
+     15,
+     20,
+     24
+    ]
+   },
+   {
+    "label": "Standard Contractual Clauses",
+    "definition": "Laying down standard contractual clauses for certain matters.",
+    "support": [
+     26,
+     27,
+     36
+    ]
+   },
+   {
+    "label": "Enforcement and Compliance",
+    "definition": "Enforcement mechanisms and compliance requirements for notified bodies.",
+    "support": [
+     2,
+     3,
+     4,
+     15,
+     28
+    ]
+   }
+  ]
+ },
+ "3": {
+  "rules": [
+   {
+    "label": "Sanctions for AI Violations",
+    "definition": "Penalties for violations of AI-related regulations.",
+    "support": [
+     1,
+     3,
+     11,
+     22,
+     33
+    ]
+   },
+   {
+    "label": "Resource Allocation for AI Office",
+    "definition": "Ensuring the AI Office has adequate resources for enforcement.",
+    "support": [
+     8,
+     29,
+     35
+    ]
+   },
+   {
+    "label": "Public Participation in AI Regulation",
+    "definition": "Establishing criteria for public participation in AI regulation processes.",
+    "support": [
+     15,
+     23
+    ]
+   },
+   {
+    "label": "Enforcement of AI Regulations",
+    "definition": "Enforcing AI regulations through inspections and investigations.",
+    "support": [
+     10,
+     16,
+     21
+    ]
+   }
+  ]
+ },
+ "4": {
+  "rules": [
+   {
+    "label": "Explanation of AI outcomes",
+    "definition": "AI agents must provide clear and meaningful explanations regarding the major criteria and principles utilized in the ultimate outcome derived from the AI system.",
+    "support": [
+     6,
+     7,
+     16,
+     20,
+     26
+    ]
+   },
+   {
+    "label": "Regulation of high-risk AI systems",
+    "definition": "Regulation of the classification, listing, and management of high-risk AI systems, including impact assessments and mitigation measures.",
+    "support": [
+     0,
+     1,
+     2,
+     5,
+     15
+    ]
+   },
+   {
+    "label": "Mitigation of risks and damages",
+    "definition": "Mitigation and prevention of risks and damages associated with AI systems, including accountability and responsibility.",
+    "support": [
+     12,
+     13,
+     24,
+     27
+    ]
+   },
+   {
+    "label": "Protection of fundamental rights",
+    "definition": "Ensuring the protection of fundamental rights and other rights affected by the use of AI systems, including due process and transparency.",
+    "support": [
+     10,
+     17,
+     25,
+     28
+    ]
+   },
+   {
+    "label": "Transparency in AI governance",
+    "definition": "Promoting transparency in the governance and management of AI systems, including access and use protocols.",
+    "support": [
+     17,
+     21,
+     26,
+     31
+    ]
+   }
+  ]
+ },
+ "5": {
+  "rules": [
+   {
+    "label": "Access to Data for Enforcement",
+    "definition": "Requires providers to provide data to Digital Services Coordinators or the Commission for enforcement purposes.",
+    "support": [
+     0,
+     1,
+     7,
+     27
+    ]
+   },
+   {
+    "label": "Investigatory Powers of the Commission",
+    "definition": "Empowers the Commission to investigate infringements and request information from providers.",
+    "support": [
+     0,
+     1,
+     2,
+     27
+    ]
+   },
+   {
+    "label": "Annual Supervisory Fee for Providers",
+    "definition": "Imposes an annual supervisory fee on providers of very large online platforms and search engines.",
+    "support": [
+     19,
+     33,
+     34
+    ]
+   },
+   {
+    "label": "Information and Transparency Obligations",
+    "definition": "Requires providers to provide information and summaries of terms and conditions in multiple languages.",
+    "support": [
+     15,
+     28
+    ]
+   },
+   {
+    "label": "Prohibition of Unlawful Content",
+    "definition": "Requires providers to remove or disable access to illegal content upon receiving a notice or acting on their own initiative.",
+    "support": [
+     23,
+     35
+    ]
+   }
+  ]
+ },
+ "6": {
+  "rules": [
+   {
+    "label": "Risk-based approach to AI risk management",
+    "definition": "Adopting a risk-based approach to manage the risks associated with AI systems.",
+    "support": [
+     0,
+     3,
+     6,
+     18,
+     21
+    ]
+   },
+   {
+    "label": "Documentation and transparency mechanisms",
+    "definition": "Implementing documentation and transparency mechanisms to manage the risks of AI systems.",
+    "support": [
+     2,
+     4,
+     12,
+     29,
+     32
+    ]
+   },
+   {
+    "label": "Proportionate and effective set of binding rules",
+    "definition": "Establishing a proportionate and effective set of binding rules for AI systems based on the intensity and scope of the risks.",
+    "support": [
+     18,
+     21,
+     34
+    ]
+   },
+   {
+    "label": "Continuous risk identification and assessment",
+    "definition": "Continuously identifying and assessing risks associated with AI systems throughout their lifecycle.",
+    "support": [
+     6,
+     10,
+     28
+    ]
+   },
+   {
+    "label": "Prohibition of certain unacceptable AI practices",
+    "definition": "Prohibiting certain unacceptable AI practices and laying down requirements for high-risk AI systems.",
+    "support": [
+     18,
+     21,
+     34
+    ]
+   }
+  ]
+ },
+ "7": {
+  "rules": [
+   {
+    "label": "Risk Mitigation Processes",
+    "definition": "Processes for prioritizing, evaluating, and implementing controls to reduce identified risks.",
+    "support": [
+     0,
+     1,
+     7
+    ]
+   },
+   {
+    "label": "Transparency Reporting",
+    "definition": "Reporting mechanisms to ensure models/systems are clear and understandable for users and deployers.",
+    "support": [
+     0,
+     4,
+     9
+    ]
+   },
+   {
+    "label": "Red-Teaming Assessments",
+    "definition": "Evaluations by domain experts to find vulnerabilities, limitations, or potential for misuse.",
+    "support": [
+     2,
+     6,
+     10
+    ]
+   },
+   {
+    "label": "Risk Management Frameworks",
+    "definition": "Organizational plans to reduce gaps in risk coverage and coordinate risk management activities.",
+    "support": [
+     33,
+     34,
+     39
+    ]
+   },
+   {
+    "label": "Technical Safeguards",
+    "definition": "Techniques for developing safer models, monitoring and controlling during deployment, and post-deployment ecosystem monitoring.",
+    "support": [
+     12,
+     21,
+     32
+    ]
+   }
+  ]
+ },
+ "8": {
+  "rules": [
+   {
+    "label": "Ethical Principles for AI",
+    "definition": "Ensuring the ethical principles are realized in AI development and utilization.",
+    "support": [
+     25,
+     27,
+     35
+    ]
+   },
+   {
+    "label": "Support for AI Research Institutes",
+    "definition": "Supporting the establishment and operation of AI research institutes.",
+    "support": [
+     2,
+     32,
+     24
+    ]
+   },
+   {
+    "label": "Promotion of AI Utilization",
+    "definition": "Promoting the development and utilization of AI technology to contribute to people's lives and prosperity.",
+    "support": [
+     25,
+     23,
+     31
+    ]
+   },
+   {
+    "label": "International Cooperation on AI",
+    "definition": "Promoting international cooperation on AI research and development.",
+    "support": [
+     1,
+     15,
+     26
+    ]
+   },
+   {
+    "label": "Regulation of AI Operators",
+    "definition": "Regulating the development and provision of AI products or services.",
+    "support": [
+     16,
+     20,
+     29
+    ]
+   }
+  ]
+ },
+ "9": {
+  "rules": [
+   {
+    "label": "Data Subject's Right to Erasure",
+    "definition": "Data subjects have the right to have their personal data erased and no longer processed under certain conditions.",
+    "support": [
+     7,
+     19,
+     27
+    ]
+   },
+   {
+    "label": "Data Protection by Design and by Default",
+    "definition": "Controllers should implement appropriate technical and organisational measures to ensure data protection principles are integrated into processing.",
+    "support": [
+     32
+    ]
+   },
+   {
+    "label": "Prohibition of Processing Sensitive Data",
+    "definition": "Processing of certain sensitive personal data, such as biometric data, is subject to specific rules and may require documentation and access restrictions.",
+    "support": [
+     35
+    ]
+   },
+   {
+    "label": "Supervisory Authority Powers",
+    "definition": "Supervisory authorities have powers of investigation, corrective measures, and sanctions to ensure compliance with data protection rules.",
+    "support": [
+     13,
+     22,
+     30
+    ]
+   },
+   {
+    "label": "Data Protection Impact Assessment",
+    "definition": "Controllers must assess the risks of varying likelihood and severity for rights and freedoms of natural persons posed by the processing.",
+    "support": [
+     31
+    ]
+   }
+  ]
+ },
+ "10": {
+  "rules": [
+   {
+    "label": "Avoidance of Unfair Bias",
+    "definition": "Ensuring AI systems do not create or reinforce unfair bias in their design and operation.",
+    "support": [
+     0,
+     3,
+     7,
+     8,
+     14,
+     19,
+     29
+    ]
+   },
+   {
+    "label": "Bias Detection and Correction",
+    "definition": "Detecting and correcting biases in AI systems to prevent discrimination and negative impacts on individuals.",
+    "support": [
+     28,
+     32
+    ]
+   },
+   {
+    "label": "Fairness in AI",
+    "definition": "Ensuring AI systems are fair and do not discriminate against individuals or groups.",
+    "support": [
+     14,
+     19,
+     29
+    ]
+   },
+   {
+    "label": "Evaluation of AI Bias",
+    "definition": "Evaluating AI systems for bias and ensuring they are representative of diverse user populations.",
+    "support": [
+     0,
+     1,
+     2,
+     7,
+     8,
+     11,
+     18,
+     21,
+     24,
+     25,
+     29
+    ]
+   },
+   {
+    "label": "Mitigation of Harmful Bias",
+    "definition": "Mitigating harmful biases in AI-generated content and ensuring it does not incite violence or hatred.",
+    "support": [
+     16,
+     26,
+     27,
+     30
+    ]
+   }
+  ]
+ },
+ "11": {
+  "rules": [
+   {
+    "label": "Prohibition of Certain AI Practices",
+    "definition": "Bans specific AI practices that pose significant risks.",
+    "support": [
+     16,
+     13,
+     24
+    ]
+   },
+   {
+    "label": "High-Risk AI Systems Compliance",
+    "definition": "Requires compliance with specific obligations for high-risk AI systems.",
+    "support": [
+     0,
+     1,
+     3,
+     13,
+     24
+    ]
+   },
+   {
+    "label": "Registration of AI Systems",
+    "definition": "Simplifies the registration process for certain AI systems.",
+    "support": [
+     20,
+     27,
+     30
+    ]
+   },
+   {
+    "label": "Governance and Supervision of AI Systems",
+    "definition": "Establishes governance and supervision mechanisms for AI systems.",
+    "support": [
+     2,
+     15,
+     31
+    ]
+   },
+   {
+    "label": "Real-World Testing of AI Systems",
+    "definition": "Permits real-world testing of high-risk AI systems outside regulatory sandboxes.",
+    "support": [
+     28,
+     23,
+     35
+    ]
+   }
+  ]
+ },
+ "12": {
+  "rules": [
+   {
+    "label": "Information Sharing Among Authorities",
+    "definition": "Digital Services Coordinators should share information and cooperate with other supervisory authorities to ensure consistent application and enforcement of the Regulation.",
+    "support": [
+     5,
+     10,
+     11,
+     16,
+     28,
+     34,
+     36
+    ]
+   },
+   {
+    "label": "Complaint Handling by Competent Authorities",
+    "definition": "Competent authorities should handle complaints and cooperate with other authorities to ensure consistent enforcement of the Regulation.",
+    "support": [
+     0,
+     1,
+     6,
+     25,
+     29
+    ]
+   },
+   {
+    "label": "Investigatory Powers of Authorities",
+    "definition": "Authorities should have the power to conduct investigations, including data protection audits and reviews of certifications.",
+    "support": [
+     10,
+     11,
+     21,
+     23,
+     34
+    ]
+   },
+   {
+    "label": "Independence of Supervisory Authorities",
+    "definition": "Supervisory authorities should operate independently and be subject to proportionate accountability mechanisms.",
+    "support": [
+     7,
+     13,
+     19,
+     22,
+     37
+    ]
+   },
+   {
+    "label": "Enforcement Powers for Authorities",
+    "definition": "Authorities should have the power to impose obligations on operators to retain data and documents for compliance monitoring.",
+    "support": [
+     10,
+     27,
+     30,
+     33,
+     35
+    ]
+   }
+  ]
+ },
+ "13": {
+  "rules": [
+   {
+    "label": "Transparency, Explainability, and Communication",
+    "definition": "Requiring AI systems to be transparent, explainable, and communicative to ensure user understanding and trust.",
+    "support": [
+     3,
+     10,
+     11,
+     17,
+     21
+    ]
+   },
+   {
+    "label": "Avoidance of Unfair Bias",
+    "definition": "Ensuring AI systems do not exhibit unfair bias against certain groups.",
+    "support": [
+     3,
+     10,
+     17,
+     21
+    ]
+   },
+   {
+    "label": "Societal and Environmental Well-being",
+    "definition": "Promoting AI that benefits society and the environment, considering sustainability and social impact.",
+    "support": [
+     3,
+     10,
+     17,
+     21
+    ]
+   },
+   {
+    "label": "Fairness and Non-discrimination",
+    "definition": "Ensuring AI systems are fair and do not discriminate against individuals or groups.",
+    "support": [
+     3,
+     10,
+     17,
+     21
+    ]
+   }
+  ]
+ },
+ "14": {
+  "rules": [
+   {
+    "label": "Conformity Assessment for High-Risk AI Systems",
+    "definition": "Providers must follow specific conformity assessment procedures for high-risk AI systems.",
+    "support": [
+     0,
+     1,
+     4,
+     3,
+     10,
+     15,
+     16,
+     21,
+     25,
+     27,
+     30,
+     33,
+     36,
+     37,
+     38
+    ]
+   },
+   {
+    "label": "Information Submission for High-Risk AI Systems",
+    "definition": "Providers must submit specific information to relevant authorities when registering high-risk AI systems.",
+    "support": [
+     2,
+     13,
+     20,
+     22,
+     32,
+     37
+    ]
+   },
+   {
+    "label": "Market Surveillance Authority's Role",
+    "definition": "Market surveillance authorities can require corrective actions or withdraw high-risk AI systems from the market if non-compliant.",
+    "support": [
+     9,
+     17,
+     18,
+     29
+    ]
+   },
+   {
+    "label": "Quality Management System Requirement",
+    "definition": "Providers must have a quality management system in place for high-risk AI systems.",
+    "support": [
+     20,
+     30
+    ]
+   },
+   {
+    "label": "Post-Market Monitoring and Evaluation",
+    "definition": "Providers must establish post-market monitoring systems and plans for high-risk AI systems, or integrate existing ones.",
+    "support": [
+     12,
+     21,
+     27,
+     33
+    ]
+   }
+  ]
+ },
+ "15": {
+  "rules": [
+   {
+    "label": "AI system reliability",
+    "definition": "Ensuring AI systems behave as expected, even for novel inputs.",
+    "support": [
+     5,
+     7,
+     19,
+     37
+    ]
+   },
+   {
+    "label": "Data minimization",
+    "definition": "Collecting and retaining only necessary data for specific purposes.",
+    "support": [
+     24,
+     26,
+     39
+    ]
+   },
+   {
+    "label": "Transparency in AI systems",
+    "definition": "Providing notice and explanation for decisions impacting end-users.",
+    "support": [
+     7,
+     8,
+     11
+    ]
+   },
+   {
+    "label": "Documentation of AI systems",
+    "definition": "Documenting system architecture, data requirements, and deployment context.",
+    "support": [
+     13,
+     12,
+     26
+    ]
+   },
+   {
+    "label": "Testing and validation of AI systems",
+    "definition": "Monitoring and validating AI systems during training and deployment.",
+    "support": [
+     20,
+     21,
+     37
+    ]
+   }
+  ]
+ },
+ "16": {
+  "rules": [
+   {
+    "label": "Manufacturer Liability for Defective Products",
+    "definition": "Manufacturers and other economic operators are liable for damage caused by defective products.",
+    "support": [
+     0,
+     1,
+     5
+    ]
+   },
+   {
+    "label": "Presumption of Defectiveness",
+    "definition": "Courts can presume the defectiveness of a product or the causal link between defectiveness and damage.",
+    "support": [
+     12,
+     14,
+     27
+    ]
+   },
+   {
+    "label": "Exemption from Liability",
+    "definition": "Manufacturers may be exempt from liability if they can prove the defectiveness did not exist when the product was placed on the market.",
+    "support": [
+     7,
+     17
+    ]
+   },
+   {
+    "label": "Joint and Several Liability",
+    "definition": "In cases where multiple parties are liable, injured persons can seek compensation from any of them.",
+    "support": [
+     16
+    ]
+   },
+   {
+    "label": "Expiry Period for Liability",
+    "definition": "Liability for defective products is subject to a 10-year expiry period, extendable to 25 years in certain cases.",
+    "support": [
+     25
+    ]
+   }
+  ]
+ },
+ "17": {
+  "rules": [
+   {
+    "label": "Training Compute Growth",
+    "definition": "Regulation of the growth in computational resources used for training AI models.",
+    "support": [
+     4,
+     9,
+     19,
+     29,
+     36
+    ]
+   },
+   {
+    "label": "Inference-Time Scaling",
+    "definition": "Use of additional computing power during inference to improve model performance.",
+    "support": [
+     10,
+     16,
+     25,
+     35
+    ]
+   },
+   {
+    "label": "Open-Source AI Models",
+    "definition": "Promotion of open-source AI models to enhance transparency and accessibility.",
+    "support": [
+     18,
+     34
+    ]
+   },
+   {
+    "label": "Algorithmic Efficiency",
+    "definition": "Improvement in the efficiency of AI algorithms over time.",
+    "support": [
+     14,
+     28,
+     32
+    ]
+   },
+   {
+    "label": "Real-World Performance Uncertainty",
+    "definition": "Uncertainty in translating AI model performance from benchmarks to real-world applications.",
+    "support": [
+     13,
+     21,
+     37
+    ]
+   }
+  ]
+ },
+ "18": {
+  "rules": [
+   {
+    "label": "Supervision and enforcement powers of the AI Office",
+    "definition": "The AI Office has powers of a market surveillance authority to supervise and enforce the rules of the Regulation.",
+    "support": [
+     15,
+     17,
+     27
+    ]
+   },
+   {
+    "label": "Fines and periodic penalty payments",
+    "definition": "Fines and periodic penalty payments are enforceable for non-compliance with the Regulation.",
+    "support": [
+     8,
+     10,
+     16
+    ]
+   },
+   {
+    "label": "Prohibition of AI practices",
+    "definition": "Prohibitions on certain AI practices are enforceable by the AI Office and relevant authorities.",
+    "support": [
+     17,
+     27
+    ]
+   },
+   {
+    "label": "Cooperation between authorities",
+    "definition": "Authorities should cooperate in the supervision and enforcement of the Regulation.",
+    "support": [
+     15,
+     17,
+     27
+    ]
+   }
+  ]
+ },
+ "19": {
+  "rules": [
+   {
+    "label": "Human-centric and trustworthy AI",
+    "definition": "Ensuring AI systems are designed, developed, deployed, and used in a manner that is safe, human-centric, and trustworthy.",
+    "support": [
+     1,
+     2,
+     7,
+     11,
+     14,
+     18,
+     22,
+     28
+    ]
+   },
+   {
+    "label": "International cooperation and governance",
+    "definition": "Promoting international collaboration and the development of interoperable governance and policy environments for AI.",
+    "support": [
+     0,
+     5,
+     11,
+     19,
+     20,
+     23,
+     24,
+     29
+    ]
+   },
+   {
+    "label": "Safeguarding human rights and fundamental freedoms",
+    "definition": "Respecting and protecting human rights and fundamental freedoms throughout the lifecycle of AI systems.",
+    "support": [
+     4,
+     14,
+     28,
+     30
+    ]
+   },
+   {
+    "label": "Promoting digital literacy and education",
+    "definition": "Supporting the development and promotion of digital literacy initiatives to educate and train individuals on AI.",
+    "support": [
+     26,
+     28
+    ]
+   },
+   {
+    "label": "Addressing risks and ensuring safety",
+    "definition": "Addressing potential risks and ensuring the safety of AI systems to prevent harm and undesirable behavior.",
+    "support": [
+     8,
+     12,
+     27,
+     31
+    ]
+   }
+  ]
+ },
+ "20": {
+  "rules": [
+   {
+    "label": "Consent for processing personal data",
+    "definition": "Requires consent for processing personal data, unless another legal basis applies.",
+    "support": [
+     0,
+     2,
+     3,
+     9,
+     15
+    ]
+   },
+   {
+    "label": "Data minimization and purpose limitation",
+    "definition": "Personal data should only be processed for necessary purposes and in a proportionate manner.",
+    "support": [
+     3,
+     7,
+     10,
+     13
+    ]
+   },
+   {
+    "label": "Transparency and notification to data subjects",
+    "definition": "Controllers must provide clear and accessible information to data subjects about data processing activities.",
+    "support": [
+     4,
+     13,
+     18,
+     28
+    ]
+   },
+   {
+    "label": "Data protection impact assessments",
+    "definition": "Controllers must conduct data protection impact assessments for high-risk processing activities.",
+    "support": [
+     7,
+     20,
+     23
+    ]
+   },
+   {
+    "label": "Security measures for personal data",
+    "definition": "Controllers and processors must implement appropriate technical and organisational measures to ensure data security.",
+    "support": [
+     5,
+     25,
+     32
+    ]
+   }
+  ]
+ },
+ "21": {
+  "rules": [
+   {
+    "label": "Documentation of GAI System Incidents",
+    "definition": "Establish policies and procedures for documenting and responding to incidents involving GAI systems.",
+    "support": [
+     7,
+     25,
+     21
+    ]
+   },
+   {
+    "label": "Risk Management and Assessment",
+    "definition": "Define and document risk management activities and assess the risks associated with GAI systems.",
+    "support": [
+     1,
+     4,
+     15
+    ]
+   },
+   {
+    "label": "Feedback Mechanisms for GAI Systems",
+    "definition": "Establish feedback processes for users and impacted communities to report problems and appeal system outcomes.",
+    "support": [
+     8,
+     3,
+     10
+    ]
+   },
+   {
+    "label": "Continuous Monitoring of GAI Systems",
+    "definition": "Implement continuous monitoring of GAI systems to identify and address potential issues.",
+    "support": [
+     7,
+     24,
+     28
+    ]
+   },
+   {
+    "label": "Policies for GAI System Deployment",
+    "definition": "Establish policies and procedures for the deployment of GAI systems, including user instructions and testing.",
+    "support": [
+     16,
+     17,
+     26
+    ]
+   }
+  ]
+ },
+ "22": {
+  "rules": [
+   {
+    "label": "Risk Management Practices",
+    "definition": "Ongoing efforts to develop and implement appropriate risk management practices for general-purpose AI.",
+    "support": [
+     0,
+     2,
+     4,
+     17,
+     22,
+     29,
+     30,
+     33
+    ]
+   },
+   {
+    "label": "Technical Safeguards and Monitoring",
+    "definition": "Methods for identifying, assessing, mitigating, and monitoring risks associated with general-purpose AI.",
+    "support": [
+     6,
+     7,
+     11,
+     27,
+     35
+    ]
+   },
+   {
+    "label": "Malicious Use of AI",
+    "definition": "Risks and measures to prevent AI from being used maliciously, including cyberattacks and harmful bias.",
+    "support": [
+     12,
+     19,
+     26,
+     28,
+     34
+    ]
+   },
+   {
+    "label": "Systemic Risks",
+    "definition": "Broader societal risks associated with AI deployment beyond the capabilities of individual models.",
+    "support": [
+     1,
+     8,
+     17,
+     25
+    ]
+   },
+   {
+    "label": "Liability and Governance",
+    "definition": "Questions and challenges regarding legal liability and governance of general-purpose AI systems.",
+    "support": [
+     29,
+     32,
+     33
+    ]
+   }
+  ]
+ }
+}

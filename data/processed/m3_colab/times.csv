@@ -1,0 +1,20 @@
+step,corpus,model,seconds,llm_calls,tokens_in,tokens_out,when
+corpus,,,19.5,0,0,0,2026-11-27 13:26
+embeddings,laws,bge,42.1,0,0,0,2026-11-27 13:27
+embeddings,laws,e5,43.7,0,0,0,2026-11-27 13:28
+embeddings,laws,mpnet,61.0,0,0,0,2026-11-27 13:29
+clustering,laws,mpnet · kmeans,2.9,0,0,0,2026-11-27 13:29
+clustering,laws,mpnet · ward_km,15.4,0,0,0,2026-11-27 13:29
+clustering,laws,mpnet · hdbscan,152.3,0,0,0,2026-11-27 13:32
+clustering,laws,bge · kmeans,6.7,0,0,0,2026-11-27 13:32
+clustering,laws,bge · ward_km,14.7,0,0,0,2026-11-27 13:32
+clustering,laws,bge · hdbscan,139.5,0,0,0,2026-11-27 13:34
+clustering,laws,e5 · kmeans,6.3,0,0,0,2026-11-27 13:34
+clustering,laws,e5 · ward_km,15.0,0,0,0,2026-11-27 13:35
+clustering,laws,e5 · hdbscan,139.6,0,0,0,2026-11-27 13:37
+clustering eval,laws,,0.4,0,0,0,2026-11-27 13:37
+LLM load,,Qwen/Qwen2.5-7B-Instruct-AWQ,245.0,0,0,0,2026-11-27 13:41
+r0 read,laws,mpnet,462.0,36,162991,10397,2026-11-27 13:49
+r0 merge,laws,mpnet,310.4,7,10995,13009,2026-11-27 13:54
+rc,laws,mpnet,234.2,5,7375,6657,2026-11-27 13:58
+r1,laws,mpnet,618.7,5,9739,15725,2026-11-27 14:08

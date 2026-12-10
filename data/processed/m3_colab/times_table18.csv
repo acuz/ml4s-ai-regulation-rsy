@@ -1,0 +1,14 @@
+Étape,Mac (son PDF),Colab T4 (ce run)
+Corpus + embeddings (3 corpora × 3 modèles),∼2–3 h,3 min
+Clustering + elbow + eval,∼1 h,8 min
+"LLM r0 — laws (mpnet, BGE)","∼1,8 h",13 min
+LLM r0 — abstracts (mpnet),"∼1,1 h",pas lancé ici
+"LLM r0 — all (mpnet, mpnet+gc)",∼2 h,pas lancé ici
+Consensus rc (mpnet) + 1re relecture,"∼0,5 h",4 min
+Refine r1 (mpnet × 3 corpora),"∼0,7 h",10 min
+"Matrice BGE/E5 (read + rc), retries",∼7–8 h utiles,pas lancé ici
+Correctif consensus E5,"∼0,4 h","— (correctif de son code, rien à refaire)"
+Refine r1 BGE/E5,"∼1,5 h",pas lancé ici
+all_bal (embed + cluster + read + rc),"∼2,7 h",pas lancé ici
+Chargement du LLM (une fois par session),—,4 min
+Total machine,∼20–22 h,42 min

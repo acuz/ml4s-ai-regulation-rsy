@@ -1,0 +1,20 @@
+{
+ "backend": "ollama",
+ "llm": "qwen2.5:7b",
+ "ollama_version": "0.40.19",
+ "parallel": 1,
+ "temperature": 0,
+ "json_mode": false,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "rc_seeds": [
+  0,
+  1,
+  2
+ ],
+ "k": 12,
+ "start": "scratch"
+}

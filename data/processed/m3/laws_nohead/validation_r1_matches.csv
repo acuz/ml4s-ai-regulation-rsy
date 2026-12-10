@@ -1,0 +1,239 @@
+run,level,grid,best_dimension,cosine
+bge_kmeans_k12/seed0,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.53
+bge_kmeans_k12/seed0,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents","Risk assessment and management: Duties to identify, assess, document and mitigate risks of AI systems throughout their lifecycle.",0.53
+bge_kmeans_k12/seed0,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination","Privacy and personal data: Rules on collecting, processing and protecting personal data used in or by AI systems.",0.58
+bge_kmeans_k12/seed0,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.86
+bge_kmeans_k12/seed0,11,"Human oversight & literacy: Human oversight, AI literacy","AI literacy and training: Duties to ensure providers, deployers or users have sufficient knowledge of AI systems.",0.71
+bge_kmeans_k12/seed0,11,"Documentation & conformity: Documentation & records, Conformity & registration",Registration and conformity: Duties to register AI systems and to show conformity with applicable requirements before or during use.,0.44
+bge_kmeans_k12/seed0,11,"GPAI models & copyright: General-purpose models, Copyright & IP",Registration and conformity: Duties to register AI systems and to show conformity with applicable requirements before or during use.,0.49
+bge_kmeans_k12/seed0,11,"Rights, redress & liability: Rights & redress, Liability for harm","Liability for harm: Rules that assign liability when AI systems or AI-enabled products cause damage, including presumptions and exemptions.",0.49
+bge_kmeans_k12/seed0,11,Supervisory authority: Supervisory authority & powers,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.61
+bge_kmeans_k12/seed0,11,Innovation & sandboxes: Innovation & sandboxes,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.33
+bge_kmeans_k12/seed0,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Societal and environmental well-being: Duties to consider broader societal and environmental impacts of AI systems beyond individual harm.,0.4
+bge_kmeans_k12/seed0,23,Prohibited practices,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.63
+bge_kmeans_k12/seed0,23,Risk classification,"Risk assessment and management: Duties to identify, assess, document and mitigate risks of AI systems throughout their lifecycle.",0.47
+bge_kmeans_k12/seed0,23,Risk & impact assessment,"Risk assessment and management: Duties to identify, assess, document and mitigate risks of AI systems throughout their lifecycle.",0.46
+bge_kmeans_k12/seed0,23,Robustness & cybersecurity,"Robustness and monitoring: Requirements that AI systems remain accurate, secure and monitored after they are put into use.",0.53
+bge_kmeans_k12/seed0,23,Monitoring & incidents,"Robustness and monitoring: Requirements that AI systems remain accurate, secure and monitored after they are put into use.",0.42
+bge_kmeans_k12/seed0,23,Data governance & quality,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.44
+bge_kmeans_k12/seed0,23,Privacy & personal data,"Privacy and personal data: Rules on collecting, processing and protecting personal data used in or by AI systems.",0.75
+bge_kmeans_k12/seed0,23,Non-discrimination,Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.67
+bge_kmeans_k12/seed0,23,Disclosure of AI use,Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.71
+bge_kmeans_k12/seed0,23,Labelling AI content,Content provenance and labelling: Duties to mark or verify the origin and authenticity of AI-generated content.,0.63
+bge_kmeans_k12/seed0,23,Explainability,Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.44
+bge_kmeans_k12/seed0,23,Human oversight,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.55
+bge_kmeans_k12/seed0,23,AI literacy,"AI literacy and training: Duties to ensure providers, deployers or users have sufficient knowledge of AI systems.",0.74
+bge_kmeans_k12/seed0,23,Documentation & records,Content provenance and labelling: Duties to mark or verify the origin and authenticity of AI-generated content.,0.31
+bge_kmeans_k12/seed0,23,Conformity & registration,Registration and conformity: Duties to register AI systems and to show conformity with applicable requirements before or during use.,0.51
+bge_kmeans_k12/seed0,23,General-purpose models,Registration and conformity: Duties to register AI systems and to show conformity with applicable requirements before or during use.,0.29
+bge_kmeans_k12/seed0,23,Copyright & IP,Content provenance and labelling: Duties to mark or verify the origin and authenticity of AI-generated content.,0.34
+bge_kmeans_k12/seed0,23,Rights & redress,Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.27
+bge_kmeans_k12/seed0,23,Liability for harm,"Liability for harm: Rules that assign liability when AI systems or AI-enabled products cause damage, including presumptions and exemptions.",0.61
+bge_kmeans_k12/seed0,23,Supervisory authority & powers,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.58
+bge_kmeans_k12/seed0,23,Innovation & sandboxes,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.32
+bge_kmeans_k12/seed0,23,"Employment, public sector, justice",Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.41
+bge_kmeans_k12/seed0,23,Societal & environmental well-being,Societal and environmental well-being: Duties to consider broader societal and environmental impacts of AI systems beyond individual harm.,0.48
+bge_kmeans_k12/seed1,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification","Risk Assessment and Management: The duties to identify, assess, document, and mitigate risks associated with AI systems.",0.39
+bge_kmeans_k12/seed1,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents","Risk Assessment and Management: The duties to identify, assess, document, and mitigate risks associated with AI systems.",0.53
+bge_kmeans_k12/seed1,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination","Privacy and Personal Data: Rules on collecting, processing, and protecting personal data used in or by AI systems.",0.57
+bge_kmeans_k12/seed1,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and Explainability: Duties to disclose AI use and provide meaningful information about how the system works or decides.,0.85
+bge_kmeans_k12/seed1,11,"Human oversight & literacy: Human oversight, AI literacy",Human Oversight and Accountability: Requirements for human control over AI decisions and clear responsibility for outcomes.,0.77
+bge_kmeans_k12/seed1,11,"Documentation & conformity: Documentation & records, Conformity & registration",Registration and Conformity: Duties to register AI systems and show conformity with applicable requirements before or during use.,0.45
+bge_kmeans_k12/seed1,11,"GPAI models & copyright: General-purpose models, Copyright & IP","General-Purpose Models: Specific obligations for general-purpose or open-weight AI models, including transparency of training data and access conditions.",0.53
+bge_kmeans_k12/seed1,11,"Rights, redress & liability: Rights & redress, Liability for harm","Liability for Harm: Rules that assign liability when AI systems or AI-enabled products cause damage, including presumptions and exemptions.",0.49
+bge_kmeans_k12/seed1,11,Supervisory authority: Supervisory authority & powers,Supervisory Authority and Powers: The powers and mechanisms granted to supervisory authorities to oversee and enforce AI regulations.,0.69
+bge_kmeans_k12/seed1,11,Innovation & sandboxes: Innovation & sandboxes,Registration and Conformity: Duties to register AI systems and show conformity with applicable requirements before or during use.,0.25
+bge_kmeans_k12/seed1,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Societal and Environmental Well-Being: Duties to consider broader societal and environmental impacts of AI systems beyond individual harm.,0.4
+bge_kmeans_k12/seed1,23,Prohibited practices,"Privacy and Personal Data: Rules on collecting, processing, and protecting personal data used in or by AI systems.",0.25
+bge_kmeans_k12/seed1,23,Risk classification,"Risk Assessment and Management: The duties to identify, assess, document, and mitigate risks associated with AI systems.",0.47
+bge_kmeans_k12/seed1,23,Risk & impact assessment,"Risk Assessment and Management: The duties to identify, assess, document, and mitigate risks associated with AI systems.",0.47
+bge_kmeans_k12/seed1,23,Robustness & cybersecurity,"Robustness and Monitoring: Requirements for AI systems to remain accurate, secure, and monitored after deployment.",0.55
+bge_kmeans_k12/seed1,23,Monitoring & incidents,"Risk Assessment and Management: The duties to identify, assess, document, and mitigate risks associated with AI systems.",0.41
+bge_kmeans_k12/seed1,23,Data governance & quality,Supervisory Authority and Powers: The powers and mechanisms granted to supervisory authorities to oversee and enforce AI regulations.,0.47
+bge_kmeans_k12/seed1,23,Privacy & personal data,"Privacy and Personal Data: Rules on collecting, processing, and protecting personal data used in or by AI systems.",0.74
+bge_kmeans_k12/seed1,23,Non-discrimination,Non-Discrimination and Vulnerable Groups: Duties to prevent unfair bias and protect vulnerable groups from harmful AI outcomes.,0.66
+bge_kmeans_k12/seed1,23,Disclosure of AI use,Transparency and Explainability: Duties to disclose AI use and provide meaningful information about how the system works or decides.,0.71
+bge_kmeans_k12/seed1,23,Labelling AI content,Content Provenance and Labelling: Duties to mark or verify the origin and authenticity of AI-generated content.,0.63
+bge_kmeans_k12/seed1,23,Explainability,Transparency and Explainability: Duties to disclose AI use and provide meaningful information about how the system works or decides.,0.43
+bge_kmeans_k12/seed1,23,Human oversight,Human Oversight and Accountability: Requirements for human control over AI decisions and clear responsibility for outcomes.,0.65
+bge_kmeans_k12/seed1,23,AI literacy,Societal and Environmental Well-Being: Duties to consider broader societal and environmental impacts of AI systems beyond individual harm.,0.41
+bge_kmeans_k12/seed1,23,Documentation & records,Content Provenance and Labelling: Duties to mark or verify the origin and authenticity of AI-generated content.,0.31
+bge_kmeans_k12/seed1,23,Conformity & registration,Registration and Conformity: Duties to register AI systems and show conformity with applicable requirements before or during use.,0.52
+bge_kmeans_k12/seed1,23,General-purpose models,"General-Purpose Models: Specific obligations for general-purpose or open-weight AI models, including transparency of training data and access conditions.",0.61
+bge_kmeans_k12/seed1,23,Copyright & IP,Content Provenance and Labelling: Duties to mark or verify the origin and authenticity of AI-generated content.,0.34
+bge_kmeans_k12/seed1,23,Rights & redress,Non-Discrimination and Vulnerable Groups: Duties to prevent unfair bias and protect vulnerable groups from harmful AI outcomes.,0.27
+bge_kmeans_k12/seed1,23,Liability for harm,"Liability for Harm: Rules that assign liability when AI systems or AI-enabled products cause damage, including presumptions and exemptions.",0.61
+bge_kmeans_k12/seed1,23,Supervisory authority & powers,Supervisory Authority and Powers: The powers and mechanisms granted to supervisory authorities to oversee and enforce AI regulations.,0.66
+bge_kmeans_k12/seed1,23,Innovation & sandboxes,Registration and Conformity: Duties to register AI systems and show conformity with applicable requirements before or during use.,0.24
+bge_kmeans_k12/seed1,23,"Employment, public sector, justice",Non-Discrimination and Vulnerable Groups: Duties to prevent unfair bias and protect vulnerable groups from harmful AI outcomes.,0.41
+bge_kmeans_k12/seed1,23,Societal & environmental well-being,Societal and Environmental Well-Being: Duties to consider broader societal and environmental impacts of AI systems beyond individual harm.,0.48
+bge_kmeans_k12/seed2,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.53
+bge_kmeans_k12/seed2,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents","Risk assessment and management: Duties to identify, assess, document and mitigate risks of AI systems throughout their lifecycle.",0.53
+bge_kmeans_k12/seed2,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination","Privacy and personal data: Rules on collecting, processing and protecting personal data used in or by AI systems.",0.58
+bge_kmeans_k12/seed2,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.86
+bge_kmeans_k12/seed2,11,"Human oversight & literacy: Human oversight, AI literacy","AI literacy and training: Duties to ensure providers, deployers or users have sufficient knowledge of AI systems.",0.71
+bge_kmeans_k12/seed2,11,"Documentation & conformity: Documentation & records, Conformity & registration",Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.4
+bge_kmeans_k12/seed2,11,"GPAI models & copyright: General-purpose models, Copyright & IP","Privacy and personal data: Rules on collecting, processing and protecting personal data used in or by AI systems.",0.45
+bge_kmeans_k12/seed2,11,"Rights, redress & liability: Rights & redress, Liability for harm","Liability for harm: Rules that assign liability when AI systems or AI-enabled products cause damage, including presumptions and exemptions.",0.49
+bge_kmeans_k12/seed2,11,Supervisory authority: Supervisory authority & powers,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.61
+bge_kmeans_k12/seed2,11,Innovation & sandboxes: Innovation & sandboxes,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.33
+bge_kmeans_k12/seed2,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Societal and environmental well-being: Duties to consider broader societal and environmental impacts of AI systems beyond individual harm.,0.4
+bge_kmeans_k12/seed2,23,Prohibited practices,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.63
+bge_kmeans_k12/seed2,23,Risk classification,"Risk assessment and management: Duties to identify, assess, document and mitigate risks of AI systems throughout their lifecycle.",0.47
+bge_kmeans_k12/seed2,23,Risk & impact assessment,"Risk assessment and management: Duties to identify, assess, document and mitigate risks of AI systems throughout their lifecycle.",0.46
+bge_kmeans_k12/seed2,23,Robustness & cybersecurity,"Robustness and monitoring: Requirements that AI systems remain accurate, secure and monitored after they are put into use.",0.53
+bge_kmeans_k12/seed2,23,Monitoring & incidents,"Robustness and monitoring: Requirements that AI systems remain accurate, secure and monitored after they are put into use.",0.42
+bge_kmeans_k12/seed2,23,Data governance & quality,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.44
+bge_kmeans_k12/seed2,23,Privacy & personal data,"Privacy and personal data: Rules on collecting, processing and protecting personal data used in or by AI systems.",0.75
+bge_kmeans_k12/seed2,23,Non-discrimination,Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.67
+bge_kmeans_k12/seed2,23,Disclosure of AI use,Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.71
+bge_kmeans_k12/seed2,23,Labelling AI content,Content provenance and labelling: Duties to mark or verify the origin and authenticity of AI-generated content.,0.63
+bge_kmeans_k12/seed2,23,Explainability,Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.44
+bge_kmeans_k12/seed2,23,Human oversight,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.55
+bge_kmeans_k12/seed2,23,AI literacy,"AI literacy and training: Duties to ensure providers, deployers or users have sufficient knowledge of AI systems.",0.74
+bge_kmeans_k12/seed2,23,Documentation & records,Content provenance and labelling: Duties to mark or verify the origin and authenticity of AI-generated content.,0.31
+bge_kmeans_k12/seed2,23,Conformity & registration,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.33
+bge_kmeans_k12/seed2,23,General-purpose models,"Robustness and monitoring: Requirements that AI systems remain accurate, secure and monitored after they are put into use.",0.26
+bge_kmeans_k12/seed2,23,Copyright & IP,Content provenance and labelling: Duties to mark or verify the origin and authenticity of AI-generated content.,0.34
+bge_kmeans_k12/seed2,23,Rights & redress,Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.27
+bge_kmeans_k12/seed2,23,Liability for harm,"Liability for harm: Rules that assign liability when AI systems or AI-enabled products cause damage, including presumptions and exemptions.",0.61
+bge_kmeans_k12/seed2,23,Supervisory authority & powers,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.58
+bge_kmeans_k12/seed2,23,Innovation & sandboxes,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.32
+bge_kmeans_k12/seed2,23,"Employment, public sector, justice",Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.41
+bge_kmeans_k12/seed2,23,Societal & environmental well-being,Societal and environmental well-being: Duties to consider broader societal and environmental impacts of AI systems beyond individual harm.,0.48
+e5_kmeans_k12/seed0,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.53
+e5_kmeans_k12/seed0,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents","Risk assessment and management: Duties to identify, assess, document and mitigate risks of AI systems throughout their lifecycle.",0.53
+e5_kmeans_k12/seed0,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination","Privacy and personal data: Rules on collecting, processing and protecting personal data used in or by AI systems.",0.58
+e5_kmeans_k12/seed0,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.86
+e5_kmeans_k12/seed0,11,"Human oversight & literacy: Human oversight, AI literacy",Human oversight and accountability: Requirements for human control over AI decisions and clear responsibility for outcomes.,0.77
+e5_kmeans_k12/seed0,11,"Documentation & conformity: Documentation & records, Conformity & registration",Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.4
+e5_kmeans_k12/seed0,11,"GPAI models & copyright: General-purpose models, Copyright & IP","Privacy and personal data: Rules on collecting, processing and protecting personal data used in or by AI systems.",0.45
+e5_kmeans_k12/seed0,11,"Rights, redress & liability: Rights & redress, Liability for harm","Liability for harm: Rules that assign liability when AI systems or AI-enabled products cause damage, including presumptions and exemptions.",0.49
+e5_kmeans_k12/seed0,11,Supervisory authority: Supervisory authority & powers,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.61
+e5_kmeans_k12/seed0,11,Innovation & sandboxes: Innovation & sandboxes,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.33
+e5_kmeans_k12/seed0,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Societal and environmental well-being: Duties to consider broader societal and environmental impacts of AI systems beyond individual harm.,0.4
+e5_kmeans_k12/seed0,23,Prohibited practices,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.63
+e5_kmeans_k12/seed0,23,Risk classification,"Risk assessment and management: Duties to identify, assess, document and mitigate risks of AI systems throughout their lifecycle.",0.47
+e5_kmeans_k12/seed0,23,Risk & impact assessment,"Risk assessment and management: Duties to identify, assess, document and mitigate risks of AI systems throughout their lifecycle.",0.46
+e5_kmeans_k12/seed0,23,Robustness & cybersecurity,"Liability for harm: Rules that assign liability when AI systems or AI-enabled products cause damage, including presumptions and exemptions.",0.32
+e5_kmeans_k12/seed0,23,Monitoring & incidents,"Risk assessment and management: Duties to identify, assess, document and mitigate risks of AI systems throughout their lifecycle.",0.42
+e5_kmeans_k12/seed0,23,Data governance & quality,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.44
+e5_kmeans_k12/seed0,23,Privacy & personal data,"Privacy and personal data: Rules on collecting, processing and protecting personal data used in or by AI systems.",0.75
+e5_kmeans_k12/seed0,23,Non-discrimination,Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.67
+e5_kmeans_k12/seed0,23,Disclosure of AI use,Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.71
+e5_kmeans_k12/seed0,23,Labelling AI content,Content provenance and labelling: Duties to mark or verify the origin and authenticity of AI-generated content.,0.63
+e5_kmeans_k12/seed0,23,Explainability,Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.44
+e5_kmeans_k12/seed0,23,Human oversight,Human oversight and accountability: Requirements for human control over AI decisions and clear responsibility for outcomes.,0.65
+e5_kmeans_k12/seed0,23,AI literacy,"AI literacy and training: Duties to ensure providers, deployers or users have sufficient knowledge of AI systems.",0.74
+e5_kmeans_k12/seed0,23,Documentation & records,Content provenance and labelling: Duties to mark or verify the origin and authenticity of AI-generated content.,0.31
+e5_kmeans_k12/seed0,23,Conformity & registration,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.33
+e5_kmeans_k12/seed0,23,General-purpose models,"Liability for harm: Rules that assign liability when AI systems or AI-enabled products cause damage, including presumptions and exemptions.",0.23
+e5_kmeans_k12/seed0,23,Copyright & IP,Content provenance and labelling: Duties to mark or verify the origin and authenticity of AI-generated content.,0.34
+e5_kmeans_k12/seed0,23,Rights & redress,Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.27
+e5_kmeans_k12/seed0,23,Liability for harm,"Liability for harm: Rules that assign liability when AI systems or AI-enabled products cause damage, including presumptions and exemptions.",0.61
+e5_kmeans_k12/seed0,23,Supervisory authority & powers,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.58
+e5_kmeans_k12/seed0,23,Innovation & sandboxes,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.32
+e5_kmeans_k12/seed0,23,"Employment, public sector, justice",Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.41
+e5_kmeans_k12/seed0,23,Societal & environmental well-being,Societal and environmental well-being: Duties to consider broader societal and environmental impacts of AI systems beyond individual harm.,0.48
+mpnet_kmeans_k12/seed0,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.53
+mpnet_kmeans_k12/seed0,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents","Risk assessment and management: Duties to identify, assess, document, and mitigate risks of AI systems throughout their lifecycle.",0.53
+mpnet_kmeans_k12/seed0,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination","Privacy and personal data: Rules on collecting, processing, and protecting personal data used in or by AI systems.",0.57
+mpnet_kmeans_k12/seed0,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.86
+mpnet_kmeans_k12/seed0,11,"Human oversight & literacy: Human oversight, AI literacy",Human oversight and accountability: Requirements for human control over AI decisions and clear responsibility for outcomes.,0.77
+mpnet_kmeans_k12/seed0,11,"Documentation & conformity: Documentation & records, Conformity & registration",Registration and conformity: Duties to register AI systems and to show conformity with applicable requirements before or during use.,0.44
+mpnet_kmeans_k12/seed0,11,"GPAI models & copyright: General-purpose models, Copyright & IP",Registration and conformity: Duties to register AI systems and to show conformity with applicable requirements before or during use.,0.49
+mpnet_kmeans_k12/seed0,11,"Rights, redress & liability: Rights & redress, Liability for harm","Liability for harm: Rules that assign liability when AI systems or AI-enabled products cause damage, including presumptions and exemptions.",0.49
+mpnet_kmeans_k12/seed0,11,Supervisory authority: Supervisory authority & powers,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.61
+mpnet_kmeans_k12/seed0,11,Innovation & sandboxes: Innovation & sandboxes,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.33
+mpnet_kmeans_k12/seed0,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.26
+mpnet_kmeans_k12/seed0,23,Prohibited practices,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.63
+mpnet_kmeans_k12/seed0,23,Risk classification,"Risk assessment and management: Duties to identify, assess, document, and mitigate risks of AI systems throughout their lifecycle.",0.46
+mpnet_kmeans_k12/seed0,23,Risk & impact assessment,"Risk assessment and management: Duties to identify, assess, document, and mitigate risks of AI systems throughout their lifecycle.",0.46
+mpnet_kmeans_k12/seed0,23,Robustness & cybersecurity,"Robustness and monitoring: Requirements that AI systems remain accurate, secure, and monitored after they are put into use.",0.53
+mpnet_kmeans_k12/seed0,23,Monitoring & incidents,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.42
+mpnet_kmeans_k12/seed0,23,Data governance & quality,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.44
+mpnet_kmeans_k12/seed0,23,Privacy & personal data,"Privacy and personal data: Rules on collecting, processing, and protecting personal data used in or by AI systems.",0.74
+mpnet_kmeans_k12/seed0,23,Non-discrimination,Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.67
+mpnet_kmeans_k12/seed0,23,Disclosure of AI use,Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.71
+mpnet_kmeans_k12/seed0,23,Labelling AI content,Registration and conformity: Duties to register AI systems and to show conformity with applicable requirements before or during use.,0.57
+mpnet_kmeans_k12/seed0,23,Explainability,Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.44
+mpnet_kmeans_k12/seed0,23,Human oversight,Human oversight and accountability: Requirements for human control over AI decisions and clear responsibility for outcomes.,0.65
+mpnet_kmeans_k12/seed0,23,AI literacy,Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.41
+mpnet_kmeans_k12/seed0,23,Documentation & records,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.29
+mpnet_kmeans_k12/seed0,23,Conformity & registration,Registration and conformity: Duties to register AI systems and to show conformity with applicable requirements before or during use.,0.51
+mpnet_kmeans_k12/seed0,23,General-purpose models,Registration and conformity: Duties to register AI systems and to show conformity with applicable requirements before or during use.,0.29
+mpnet_kmeans_k12/seed0,23,Copyright & IP,"Privacy and personal data: Rules on collecting, processing, and protecting personal data used in or by AI systems.",0.24
+mpnet_kmeans_k12/seed0,23,Rights & redress,Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.27
+mpnet_kmeans_k12/seed0,23,Liability for harm,"Liability for harm: Rules that assign liability when AI systems or AI-enabled products cause damage, including presumptions and exemptions.",0.61
+mpnet_kmeans_k12/seed0,23,Supervisory authority & powers,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.58
+mpnet_kmeans_k12/seed0,23,Innovation & sandboxes,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.32
+mpnet_kmeans_k12/seed0,23,"Employment, public sector, justice",Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.41
+mpnet_kmeans_k12/seed0,23,Societal & environmental well-being,Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.18
+mpnet_kmeans_k12/seed1,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.53
+mpnet_kmeans_k12/seed1,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents","Risk assessment and management: Duties to identify, assess, document, and mitigate risks of AI systems throughout their lifecycle.",0.53
+mpnet_kmeans_k12/seed1,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination","Privacy and personal data: Rules on collecting, processing, and protecting personal data used in or by AI systems.",0.57
+mpnet_kmeans_k12/seed1,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.86
+mpnet_kmeans_k12/seed1,11,"Human oversight & literacy: Human oversight, AI literacy",Human oversight and accountability: Requirements for human control over AI decisions and clear responsibility for outcomes.,0.77
+mpnet_kmeans_k12/seed1,11,"Documentation & conformity: Documentation & records, Conformity & registration",Registration and conformity: Duties to register AI systems and to show conformity with applicable requirements before or during use.,0.44
+mpnet_kmeans_k12/seed1,11,"GPAI models & copyright: General-purpose models, Copyright & IP","General-purpose models: Specific obligations for general-purpose or open-weight AI models, including transparency of training data and access conditions.",0.53
+mpnet_kmeans_k12/seed1,11,"Rights, redress & liability: Rights & redress, Liability for harm","Liability for harm: Rules that assign liability when AI systems or AI-enabled products cause damage, including presumptions and exemptions.",0.49
+mpnet_kmeans_k12/seed1,11,Supervisory authority: Supervisory authority & powers,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.61
+mpnet_kmeans_k12/seed1,11,Innovation & sandboxes: Innovation & sandboxes,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.33
+mpnet_kmeans_k12/seed1,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Societal and environmental well-being: Duties to consider broader societal and environmental impacts of AI systems beyond individual harm.,0.4
+mpnet_kmeans_k12/seed1,23,Prohibited practices,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.63
+mpnet_kmeans_k12/seed1,23,Risk classification,"Risk assessment and management: Duties to identify, assess, document, and mitigate risks of AI systems throughout their lifecycle.",0.46
+mpnet_kmeans_k12/seed1,23,Risk & impact assessment,"Risk assessment and management: Duties to identify, assess, document, and mitigate risks of AI systems throughout their lifecycle.",0.46
+mpnet_kmeans_k12/seed1,23,Robustness & cybersecurity,"Robustness and monitoring: Requirements that AI systems remain accurate, secure, and monitored after they are put into use.",0.53
+mpnet_kmeans_k12/seed1,23,Monitoring & incidents,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.42
+mpnet_kmeans_k12/seed1,23,Data governance & quality,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.44
+mpnet_kmeans_k12/seed1,23,Privacy & personal data,"Privacy and personal data: Rules on collecting, processing, and protecting personal data used in or by AI systems.",0.74
+mpnet_kmeans_k12/seed1,23,Non-discrimination,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.43
+mpnet_kmeans_k12/seed1,23,Disclosure of AI use,Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.71
+mpnet_kmeans_k12/seed1,23,Labelling AI content,Content provenance and labelling: Duties to mark or verify the origin and authenticity of AI-generated content.,0.63
+mpnet_kmeans_k12/seed1,23,Explainability,Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.44
+mpnet_kmeans_k12/seed1,23,Human oversight,Human oversight and accountability: Requirements for human control over AI decisions and clear responsibility for outcomes.,0.65
+mpnet_kmeans_k12/seed1,23,AI literacy,"AI literacy and training: Duties to ensure providers, deployers, or users have sufficient knowledge of AI systems.",0.73
+mpnet_kmeans_k12/seed1,23,Documentation & records,Content provenance and labelling: Duties to mark or verify the origin and authenticity of AI-generated content.,0.31
+mpnet_kmeans_k12/seed1,23,Conformity & registration,Registration and conformity: Duties to register AI systems and to show conformity with applicable requirements before or during use.,0.51
+mpnet_kmeans_k12/seed1,23,General-purpose models,"General-purpose models: Specific obligations for general-purpose or open-weight AI models, including transparency of training data and access conditions.",0.61
+mpnet_kmeans_k12/seed1,23,Copyright & IP,Content provenance and labelling: Duties to mark or verify the origin and authenticity of AI-generated content.,0.34
+mpnet_kmeans_k12/seed1,23,Rights & redress,"Liability for harm: Rules that assign liability when AI systems or AI-enabled products cause damage, including presumptions and exemptions.",0.27
+mpnet_kmeans_k12/seed1,23,Liability for harm,"Liability for harm: Rules that assign liability when AI systems or AI-enabled products cause damage, including presumptions and exemptions.",0.61
+mpnet_kmeans_k12/seed1,23,Supervisory authority & powers,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.58
+mpnet_kmeans_k12/seed1,23,Innovation & sandboxes,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.32
+mpnet_kmeans_k12/seed1,23,"Employment, public sector, justice",Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.35
+mpnet_kmeans_k12/seed1,23,Societal & environmental well-being,Societal and environmental well-being: Duties to consider broader societal and environmental impacts of AI systems beyond individual harm.,0.48
+mpnet_kmeans_k12/seed2,11,"Prohibitions & risk tiers: Prohibited practices, Risk classification",Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.53
+mpnet_kmeans_k12/seed2,11,"Risk management & safety: Risk & impact assessment, Robustness & cybersecurity, Monitoring & incidents","Risk assessment and management: Duties to identify, assess, document, and mitigate risks of AI systems throughout their lifecycle.",0.53
+mpnet_kmeans_k12/seed2,11,"Data, privacy & fairness: Data governance & quality, Privacy & personal data, Non-discrimination","Privacy and personal data: Rules on collecting, processing, and protecting personal data used in or by AI systems.",0.57
+mpnet_kmeans_k12/seed2,11,"Transparency & explanation: Disclosure of AI use, Labelling AI content, Explainability",Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.86
+mpnet_kmeans_k12/seed2,11,"Human oversight & literacy: Human oversight, AI literacy",Human oversight and accountability: Requirements for human control over AI decisions and clear responsibility for outcomes.,0.77
+mpnet_kmeans_k12/seed2,11,"Documentation & conformity: Documentation & records, Conformity & registration",Registration and conformity: Duties to register AI systems and to show conformity with applicable requirements before or during use.,0.44
+mpnet_kmeans_k12/seed2,11,"GPAI models & copyright: General-purpose models, Copyright & IP","General-purpose models: Specific obligations for general-purpose or open-weight AI models, including transparency of training data and access conditions.",0.53
+mpnet_kmeans_k12/seed2,11,"Rights, redress & liability: Rights & redress, Liability for harm","Liability for harm: Rules that assign liability when AI systems or AI-enabled products cause damage, including presumptions and exemptions.",0.49
+mpnet_kmeans_k12/seed2,11,Supervisory authority: Supervisory authority & powers,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.61
+mpnet_kmeans_k12/seed2,11,Innovation & sandboxes: Innovation & sandboxes,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.33
+mpnet_kmeans_k12/seed2,11,"Sectoral use & societal impact: Employment, public sector, justice, Societal & environmental well-being",Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.26
+mpnet_kmeans_k12/seed2,23,Prohibited practices,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.63
+mpnet_kmeans_k12/seed2,23,Risk classification,"Risk assessment and management: Duties to identify, assess, document, and mitigate risks of AI systems throughout their lifecycle.",0.46
+mpnet_kmeans_k12/seed2,23,Risk & impact assessment,"Risk assessment and management: Duties to identify, assess, document, and mitigate risks of AI systems throughout their lifecycle.",0.46
+mpnet_kmeans_k12/seed2,23,Robustness & cybersecurity,"Robustness and monitoring: Requirements that AI systems remain accurate, secure, and monitored after they are put into use.",0.53
+mpnet_kmeans_k12/seed2,23,Monitoring & incidents,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.42
+mpnet_kmeans_k12/seed2,23,Data governance & quality,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.44
+mpnet_kmeans_k12/seed2,23,Privacy & personal data,"Privacy and personal data: Rules on collecting, processing, and protecting personal data used in or by AI systems.",0.74
+mpnet_kmeans_k12/seed2,23,Non-discrimination,Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.67
+mpnet_kmeans_k12/seed2,23,Disclosure of AI use,Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.71
+mpnet_kmeans_k12/seed2,23,Labelling AI content,Content provenance and labelling: Duties to mark or verify the origin and authenticity of AI-generated content.,0.63
+mpnet_kmeans_k12/seed2,23,Explainability,Transparency and explainability: Duties to disclose AI use and to provide meaningful information about how the system works or decides.,0.44
+mpnet_kmeans_k12/seed2,23,Human oversight,Human oversight and accountability: Requirements for human control over AI decisions and clear responsibility for outcomes.,0.65
+mpnet_kmeans_k12/seed2,23,AI literacy,"AI literacy and training: Duties to ensure providers, deployers, or users have sufficient knowledge of AI systems.",0.73
+mpnet_kmeans_k12/seed2,23,Documentation & records,Content provenance and labelling: Duties to mark or verify the origin and authenticity of AI-generated content.,0.31
+mpnet_kmeans_k12/seed2,23,Conformity & registration,Registration and conformity: Duties to register AI systems and to show conformity with applicable requirements before or during use.,0.51
+mpnet_kmeans_k12/seed2,23,General-purpose models,"General-purpose models: Specific obligations for general-purpose or open-weight AI models, including transparency of training data and access conditions.",0.61
+mpnet_kmeans_k12/seed2,23,Copyright & IP,Content provenance and labelling: Duties to mark or verify the origin and authenticity of AI-generated content.,0.34
+mpnet_kmeans_k12/seed2,23,Rights & redress,Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.27
+mpnet_kmeans_k12/seed2,23,Liability for harm,"Liability for harm: Rules that assign liability when AI systems or AI-enabled products cause damage, including presumptions and exemptions.",0.61
+mpnet_kmeans_k12/seed2,23,Supervisory authority & powers,Supervisory authority and powers: Designation of authorities that supervise AI rules and the investigative and corrective powers they hold.,0.58
+mpnet_kmeans_k12/seed2,23,Innovation & sandboxes,Prohibited practices: Specific AI uses that are banned or tightly restricted because of unacceptable risk to people or rights.,0.32
+mpnet_kmeans_k12/seed2,23,"Employment, public sector, justice",Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.41
+mpnet_kmeans_k12/seed2,23,Societal & environmental well-being,Non-discrimination and vulnerable groups: Duties to prevent unfair bias and to protect vulnerable groups from harmful AI outcomes.,0.18
