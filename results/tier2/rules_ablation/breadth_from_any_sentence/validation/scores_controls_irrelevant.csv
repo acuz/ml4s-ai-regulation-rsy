@@ -1,0 +1,160 @@
+provision_id,dimension,method,relevant,strength,breadth,enforcement,enforcement_text,enforcement_source,evidence_strength,evidence_breadth,evidence_enforcement,confidence,notes
+EU_AIACT_2024_p0677,D01,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_DSA_2022_p0041,D01,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_GDPR_2016_p0336,D01,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_HLEG_2019_p0180,D01,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_AISR_2025_p0431,D01,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_AISR_2026_p0498,D01,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_BLETCHLEY_2023_p0003,D01,rules,True,0,2,1,1,text,,"international efforts to examine and address the potential impact of AI systems in existing fora and other relevant initiatives, and the recognition that the protection of human rights, transparency and explainability, fairness, accountability, regulation, safety, appropriate human oversight, ethics, bias","of AI systems in existing fora and other relevant initiatives, and the recognition that the protection of human rights, transparency and explainability, fairness, accountability, regulation, safety, appropriate human oversight, ethics, bias mitigation, privacy and data protection needs to be addressed.",low,breadth default
+INT_G7_CODE_2023_p0004,D01,rules,True,1,2,0,0,text,"In support of such testing, developers should seek to enable traceability, in relation to datasets, processes, and decisions made during system development.","In support of such testing, developers should seek to enable traceability, in relation to datasets, processes, and decisions made during system development.",,low,breadth default
+INT_G7_PRINC_2023_p0009,D01,rules,True,1,2,0,0,text,"Implement appropriate data input measures and protections for personal data and intellectual property Organizations are encouraged to take appropriate measures to manage data quality, including training data and data collection, to mitigate against harmful biases.","Implement appropriate data input measures and protections for personal data and intellectual property Organizations are encouraged to take appropriate measures to manage data quality, including training data and data collection, to mitigate against harmful biases.",,low,breadth default
+INT_OECD_2024_p0043,D01,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_UN_78265_p0036,D01,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+JP_AIPROMO_2025_p0018,D01,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_NIST_GAI_2024_p0004,D01,rules,True,1,2,2,2,text,"Artiﬁcial Intelligence.2 The AI RMF was released in January 2023, and is intended for voluntary use and to improve the ability of organizations to incorporate trustworthiness considerations into the design, development, use, and evaluation of AI products, services, and systems.","for the AI Risk Management Framework (AI RMF 1.0) for Generative AI,1 pursuant to President Biden’s Executive Order (EO) 14110 on Safe, Secure, and Trustworthy Artiﬁcial Intelligence.2 The AI RMF was released in January 2023, and is intended for voluntary","RMF 1.0) for Generative AI,1 pursuant to President Biden’s Executive Order (EO) 14110 on Safe, Secure, and Trustworthy Artiﬁcial Intelligence.2 The AI RMF was released in January 2023, and is intended for voluntary use and to improve the ability of",high,
+US_NIST_RMF_2023_p0082,D01,rules,True,1,3,0,0,text,"Privacy values such as anonymity, confidentiality, and control generally should guide choices for AI system design, development, and deployment.",AI systems can also present new risks to privacy by allowing inference to identify individuals or previously private information about individuals.,,high,
+EU_AIACT_2024_p0112,D01,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_AIACT_2024_p0377,D02,rules,True,2,2,3,0,law,Those practices shall concern in particular:,"Training, validation and testing data sets shall be subject to data governance and management practices appropriate for the intended purpose of the high-risk AI system.",,high,
+EU_ALTAI_2020_p0069,D02,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_DSA_2022_p0492,D02,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_OMNIBUS_2026_p0073,D02,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_PLD_2024_p0062,D02,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_AISR_2025_p0565,D02,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_AISR_2026_p0532,D02,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_BLETCHLEY_2023_p0003,D02,rules,True,0,2,1,1,text,,"international efforts to examine and address the potential impact of AI systems in existing fora and other relevant initiatives, and the recognition that the protection of human rights, transparency and explainability, fairness, accountability, regulation, safety, appropriate human oversight, ethics, bias","of AI systems in existing fora and other relevant initiatives, and the recognition that the protection of human rights, transparency and explainability, fairness, accountability, regulation, safety, appropriate human oversight, ethics, bias mitigation, privacy and data protection needs to be addressed.",low,breadth default
+INT_G7_CODE_2023_p0018,D02,rules,True,1,1,0,0,text,Organizations should work with civil society and community groups to identify priority challenges and develop innovative solutions to address the world’s greatest challenges.,"public, including students and workers, to enable them to benefit from the use of advanced AI systems, and to help individuals and communities better understand the nature, capabilities, limitations, and impact of these technologies.",,high,
+INT_G7_PRINC_2023_p0001,D02,rules,True,1,3,0,0,text,"These principles should apply to all AI actors, when and as applicable to cover the design, development, deployment and use of advanced AI systems.","The International Guiding Principles for Organizations Developing Advanced AI Systems aims to promote safe, secure, and trustworthy AI worldwide and will provide guidance for organizations developing and using the most advanced AI systems, including the most advanced foundation models and",,high,
+INT_OECD_2024_p0015,D02,rules,True,1,2,0,0,text,clarifying the information AI actors should provide regarding AI systems to ensure transparency and responsible disclosure;,"reflecting the growing importance of addressing misinformation and disinformation, and safeguarding information integrity in the context of generative AI;",,high,
+INT_UN_78265_p0035,D02,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+JP_AIPROMO_2025_p0018,D02,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_NIST_GAI_2024_p0118,D02,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_NIST_RMF_2023_p0058,D02,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_AIACT_2024_p0111,D02,rules,True,1,2,0,0,text,"bodies and other relevant entities, such as European Digital Innovation Hubs, testing experimentation facilities and researchers, should be able to access and use high-quality data sets within the fields of activities of those actors which are related to this Regulation.","(68) For the development and assessment of high-risk AI systems, certain actors, such as providers, notified bodies and other relevant entities, such as European Digital Innovation Hubs, testing experimentation facilities and researchers, should be able to access and use high-quality",,high,
+EU_AIACT_2024_p0308,D03,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_ALTAI_2020_p0035,D03,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_DSA_2022_p0577,D03,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_GDPR_2016_p0659,D03,rules,True,2,2,3,0,law,Any person who has suffered material or non-material damage as a result of an infringement of this Regulation shall have the right to receive compensation from the controller or processor for the damage suffered.,Any person who has suffered material or non-material damage as a result of an infringement of this Regulation shall have the right to receive compensation from the controller or processor for the damage suffered.,,low,breadth default
+EU_HLEG_2019_p0146,D03,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_OMNIBUS_2026_p0149,D03,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_PLD_2024_p0018,D03,rules,True,1,1,0,0,text,"While this Directive should not apply to services as such, it is necessary to extend no-fault liability to such integrated or inter-connected digital services as they determine the safety of the product just as much as physical or digital components.","continuous supply of traffic data in a navigation system, a health monitoring service that relies on a physical product’s sensors to track the user’s physical activity or health metrics, a temperature control service that monitors and regulates the temperature of",,high,
+INT_AISR_2025_p0075,D03,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_AISR_2026_p0458,D03,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_BLETCHLEY_2023_p0008,D03,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_G7_CODE_2023_p0013,D03,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_G7_PRINC_2023_p0004,D03,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_OECD_2024_p0043,D03,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_UN_78265_p0025,D03,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_NIST_GAI_2024_p0004,D03,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_TX_TRAIGA_2025_p0057,D03,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_AIACT_2024_p0319,D03,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_AIACT_2024_p0544,D04,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_ALTAI_2020_p0110,D04,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_DSA_2022_p0577,D04,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_GDPR_2016_p0659,D04,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_HLEG_2019_p0180,D04,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_PLD_2024_p0018,D04,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_AISR_2026_p0482,D04,rules,True,0,3,3,3,text,,"However, AI systems may present distinctive challenges for liability frameworks:","AI companies are subject to existing legal frameworks, such as tort law, criminal law, and contract law, allowing victims to seek compensation for harms (692).",medium,
+INT_G7_CODE_2023_p0008,D04,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_OECD_2024_p0052,D04,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_SEOUL_2024_p0001,D04,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_NIST_GAI_2024_p0010,D04,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_NIST_RMF_2023_p0128,D04,rules,True,1,3,0,0,text,"Metrics and measurement methodologies should adhere to scientific, legal, and ethical norms and be carried out in an open and transparent process.","It is incumbent on Framework users to continue applying the MEASURE function to AI systems as knowledge, methodologies, risks, and impacts evolve over time.",,high,
+EU_AIACT_2024_p0649,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_ALTAI_2020_p0035,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_DSA_2022_p0041,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_GDPR_2016_p0659,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_HLEG_2019_p0127,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_OMNIBUS_2026_p0047,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_PLD_2024_p0020,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_AISR_2025_p0650,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_AISR_2026_p0532,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_BLETCHLEY_2023_p0002,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_G7_CODE_2023_p0014,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_G7_PRINC_2023_p0004,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_OECD_2024_p0052,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_SEOUL_2024_p0009,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_UN_78265_p0037,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_NIST_GAI_2024_p0011,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_NIST_RMF_2023_p0164,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_TX_TRAIGA_2025_p0051,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_AIACT_2024_p0111,D05,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_ALTAI_2020_p0094,D06,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_DSA_2022_p0030,D06,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_HLEG_2019_p0146,D06,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_OMNIBUS_2026_p0081,D06,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_PLD_2024_p0023,D06,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_AISR_2026_p0482,D06,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_BLETCHLEY_2023_p0004,D06,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_UN_78265_p0036,D06,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+JP_AIPROMO_2025_p0023,D06,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_NIST_GAI_2024_p0138,D06,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_NIST_RMF_2023_p0076,D06,rules,True,1,2,0,0,text,"Measures to enhance transparency and accountability should also consider the impact of these efforts on the implementing entity, including the level of necessary resources and the need to safeguard proprietary information.","Measures to enhance transparency and accountability should also consider the impact of these efforts on the implementing entity, including the level of necessary resources and the need to safeguard proprietary information.",,low,breadth default
+US_TX_TRAIGA_2025_p0036,D06,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_AIACT_2024_p0879,D06,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_AIACT_2024_p0594,D07,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_ALTAI_2020_p0009,D07,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_HLEG_2019_p0230,D07,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_OMNIBUS_2026_p0016,D07,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_PLD_2024_p0124,D07,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_AISR_2025_p0212,D07,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_BLETCHLEY_2023_p0002,D07,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_G7_CODE_2023_p0004,D07,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_G7_PRINC_2023_p0008,D07,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_OECD_2024_p0050,D07,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_UN_78265_p0035,D07,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_TX_TRAIGA_2025_p0051,D07,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_AIACT_2024_p0319,D07,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_ALTAI_2020_p0009,D08,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_GDPR_2016_p0561,D08,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_OMNIBUS_2026_p0203,D08,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_AISR_2025_p0212,D08,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_AISR_2026_p0639,D08,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_BLETCHLEY_2023_p0004,D08,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_UN_78265_p0035,D08,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+JP_AIPROMO_2025_p0026,D08,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_NIST_GAI_2024_p0127,D08,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_NIST_RMF_2023_p0163,D08,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_TX_TRAIGA_2025_p0069,D08,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_AIACT_2024_p0033,D08,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_ALTAI_2020_p0038,D09,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_GDPR_2016_p0037,D09,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_HLEG_2019_p0230,D09,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_OMNIBUS_2026_p0073,D09,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_AISR_2025_p0639,D09,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_AISR_2026_p0639,D09,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_BLETCHLEY_2023_p0004,D09,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_SEOUL_2024_p0007,D09,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+JP_AIPROMO_2025_p0003,D09,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_NIST_GAI_2024_p0173,D09,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_NIST_RMF_2023_p0082,D09,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_TX_TRAIGA_2025_p0051,D09,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_AIACT_2024_p0308,D09,rules,True,0,2,1,1,text,,"prospective providers of AI systems the possibility to develop, train, validate and test, where appropriate in real-world conditions, an innovative AI system, pursuant to a sandbox plan for a limited time under regulatory supervision;","prospective providers of AI systems the possibility to develop, train, validate and test, where appropriate in real-world conditions, an innovative AI system, pursuant to a sandbox plan for a limited time under regulatory supervision;",high,
+EU_AIACT_2024_p0361,D10,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_ALTAI_2020_p0086,D10,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_DSA_2022_p0039,D10,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_GDPR_2016_p0497,D10,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_OMNIBUS_2026_p0013,D10,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_AISR_2026_p0476,D10,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_G7_CODE_2023_p0016,D10,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_G7_PRINC_2023_p0004,D10,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_OECD_2024_p0052,D10,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_SEOUL_2024_p0006,D10,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_NIST_GAI_2024_p0137,D10,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_NIST_RMF_2023_p0067,D10,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_TX_TRAIGA_2025_p0036,D10,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_AIACT_2024_p0879,D10,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_ALTAI_2020_p0072,D11,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_DSA_2022_p0525,D11,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_GDPR_2016_p0536,D11,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_HLEG_2019_p0148,D11,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_OMNIBUS_2026_p0114,D11,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_AISR_2025_p0578,D11,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_BLETCHLEY_2023_p0009,D11,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_G7_CODE_2023_p0012,D11,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_G7_PRINC_2023_p0008,D11,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_SEOUL_2024_p0001,D11,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+INT_UN_78265_p0005,D11,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_NIST_GAI_2024_p0118,D11,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_NIST_RMF_2023_p0139,D11,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+US_TX_TRAIGA_2025_p0078,D11,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule
+EU_AIACT_2024_p0033,D11,rules,False,0,0,0,0,text,,,,medium,no dimension keyword or no rule

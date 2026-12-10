@@ -46,14 +46,23 @@ def _word_re(w: str, prefix: bool = False) -> re.Pattern:
 
 
 class M1:
-    def __init__(self, codebook: dict | None = None):
+    def __init__(self, codebook: dict | None = None, *, relevance_gate: bool = True, false_cues: bool = True,
+                 breadth_on_duty_sentence: bool = True, law_level_enforcement: bool = True,
+                 aggregation: str = "max"):
+        """Switches for the ablation (task A5); the defaults are the frozen M1 (rules v2), outputs unchanged.
+        relevance_gate off: every row relevant; false_cues off: no FALSE_CUES filter; breadth_on_duty_sentence
+        off: breadth read from the sentences in text order; law_level_enforcement off: no law-level backstop;
+        aggregation "mean": strength and enforcement_text = rounded mean of the sentence levels instead of max."""
+        assert aggregation in ("max", "mean"), aggregation
+        self.relevance_gate, self.breadth_on_duty_sentence = relevance_gate, breadth_on_duty_sentence
+        self.law_level_enforcement, self.aggregation = law_level_enforcement, aggregation
         self.cb = cb = codebook or load_codebook()
         L = cb["lexicons"]
         self.lex = {k: [(w, _word_re(w, prefix=k == "scope_sector")) for w in v] for k, v in L.items()
                     if not k.endswith("_regex")}
         self.lex["enforcement_supervision"] += [(w, _word_re(w)) for w in SUPERVISION_EXTRA]
         self.rx = {k: [(p, re.compile(p, re.I)) for p in v] for k, v in L.items() if k.endswith("_regex")}
-        self.false = {w: [re.compile(p, re.I) for p in ps] for w, ps in FALSE_CUES.items()}
+        self.false = {w: [re.compile(p, re.I) for p in ps] for w, ps in FALSE_CUES.items()} if false_cues else {}
         self.dim_kw = {d["id"]: [(w, _word_re(w)) for w in d["retrieval"]["bm25_keywords"]] for d in cb["dimensions"]}
         self.general = {i["id"]: int(i["general_enforcement"]) for i in cb["instruments"]}
 
@@ -92,6 +101,8 @@ class M1:
     def strength(self, sents: list[str]) -> tuple[int, str, set]:
         scored = [(self.sentence_strength(s), s) for s in sents]
         (level, rule), sent = max(scored, key=lambda x: x[0][0])
+        if self.aggregation == "mean":  # ablation: the evidence stays the strongest sentence
+            level = mean_level([lv for (lv, _), _ in scored])
         fired = {r for (lv, r), _ in scored if lv == level and lv > 0}
         return level, (sent if level else ""), fired
 
@@ -104,6 +115,11 @@ class M1:
         if not hits:
             return 0, "", 0
         top = max(hits)
+        if self.aggregation == "mean":  # ablation: sentence level = its highest cue level, 0 without cue
+            per_sentence = [max([lv for lv, lex in ((3, "enforcement_fine"), (2, "enforcement_order"),
+                                                    (1, "enforcement_supervision")) if self.has(s.lower(), lex)],
+                                default=0) for s in sents]
+            return mean_level(per_sentence), (hits[top] if mean_level(per_sentence) else ""), len(hits)
         return top, hits[top], len(hits)
 
     def scope_all(self, t: str) -> bool:
@@ -120,7 +136,9 @@ class M1:
     def breadth(self, sents: list[str], strength: int, enf: int, fallback: str) -> tuple[int, str, str]:
         if strength == 0 and enf == 0:
             return 0, "", "rule"
-        order = ([fallback] if fallback in sents else []) + [s for s in sents if s != fallback]  # duty sentence first
+        order = sents
+        if self.breadth_on_duty_sentence:  # duty sentence first
+            order = ([fallback] if fallback in sents else []) + [s for s in sents if s != fallback]
         for s in order:
             t = s.lower()
             for level, hit in ((3, self.scope_all(t)), (1, bool(self.has(t, "scope_sector"))),
@@ -144,14 +162,14 @@ class M1:
 
     def score(self, text: str, dim: str, instrument_id: str) -> dict:
         sents = [s for s in SENT.split(" ".join(text.split())) if s.strip()] or [text]
-        if not self.relevant(text, dim):
+        if self.relevance_gate and not self.relevant(text, dim):
             return self._row(False, 0, 0, 0, 0, "text", "", "", "", "medium", "no dimension keyword or no rule")
         s, s_ev, s_rules = self.strength(sents)
         e_text, e_ev, e_levels = self.enforcement_text(sents)
         b, b_ev, b_how = self.breadth(sents, s, e_text, s_ev or e_ev)
         e, source = e_text, "text"
         general = self.general.get(instrument_id, 0)
-        if s >= 2 and e_text < general:
+        if self.law_level_enforcement and s >= 2 and e_text < general:
             e, source = general, "law"
         if b_how == "default":
             conf = "low"
@@ -171,6 +189,11 @@ class M1:
         return {"relevant": relevant, "strength": s, "breadth": b, "enforcement": e, "enforcement_text": e_text,
                 "enforcement_source": source, "evidence_strength": ev_s, "evidence_breadth": ev_b,
                 "evidence_enforcement": ev_e, "confidence": conf, "notes": notes}
+
+
+def mean_level(levels: list[int]) -> int:
+    """Mean of sentence levels rounded half up (round() would round 1.5 and 2.5 differently)."""
+    return int(sum(levels) / len(levels) + 0.5) if levels else 0
 
 
 def evidence(sentence: str, level: int, cues: list[str] | None = None) -> str:
