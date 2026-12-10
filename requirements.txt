@@ -1,0 +1,19 @@
+# Python 3.13. Versions = the local environment used for the Tier 2 runs (Mac, CPU).
+# LLM scoring (Qwen, Llama, Mistral) ran on GPUs with vLLM: see README "Reproducibility".
+pandas==3.1.2
+numpy==2.5.5
+PyYAML==6.0.4
+scipy==1.18.1
+matplotlib==3.11.2
+openpyxl==3.1.5
+tabulate==0.10.0
+krippendorff==0.9.0
+scikit-learn==1.9.1
+rank-bm25==0.2.2
+sentence-transformers==6.3.0
+transformers==5.25.0
+torch==2.15.0
+beautifulsoup4==4.15.0
+pymupdf==2.2
+# M3 weak supervision (src/tier2/m3_ws.py); its version is not recorded in this environment
+snorkel

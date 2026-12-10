@@ -1,0 +1,6 @@
+OECD Digital STRI vs Tier 2 index (post-hoc external check, not part of V1-V13)
+STRI file: data/external/oecd_stri/oecd_digital_stri_2014_2025.csv; value column: OBS_VALUE; filters: ['MEASURE=STRI']; year: latest
+EU = mean over the EU member states present in the file.
+all jurisdictions (US and Texas both use USA): n=8  Spearman rho=0.68 (p=0.06)  Kendall tau=0.55 (p=0.06)
+without US-Texas: n=7  Spearman rho=0.54 (p=0.22)  Kendall tau=0.43 (p=0.24)
+Caveat: the Digital STRI measures regulatory restrictions on digitally enabled services trade, not AI regulation; with 6-8 jurisdictions a correlation is only indicative.

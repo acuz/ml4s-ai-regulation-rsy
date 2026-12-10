@@ -11,7 +11,7 @@ in the [shared data folder](https://alumnisssup-my.sharepoint.com/:f:/g/personal
 | [3. International frameworks and EU legal texts](#3-international-frameworks-and-eu-legal-texts) | `policy/` (17 of 28 documents) | see `policy/manifest.csv` |
 | [4. EU AI Act in 24 languages (CELLAR)](#4-eu-ai-act-in-24-languages-cellar) | shared folder, `eu_ai_act/` | EU reuse policy |
 | [5. National AI laws](#5-national-ai-laws) | shared folder, `national_laws/` | see `national_laws/manifest.csv` |
-| [6. OECD Digital STRI](#6-oecd-digital-stri) | `oecd_stri/` | OECD terms (CC BY 4.0 type) |
+| [6. OECD Digital STRI](#6-oecd-digital-stri) | `external/oecd_stri/` | OECD terms (CC BY 4.0 type) |
 | [7. Other indices and datasets, not checked in detail](#7-other-indices-and-datasets-not-checked-in-detail) | no | see each |
 
 ---
@@ -236,7 +236,7 @@ barriers). It measures barriers to digital trade, not AI law.
 
 **Coverage and granularity.** Country by year; 129 countries, 2014–2025.
 
-**File.** `oecd_stri/oecd_digital_stri_2014_2025.csv` (400 KB, 9,288 rows), downloaded 10 Nov 2026, unchanged.
+**File.** `external/oecd_stri/oecd_digital_stri_2014_2025.csv` (400 KB, 9,288 rows), downloaded 10 Nov 2026, unchanged.
 
 **Format.** CSV with a header: `FREQ` (always `A`, annual), `REF_AREA` (ISO alpha-3 country), `MEASURE`,
 `ACTIVITY` (always `_Z`), `STRI_TYPE` (always `DIGITAL`), `OBS_VALUE` (0 = open, 1 = closed), `TIME_PERIOD`.
