@@ -1,0 +1,9 @@
+method,subset,n,alpha_strength,agreement_strength,alpha_breadth,agreement_breadth,alpha_enforcement,agreement_enforcement,same_relevance,pass_strength,pass_breadth,pass_enforcement
+qwen,test,196,0.673,0.7857,0.6172,0.75,0.6607,0.8112,0.8571,True,False,False
+qwen,all 275,275,0.7051,0.8145,0.6257,0.7636,0.7006,0.8327,0.8727,True,False,True
+nli,test,196,0.5563,0.7245,0.5987,0.8163,0.5314,0.7347,0.8214,False,False,False
+nli,all 275,275,0.5558,0.7091,0.6362,0.8364,0.4898,0.7164,0.84,False,False,False
+llama,test,196,0.6664,0.7653,0.4337,0.5969,0.6312,0.801,0.9388,False,False,False
+llama,all 275,275,0.649,0.7564,0.4126,0.5782,0.6272,0.7927,0.9382,False,False,False
+mistral,test,196,0.5124,0.7449,0.2624,0.6939,0.4686,0.7602,1.0,False,False,False
+mistral,all 275,275,0.5634,0.7636,0.2902,0.7091,0.5234,0.7782,1.0,False,False,False
