@@ -1,0 +1,13 @@
+label,definition,subdimensions,in_reviewed_list,paragraphs_seed0,texts_seed0,paragraphs_seed1,texts_seed1,paragraphs_seed2,texts_seed2,texts_min_max,kept_in_seeds
+Risk management and risk tiers,"Duties to identify, assess and reduce the risks of AI systems, including classifying systems into risk tiers.",Risk tiers; Risk assessment; Risk mitigation,True,453,14,341,11,392,12,11-14,3
+Safety and incident reporting,Requirements that AI systems operate safely and that incidents are documented and disclosed.,Safety measures; Incident disclosure,True,96,11,287,15,440,21,11-21,3
+Data protection and privacy,Rules on processing personal data in AI systems and on the rights of data subjects.,Transparency of data processing; Data subject rights,True,507,17,491,17,810,20,17-20,3
+Transparency and explainability,Obligations to be transparent about AI systems and to explain their outputs.,Transparency about AI systems; Explainability,True,180,12,202,11,114,8,8-12,3
+Content authentication and disclosure,Rules to disclose AI-generated content and to verify its authenticity and provenance.,Disclosure of AI-generated content; Content authentication,True,165,11,92,8,137,8,8-11,3
+AI literacy,"Requirements that providers, deployers and affected persons have adequate AI knowledge.",Literacy of providers and deployers; Literacy of affected persons,True,354,16,75,9,138,13,9-16,3
+Registration of high-risk AI systems,Registration and internal compliance duties attached to high-risk AI systems.,Registration; Compliance function,True,364,14,,,232,12,12-14,2
+Liability and defectiveness,Rules on who compensates damage caused by AI systems and when an AI product is defective.,Defectiveness of AI products; Joint and several liability,True,236,13,146,7,199,13,7-13,3
+Supervisory authority powers and cooperation,Powers of the authorities overseeing AI and cooperation between them.,Authority powers; Cooperation between authorities,True,588,12,760,16,742,18,12-18,3
+Standardization and evaluation,Technical standards for AI and methods to evaluate AI systems.,Technical standards; Evaluation methods,True,331,13,269,13,188,10,10-13,3
+Prohibition of harmful AI uses,Specific AI uses that are banned.,Banned AI uses,True,504,20,733,21,386,18,18-21,3
+accountability for ai systems,,,False,,,382,18,,,18-18,1
