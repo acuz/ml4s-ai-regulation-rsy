@@ -1,5 +1,6 @@
 # Large or raw data stays out of git (large files live in the shared data folder)
-data/raw/
+data/raw/*
+!data/raw/SOURCES.csv
 data/large/
 data/shared/
 scholarship_openalex.jsonl

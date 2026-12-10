@@ -1,0 +1,110 @@
+"""Shared helpers for the Tier 1 result scripts of part B (corpus, clustering, choice of k, baselines).
+
+The scripts only READ the Tier 1 code in src/ (method3.py, approaches.py, data.py): no method is changed.
+Every script writes into a folder given on the command line and never overwrites a file that exists
+(use --force to allow it explicitly).
+"""
+from __future__ import annotations
+
+import hashlib
+import itertools
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+
+# src/data.py calls the macOS tool `memory_pressure` before loading a model; on Linux (Kuma, Colab) we provide
+# a stand-in on PATH, as the Tier 1 notebook does, instead of editing the Tier 1 code.
+if shutil.which("memory_pressure") is None:
+    shim = Path(os.environ.get("TMPDIR", "/tmp")) / f"mp_shim_{os.getuid() if hasattr(os, 'getuid') else 0}"
+    shim.mkdir(parents=True, exist_ok=True)
+    (shim / "memory_pressure").write_text('#!/bin/sh\necho "System-wide memory free percentage: 50%"\n')
+    (shim / "memory_pressure").chmod(0o755)
+    os.environ["PATH"] = f"{shim}{os.pathsep}{os.environ['PATH']}"
+
+SEED = 0
+
+
+def out_file(path: Path, force: bool = False) -> Path:
+    """Refuse to overwrite an existing result (plan rule: always write to a new place)."""
+    path = Path(path)
+    if path.exists() and not force:
+        raise SystemExit(f"{path} exists: not overwritten (choose a new --out folder or pass --force)")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def write_run_info(target: Path, argv: list[str], extra: dict | None = None):
+    """Sidecar <target>.command.json (or <folder>/command.json): exact command, seed and git commit.
+    A sidecar that already exists is kept and a numbered one is written next to it."""
+    import subprocess
+    try:
+        commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    except OSError:
+        commit = ""
+    info = {"command": "python " + " ".join(argv), "seed": SEED, "git_commit": commit, **(extra or {})}
+    target = Path(target)
+    p = target / "command.json" if target.is_dir() else target.with_name(target.stem + ".command.json")
+    i = 1
+    while p.exists():
+        p = p.with_name(p.name.replace(".json", "").rstrip("0123456789_") + f"_{i}.json")
+        i += 1
+    p.write_text(json.dumps(info, indent=1))
+
+
+def sha256(path: Path, chunk: int = 1 << 20) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(chunk), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def pairwise_ari(labels: list[np.ndarray]) -> list[float]:
+    from sklearn.metrics import adjusted_rand_score
+    return [float(adjusted_rand_score(a, b)) for a, b in itertools.combinations(labels, 2)]
+
+
+def mean_std(xs) -> tuple[float, float, float, float]:
+    xs = np.asarray(list(xs), dtype=float)
+    if xs.size == 0:
+        return (np.nan,) * 4
+    return float(xs.mean()), float(xs.std(ddof=1)) if xs.size > 1 else 0.0, float(xs.min()), float(xs.max())
+
+
+def purity(units: pd.DataFrame, labels: np.ndarray, col: str = "source") -> float:
+    """Same definition as src/method3.py: size-weighted share of the dominant `col` value in each group."""
+    keep = labels >= 0
+    g = units[keep].assign(dim=labels[keep]).groupby("dim")[col]
+    return float((g.agg(lambda s: s.value_counts(normalize=True).iloc[0]) * g.size()).sum() / keep.sum())
+
+
+# ---------------------------------------------------------------- grid matching (same rule as method3.validate)
+def grid_scores(texts: list[str], encode_fn) -> list[dict]:
+    """Recall / precision of a list of dimension descriptions against the validation grid, at levels 11 / 18 / 23
+    and thresholds 0.4 / 0.5 / 0.6, with the matching rule of src/method3.py (each dimension -> its single best
+    grid item, kept if cosine >= threshold)."""
+    import method3 as m3
+    leaves = [x for l in m3.GRID.values() for x in l]
+    grid = {"11": [f"{g}: {', '.join(l)}" for g, l in m3.GRID.items()], "18": m3.GRID_18, "23": leaves}
+    rows = []
+    e = encode_fn(texts) if texts else None
+    for level, items in grid.items():
+        ge = encode_fn(items)
+        for t in m3.THRESHOLDS:
+            if e is None:
+                rows.append({"level": level, "threshold": t, "dims": 0, "recall": 0.0, "precision": np.nan})
+                continue
+            sim = ge @ e.T
+            best, best_sim = sim.argmax(0), sim.max(0)
+            att = best_sim >= t
+            rows.append({"level": level, "threshold": t, "dims": len(texts),
+                         "recall": len(set(best[att])) / len(items), "precision": float(att.mean())})
+    return rows
