@@ -1,0 +1,28 @@
+headings,model,flag,round,seed,level,dims,recall,precision
+with_headings,mpnet,,rc,0,11,12,0.455,0.667
+with_headings,mpnet,,rc,0,18,12,0.167,0.25
+with_headings,mpnet,,rc,0,23,12,0.348,0.667
+with_headings,mpnet,,rc,1,11,10,0.364,0.9
+with_headings,mpnet,,rc,1,18,10,0.111,0.3
+with_headings,mpnet,,rc,1,23,10,0.217,0.7
+with_headings,mpnet,,rc,2,11,10,0.455,0.8
+with_headings,mpnet,,rc,2,18,10,0.167,0.4
+with_headings,mpnet,,rc,2,23,10,0.261,0.9
+with_headings,bge,with headings only,rc,0,11,13,0.545,0.692
+with_headings,bge,with headings only,rc,0,18,13,0.167,0.385
+with_headings,bge,with headings only,rc,0,23,13,0.261,0.692
+with_headings,bge,with headings only,rc,1,11,15,0.455,0.667
+with_headings,bge,with headings only,rc,1,18,15,0.278,0.467
+with_headings,bge,with headings only,rc,1,23,15,0.304,0.667
+with_headings,bge,with headings only,rc,2,11,10,0.455,0.8
+with_headings,bge,with headings only,rc,2,18,10,0.167,0.4
+with_headings,bge,with headings only,rc,2,23,10,0.261,0.8
+with_headings,e5,with headings only,rc,0,11,10,0.455,0.9
+with_headings,e5,with headings only,rc,0,18,10,0.111,0.2
+with_headings,e5,with headings only,rc,0,23,10,0.174,0.6
+with_headings,e5,with headings only,rc,1,11,13,0.364,0.846
+with_headings,e5,with headings only,rc,1,18,13,0.167,0.308
+with_headings,e5,with headings only,rc,1,23,13,0.261,0.769
+with_headings,e5,with headings only,rc,2,11,11,0.364,0.909
+with_headings,e5,with headings only,rc,2,18,11,0.222,0.455
+with_headings,e5,with headings only,rc,2,23,11,0.261,0.636

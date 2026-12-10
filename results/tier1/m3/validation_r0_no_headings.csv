@@ -1,0 +1,10 @@
+headings,model,flag,round,seed,level,dims,recall,precision
+no_headings,mpnet,,r0,0,11,10,0.545,1.0
+no_headings,mpnet,,r0,0,18,10,0.278,0.5
+no_headings,mpnet,,r0,0,23,10,0.304,0.8
+no_headings,mpnet,,r0,1,11,5,0.273,1.0
+no_headings,mpnet,,r0,1,18,5,0.222,0.6
+no_headings,mpnet,,r0,1,23,5,0.217,1.0
+no_headings,mpnet,,r0,2,11,10,0.364,0.9
+no_headings,mpnet,,r0,2,18,10,0.111,0.3
+no_headings,mpnet,,r0,2,23,10,0.13,0.8

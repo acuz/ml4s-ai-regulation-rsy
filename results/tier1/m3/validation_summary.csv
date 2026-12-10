@@ -1,0 +1,37 @@
+headings,model,flag,round,level,seeds,dims,recall,recall_min,recall_max,precision,precision_min,precision_max
+no_headings,mpnet,,r0,11,3,8.333,0.394,0.273,0.545,0.967,0.9,1.0
+no_headings,mpnet,,r0,18,3,8.333,0.204,0.111,0.278,0.467,0.3,0.6
+no_headings,mpnet,,r0,23,3,8.333,0.217,0.13,0.304,0.867,0.8,1.0
+no_headings,mpnet,,rc,11,3,11.0,0.364,0.273,0.545,0.82,0.75,0.909
+no_headings,mpnet,,rc,18,3,11.0,0.148,0.111,0.222,0.327,0.182,0.5
+no_headings,mpnet,,rc,23,3,11.0,0.203,0.13,0.304,0.601,0.5,0.667
+no_headings,mpnet,,r1,11,3,11.0,0.485,0.455,0.545,0.909,0.909,0.909
+no_headings,mpnet,,r1,18,3,11.0,0.333,0.333,0.333,0.545,0.545,0.545
+no_headings,mpnet,,r1,23,3,11.0,0.348,0.348,0.348,0.818,0.818,0.818
+with_headings,mpnet,,r0,11,3,10.667,0.545,0.455,0.636,0.789,0.667,0.9
+with_headings,mpnet,,r0,18,3,10.667,0.241,0.167,0.333,0.417,0.25,0.6
+with_headings,mpnet,,r0,23,3,10.667,0.319,0.174,0.435,0.828,0.583,1.0
+with_headings,mpnet,,rc,11,3,10.667,0.425,0.364,0.455,0.789,0.667,0.9
+with_headings,mpnet,,rc,18,3,10.667,0.148,0.111,0.167,0.317,0.25,0.4
+with_headings,mpnet,,rc,23,3,10.667,0.275,0.217,0.348,0.756,0.667,0.9
+with_headings,mpnet,,r1,11,3,12.0,0.606,0.545,0.636,0.915,0.9,0.923
+with_headings,mpnet,,r1,18,3,12.0,0.333,0.278,0.389,0.5,0.462,0.538
+with_headings,mpnet,,r1,23,3,12.0,0.478,0.435,0.522,0.974,0.923,1.0
+with_headings,bge,with headings only,r0,11,3,10.333,0.425,0.364,0.455,0.736,0.5,0.909
+with_headings,bge,with headings only,r0,18,3,10.333,0.204,0.167,0.278,0.324,0.273,0.4
+with_headings,bge,with headings only,r0,23,3,10.333,0.29,0.261,0.304,0.712,0.6,0.9
+with_headings,bge,with headings only,rc,11,3,12.667,0.485,0.455,0.545,0.72,0.667,0.8
+with_headings,bge,with headings only,rc,18,3,12.667,0.204,0.167,0.278,0.417,0.385,0.467
+with_headings,bge,with headings only,rc,23,3,12.667,0.275,0.261,0.304,0.72,0.667,0.8
+with_headings,bge,with headings only,r1,11,3,11.667,0.545,0.545,0.545,0.914,0.909,0.917
+with_headings,bge,with headings only,r1,18,3,11.667,0.315,0.278,0.333,0.43,0.417,0.455
+with_headings,bge,with headings only,r1,23,3,11.667,0.449,0.435,0.478,0.914,0.909,0.917
+with_headings,e5,with headings only,r0,11,3,10.333,0.334,0.182,0.455,0.839,0.7,1.0
+with_headings,e5,with headings only,r0,18,3,10.333,0.13,0.111,0.167,0.355,0.3,0.4
+with_headings,e5,with headings only,r0,23,3,10.333,0.232,0.174,0.261,0.706,0.5,0.818
+with_headings,e5,with headings only,rc,11,3,11.333,0.394,0.364,0.455,0.885,0.846,0.909
+with_headings,e5,with headings only,rc,18,3,11.333,0.167,0.111,0.222,0.321,0.2,0.455
+with_headings,e5,with headings only,rc,23,3,11.333,0.232,0.174,0.261,0.668,0.6,0.769
+with_headings,e5,with headings only,r1,11,3,7.333,0.333,0.0,0.545,0.909,0.909,0.909
+with_headings,e5,with headings only,r1,18,3,7.333,0.185,0.0,0.333,0.454,0.364,0.545
+with_headings,e5,with headings only,r1,23,3,7.333,0.261,0.0,0.391,0.909,0.909,0.909
