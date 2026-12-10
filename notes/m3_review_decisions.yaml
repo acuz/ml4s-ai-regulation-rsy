@@ -1,0 +1,200 @@
+# Human review of the rc round, no-headings run (laws, mpnet, k-means k = 12, seeds 0-2): every decision of
+# notes/m3_review_decisions_noheadings.md, one entry per rc dimension (33 = 10 + 12 + 11 over the three seeds).
+# Applied mechanically by src/tier1/review.py (notebook notebooks/tier1/m3_review.ipynb).
+#
+# Fields of a decision:
+#   seed, rc_label        the rc dimension (data/processed/m3/laws_nohead/rounds/mpnet_kmeans_k12/rc/seed<n>/dimensions.json)
+#   md_row                row of the decision table in the md log (1-16, top to bottom)
+#   questions             checklist questions used (Q1-Q6, only those the md cites)
+#   action                KEEP, RENAME (md "KEEP + RENAME"), MERGE, SPLIT, DELETE, ADD
+#   targets               output dimension(s) (labels of `targets` below); empty for DELETE
+#   rules                 ids of the consensus rules (rc/consensus_rules.json, list index) that justify the action:
+#                         the rules of this rc dimension that belong to its target(s); for ADD, the rules the md names
+#   reason                one line, from the md "Why" column
+# The definitions and sub-dimensions of the targets are the reviewers' wording (part of the decision), copied
+# from data/reviewed/reviewed_noheadings.json. The validation grid is not used in any decision.
+
+run: {corpus: laws, headings: removed, model: mpnet, method: kmeans, k: 12, seeds: [0, 1, 2], round: rc}
+source_md: notes/m3_review_decisions_noheadings.md
+
+questions:
+  Q1: Is it a regulated object that can be scored? (no values, frameworks or catch-alls)
+  Q2: Is it enforcement, penalties or compliance? -> not a dimension (it is an axis)
+  Q3: Do the consensus rules and examples support the label?
+  Q4: Does it duplicate another dimension or seed? -> MERGE
+  Q5: Is it one object, or a bundle? -> SPLIT
+  Q6: Is it comparable across countries rather than a niche?
+
+targets:  # output order = order of reviewed_noheadings.json
+  - label: "Risk management and risk tiers"
+    definition: "Duties to identify, assess and reduce the risks of AI systems, including classifying systems into risk tiers."
+    subdimensions:
+      - {label: "Risk tiers", definition: "Classifying AI systems by level of risk."}
+      - {label: "Risk assessment", definition: "Identifying and assessing risks of AI systems."}
+      - {label: "Risk mitigation", definition: "Measures that reduce identified risks."}
+  - label: "Safety and incident reporting"
+    definition: "Requirements that AI systems operate safely and that incidents are documented and disclosed."
+    subdimensions:
+      - {label: "Safety measures", definition: "Technical and organisational measures that keep AI systems safe."}
+      - {label: "Incident disclosure", definition: "Documenting and reporting incidents involving AI systems."}
+  - label: "Data protection and privacy"
+    definition: "Rules on processing personal data in AI systems and on the rights of data subjects."
+    subdimensions:
+      - {label: "Transparency of data processing", definition: "Informing people about how their personal data is processed."}
+      - {label: "Data subject rights", definition: "Right of access and related rights of data subjects."}
+  - label: "Transparency and explainability"
+    definition: "Obligations to be transparent about AI systems and to explain their outputs."
+    subdimensions:
+      - {label: "Transparency about AI systems", definition: "Informing users and the public about AI systems and their capabilities."}
+      - {label: "Explainability", definition: "Explaining how AI systems reach their outputs."}
+  - label: "Content authentication and disclosure"
+    definition: "Rules to disclose AI-generated content and to verify its authenticity and provenance."
+    subdimensions:
+      - {label: "Disclosure of AI-generated content", definition: "Stating that content is AI-generated."}
+      - {label: "Content authentication", definition: "Watermarking and other means to authenticate and trace content."}
+  - label: "AI literacy"
+    definition: "Requirements that providers, deployers and affected persons have adequate AI knowledge."
+    subdimensions:
+      - {label: "Literacy of providers and deployers", definition: "AI knowledge of those who build and use AI systems."}
+      - {label: "Literacy of affected persons", definition: "Information for people affected by AI."}
+  - label: "Registration of high-risk AI systems"
+    definition: "Registration and internal compliance duties attached to high-risk AI systems."
+    subdimensions:
+      - {label: "Registration", definition: "Registering high-risk AI systems."}
+      - {label: "Compliance function", definition: "Independent internal function checking compliance of providers."}
+  - label: "Liability and defectiveness"
+    definition: "Rules on who compensates damage caused by AI systems and when an AI product is defective."
+    subdimensions:
+      - {label: "Defectiveness of AI products", definition: "When an AI product is considered defective, including presumptions."}
+      - {label: "Joint and several liability", definition: "Compensation from several liable parties."}
+  - label: "Supervisory authority powers and cooperation"
+    definition: "Powers of the authorities overseeing AI and cooperation between them."
+    subdimensions:
+      - {label: "Authority powers", definition: "Investigation and decision powers of supervisory authorities."}
+      - {label: "Cooperation between authorities", definition: "Information sharing and consistent application between authorities."}
+  - label: "Standardization and evaluation"
+    definition: "Technical standards for AI and methods to evaluate AI systems."
+    subdimensions:
+      - {label: "Technical standards", definition: "Standardization of AI technology."}
+      - {label: "Evaluation methods", definition: "Methods to evaluate AI capabilities and risks."}
+  - label: "Prohibition of harmful AI uses"
+    definition: "Specific AI uses that are banned."
+    subdimensions:
+      - {label: "Banned AI uses", definition: "AI uses that are forbidden, such as generating non-consensual intimate material."}
+
+decisions:
+  # md row 1: Risk Management (and Tiers / Proactive Measures) (0,1,2) -> MERGE
+  - {seed: 0, rc_label: Risk Management and Tiers, md_row: 1, questions: [Q4, Q5], action: MERGE,
+     targets: [Risk management and risk tiers], rules: [3, 12],
+     reason: "Q4 duplicate across seeds; Q5 moves out future capabilities and AI literacy"}
+  - {seed: 1, rc_label: Risk Management and Proactive Measures, md_row: 1, questions: [Q4, Q5], action: MERGE,
+     targets: [Risk management and risk tiers], rules: [3],
+     reason: "Q4 duplicate across seeds; Q5 moves out future capabilities (rule 8) and AI literacy (rule 18)"}
+  - {seed: 2, rc_label: Risk Management, md_row: 1, questions: [Q4, Q5], action: MERGE,
+     targets: [Risk management and risk tiers], rules: [3, 12],
+     reason: "Q4 duplicate across seeds; Q5 moves out AI literacy (rule 18)"}
+  # md row 2: Safety and Security / Safety and Defectiveness (0,1,2) -> SPLIT
+  - {seed: 0, rc_label: Safety and Defectiveness, md_row: 2, questions: [Q5], action: SPLIT,
+     targets: [Safety and incident reporting, Liability and defectiveness, Standardization and evaluation],
+     rules: [13, 4, 1, 2],
+     reason: "Q5 bundle: safety -> Safety and incident reporting; defectiveness -> Liability; standards -> Standardization"}
+  - {seed: 1, rc_label: Safety and Security, md_row: 2, questions: [Q5], action: SPLIT,
+     targets: [Safety and incident reporting, Liability and defectiveness, Standardization and evaluation],
+     rules: [13, 2, 9],
+     reason: "Q5 bundle: safety + defectiveness + standards + risk"}
+  - {seed: 2, rc_label: Safety and Security, md_row: 2, questions: [Q5], action: SPLIT,
+     targets: [Safety and incident reporting, Liability and defectiveness, Standardization and evaluation],
+     rules: [13],
+     reason: "Q5 bundle: safety + defectiveness + standards + risk"}
+  # md row 3: Incident Management (and Reporting) (1,2) -> MERGE into safety
+  - {seed: 1, rc_label: Incident Management and Reporting, md_row: 3, questions: [Q4, Q2], action: MERGE,
+     targets: [Safety and incident reporting], rules: [4],
+     reason: "Q4 overlaps safety (already merged in seed 0)"}
+  - {seed: 2, rc_label: Incident Management, md_row: 3, questions: [Q4, Q2], action: MERGE,
+     targets: [Safety and incident reporting], rules: [4],
+     reason: "Q4 overlaps safety (already merged in seed 0); Q2 action plans (rule 28) removed"}
+  # md row 4: Data Protection (and Privacy) (1,2) -> KEEP
+  - {seed: 1, rc_label: Data Protection and Privacy, md_row: 4, questions: [Q3], action: KEEP,
+     targets: [Data protection and privacy], rules: [5, 6],
+     reason: "Q3 rules on data processing and right of access"}
+  - {seed: 2, rc_label: Data Protection, md_row: 4, questions: [Q3], action: KEEP,
+     targets: [Data protection and privacy], rules: [5, 6],
+     reason: "Q3 rules on data processing and right of access"}
+  # md row 5: Transparency and Accountability (0,1,2) -> SPLIT, part DELETE
+  - {seed: 0, rc_label: Transparency and Accountability, md_row: 5, questions: [Q5, Q3], action: SPLIT,
+     targets: [Transparency and explainability], rules: [17], deleted_part: accountability,
+     reason: "Q5 bundle; Q3 no rule supports accountability (deleted)"}
+  - {seed: 1, rc_label: Transparency and Accountability, md_row: 5, questions: [Q5, Q3], action: SPLIT,
+     targets: [Transparency and explainability], rules: [16, 17], deleted_part: accountability,
+     reason: "Q5 bundle; Q3 no rule supports accountability (deleted)"}
+  - {seed: 2, rc_label: Transparency and Accountability, md_row: 5, questions: [Q5, Q3], action: SPLIT,
+     targets: [Transparency and explainability], rules: [16, 17], deleted_part: accountability,
+     reason: "Q5 bundle; Q3 no rule supports accountability (deleted)"}
+  # md row 6: Content Authentication / Content Integrity / Registration and Documentation (part) (0,1,2) -> MERGE
+  - {seed: 0, rc_label: Content Authentication and Provenance, md_row: 6, questions: [Q4, Q3], action: MERGE,
+     targets: [Content authentication and disclosure], rules: [21],
+     reason: "Q4 duplicate across seeds; Q3 disclosure and authentication rules"}
+  - {seed: 2, rc_label: Content Integrity, md_row: 6, questions: [Q4, Q3], action: MERGE,
+     targets: [Content authentication and disclosure], rules: [20, 21],
+     reason: "Q4 duplicate across seeds; Q3 disclosure and authentication rules"}
+  # md row 7: Education and Awareness (0) + AI literacy rule (in Risk, seeds 1-2) -> KEEP + RENAME
+  - {seed: 0, rc_label: Education and Awareness, md_row: 7, questions: [Q3], action: RENAME,
+     targets: [AI literacy], rules: [18],
+     reason: "Q3 only the AI literacy rule holds (also in Risk, seeds 1-2)"}
+  # md row 8: High-Risk (AI) Systems / Registration and Documentation (0,1,2) -> KEEP
+  #   seed 1 "Registration and Documentation" is in md rows 6 (part) and 8: one decision, KEEP, with the part
+  #   merged into content authentication recorded in merged_part_into (its rules 20 and 21).
+  - {seed: 0, rc_label: High-Risk AI Systems, md_row: 8, questions: [Q3], action: KEEP,
+     targets: [Registration of high-risk AI systems], rules: [11, 22],
+     reason: "Q3 registration and compliance-function rules"}
+  - {seed: 1, rc_label: Registration and Documentation, md_row: 8, questions: [Q3, Q4], action: KEEP,
+     targets: [Registration of high-risk AI systems], rules: [11],
+     merged_part_into: {target: Content authentication and disclosure, md_row: 6, rules: [20, 21]},
+     reason: "Q3 registration rule; its disclosure / authentication part merged into content (md row 6)"}
+  - {seed: 2, rc_label: High-Risk Systems, md_row: 8, questions: [Q3], action: KEEP,
+     targets: [Registration of high-risk AI systems], rules: [11],
+     reason: "Q3 registration and compliance-function rules"}
+  # md row 9: Joint and Several Liability (1) + defectiveness rules (in Safety 0, Legal Compliance 2) -> ADD
+  - {seed: 1, rc_label: Joint and Several Liability, md_row: 9, questions: [Q3], action: ADD,
+     targets: [Liability and defectiveness], rules: [0, 1, 2],
+     reason: "Q3 defectiveness, presumption, joint liability (rules also in Safety seed 0 and Legal Compliance seed 2)"}
+  # md row 10: Regulatory Compliance and Enforcement (0,1) -> KEEP + RENAME
+  - {seed: 0, rc_label: Regulatory Compliance and Enforcement, md_row: 10, questions: [Q2], action: RENAME,
+     targets: [Supervisory authority powers and cooperation], rules: [25, 26, 27],
+     reason: "Q2 keep the authority, drop enforcement"}
+  - {seed: 1, rc_label: Regulatory Compliance and Enforcement, md_row: 10, questions: [Q2], action: RENAME,
+     targets: [Supervisory authority powers and cooperation], rules: [24, 25, 26, 27],
+     reason: "Q2 keep the authority, drop enforcement"}
+  # md row 11: Standardization (and Certification) (0,2) -> KEEP
+  - {seed: 0, rc_label: Standardization and Certification, md_row: 11, questions: [Q1, Q6], action: KEEP,
+     targets: [Standardization and evaluation], rules: [9, 7],
+     reason: "Q1, Q6 regulated object, comparable"}
+  - {seed: 2, rc_label: Standardization, md_row: 11, questions: [Q1, Q6], action: KEEP,
+     targets: [Standardization and evaluation], rules: [9],
+     reason: "Q1, Q6 regulated object, comparable"}
+  # md row 12: Prohibition of Harmful AI Systems (1) + consensus rule -> KEEP
+  - {seed: 1, rc_label: Prohibition of Harmful AI Systems, md_row: 12, questions: [Q3], action: KEEP,
+     targets: [Prohibition of harmful AI uses], rules: [19],
+     reason: "Q3 supported by one consensus rule (narrow)"}
+  # md rows 13-16: DELETE
+  - {seed: 1, rc_label: Supervisory Fees and Action Plans, md_row: 13, questions: [Q2], action: DELETE,
+     targets: [], rules: [], reason: "Q2 enforcement / compliance"}
+  - {seed: 2, rc_label: Provider Obligations, md_row: 14, questions: [Q1, Q4], action: DELETE,
+     targets: [], rules: [], reason: "Q1 catch-all; Q4 rules already covered"}
+  - {seed: 0, rc_label: Ethical and Legal Compliance, md_row: 15, questions: [Q1], action: DELETE,
+     targets: [], rules: [], reason: "Q1 value or catch-all"}
+  - {seed: 1, rc_label: Ethical and Legal Compliance, md_row: 15, questions: [Q1], action: DELETE,
+     targets: [], rules: [], reason: "Q1 value or catch-all"}
+  - {seed: 2, rc_label: Legal Compliance, md_row: 15, questions: [Q1], action: DELETE,
+     targets: [], rules: [], reason: "Q1 value or catch-all (its defectiveness rules re-added by the ADD of md row 9)"}
+  - {seed: 0, rc_label: International Cooperation, md_row: 16, questions: [Q1], action: DELETE,
+     targets: [], rules: [], reason: "Q1 not a regulated object that can be scored"}
+  - {seed: 1, rc_label: International Cooperation, md_row: 16, questions: [Q1], action: DELETE,
+     targets: [], rules: [], reason: "Q1 not a regulated object that can be scored"}
+  - {seed: 2, rc_label: International Cooperation, md_row: 16, questions: [Q1], action: DELETE,
+     targets: [], rules: [], reason: "Q1 not a regulated object that can be scored"}
+
+open_points:  # md "Open points", settled in reviewed_noheadings.json
+  - {point: "Keep Standardization and evaluation? (Q1)", settled: kept}
+  - {point: "Keep Prohibition of harmful AI uses, supported by a single rule? (Q3, Q6)", settled: kept}
+  - {point: "Safety and incidents: merged (as in seed 0) or separate? (Q4)", settled: merged into Safety and incident reporting}

@@ -1,0 +1,156 @@
+[
+  {
+    "label": "Risk management and risk tiers",
+    "definition": "Duties to identify, assess and reduce the risks of AI systems, including classifying systems into risk tiers.",
+    "subdimensions": [
+      {
+        "label": "Risk tiers",
+        "definition": "Classifying AI systems by level of risk."
+      },
+      {
+        "label": "Risk assessment",
+        "definition": "Identifying and assessing risks of AI systems."
+      },
+      {
+        "label": "Risk mitigation",
+        "definition": "Measures that reduce identified risks."
+      }
+    ]
+  },
+  {
+    "label": "Safety and incident reporting",
+    "definition": "Requirements that AI systems operate safely and that incidents are documented and disclosed.",
+    "subdimensions": [
+      {
+        "label": "Safety measures",
+        "definition": "Technical and organisational measures that keep AI systems safe."
+      },
+      {
+        "label": "Incident disclosure",
+        "definition": "Documenting and reporting incidents involving AI systems."
+      }
+    ]
+  },
+  {
+    "label": "Data protection and privacy",
+    "definition": "Rules on processing personal data in AI systems and on the rights of data subjects.",
+    "subdimensions": [
+      {
+        "label": "Transparency of data processing",
+        "definition": "Informing people about how their personal data is processed."
+      },
+      {
+        "label": "Data subject rights",
+        "definition": "Right of access and related rights of data subjects."
+      }
+    ]
+  },
+  {
+    "label": "Transparency and explainability",
+    "definition": "Obligations to be transparent about AI systems and to explain their outputs.",
+    "subdimensions": [
+      {
+        "label": "Transparency about AI systems",
+        "definition": "Informing users and the public about AI systems and their capabilities."
+      },
+      {
+        "label": "Explainability",
+        "definition": "Explaining how AI systems reach their outputs."
+      }
+    ]
+  },
+  {
+    "label": "Content authentication and disclosure",
+    "definition": "Rules to disclose AI-generated content and to verify its authenticity and provenance.",
+    "subdimensions": [
+      {
+        "label": "Disclosure of AI-generated content",
+        "definition": "Stating that content is AI-generated."
+      },
+      {
+        "label": "Content authentication",
+        "definition": "Watermarking and other means to authenticate and trace content."
+      }
+    ]
+  },
+  {
+    "label": "AI literacy",
+    "definition": "Requirements that providers, deployers and affected persons have adequate AI knowledge.",
+    "subdimensions": [
+      {
+        "label": "Literacy of providers and deployers",
+        "definition": "AI knowledge of those who build and use AI systems."
+      },
+      {
+        "label": "Literacy of affected persons",
+        "definition": "Information for people affected by AI."
+      }
+    ]
+  },
+  {
+    "label": "Registration of high-risk AI systems",
+    "definition": "Registration and internal compliance duties attached to high-risk AI systems.",
+    "subdimensions": [
+      {
+        "label": "Registration",
+        "definition": "Registering high-risk AI systems."
+      },
+      {
+        "label": "Compliance function",
+        "definition": "Independent internal function checking compliance of providers."
+      }
+    ]
+  },
+  {
+    "label": "Liability and defectiveness",
+    "definition": "Rules on who compensates damage caused by AI systems and when an AI product is defective.",
+    "subdimensions": [
+      {
+        "label": "Defectiveness of AI products",
+        "definition": "When an AI product is considered defective, including presumptions."
+      },
+      {
+        "label": "Joint and several liability",
+        "definition": "Compensation from several liable parties."
+      }
+    ]
+  },
+  {
+    "label": "Supervisory authority powers and cooperation",
+    "definition": "Powers of the authorities overseeing AI and cooperation between them.",
+    "subdimensions": [
+      {
+        "label": "Authority powers",
+        "definition": "Investigation and decision powers of supervisory authorities."
+      },
+      {
+        "label": "Cooperation between authorities",
+        "definition": "Information sharing and consistent application between authorities."
+      }
+    ]
+  },
+  {
+    "label": "Standardization and evaluation",
+    "definition": "Technical standards for AI and methods to evaluate AI systems.",
+    "subdimensions": [
+      {
+        "label": "Technical standards",
+        "definition": "Standardization of AI technology."
+      },
+      {
+        "label": "Evaluation methods",
+        "definition": "Methods to evaluate AI capabilities and risks."
+      }
+    ]
+  },
+  {
+    "label": "Prohibition of harmful AI uses",
+    "definition": "Specific AI uses that are banned.",
+    "subdimensions": [
+      {
+        "label": "Banned AI uses",
+        "definition": "AI uses that are forbidden, such as generating non-consensual intimate material."
+      }
+    ]
+  }
+]
