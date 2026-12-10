@@ -17,7 +17,9 @@ PROVISION_COLUMNS = ["provision_id", "instrument_id", "jurisdiction", "dimension
 SCORE_COLUMNS = ["provision_id", "dimension", "method", "relevant", "strength", "breadth", "enforcement",
                  "enforcement_text", "enforcement_source", "evidence_strength", "evidence_breadth",
                  "evidence_enforcement", "confidence", "notes"]
-METHODS = {"rules", "nli", "ws", "qwen", "llama", "mistral"}
+METHODS = {"rules", "nli", "ws", "qwen", "llama", "mistral",
+           # trivial baselines (scripts/tier2/baselines.py, task A4): only to show what the checks reject
+           "constant", "bm25_rank", "random"}
 DIM = re.compile(r"D(0[1-9]|1[01])")
 PID = re.compile(r"[A-Z0-9_]+_p\d{4}")
 QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"'})

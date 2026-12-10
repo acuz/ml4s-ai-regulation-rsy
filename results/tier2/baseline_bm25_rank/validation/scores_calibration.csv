@@ -1,0 +1,9 @@
+provision_id,dimension,method,relevant,strength,breadth,enforcement,enforcement_text,enforcement_source,evidence_strength,evidence_breadth,evidence_enforcement,confidence,notes
+CAL_p0001,D02,bm25_rank,False,0,0,0,0,text,,,,low,baseline bm25_rank
+CAL_p0002,D06,bm25_rank,False,0,0,0,0,text,,,,low,baseline bm25_rank
+CAL_p0003,D05,bm25_rank,False,0,0,0,0,text,,,,low,baseline bm25_rank
+CAL_p0004,D11,bm25_rank,False,0,0,0,0,text,,,,low,baseline bm25_rank
+CAL_p0005,D09,bm25_rank,False,0,0,0,0,text,,,,low,baseline bm25_rank
+CAL_p0006,D09,bm25_rank,False,0,0,0,0,text,,,,low,baseline bm25_rank
+CAL_p0007,D04,bm25_rank,False,0,0,0,0,text,,,,low,baseline bm25_rank
+CAL_p0008,D09,bm25_rank,False,0,0,0,0,text,,,,low,baseline bm25_rank

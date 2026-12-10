@@ -1,0 +1,11 @@
+jurisdiction,index,index_strength,index_breadth,index_enforcement,reference_row,rank
+China,1.0,1.0,1.0,1.0,False,1.0
+EU,1.0,1.0,1.0,1.0,False,2.0
+Italy,1.0,1.0,1.0,1.0,False,3.0
+Italy+EU,1.0,1.0,1.0,1.0,False,
+Japan,1.0,1.0,1.0,1.0,False,4.0
+Korea,1.0,1.0,1.0,1.0,False,5.0
+US-Texas,1.0,1.0,1.0,1.0,False,6.0
+Brazil,0.5,0.5,0.5,0.5,False,7.0
+International,0.5,0.5,0.5,0.5,True,
+US,0.5,0.5,0.5,0.5,False,8.0
