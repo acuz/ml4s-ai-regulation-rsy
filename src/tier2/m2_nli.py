@@ -26,13 +26,15 @@ Outputs
   --output-probs      all probabilities (default: <output>_probs.csv), used for tuning and by C's
                       labeling function LF_nli (abstain when max entailment < 0.5)
 
-Examples
-  python m2_nli.py --input dev_sample.csv --output scores_nli_dev.csv
-  python m2_nli.py --input provisions.csv --output scores_nli.csv
-  python m2_nli.py --input provisions.csv --output scores_nli_original.csv --text-col text_original
-  python m2_nli.py --calib --output scores_nli_calib.csv                    # V3
-  python m2_nli.py --input counterfactuals.csv --output scores_nli_cf.csv   # V7
-  python m2_nli.py --input v5_sample.csv --output scores_nli_v5_para.csv --hypotheses hypotheses_paraphrased.yaml
+Examples, from the repository root (the final runs, with their frozen settings, are in scripts/kuma/b_final.sbatch)
+  T=data/processed/tier2
+  python src/tier2/m2_nli.py --input $T/provisions_v3/provisions.csv --output scores_nli.csv
+  python src/tier2/m2_nli.py --input $T/provisions_v3/provisions.csv --output scores_nli_original.csv --text-col text_original
+  python src/tier2/m2_nli.py --calib --output scores_nli_calib.csv                                     # V3
+  python src/tier2/m2_nli.py --input $T/validation_inputs/counterfactuals.csv --output scores_nli_cf.csv  # V7
+  python src/tier2/m2_nli.py --input $T/validation_inputs/v5_sample.csv --output scores_nli_v5_para.csv \
+      --cues-file src/tier2/nli_cues_paraphrased.yaml                                                   # V5 paraphrase
+The codebook defaults to docs/tier2/codebook.yaml (--codebook to change it).
 """
 from __future__ import annotations
 

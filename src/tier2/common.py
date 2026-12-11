@@ -24,7 +24,9 @@ import pandas as pd
 import yaml
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_CODEBOOK = HERE / "codebook.yaml"
+# The frozen codebook (the source of truth, see CLAUDE.md). Until 11 Dec this pointed to a copy next to this file,
+# which was never in git and was an older draft; the final runs always passed --codebook docs/tier2/codebook.yaml.
+DEFAULT_CODEBOOK = HERE.parents[1] / "docs" / "tier2" / "codebook.yaml"
 SEED = 0
 
 AXES = ("strength", "breadth", "enforcement")
