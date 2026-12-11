@@ -1,0 +1,6 @@
+{
+  "law_level_enforcement": false,
+  "binding_gate": true,
+  "same_sentence": true,
+  "skip_definitions": true
+}

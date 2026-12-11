@@ -1,0 +1,369 @@
+cf_id,axis,provision_id,dimension,status,before,after,right,unchanged,wrong,delta,specific
+CF1,strength,EU_AIACT_2024_p0592,D05,tested,3,1,True,False,False,-2,True
+CF1,strength,EU_HLEG_2019_p0131,D01,tested,2,1,True,False,False,-1,True
+CF1,strength,EU_OMNIBUS_2026_p0076,D03,tested,3,1,True,False,False,-2,True
+CF1,strength,INT_AISR_2025_p0635,D11,not relevant before,0,0,False,True,False,0,True
+CF1,strength,INT_BLETCHLEY_2023_p0007,D11,not relevant before,0,0,False,True,False,0,True
+CF1,strength,INT_G7_CODE_2023_p0003,D02,tested,2,1,True,False,False,-1,True
+CF1,strength,INT_G7_PRINC_2023_p0003,D11,not relevant before,0,0,False,True,False,0,True
+CF1,strength,INT_UN_78265_p0022,D11,not relevant before,0,0,False,True,False,0,True
+CF1,strength,JP_AIPROMO_2025_p0007,D11,not relevant before,0,0,False,True,False,0,True
+CF1,strength,EU_AIACT_2024_p0549,D10,floor/ceiling,0,1,False,False,True,1,False
+CF1,strength,EU_ALTAI_2020_p0075,D05,not relevant before,0,0,False,True,False,0,True
+CF1,strength,EU_HLEG_2019_p0046,D02,tested,2,1,True,False,False,-1,True
+CF1,strength,INT_BLETCHLEY_2023_p0007,D02,tested,2,1,True,False,False,-1,True
+CF1,strength,INT_G7_CODE_2023_p0003,D11,not relevant before,0,0,False,True,False,0,True
+CF1,strength,INT_G7_PRINC_2023_p0003,D10,tested,2,1,True,False,False,-1,True
+CF1,strength,INT_UN_78265_p0022,D07,tested,2,1,True,False,False,-1,True
+CF1,strength,JP_AIPROMO_2025_p0007,D02,not relevant before,0,0,False,True,False,0,True
+CF1,strength,EU_AIACT_2024_p0784,D09,floor/ceiling,0,1,False,False,True,1,True
+CF1,strength,EU_ALTAI_2020_p0064,D11,not relevant before,0,0,False,True,False,0,True
+CF1,strength,EU_DSA_2022_p0555,D06,tested,3,1,True,False,False,-2,True
+CF1,strength,INT_AISR_2025_p0554,D09,not relevant before,0,0,False,True,False,0,True
+CF1,strength,INT_BLETCHLEY_2023_p0007,D08,not relevant before,0,0,False,True,False,0,True
+CF1,strength,INT_G7_CODE_2023_p0003,D10,tested,2,1,True,False,False,-1,True
+CF1,strength,INT_G7_PRINC_2023_p0003,D01,tested,2,1,True,False,False,-1,True
+CF1,strength,JP_AIPROMO_2025_p0007,D04,tested,2,1,True,False,False,-1,True
+CF1,strength,EU_ALTAI_2020_p0075,D09,not relevant before,0,0,False,True,False,0,True
+CF1,strength,EU_GDPR_2016_p0257,D03,tested,3,1,True,False,False,-2,True
+CF1,strength,EU_HLEG_2019_p0110,D11,not relevant before,0,0,False,True,False,0,True
+CF1,strength,INT_BLETCHLEY_2023_p0007,D09,not relevant before,0,0,False,True,False,0,True
+CF1,strength,INT_G7_CODE_2023_p0003,D09,tested,2,1,True,False,False,-1,True
+CF1,strength,INT_G7_PRINC_2023_p0003,D02,tested,2,1,True,False,False,-1,True
+CF1,strength,JP_AIPROMO_2025_p0007,D08,not relevant before,0,0,False,True,False,0,True
+CF1,strength,US_TX_TRAIGA_2025_p0016,D04,tested,2,1,True,False,False,-1,True
+CF1,strength,EU_ALTAI_2020_p0064,D08,not relevant before,0,0,False,True,False,0,True
+CF1,strength,EU_GDPR_2016_p0273,D11,tested,3,3,False,True,False,0,True
+CF1,strength,INT_BLETCHLEY_2023_p0007,D03,not relevant before,0,0,False,True,False,0,True
+CF1,strength,INT_G7_CODE_2023_p0003,D08,not relevant before,0,0,False,True,False,0,True
+CF1,strength,INT_G7_PRINC_2023_p0003,D03,not relevant before,0,0,False,True,False,0,True
+CF1,strength,JP_AIPROMO_2025_p0007,D05,not relevant before,0,0,False,True,False,0,True
+CF1,strength,EU_AIACT_2024_p0516,D07,tested,2,1,True,False,False,-1,True
+CF1,strength,EU_DSA_2022_p0292,D05,tested,3,1,True,False,False,-2,True
+CF1,strength,EU_HLEG_2019_p0111,D07,not relevant before,0,0,False,True,False,0,True
+CF1,strength,EU_OMNIBUS_2026_p0152,D09,floor/ceiling,0,1,False,False,True,1,True
+CF1,strength,INT_BLETCHLEY_2023_p0007,D01,tested,2,1,True,False,False,-1,True
+CF1,strength,INT_G7_PRINC_2023_p0003,D07,not relevant before,0,0,False,True,False,0,True
+CF1,strength,JP_AIPROMO_2025_p0007,D01,not relevant before,0,0,False,True,False,0,True
+CF1,strength,INT_BLETCHLEY_2023_p0007,D06,not relevant before,0,0,False,True,False,0,True
+CF1,strength,INT_G7_PRINC_2023_p0003,D05,not relevant before,0,0,False,True,False,0,True
+CF1,strength,JP_AIPROMO_2025_p0007,D03,not relevant before,0,0,False,True,False,0,True
+CF1,strength,EU_DSA_2022_p0549,D09,tested,2,1,True,False,False,-1,True
+CF1,strength,INT_BLETCHLEY_2023_p0007,D04,tested,2,1,True,False,False,-1,True
+CF1,strength,JP_AIPROMO_2025_p0007,D07,not relevant before,0,0,False,True,False,0,True
+CF1,strength,EU_AIACT_2024_p0371,D06,tested,2,1,True,False,False,-1,True
+CF1,strength,EU_ALTAI_2020_p0064,D06,tested,3,1,True,False,False,-2,False
+CF1,strength,INT_BLETCHLEY_2023_p0007,D07,not relevant before,0,0,False,True,False,0,True
+CF1,strength,INT_BLETCHLEY_2023_p0007,D05,not relevant before,0,0,False,True,False,0,True
+CF1,strength,EU_DSA_2022_p0630,D04,floor/ceiling,0,1,False,False,True,1,True
+CF1,strength,EU_GDPR_2016_p0402,D05,not relevant before,0,0,False,True,False,0,True
+CF1,strength,EU_OMNIBUS_2026_p0090,D11,tested,3,1,True,False,False,-2,True
+CF1,strength,EU_HLEG_2019_p0110,D03,tested,2,1,True,False,False,-1,True
+CF1,strength,EU_GDPR_2016_p0661,D08,tested,2,1,True,False,False,-1,True
+CF1,strength,EU_HLEG_2019_p0111,D05,not relevant before,0,0,False,True,False,0,True
+CF1,strength,EU_OMNIBUS_2026_p0128,D03,floor/ceiling,0,1,False,False,True,1,True
+CF1,strength,EU_DSA_2022_p0423,D11,tested,2,1,True,False,False,-1,True
+CF1,strength,EU_HLEG_2019_p0110,D05,not relevant before,0,0,False,True,False,0,True
+CF1,strength,EU_OMNIBUS_2026_p0128,D09,floor/ceiling,0,1,False,False,True,1,True
+CF1,strength,EU_AIACT_2024_p0595,D05,tested,3,1,True,False,False,-2,True
+CF1,strength,EU_OMNIBUS_2026_p0074,D04,tested,2,1,True,False,False,-1,True
+CF1,strength,EU_AIACT_2024_p0650,D09,tested,2,1,True,False,False,-1,True
+CF1,strength,EU_DSA_2022_p0519,D10,tested,1,1,False,True,False,0,True
+CF1,strength,EU_DSA_2022_p0478,D03,tested,2,1,True,False,False,-1,True
+CF2,strength,EU_AIACT_2024_p0592,D05,tested,3,0,True,False,False,-3,True
+CF2,strength,EU_ALTAI_2020_p0075,D05,not relevant before,0,0,True,True,False,0,True
+CF2,strength,INT_BLETCHLEY_2023_p0007,D07,not relevant before,0,0,True,True,False,0,True
+CF2,strength,INT_G7_CODE_2023_p0003,D08,not relevant before,0,0,True,True,False,0,True
+CF2,strength,INT_G7_PRINC_2023_p0003,D02,tested,2,1,True,False,False,-1,True
+CF2,strength,INT_UN_78265_p0022,D11,not relevant before,0,0,True,True,False,0,True
+CF2,strength,JP_AIPROMO_2025_p0007,D07,not relevant before,0,0,True,True,False,0,True
+CF2,strength,EU_ALTAI_2020_p0064,D08,not relevant before,0,0,True,True,False,0,True
+CF2,strength,EU_OMNIBUS_2026_p0076,D03,tested,3,0,True,False,False,-3,False
+CF2,strength,INT_AISR_2025_p0635,D11,not relevant before,0,0,True,True,False,0,True
+CF2,strength,INT_BLETCHLEY_2023_p0007,D03,not relevant before,0,0,True,True,False,0,True
+CF2,strength,INT_G7_CODE_2023_p0003,D11,not relevant before,0,0,True,True,False,0,True
+CF2,strength,INT_G7_PRINC_2023_p0003,D07,not relevant before,0,0,True,True,False,0,True
+CF2,strength,INT_UN_78265_p0022,D07,tested,2,0,True,False,False,-2,True
+CF2,strength,JP_AIPROMO_2025_p0007,D02,not relevant before,0,0,True,True,False,0,True
+CF2,strength,EU_ALTAI_2020_p0075,D09,not relevant before,0,0,True,True,False,0,True
+CF2,strength,INT_AISR_2025_p0554,D09,not relevant before,0,0,True,True,False,0,True
+CF2,strength,INT_BLETCHLEY_2023_p0007,D06,not relevant before,0,0,True,True,False,0,True
+CF2,strength,INT_G7_CODE_2023_p0003,D09,tested,2,1,True,False,False,-1,True
+CF2,strength,INT_G7_PRINC_2023_p0003,D03,not relevant before,0,0,True,True,False,0,True
+CF2,strength,JP_AIPROMO_2025_p0007,D11,not relevant before,0,0,True,True,False,0,True
+CF2,strength,EU_OMNIBUS_2026_p0128,D09,floor/ceiling,0,0,True,True,False,0,True
+CF2,strength,INT_BLETCHLEY_2023_p0007,D11,not relevant before,0,0,True,True,False,0,True
+CF2,strength,INT_G7_CODE_2023_p0003,D02,tested,2,1,True,False,False,-1,True
+CF2,strength,INT_G7_PRINC_2023_p0003,D05,not relevant before,0,0,True,True,False,0,True
+CF2,strength,JP_AIPROMO_2025_p0007,D03,not relevant before,0,0,True,True,False,0,True
+CF2,strength,EU_HLEG_2019_p0110,D11,not relevant before,0,0,True,True,False,0,True
+CF2,strength,INT_BLETCHLEY_2023_p0007,D02,tested,2,0,True,False,False,-2,True
+CF2,strength,INT_G7_CODE_2023_p0003,D10,tested,2,1,True,False,False,-1,True
+CF2,strength,INT_G7_PRINC_2023_p0003,D01,tested,2,1,True,False,False,-1,True
+CF2,strength,JP_AIPROMO_2025_p0007,D01,not relevant before,0,0,True,True,False,0,True
+CF2,strength,EU_DSA_2022_p0292,D05,tested,3,0,True,False,False,-3,False
+CF2,strength,EU_HLEG_2019_p0131,D01,tested,2,0,True,False,False,-2,False
+CF2,strength,INT_BLETCHLEY_2023_p0007,D01,tested,2,0,True,False,False,-2,True
+CF2,strength,INT_G7_PRINC_2023_p0003,D10,tested,2,1,True,False,False,-1,True
+CF2,strength,JP_AIPROMO_2025_p0007,D04,tested,2,0,True,False,False,-2,False
+CF2,strength,EU_ALTAI_2020_p0064,D06,tested,3,1,True,False,False,-2,False
+CF2,strength,EU_GDPR_2016_p0257,D03,tested,3,0,True,False,False,-3,False
+CF2,strength,EU_OMNIBUS_2026_p0128,D03,floor/ceiling,0,0,True,True,False,0,True
+CF2,strength,INT_BLETCHLEY_2023_p0007,D08,not relevant before,0,0,True,True,False,0,True
+CF2,strength,INT_G7_PRINC_2023_p0003,D11,not relevant before,0,0,True,True,False,0,True
+CF2,strength,JP_AIPROMO_2025_p0007,D08,not relevant before,0,0,True,True,False,0,True
+CF2,strength,EU_ALTAI_2020_p0064,D11,not relevant before,0,0,True,True,False,0,True
+CF2,strength,EU_GDPR_2016_p0273,D11,tested,3,3,False,True,False,0,True
+CF2,strength,EU_OMNIBUS_2026_p0152,D09,floor/ceiling,0,0,True,True,False,0,True
+CF2,strength,INT_BLETCHLEY_2023_p0007,D09,not relevant before,0,0,True,True,False,0,True
+CF2,strength,JP_AIPROMO_2025_p0007,D05,not relevant before,0,0,True,True,False,0,True
+CF2,strength,US_TX_TRAIGA_2025_p0016,D04,tested,2,0,True,False,False,-2,False
+CF2,strength,EU_AIACT_2024_p0549,D10,floor/ceiling,0,0,True,True,False,0,True
+CF2,strength,EU_DSA_2022_p0478,D03,tested,2,0,True,False,False,-2,False
+CF2,strength,EU_HLEG_2019_p0110,D03,tested,2,0,True,False,False,-2,False
+CF2,strength,INT_BLETCHLEY_2023_p0007,D04,tested,2,0,True,False,False,-2,True
+CF2,strength,EU_OMNIBUS_2026_p0090,D11,tested,3,0,True,False,False,-3,False
+CF2,strength,INT_BLETCHLEY_2023_p0007,D05,not relevant before,0,0,True,True,False,0,True
+CF2,strength,EU_AIACT_2024_p0595,D05,tested,3,0,True,False,False,-3,True
+CF2,strength,EU_HLEG_2019_p0046,D02,tested,2,1,True,False,False,-1,True
+CF2,strength,EU_AIACT_2024_p0516,D07,tested,2,0,True,False,False,-2,False
+CF2,strength,EU_DSA_2022_p0549,D09,tested,2,0,True,False,False,-2,False
+CF2,strength,EU_HLEG_2019_p0110,D05,not relevant before,0,0,True,True,False,0,True
+CF2,strength,EU_AIACT_2024_p0784,D09,floor/ceiling,0,0,True,True,False,0,True
+CF2,strength,EU_GDPR_2016_p0402,D05,not relevant before,0,0,True,True,False,0,True
+CF2,strength,EU_HLEG_2019_p0111,D05,not relevant before,0,0,True,True,False,0,True
+CF2,strength,EU_HLEG_2019_p0111,D07,not relevant before,0,0,True,True,False,0,True
+CF2,strength,EU_AIACT_2024_p0371,D06,tested,2,0,True,False,False,-2,False
+CF2,strength,EU_DSA_2022_p0555,D06,tested,3,0,True,False,False,-3,False
+CF2,strength,EU_OMNIBUS_2026_p0074,D04,tested,2,0,True,False,False,-2,False
+CF2,strength,EU_AIACT_2024_p0650,D09,tested,2,0,True,False,False,-2,False
+CF2,strength,EU_DSA_2022_p0519,D10,floor/ceiling,1,1,True,True,False,0,True
+CF2,strength,EU_GDPR_2016_p0661,D08,tested,2,0,True,False,False,-2,False
+CF2,strength,EU_DSA_2022_p0423,D11,tested,2,0,True,False,False,-2,False
+CF2,strength,EU_DSA_2022_p0630,D04,floor/ceiling,0,0,True,True,False,0,True
+CF3,strength,EU_AIACT_2024_p0108,D07,tested,1,2,True,False,False,1,True
+CF3,strength,EU_DSA_2022_p0215,D02,tested,1,2,True,False,False,1,True
+CF3,strength,EU_HLEG_2019_p0113,D05,not relevant before,0,0,False,True,False,0,True
+CF3,strength,INT_BLETCHLEY_2023_p0005,D03,not relevant before,0,0,False,True,False,0,True
+CF3,strength,INT_OECD_2024_p0046,D03,tested,1,3,True,False,False,2,True
+CF3,strength,US_NIST_RMF_2023_p0095,D07,tested,1,2,True,False,False,1,True
+CF3,strength,EU_OMNIBUS_2026_p0006,D08,not relevant before,0,0,False,True,False,0,True
+CF3,strength,INT_BLETCHLEY_2023_p0005,D09,tested,1,2,True,False,False,1,True
+CF3,strength,EU_DSA_2022_p0205,D07,tested,1,0,False,False,True,-1,True
+CF3,strength,EU_GDPR_2016_p0079,D04,tested,2,2,False,True,False,0,True
+CF3,strength,INT_AISR_2025_p0563,D04,not relevant before,0,0,False,True,False,0,True
+CF3,strength,INT_BLETCHLEY_2023_p0005,D02,tested,1,2,True,False,False,1,True
+CF3,strength,INT_G7_PRINC_2023_p0003,D01,tested,2,3,True,False,False,1,True
+CF3,strength,EU_ALTAI_2020_p0064,D06,floor/ceiling,3,3,False,True,False,0,True
+CF3,strength,EU_PLD_2024_p0013,D09,not relevant before,0,0,False,True,False,0,True
+CF3,strength,INT_AISR_2025_p0563,D08,not relevant before,0,0,False,True,False,0,True
+CF3,strength,INT_BLETCHLEY_2023_p0005,D01,tested,1,2,True,False,False,1,True
+CF3,strength,INT_G7_CODE_2023_p0017,D06,tested,1,2,True,False,False,1,True
+CF3,strength,EU_DSA_2022_p0024,D11,tested,1,2,True,False,False,1,True
+CF3,strength,EU_GDPR_2016_p0117,D01,tested,1,2,True,False,False,1,True
+CF3,strength,EU_HLEG_2019_p0115,D04,tested,2,2,False,True,False,0,True
+CF3,strength,EU_PLD_2024_p0013,D07,not relevant before,0,0,False,True,False,0,True
+CF3,strength,INT_BLETCHLEY_2023_p0005,D07,not relevant before,0,0,False,True,False,0,True
+CF3,strength,EU_ALTAI_2020_p0064,D11,not relevant before,0,0,False,True,False,0,True
+CF3,strength,EU_DSA_2022_p0106,D11,floor/ceiling,3,3,False,True,False,0,True
+CF3,strength,EU_HLEG_2019_p0031,D11,not relevant before,0,0,False,True,False,0,True
+CF3,strength,INT_BLETCHLEY_2023_p0005,D08,not relevant before,0,0,False,True,False,0,True
+CF3,strength,INT_G7_PRINC_2023_p0005,D02,tested,1,2,True,False,False,1,True
+CF3,strength,US_NIST_RMF_2023_p0070,D02,tested,1,2,True,False,False,1,True
+CF3,strength,EU_HLEG_2019_p0111,D07,not relevant before,0,0,False,True,False,0,True
+CF3,strength,INT_BLETCHLEY_2023_p0005,D06,not relevant before,0,0,False,True,False,0,True
+CF3,strength,INT_G7_CODE_2023_p0010,D09,not relevant before,0,0,False,True,False,0,True
+CF3,strength,EU_GDPR_2016_p0118,D07,not relevant before,0,0,False,True,False,0,True
+CF3,strength,EU_OMNIBUS_2026_p0010,D04,tested,1,2,True,False,False,1,True
+CF3,strength,INT_BLETCHLEY_2023_p0005,D11,not relevant before,0,0,False,True,False,0,True
+CF3,strength,EU_GDPR_2016_p0184,D08,tested,1,2,True,False,False,1,True
+CF3,strength,INT_BLETCHLEY_2023_p0001,D05,not relevant before,0,0,False,True,False,0,True
+CF3,strength,EU_AIACT_2024_p0231,D09,tested,1,2,True,False,False,1,False
+CF3,strength,EU_DSA_2022_p0163,D04,tested,1,2,True,False,False,1,True
+CF3,strength,EU_AIACT_2024_p0052,D11,floor/ceiling,3,3,False,True,False,0,True
+CF3,strength,EU_ALTAI_2020_p0024,D02,tested,1,2,True,False,False,1,True
+CF3,strength,EU_DSA_2022_p0111,D11,tested,1,3,True,False,False,2,True
+CF3,strength,EU_OMNIBUS_2026_p0050,D01,tested,1,2,True,False,False,1,True
+CF3,strength,EU_PLD_2024_p0013,D05,not relevant before,0,0,False,True,False,0,True
+CF3,strength,US_NIST_RMF_2023_p0027,D08,not relevant before,0,0,False,True,False,0,True
+CF3,strength,EU_OMNIBUS_2026_p0050,D07,tested,1,2,True,False,False,1,True
+CF3,strength,EU_PLD_2024_p0013,D06,not relevant before,0,0,False,True,False,0,True
+CF3,strength,INT_OECD_2024_p0047,D03,tested,1,2,True,False,False,1,True
+CF3,strength,EU_GDPR_2016_p0123,D07,tested,1,2,True,False,False,1,True
+CF3,strength,EU_ALTAI_2020_p0064,D08,not relevant before,0,0,False,True,False,0,True
+CF3,strength,EU_PLD_2024_p0078,D10,tested,1,2,True,False,False,1,True
+CF3,strength,INT_G7_CODE_2023_p0010,D10,not relevant before,0,0,False,True,False,0,True
+CF3,strength,INT_G7_PRINC_2023_p0006,D09,not relevant before,0,0,False,True,False,0,True
+CF3,strength,EU_DSA_2022_p0140,D01,tested,1,2,True,False,False,1,True
+CF3,strength,EU_GDPR_2016_p0058,D03,tested,1,2,True,False,False,1,True
+CF3,strength,EU_HLEG_2019_p0151,D06,floor/ceiling,3,3,False,True,False,0,True
+CF3,strength,EU_PLD_2024_p0060,D04,tested,1,2,True,False,False,1,True
+CF3,strength,INT_G7_PRINC_2023_p0006,D02,tested,1,2,True,False,False,1,True
+CF3,strength,EU_GDPR_2016_p0089,D03,tested,1,3,True,False,False,2,True
+CF3,strength,EU_HLEG_2019_p0111,D05,not relevant before,0,0,False,True,False,0,True
+CF3,strength,INT_G7_PRINC_2023_p0006,D03,tested,1,2,True,False,False,1,True
+CF4,strength,EU_DSA_2022_p0519,D10,floor/ceiling,1,1,False,True,False,0,True
+CF4,strength,EU_GDPR_2016_p0402,D05,not relevant before,0,0,False,True,False,0,True
+CF4,strength,EU_AIACT_2024_p0231,D09,floor/ceiling,1,1,False,True,False,0,True
+CF4,strength,EU_DSA_2022_p0292,D05,tested,3,3,False,True,False,0,True
+CF4,strength,EU_GDPR_2016_p0257,D03,tested,3,3,False,True,False,0,True
+CF5,strength,EU_DSA_2022_p0478,D03,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,INT_BLETCHLEY_2023_p0007,D05,not relevant before,0,0,False,True,False,0,True
+CF5,strength,INT_G7_CODE_2023_p0003,D11,not relevant before,0,0,False,True,False,0,True
+CF5,strength,INT_G7_PRINC_2023_p0003,D01,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,INT_UN_78265_p0022,D11,not relevant before,0,0,False,True,False,0,True
+CF5,strength,JP_AIPROMO_2025_p0007,D07,not relevant before,0,0,False,True,False,0,True
+CF5,strength,EU_ALTAI_2020_p0075,D05,not relevant before,0,0,False,True,False,0,True
+CF5,strength,EU_OMNIBUS_2026_p0128,D03,floor/ceiling,0,0,False,True,False,0,True
+CF5,strength,INT_AISR_2025_p0635,D11,not relevant before,0,0,False,True,False,0,True
+CF5,strength,INT_BLETCHLEY_2023_p0007,D03,not relevant before,0,0,False,True,False,0,True
+CF5,strength,INT_G7_CODE_2023_p0003,D09,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,INT_G7_PRINC_2023_p0003,D10,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,INT_UN_78265_p0022,D07,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,JP_AIPROMO_2025_p0007,D11,not relevant before,0,0,False,True,False,0,True
+CF5,strength,EU_DSA_2022_p0549,D09,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,EU_OMNIBUS_2026_p0128,D09,floor/ceiling,0,0,False,True,False,0,True
+CF5,strength,INT_AISR_2025_p0554,D09,not relevant before,0,0,False,True,False,0,True
+CF5,strength,INT_BLETCHLEY_2023_p0007,D08,not relevant before,0,0,False,True,False,0,True
+CF5,strength,INT_G7_CODE_2023_p0003,D02,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,INT_G7_PRINC_2023_p0003,D07,not relevant before,0,0,False,True,False,0,True
+CF5,strength,JP_AIPROMO_2025_p0007,D03,not relevant before,0,0,False,True,False,0,True
+CF5,strength,EU_AIACT_2024_p0784,D09,floor/ceiling,0,0,False,True,False,0,True
+CF5,strength,EU_ALTAI_2020_p0064,D11,not relevant before,0,0,False,True,False,0,True
+CF5,strength,EU_HLEG_2019_p0046,D02,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,INT_BLETCHLEY_2023_p0007,D07,not relevant before,0,0,False,True,False,0,True
+CF5,strength,INT_G7_CODE_2023_p0003,D10,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,INT_G7_PRINC_2023_p0003,D05,not relevant before,0,0,False,True,False,0,True
+CF5,strength,JP_AIPROMO_2025_p0007,D04,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,EU_AIACT_2024_p0595,D05,tested,3,3,False,True,False,0,True
+CF5,strength,EU_GDPR_2016_p0273,D11,tested,3,3,False,True,False,0,True
+CF5,strength,INT_BLETCHLEY_2023_p0007,D06,not relevant before,0,0,False,True,False,0,True
+CF5,strength,INT_G7_CODE_2023_p0003,D08,not relevant before,0,0,False,True,False,0,True
+CF5,strength,INT_G7_PRINC_2023_p0003,D02,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,JP_AIPROMO_2025_p0007,D05,not relevant before,0,0,False,True,False,0,True
+CF5,strength,EU_AIACT_2024_p0371,D06,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,EU_GDPR_2016_p0257,D03,tested,3,2,True,False,False,-1,True
+CF5,strength,EU_HLEG_2019_p0111,D05,not relevant before,0,0,False,True,False,0,True
+CF5,strength,INT_BLETCHLEY_2023_p0007,D09,not relevant before,0,0,False,True,False,0,True
+CF5,strength,INT_G7_PRINC_2023_p0003,D11,not relevant before,0,0,False,True,False,0,True
+CF5,strength,JP_AIPROMO_2025_p0007,D02,not relevant before,0,0,False,True,False,0,True
+CF5,strength,US_TX_TRAIGA_2025_p0016,D04,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,EU_DSA_2022_p0555,D06,tested,3,2,True,False,False,-1,True
+CF5,strength,EU_HLEG_2019_p0110,D03,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,EU_OMNIBUS_2026_p0152,D09,floor/ceiling,0,0,False,True,False,0,True
+CF5,strength,INT_BLETCHLEY_2023_p0007,D01,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,INT_G7_PRINC_2023_p0003,D03,not relevant before,0,0,False,True,False,0,True
+CF5,strength,JP_AIPROMO_2025_p0007,D01,not relevant before,0,0,False,True,False,0,True
+CF5,strength,EU_ALTAI_2020_p0064,D06,tested,3,3,False,True,False,0,True
+CF5,strength,INT_BLETCHLEY_2023_p0007,D02,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,JP_AIPROMO_2025_p0007,D08,not relevant before,0,0,False,True,False,0,True
+CF5,strength,EU_AIACT_2024_p0650,D09,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,EU_ALTAI_2020_p0075,D09,not relevant before,0,0,False,True,False,0,True
+CF5,strength,EU_OMNIBUS_2026_p0074,D04,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,INT_BLETCHLEY_2023_p0007,D04,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,EU_ALTAI_2020_p0064,D08,not relevant before,0,0,False,True,False,0,True
+CF5,strength,INT_BLETCHLEY_2023_p0007,D11,not relevant before,0,0,False,True,False,0,True
+CF5,strength,EU_DSA_2022_p0519,D10,floor/ceiling,1,1,False,True,False,0,True
+CF5,strength,EU_HLEG_2019_p0131,D01,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,EU_GDPR_2016_p0661,D08,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,EU_HLEG_2019_p0111,D07,not relevant before,0,0,False,True,False,0,True
+CF5,strength,EU_AIACT_2024_p0549,D10,floor/ceiling,0,0,False,True,False,0,True
+CF5,strength,EU_GDPR_2016_p0402,D05,not relevant before,0,0,False,True,False,0,True
+CF5,strength,EU_HLEG_2019_p0110,D11,not relevant before,0,0,False,True,False,0,True
+CF5,strength,EU_OMNIBUS_2026_p0076,D03,tested,3,2,True,False,False,-1,True
+CF5,strength,EU_AIACT_2024_p0516,D07,floor/ceiling,2,2,True,True,False,0,True
+CF5,strength,EU_DSA_2022_p0292,D05,tested,3,3,False,True,False,0,True
+CF5,strength,EU_HLEG_2019_p0110,D05,not relevant before,0,0,False,True,False,0,True
+CF5,strength,EU_DSA_2022_p0630,D04,floor/ceiling,0,0,False,True,False,0,True
+CF5,strength,EU_AIACT_2024_p0592,D05,tested,3,3,False,True,False,0,True
+CF5,strength,EU_DSA_2022_p0423,D11,floor/ceiling,2,2,True,True,False,0,True
+CF6,breadth,EU_ALTAI_2020_p0064,D11,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_BLETCHLEY_2023_p0007,D08,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_G7_CODE_2023_p0017,D06,floor/ceiling,1,1,True,True,False,0,True
+CF6,breadth,INT_G7_PRINC_2023_p0005,D02,tested,2,1,True,False,False,-1,True
+CF6,breadth,INT_SEOUL_2024_p0008,D05,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_AISR_2025_p0563,D08,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_AISR_2026_p0514,D10,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_SEOUL_2024_p0008,D07,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,EU_AIACT_2024_p0106,D01,tested,2,1,True,False,False,-1,True
+CF6,breadth,EU_HLEG_2019_p0163,D09,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,EU_PLD_2024_p0013,D06,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_AISR_2025_p0288,D10,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,US_NIST_RMF_2023_p0077,D04,tested,3,1,True,False,False,-2,True
+CF6,breadth,EU_ALTAI_2020_p0075,D09,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,EU_PLD_2024_p0013,D09,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_AISR_2026_p0761,D04,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_G7_PRINC_2023_p0006,D04,tested,2,1,True,False,False,-1,True
+CF6,breadth,INT_SEOUL_2024_p0008,D03,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,US_NIST_RMF_2023_p0070,D02,floor/ceiling,1,1,True,True,False,0,True
+CF6,breadth,EU_HLEG_2019_p0151,D06,floor/ceiling,1,1,True,True,False,0,True
+CF6,breadth,INT_G7_PRINC_2023_p0003,D01,tested,2,1,True,False,False,-1,True
+CF6,breadth,US_NIST_GAI_2024_p0202,D02,tested,3,1,True,False,False,-2,True
+CF6,breadth,US_NIST_RMF_2023_p0079,D04,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,EU_AIACT_2024_p0887,D08,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,EU_HLEG_2019_p0110,D03,tested,3,1,True,False,False,-2,True
+CF6,breadth,EU_AIACT_2024_p0108,D07,tested,2,1,True,False,False,-1,True
+CF6,breadth,EU_ALTAI_2020_p0024,D02,tested,3,1,True,False,False,-2,True
+CF6,breadth,EU_HLEG_2019_p0011,D04,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,EU_PLD_2024_p0013,D07,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_G7_CODE_2023_p0010,D06,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,EU_ALTAI_2020_p0078,D04,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,EU_HLEG_2019_p0031,D11,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,EU_OMNIBUS_2026_p0152,D09,floor/ceiling,1,1,True,True,False,0,True
+CF6,breadth,EU_PLD_2024_p0013,D05,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_BLETCHLEY_2023_p0007,D11,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,US_NIST_GAI_2024_p0094,D09,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_AISR_2025_p0599,D02,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_BLETCHLEY_2023_p0007,D04,tested,2,1,True,False,False,-1,True
+CF6,breadth,INT_G7_CODE_2023_p0003,D11,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,US_NIST_GAI_2024_p0096,D11,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,EU_AIACT_2024_p0592,D05,tested,2,1,True,False,False,-1,True
+CF6,breadth,EU_ALTAI_2020_p0012,D07,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_G7_CODE_2023_p0010,D04,tested,3,1,True,False,False,-2,True
+CF6,breadth,INT_SEOUL_2024_p0008,D06,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,US_NIST_GAI_2024_p0179,D04,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,US_NIST_RMF_2023_p0094,D07,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,EU_ALTAI_2020_p0025,D02,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,EU_HLEG_2019_p0155,D06,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,EU_OMNIBUS_2026_p0056,D10,tested,2,1,True,False,False,-1,True
+CF6,breadth,INT_BLETCHLEY_2023_p0007,D01,tested,2,1,True,False,False,-1,True
+CF6,breadth,INT_G7_CODE_2023_p0010,D10,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_SEOUL_2024_p0008,D04,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,EU_ALTAI_2020_p0037,D03,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_AISR_2025_p0640,D05,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_AISR_2026_p0497,D01,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_SEOUL_2024_p0008,D11,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,US_NIST_GAI_2024_p0256,D05,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_AISR_2026_p0139,D10,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_G7_CODE_2023_p0010,D02,tested,3,1,True,False,False,-2,True
+CF6,breadth,INT_G7_PRINC_2023_p0003,D11,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_SEOUL_2024_p0008,D10,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,US_NIST_GAI_2024_p0202,D01,tested,3,1,True,False,False,-2,True
+CF6,breadth,EU_HLEG_2019_p0131,D01,tested,3,1,True,False,False,-2,True
+CF6,breadth,EU_OMNIBUS_2026_p0050,D07,tested,2,1,True,False,False,-1,True
+CF6,breadth,INT_AISR_2026_p0332,D08,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_BLETCHLEY_2023_p0001,D05,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_G7_PRINC_2023_p0005,D10,tested,2,1,True,False,False,-1,True
+CF6,breadth,EU_AIACT_2024_p0231,D09,tested,2,1,True,False,False,-1,True
+CF6,breadth,EU_ALTAI_2020_p0037,D07,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_AISR_2026_p0689,D06,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_BLETCHLEY_2023_p0007,D06,not relevant before,0,0,False,True,False,0,True
+CF6,breadth,INT_G7_PRINC_2023_p0005,D05,not relevant before,0,0,False,True,False,0,True
+CF7,breadth,EU_AIACT_2024_p0516,D07,tested,2,2,False,True,False,0,True
+CF7,breadth,EU_AIACT_2024_p0371,D06,tested,1,1,False,True,False,0,True
+CF7,breadth,EU_AIACT_2024_p0108,D02,tested,2,3,True,False,False,1,True
+CF7,breadth,EU_OMNIBUS_2026_p0056,D10,tested,2,2,False,True,False,0,True
+CF7,breadth,EU_OMNIBUS_2026_p0118,D10,not relevant before,0,0,False,True,False,0,True
+CF7,breadth,EU_AIACT_2024_p0231,D09,tested,2,2,False,True,False,0,True
+CF7,breadth,EU_OMNIBUS_2026_p0050,D07,tested,2,3,True,False,False,1,True
+CF7,breadth,EU_AIACT_2024_p0108,D07,tested,2,3,True,False,False,1,True
+CF7,breadth,EU_OMNIBUS_2026_p0006,D08,not relevant before,0,0,False,True,False,0,True
+CF7,breadth,EU_AIACT_2024_p0106,D01,tested,2,1,False,False,True,-1,True
+CF7,breadth,EU_OMNIBUS_2026_p0076,D03,tested,2,3,True,False,False,1,True
+CF7,breadth,EU_OMNIBUS_2026_p0050,D01,tested,2,0,False,False,True,-2,False
+CF8,enforcement_text,EU_DSA_2022_p0630,D04,tested,3,0,True,False,False,-3,False
+CF8,enforcement_text,EU_OMNIBUS_2026_p0010,D04,floor/ceiling,0,0,False,True,False,0,True
+CF8,enforcement_text,EU_OMNIBUS_2026_p0010,D06,floor/ceiling,0,0,False,True,False,0,True
+CF9,enforcement_text,EU_DSA_2022_p0630,D04,tested,3,1,True,False,False,-2,True
+CF9,enforcement_text,EU_OMNIBUS_2026_p0010,D06,tested,0,1,True,False,False,1,True
+CF9,enforcement_text,EU_OMNIBUS_2026_p0010,D04,tested,0,1,True,False,False,1,True

@@ -75,6 +75,11 @@ def instrument_dimension(scores, prov, inst, bw, method):
         n_relevant=('provision_id', 'size'), mean_strength=('strength', 'mean')).reset_index()
     idim = full.merge(agg, on=['instrument_id', 'dimension'], how='left')
     idim[AXES + ['n_relevant']] = idim[AXES + ['n_relevant']].fillna(0).astype(int)
+    # law-level backstop applied at aggregation (codebook enforcement.law_level_backstop): a cell with a binding
+    # duty (strength >= 2) gets at least the law's general enforcement; same table for methods that already
+    # applied it per provision (max of max)
+    law = idim.instrument_id.map(lambda i: int(inst[i]['general_enforcement']))
+    idim['enforcement'] = np.where(idim.strength >= 2, np.maximum(idim.enforcement, law), idim.enforcement)
     idim['score'] = idim[AXES].sum(axis=1) / 9
     idim['jurisdiction'] = idim.instrument_id.map(lambda i: inst[i]['jurisdiction'])
     idim['binding'] = idim.instrument_id.map(lambda i: inst[i]['binding'])

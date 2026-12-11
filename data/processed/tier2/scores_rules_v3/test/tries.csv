@@ -1,0 +1,2 @@
+try,switches,checks passed,failed,V13 n,V13 expert_yes,V13 method_yes,V13 agreement,V13 cohen_kappa,V13 strength_all_rows_exact,V13 breadth_all_rows_exact,V13 enforcement_all_rows_exact,share relevant,qwen agreement,qwen kappa
+final,"{""binding_gate"": true, ""clean_text"": true, ""extra_keywords"": true, ""law_level_enforcement"": false, ""narrow_d07"": true}",16/18,V9 irrelevant provisions judged not relevant (n=159) = 0.8994 | V11 most frequent enforcement level (all rows) = 0 = 0.8987,22,12,13,0.6818181818181818,0.3529411764705882,0.6,0.4,0.65,0.325,0.74,0.359

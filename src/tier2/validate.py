@@ -126,10 +126,16 @@ def v7_counterfactuals(log: pd.DataFrame, before: pd.DataFrame, after: pd.DataFr
 
 
 # ---------------------------------------------------------------- V8
-def aggregate(df: pd.DataFrame, instrument_of: dict) -> pd.DataFrame:
-    """Codebook aggregation: instrument x dimension, max over relevant provisions per axis; score = sum / 9."""
+def aggregate(df: pd.DataFrame, instrument_of: dict, general: dict | None = None) -> pd.DataFrame:
+    """Codebook aggregation: instrument x dimension, max over relevant provisions per axis; score = sum / 9.
+    With `general` (instrument -> general_enforcement), the law-level backstop is applied here, at aggregation
+    (codebook enforcement.law_level_backstop): a cell with strength >= 2 gets at least the law's level. Methods
+    that already apply it per provision get the same table (max of max)."""
     d = df[df.relevant].assign(instrument_id=lambda x: x.provision_id.map(instrument_of))
     agg = d.groupby(["instrument_id", "dimension"])[["strength", "breadth", "enforcement"]].max()
+    if general:
+        law = agg.index.get_level_values("instrument_id").map(lambda i: general.get(i, 0)).to_numpy()
+        agg["enforcement"] = np.where(agg.strength >= 2, np.maximum(agg.enforcement, law), agg.enforcement)
     agg["score"] = agg.sum(1) / 9
     return agg
 
@@ -228,7 +234,7 @@ def main():
     add("V7", f"specificity (all tested edits, n={len(t)})", round(s_all, 4), ">= 80 %", s_all >= 0.8)
 
     # V8
-    agg = aggregate(S, instrument_of)
+    agg = aggregate(S, instrument_of, {i["id"]: int(i["general_enforcement"]) for i in cb["instruments"]})
     agg.to_csv(args.out / "v8_aggregated.csv")
     d8 = v8_orderings(agg, [d["id"] for d in cb["dimensions"]])
     d8.to_csv(args.out / "v8_orderings.csv", index=False)

@@ -1,0 +1,7 @@
+{
+  "law_level_enforcement": false,
+  "binding_gate": true,
+  "clean_text": true,
+  "extra_keywords": true,
+  "narrow_d07": true
+}
