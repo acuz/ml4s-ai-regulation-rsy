@@ -66,11 +66,13 @@ def figure(t: pd.DataFrame, path: Path):
     runs = list(t.run.unique())
     fig, axes = plt.subplots(1, len(runs), figsize=(5.5 * len(runs), 3.8), squeeze=False, sharey=True)
     for ax, run in zip(axes[0], runs):
-        g = t[(t.run == run)]
-        methods, models = list(dict.fromkeys(g.method)), list(dict.fromkeys(g.model))
+        g = t[(t.run == run)].copy()
+        # one bar group per method and k (a saved run folder can hold several k for the same method)
+        g["cfg"] = g.method if g.groupby("method").k.nunique().max() == 1 else g.method + " k" + g.k.astype(str)
+        methods, models = list(dict.fromkeys(g.cfg)), list(dict.fromkeys(g.model))
         w = 0.8 / max(len(models), 1)
         for j, mo in enumerate(models):
-            s = g[g.model == mo].set_index("method").reindex(methods)
+            s = g[g.model == mo].drop_duplicates("cfg").set_index("cfg").reindex(methods)
             ax.bar(np.arange(len(methods)) + j * w, s.stability_ari_mean, w, yerr=s.stability_ari_std,
                    capsize=3, label=mo)
         ax.set_xticks(np.arange(len(methods)) + w * (len(models) - 1) / 2, methods)

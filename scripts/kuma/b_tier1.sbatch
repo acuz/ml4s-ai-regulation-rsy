@@ -22,7 +22,9 @@ export HF_HUB_OFFLINE=1
 R="data/processed/tier1/rebuild"
 RES="${RES:-results/tier1}"
 B="python scripts/tier1/build_runs.py"
-echo "commit: $(git rev-parse HEAD)   branch: $(git rev-parse --abbrev-ref HEAD)"
+echo "commit: $(git rev-parse HEAD 2>/dev/null || echo none, folder copied by scp)"
+# a step whose command.json exists has finished and is skipped (so the job can be resubmitted after a failure)
+done_() { [ -f "$1" ] && echo "already done ($1), skipped"; }
 
 echo "=== B2 check: raw texts on Kuma = our version (SHA-256)"
 python scripts/download_laws.py --check --dest data || echo "!! some raw texts differ or are missing (see above)"
@@ -45,21 +47,21 @@ echo "=== B3 corpus counts"
 C="--corpus laws_noheadings=$R/laws/corpus.csv"
 [ -f data/processed/m3/laws/corpus.csv ] && C="$C --corpus laws_headings=data/processed/m3/laws/corpus.csv"
 for c in abstracts all all_bal; do [ -f "$R/$c/corpus.csv" ] && C="$C --corpus ${c}_noheadings=$R/$c/corpus.csv"; done
-python scripts/tier1/corpus_stats.py --out "$RES/corpus_stats.csv" $C
+done_ "$RES/corpus_stats.command.json" || python scripts/tier1/corpus_stats.py --out "$RES/corpus_stats.csv" $C
 
 echo "=== B4 clustering stability with std over 5 seeds"
 S="--run laws_noheadings=$R/laws"
 [ -d data/processed/m3/laws/clusters ] && S="$S --run laws_headings=data/processed/m3/laws"
 [ -d "$R/all/clusters" ] && S="$S --run all_noheadings=$R/all"
-python scripts/tier1/clustering_summary.py --out "$RES/clustering_summary.csv" $S
+done_ "$RES/clustering_summary.command.json" || python scripts/tier1/clustering_summary.py --out "$RES/clustering_summary.csv" $S
 
 echo "=== B5 choice of k (elbow, silhouette, k = 10 / 12 / 15)"
-python scripts/tier1/choose_k.py --run "$R/laws" --models mpnet bge e5 --out "$RES/k"
+done_ "$RES/k/command.json" || python scripts/tier1/choose_k.py --run "$R/laws" --models mpnet bge e5 --out "$RES/k"
 
 echo "=== B6 baselines in the settings of M3 (laws without headings, mpnet, k = 12, seeds 0 1 2)"
 M=""
 [ -d data/processed/m3/laws_nohead/rounds ] && M="--m3-run data/processed/m3/laws_nohead --m3-cfg mpnet_kmeans_k12"
-python scripts/tier1/baselines.py --run "$R/laws" --seeds 0 1 2 --device cuda --out "$RES/baselines" $M
+done_ "$RES/baselines/command.json" || python scripts/tier1/baselines.py --run "$R/laws" --seeds 0 1 2 --device cuda --out "$RES/baselines" $M
 
 echo "=== check: the rebuilt corpus against the saved final corpus (in git)"
 python - <<'PY'
