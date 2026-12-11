@@ -1,6 +1,6 @@
 """Llama (or any of the 3 LLMs) with Sara's shared LLM code, on Kuma, with an offline vLLM engine.
 
-Everything that defines the method is HERS and is imported, not copied (branch tier2-person-a, ~/cs433/ml4s-A):
+Everything that defines the method is person A's shared code, imported from src/tier2 of this repository, not copied:
   prompt        tier2.llm_scoring.build_prompt (codebook v1.0 frozen, numbered sentences, few-shot + negatives)
   answer check  tier2.llm_scoring.check_answer (evidence = sentence number, up to 3 retries, same retry text)
   score rows    tier2.llm_scoring.assemble (law-level backstop, shared format)
@@ -14,7 +14,7 @@ rebuild(), format_check.py and validate.py read them unchanged.
 (max 60 words) before the scores; the few-shot answers show the codebook's own "why". The rows keep method
 "llama" (her format check), the try name says "reasoning", and the reasoning text is kept in `notes`.
 
-    python llm_vllm_a.py --split $T/split_v1 --side tune --root $T/llm_tries/llama \
+    python scripts/kuma/llm_vllm_a.py --split $T2/split_v1 --side tune --root $T2/llm_tries/llama \
         --try llama_bf16_v1 --try-reasoning llama_bf16_reasoning_v1
 """
 from __future__ import annotations
@@ -26,8 +26,8 @@ import sys
 import time
 from pathlib import Path
 
-A_REPO = Path(os.environ.get("A_REPO", Path.home() / "cs433" / "ml4s-A"))
-sys.path.insert(0, str(A_REPO / "src"))
+ROOT = Path(__file__).resolve().parents[2]          # repository root (scripts/kuma/ -> ../..)
+sys.path.insert(0, str(ROOT / "src"))
 
 import pandas as pd  # noqa: E402
 

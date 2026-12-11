@@ -1,27 +1,27 @@
 #!/bin/bash
-# Rebuild provisions.csv with Sara's (person A) own scripts, on Kuma, while waiting for her file.
-# Same steps as her branch tier2-person-a (codebook changelog 2026-12-02, "provisions_v3"):
+# Rebuild provisions.csv (Tier 2 step 2A, person A's scripts) on a GPU. From the repository root:
+#     sbatch scripts/kuma/a_provisions.sbatch
+# Steps (codebook changelog 2026-12-02, "provisions_v3"):
 #   units -> embeddings (mpnet, bge-m3) -> hybrid retrieval BM25 + mpnet (RRF, sub-queries), top 5.
-# Her code lives in its own folder ~/cs433/ml4s-A (never mixed with B's repo); outputs in
-# ~/cs433/ml4s-A/data/processed/tier2/. Her scripts refuse to overwrite: a step already done is skipped.
-# The FINAL runs must use Sara's file (everyone scores the same rows): compare with hers when it arrives.
-#      sbatch ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/a_provisions.sbatch
-#SBATCH --job-name=cs433-a-provisions
+# Needs the raw law texts (python scripts/download_laws.py --dest data) and the models
+# (python scripts/kuma/download_models.py --provisions). Outputs in data/processed/tier2/ ; a step whose output
+# exists is skipped. units/ and provisions_v3/ are in git: to rebuild and compare, set T2_OUT to a new folder.
+#SBATCH --job-name=ml4s-a-provisions
 #SBATCH --partition=l40s
 #SBATCH --qos=academic
 #SBATCH --gpus=1
 #SBATCH --cpus-per-task=8
 #SBATCH --time=01:30:00
-#SBATCH --output=/home/%u/cs433/logs/%x-%j.out
+#SBATCH --output=logs/%x-%j.out
 #SBATCH --account=cs-433
 set -euo pipefail
-source "$HOME/cs433/ml4s-ai-regulation-rsy/scripts/kuma/env.sh"   # venv, HF cache on /scratch
+REPO="${SLURM_SUBMIT_DIR:-$PWD}"
+[ -f "$REPO/scripts/kuma/env.sh" ] || { echo "run from the repository root: sbatch scripts/kuma/a_provisions.sbatch"; exit 1; }
+source "$REPO/scripts/kuma/env.sh"      # venv, model caches, cd to the repository root
 export HF_HUB_OFFLINE=1
-A="$HOME/cs433/ml4s-A"
-cd "$A"
-[ -f docs/tier2/codebook.yaml ] || { echo "missing $A (Sara's branch)"; exit 1; }
-T="$A/data/processed/tier2"
+T="${T2_OUT:-$T2}"
 mkdir -p "$T"
+echo "commit: $(git rev-parse HEAD) | output: $T"
 
 echo "=== 1/4 units"
 [ -f "$T/units/units.csv" ] || python scripts/tier2/build_units.py --out "$T/units/units.csv"
