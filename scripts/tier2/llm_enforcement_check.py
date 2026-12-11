@@ -71,7 +71,7 @@ def main():
     for name, rows in [("enforcement_check_summary", summary), ("enforcement_levels", levels),
                        ("enforcement_source", sources)]:
         with open(a.out / f"{name}.csv", "w", encoding="utf-8", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(rows[0]))
+            w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")   # same bytes on every OS
             w.writeheader()
             w.writerows(rows)
     (a.out / "command.json").write_text(json.dumps({"command": "python " + " ".join(sys.argv)}, indent=1))
