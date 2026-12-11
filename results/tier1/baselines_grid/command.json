@@ -1,0 +1,6 @@
+{
+ "command": "python scripts/tier1/baselines_grid.py --baselines results/tier1/baselines_m3 --out results/tier1/baselines_grid",
+ "seed": 0,
+ "git_commit": "",
+ "rule": "many-to-many, cosine >= 0.5 (validate_grid.py)"
+}
