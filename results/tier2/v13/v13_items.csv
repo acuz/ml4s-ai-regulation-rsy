@@ -1,0 +1,36 @@
+item,provision_id,instrument_id,jurisdiction,dimension,stratum,e_gap_axis,language,axes_used,excluded_reason,expert_relevant,expert_strength,expert_breadth,expert_enforcement,expert_comment,rules_relevant,rules_strength,rules_breadth,rules_enforcement,nli_relevant,nli_strength,nli_breadth,nli_enforcement,qwen_relevant,qwen_strength,qwen_breadth,qwen_enforcement,llama_relevant,llama_strength,llama_breadth,llama_enforcement,mistral_relevant,mistral_strength,mistral_breadth,mistral_enforcement,m3_relevant,m3_strength,m3_breadth,m3_enforcement,majority_strength,majority_breadth,majority_enforcement
+1,US_TX_TRAIGA_2025_p0057,US_TX_TRAIGA_2025,US-Texas,D09,A_suspicious_zero,,en,True,,True,2.0,1.0,0.0,,False,0,0,0,True,1,2,0,False,0,0,0,True,3,1,3,True,3,2,3,False,0,0,0,3.0,,3
+2,INT_AISR_2025_p0075,INT_AISR_2025,International,D04,E_disagreement,breadth,en,True,,False,0.0,0.0,0.0,,False,0,0,0,True,2,2,0,False,0,0,0,True,0,2,0,True,1,2,0,False,0,0,0,0.0,2.0,0
+3,INT_AISR_2025_p0513,INT_AISR_2025,International,D02,E_disagreement,breadth,en,True,,False,0.0,0.0,0.0,,False,0,0,0,False,0,0,0,False,0,0,0,True,1,2,0,True,1,2,1,False,0,0,0,1.0,2.0,0
+4,INT_AISR_2026_p0468,INT_AISR_2026,International,D04,C_AISR_strength_gt1,,en,True,,False,0.0,0.0,0.0,,True,3,2,0,True,0,0,0,False,0,0,0,True,0,0,0,True,0,0,0,True,3,2,0,0.0,0.0,0
+5,INT_AISR_2025_p0218,INT_AISR_2025,International,D05,C_AISR_strength_gt1,,en,True,,False,0.0,0.0,0.0,,True,3,2,0,True,0,0,0,False,0,0,0,True,1,2,0,True,1,1,0,False,0,0,0,1.0,,0
+6,KR_AIBASIC_2026_p0128,KR_AIBASIC_2026,Korea,D05,A_suspicious_zero,,ko,True,,True,3.0,2.0,0.0,,False,0,0,0,True,3,2,3,True,3,2,3,True,3,2,3,True,3,2,3,False,0,0,0,3.0,2.0,3
+7,KR_AIBASIC_2026_p0132,KR_AIBASIC_2026,Korea,D02,F_translation,,ko,True,,True,2.0,3.0,1.0,,True,0,0,0,True,1,2,1,True,3,2,3,True,3,2,3,True,3,2,3,True,3,2,3,3.0,2.0,3
+8,INT_AISR_2025_p0599,INT_AISR_2025,International,D02,C_AISR_strength_gt1,,en,True,,False,0.0,0.0,0.0,,True,2,2,0,False,0,0,0,False,0,0,0,True,3,3,0,True,0,1,0,True,3,2,0,0.0,,0
+9,INT_AISR_2025_p0521,INT_AISR_2025,International,D08,C_AISR_strength_gt1,,en,True,,False,0.0,0.0,0.0,,True,2,1,0,False,0,0,0,False,0,0,0,True,0,0,0,True,0,1,0,True,3,2,0,0.0,0.0,0
+10,INT_G7_PRINC_2023_p0001,INT_G7_PRINC_2023,International,D02,D_offtopic_fail,,en,True,,False,0.0,0.0,0.0,,True,1,3,0,False,0,0,0,False,0,0,0,True,0,3,0,True,1,2,0,True,1,2,0,0.0,,0
+11,KR_AIBASIC_2026_p0129,KR_AIBASIC_2026,Korea,D05,A_suspicious_zero,,ko,True,,True,3.0,2.0,0.0,,False,0,0,0,True,3,2,3,True,3,2,3,True,3,2,3,True,3,2,3,False,0,0,0,3.0,2.0,3
+12,EU_AIACT_2024_p0046,EU_AIACT_2024,EU,D11,E_disagreement,breadth,en,False,expert 'no' but scores given,False,,,,,True,3,2,3,True,3,2,3,True,0,0,0,True,0,0,0,True,0,0,0,True,3,0,3,0.0,0.0,0
+13,KR_AIBASIC_2026_p0122,KR_AIBASIC_2026,Korea,D02,B_index_driver,,ko,False,expert 'yes' but no scores,True,,,,,True,1,2,0,False,0,0,0,False,0,0,0,False,0,0,0,True,1,1,0,False,0,0,0,0.0,0.0,0
+14,EU_GDPR_2016_p0566,EU_GDPR_2016,EU,D09,E_disagreement,strength or enforcement,en,True,,True,2.0,1.0,0.0,,True,2,2,3,True,1,2,1,True,0,2,0,True,0,3,0,True,3,2,3,True,0,2,0,0.0,2.0,0
+15,BR_PL2338_p0102,BR_PL2338,Brazil,D10,B_index_driver,,pt,True,,True,3.0,2.0,1.0,,True,3,2,3,False,0,0,0,True,3,2,3,True,3,2,3,True,3,2,3,True,3,2,3,3.0,2.0,3
+16,US_TX_TRAIGA_2025_p0006,US_TX_TRAIGA_2025,US-Texas,D11,A_suspicious_zero,,en,True,,False,0.0,0.0,0.0,,False,0,0,0,False,0,0,0,True,3,1,3,True,3,2,3,True,0,1,0,False,0,0,0,3.0,1.0,3
+17,US_NIST_RMF_2023_p0082,US_NIST_RMF_2023,US,D01,D_offtopic_fail,,en,True,,False,0.0,0.0,0.0,,True,1,3,0,False,0,0,0,False,0,0,0,True,1,2,0,True,1,2,0,True,1,3,0,1.0,2.0,0
+18,CN_GENAI_2023_p0011,CN_GENAI_2023,China,D01,A_suspicious_zero,,zh,True,,False,0.0,0.0,0.0,,False,0,0,0,False,0,0,0,False,0,0,0,True,0,2,0,True,1,2,0,False,0,0,0,0.0,2.0,0
+19,JP_AIPROMO_2025_p0014,JP_AIPROMO_2025,Japan,D06,B_index_driver,,en,True,,True,1.0,3.0,0.0,,True,1,2,0,False,0,0,0,False,0,0,0,True,1,0,0,True,1,1,0,False,0,0,0,1.0,0.0,0
+20,US_TX_TRAIGA_2025_p0021,US_TX_TRAIGA_2025,US-Texas,D11,A_suspicious_zero,,en,True,,True,3.0,1.0,0.0,,False,0,0,0,True,3,2,3,True,3,2,3,True,3,3,3,True,3,2,3,False,0,0,0,3.0,2.0,3
+21,CN_LABEL_2025_p0003,CN_LABEL_2025,China,D01,A_suspicious_zero,,zh,True,,False,0.0,0.0,0.0,,False,0,0,0,False,0,0,0,False,0,0,0,False,0,0,0,True,0,0,0,False,0,0,0,0.0,0.0,0
+22,EU_OMNIBUS_2026_p0044,EU_OMNIBUS_2026,EU,D09,E_disagreement,strength or enforcement,en,True,,True,1.0,1.0,0.0,,True,1,2,3,True,3,2,3,True,3,2,3,True,0,0,0,True,3,2,3,True,1,2,3,3.0,2.0,3
+23,INT_OECD_2024_p0015,INT_OECD_2024,International,D02,D_offtopic_fail,,en,True,,False,0.0,0.0,0.0,,True,1,3,0,True,1,2,0,False,0,0,0,True,0,2,0,True,3,2,0,True,1,2,0,0.0,2.0,0
+24,BR_PL2338_p0043,BR_PL2338,Brazil,D01,F_translation,,pt,True,,True,2.0,2.0,0.0,,True,2,3,3,True,2,2,3,True,3,2,3,True,3,3,3,True,3,2,3,True,3,2,3,3.0,2.0,3
+25,EU_ALTAI_2020_p0026,EU_ALTAI_2020,EU,D02,E_disagreement,breadth,en,True,,True,1.0,3.0,0.0,,False,0,0,0,False,0,0,0,False,0,0,0,True,1,2,0,True,3,2,0,False,0,0,0,,2.0,0
+26,BR_PL2338_p0124,BR_PL2338,Brazil,D08,E_disagreement,strength or enforcement,pt,True,,True,2.0,1.0,3.0,,False,0,0,0,False,0,0,0,True,3,1,3,True,0,0,0,True,3,1,3,False,0,0,0,3.0,1.0,3
+27,EU_GDPR_2016_p0659,EU_GDPR_2016,EU,D03,D_offtopic_fail,,en,True,,True,3.0,3.0,3.0,,True,2,2,3,False,0,0,0,True,3,2,3,True,3,3,3,True,3,1,3,False,0,0,0,3.0,,3
+28,INT_UN_78265_p0022,INT_UN_78265,International,D07,B_index_driver,,en,True,,False,0.0,0.0,0.0,,True,2,3,2,False,0,0,0,False,0,0,0,True,0,3,0,True,0,2,0,True,3,3,2,0.0,,0
+29,US_TX_TRAIGA_2025_p0057,US_TX_TRAIGA_2025,US-Texas,D04,B_index_driver,,en,True,,False,0.0,0.0,0.0,,True,2,3,3,False,0,0,0,False,0,0,0,True,3,0,3,True,3,2,3,True,3,3,3,3.0,0.0,3
+30,CN_LABEL_2025_p0019,CN_LABEL_2025,China,D09,B_index_driver,,zh,True,,False,0.0,0.0,0.0,,True,2,2,3,True,3,2,2,True,3,1,2,True,0,0,0,True,3,2,2,True,3,2,3,3.0,,2
+31,IT_L132_2025_p0010,IT_L132_2025,Italy,D03,B_index_driver,,it,True,,True,2.0,3.0,0.0,,True,3,2,3,True,3,2,3,True,3,2,3,True,3,3,3,True,3,2,3,True,3,2,3,3.0,2.0,3
+32,US_TX_TRAIGA_2025_p0067,US_TX_TRAIGA_2025,US-Texas,D09,A_suspicious_zero,,en,True,,True,2.0,1.0,0.0,,False,0,0,0,True,1,2,1,False,0,0,0,True,0,0,0,True,0,1,0,False,0,0,0,0.0,0.0,0
+33,EU_ALTAI_2020_p0094,EU_ALTAI_2020,EU,D03,E_disagreement,strength or enforcement,en,True,,False,0.0,0.0,0.0,,True,0,2,3,True,3,2,0,True,3,2,1,True,3,3,0,True,3,3,0,True,3,2,3,3.0,3.0,0
+34,US_NIST_RMF_2023_p0095,US_NIST_RMF_2023,US,D07,B_index_driver,,en,True,,False,0.0,0.0,0.0,,True,1,2,0,False,0,0,0,False,0,0,0,True,1,2,0,True,0,2,0,False,0,0,0,0.0,2.0,0
+35,EU_DSA_2022_p0495,EU_DSA_2022,EU,D07,B_index_driver,,en,True,,False,0.0,0.0,0.0,,True,3,2,3,False,0,0,0,True,3,1,3,True,3,2,3,True,3,1,3,True,3,2,3,3.0,1.0,3

@@ -1,0 +1,11 @@
+item,axis,expert,rules,llm_majority,closer
+2,breadth,0.0,0,2.0,rules
+3,breadth,0.0,0,2.0,rules
+14,strength,2.0,2,0.0,rules
+14,enforcement,0.0,3,0.0,llm_majority
+22,strength,1.0,1,3.0,rules
+25,breadth,3.0,0,2.0,llm_majority
+26,strength,2.0,0,3.0,llm_majority
+26,enforcement,3.0,0,3.0,llm_majority
+33,strength,0.0,0,3.0,rules
+33,enforcement,0.0,3,0.0,llm_majority
