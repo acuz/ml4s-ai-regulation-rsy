@@ -1,0 +1,28 @@
+method,check,metric,value,threshold,pass
+mistral,V1,share of valid rows,1.0,100 %,True
+mistral,V1,provision x dimension rows missing,0.0,0,True
+mistral,V2,share of scores > 0 without valid evidence,0.1264,< 5 %,False
+mistral,V3,axis scores equal to the worked examples (of 24),20.0,>= 20,True
+mistral,V5,alpha strength vs paraphrase/scores_mistral.csv,0.7477,>= 0.80,False
+mistral,V5,alpha breadth vs paraphrase/scores_mistral.csv,0.4469,>= 0.80,False
+mistral,V5,alpha enforcement vs paraphrase/scores_mistral.csv,0.7391,>= 0.80,False
+mistral,V5,alpha strength vs rerun/scores_mistral.csv,1.0,>= 0.80,True
+mistral,V5,alpha breadth vs rerun/scores_mistral.csv,0.7391,>= 0.80,False
+mistral,V5,alpha enforcement vs rerun/scores_mistral.csv,0.9709,>= 0.80,True
+mistral,V5,alpha strength vs reverse_fewshot/scores_mistral.csv,0.7542,>= 0.80,False
+mistral,V5,alpha breadth vs reverse_fewshot/scores_mistral.csv,0.6274,>= 0.80,False
+mistral,V5,alpha enforcement vs reverse_fewshot/scores_mistral.csv,0.8295,>= 0.80,True
+mistral,V7,"share right (all tested edits, n=357)",0.2577,>= 80 %,False
+mistral,V7,"specificity (all tested edits, n=357)",0.7227,>= 80 %,False
+mistral,V8,"share of pairs respected (breadth, n=22)",0.8182,>= 80 %,True
+mistral,V8,"share of pairs respected (enforcement, n=32)",0.9688,>= 80 %,True
+mistral,V8,"share of pairs respected (score, n=22)",1.0,>= 80 %,True
+mistral,V8,"share of pairs respected (strength, n=22)",1.0,>= 80 %,True
+mistral,V9,AI Safety Reports: share strength <= 1 (n=77),0.961,>= 90 %,True
+mistral,V9,irrelevant provisions judged not relevant (n=159),0.0692,>= 90 %,False
+mistral,V11,most frequent strength level (all rows) = 0,0.4681,<= 80 %,True
+mistral,V11,"most frequent strength level (relevant rows, info) = 0",0.4467,info,
+mistral,V11,most frequent breadth level (all rows) = 2,0.435,<= 80 %,True
+mistral,V11,"most frequent breadth level (relevant rows, info) = 2",0.4525,info,
+mistral,V11,most frequent enforcement level (all rows) = 0,0.7159,<= 80 %,True
+mistral,V11,"most frequent enforcement level (relevant rows, info) = 0",0.7045,info,
