@@ -105,6 +105,46 @@ python scripts/tier1/export_llm_outputs.py --run data/processed/m3/all_notitles 
 scp -r <user>@<cluster>:<path to the repository>/results/tier1 results/
 ```
 
+## 7. Rerunning the LLM steps (optional, not needed for the results above)
+
+The results above reuse the saved Tier 1 LLM outputs (`data/processed/m3/laws_nohead/rounds/`, exported in step 5).
+To regenerate them with Qwen and compare with the saved run, use the commands of `src/method3.py`. Two rules:
+
+- **Work in a fresh clone, never in your working copy.** `src/method3.py` writes into `data/processed/m3/laws/`,
+  and `tier1.review` and `validate_grid.py` read `data/processed/m3/laws_nohead/`: the commands below move these
+  folders around, which is only safe in a throwaway copy.
+- **The human review is not rerun.** Its decisions (`notes/m3_review_decisions.yaml`) were written for the saved rc
+  dimensions. r1 is regenerated from the saved reviewed list (`data/reviewed/reviewed_noheadings.json`).
+
+Needs Ollama (https://ollama.com) with the same model, `ollama pull qwen2.5:7b`, and `ollama serve` running on the
+machine that runs the steps (a GPU node on a cluster). About 1 hour on one GPU for laws, mpnet, k-means, seeds 0–2.
+Even at temperature 0, another GPU or Ollama version can give slightly different answers: compare, do not expect
+identical files.
+
+```bash
+git clone https://github.com/acuz/ml4s-ai-regulation-rsy.git rerun && cd rerun
+python scripts/download_laws.py --dest data                     # raw texts, as in step 2
+M=data/processed/m3
+mv $M/laws $M/laws_saved && mv $M/laws_nohead $M/laws_nohead_saved
+# corpus without headings, embeddings, clusters (seeds 0-2), then put them where src/method3.py reads them
+python scripts/tier1/build_runs.py corpus  --out data/processed/m3_new --laws-only
+python scripts/tier1/build_runs.py embed   --out data/processed/m3_new --corpus laws --models mpnet --device cuda
+python scripts/tier1/build_runs.py cluster --out data/processed/m3_new --corpus laws --models mpnet --methods kmeans --seeds 0 1 2 --device cuda
+mv data/processed/m3_new/laws $M/laws
+# LLM rounds: r0 (read), rc (consensus), r1 (refine with the saved reviewed list)
+python src/method3.py read      --corpus laws --models mpnet --methods kmeans --seeds 0 1 2 --device cuda
+python src/method3.py consensus --corpus laws --models mpnet --methods kmeans --seeds 0 1 2
+python src/method3.py refine    --corpus laws --models mpnet --methods kmeans --seeds 0 1 2 --device cuda \
+    --revised data/reviewed/reviewed_noheadings.json
+# score against the grid (A9 rule): no_headings rows = the rerun, with_headings rows = the saved run
+mv $M/laws $M/laws_nohead && mv $M/laws_saved $M/laws
+PYTHONPATH=src python scripts/tier1/validate_grid.py --out results/tier1/m3_rerun
+```
+
+Compare `results/tier1/m3_rerun/validation_summary.csv` (no headings, mpnet) with the saved run in
+`results/tier1/m3/validation_summary.csv`: recall at level 11 0.39 / 0.36 / 0.48 for r0 / rc / r1, precision
+0.97 / 0.82 / 0.91. This sequence has not yet been run end to end.
+
 ## Reproducibility
 
 - Seeds: k-means `random_state = seed`; seeds 0–4 for stability, 0–2 for the baselines and the LLM runs; every seed
@@ -112,3 +152,4 @@ scp -r <user>@<cluster>:<path to the repository>/results/tier1 results/
 - Embeddings computed on another GPU can differ in the last digits, so cluster labels can differ slightly;
   the corpus itself is identical.
 - No result is overwritten; every result folder or file has a `command.json` with the command, seed and commit.
+- The LLM rounds are not regenerated for these results: the saved outputs are used (step 5); see step 7 to rerun them.
