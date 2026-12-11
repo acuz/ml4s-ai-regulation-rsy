@@ -1,0 +1,165 @@
+{
+ "corpus": "laws",
+ "model": "mpnet",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 1,
+ "llm": "qwen2.5:7b",
+ "round": "r0",
+ "wide": false,
+ "n_dims_target": [
+  10,
+  15
+ ],
+ "rules": 38,
+ "attempts": 3,
+ "problems": [
+  "37 dimensions (want 10-15)",
+  "bad dimension 'Compliance Function Independence'",
+  "bad dimension 'Prohibition of Non-Consensual AI-Generated Content'",
+  "bad dimension 'Uncertainty in Future AI Capabilities'",
+  "bad dimension 'Liability for Defective Products'",
+  "bad dimension 'Regulation of High-Impact AI'",
+  "bad dimension 'Enforcement Cooperation Between Authorities'",
+  "bad dimension 'Information Use for Compliance'",
+  "bad dimension 'Action Plan for Infringements'",
+  "bad dimension 'Interim Measures for Urgent Risks'",
+  "bad dimension 'Disclosure of AI-Generated Content'",
+  "bad dimension 'Presumption of Defectiveness'",
+  "bad dimension 'Risk Management and Tiers'",
+  "bad dimension 'Prohibition of Certain AI Practices'",
+  "bad dimension 'Preventing Harm from AI Systems'",
+  "bad dimension 'Evaluation Gap in AI Performance'",
+  "bad dimension 'Supervisory Fee for Providers'"
+ ],
+ "dropped": [
+  {
+   "label": "Standardization and Certification",
+   "support": 3
+  },
+  {
+   "label": "International Cooperation",
+   "support": 3
+  },
+  {
+   "label": "Compliance Function Independence",
+   "support": 3
+  },
+  {
+   "label": "Accountability for AI Systems",
+   "support": 3
+  },
+  {
+   "label": "Data Privacy and Provenance",
+   "support": 4
+  },
+  {
+   "label": "Prohibition of Non-Consensual AI-Generated Content",
+   "support": 3
+  },
+  {
+   "label": "Product Safety Requirements",
+   "support": 3
+  },
+  {
+   "label": "Uncertainty in Future AI Capabilities",
+   "support": 3
+  },
+  {
+   "label": "Liability for Defective Products",
+   "support": 3
+  },
+  {
+   "label": "Acceptable Use Policies",
+   "support": 4
+  },
+  {
+   "label": "Transparency of Data Processing",
+   "support": 3
+  },
+  {
+   "label": "Regulation of High-Impact AI",
+   "support": 3
+  },
+  {
+   "label": "Safety Measures for AI Systems",
+   "support": 3
+  },
+  {
+   "label": "Enforcement Cooperation Between Authorities",
+   "support": 0
+  },
+  {
+   "label": "Information Use for Compliance",
+   "support": 3
+  },
+  {
+   "label": "Continuous Monitoring and Adversarial Testing",
+   "support": 4
+  },
+  {
+   "label": "Joint and Several Liability",
+   "support": 3
+  },
+  {
+   "label": "Explainability and Transparency",
+   "support": 3
+  },
+  {
+   "label": "Action Plan for Infringements",
+   "support": 3
+  },
+  {
+   "label": "Data Subject's Right of Access",
+   "support": 3
+  },
+  {
+   "label": "Interim Measures for Urgent Risks",
+   "support": 3
+  },
+  {
+   "label": "Transparency in AI Systems",
+   "support": 3
+  },
+  {
+   "label": "Disclosure of AI-Generated Content",
+   "support": 3
+  },
+  {
+   "label": "Presumption of Defectiveness",
+   "support": 3
+  },
+  {
+   "label": "Risk Management and Tiers",
+   "support": 4
+  },
+  {
+   "label": "Prohibition of Certain AI Practices",
+   "support": 3
+  },
+  {
+   "label": "Accountability for AI-Generated Harm",
+   "support": 3
+  },
+  {
+   "label": "Training and Literacy Pathways",
+   "support": 0
+  },
+  {
+   "label": "Preventing Harm from AI Systems",
+   "support": 3
+  },
+  {
+   "label": "Evaluation Gap in AI Performance",
+   "support": 3
+  },
+  {
+   "label": "Supervisory Fee for Providers",
+   "support": 3
+  },
+  {
+   "label": "Responsible Information Sharing and Reporting",
+   "support": 0
+  }
+ ]
+}

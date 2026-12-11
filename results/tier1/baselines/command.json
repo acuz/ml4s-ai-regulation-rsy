@@ -1,0 +1,11 @@
+{
+ "command": "python scripts/tier1/baselines.py --run data/processed/tier1/rebuild/laws --seeds 0 1 2 --device cuda --out results/tier1/baselines",
+ "seed": 0,
+ "git_commit": "",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "k": 12
+}

@@ -1,0 +1,30 @@
+{
+ "corpus": "laws",
+ "model": "mpnet",
+ "method": "kmeans",
+ "k": 12,
+ "merge_seed": 1,
+ "llm": "qwen2.5:7b",
+ "round": "rc",
+ "wide": false,
+ "n_dims_target": [
+  10,
+  15
+ ],
+ "rules": 29,
+ "attempts": 3,
+ "problems": [
+  "bad dimension 'International Cooperation'",
+  "bad dimension 'Ethical and Legal Compliance'",
+  "bad dimension 'Incident Management and Reporting'",
+  "bad dimension 'Compliance Function Independence'",
+  "bad dimension 'Joint and Several Liability'",
+  "bad dimension 'Prohibition of Harmful AI Systems'"
+ ],
+ "dropped": [
+  {
+   "label": "Compliance Function Independence",
+   "support": 3
+  }
+ ]
+}
