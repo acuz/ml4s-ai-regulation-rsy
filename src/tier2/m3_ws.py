@@ -201,10 +201,8 @@ def run_m3(prov: pd.DataFrame, S: dict[str, pd.DataFrame], emb: np.ndarray, lexi
     for i, r in enumerate(prov.itertuples()):
         rel = bool(pred["relevant"][i])
         lv = {a: int(pred[a][i]) if rel else 0 for a in LABEL_AXES}
+        # 2026-12-11 (codebook changelog): provision level only; the law level is applied at aggregation
         e, src = lv["enforcement_text"], "text"
-        g = general.get(r.instrument_id, 0)
-        if lv["strength"] >= 2 and e < g:                        # codebook law_level_backstop
-            e, src = g, "law"
         ev, from_ = {}, []
         for a, col in EVIDENCE_OF.items():
             ev[col] = ""

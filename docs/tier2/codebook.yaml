@@ -115,6 +115,28 @@
 #   so it can be longer than text_en. Matters for V10.
 # 2026-12-02 (Sara): AI Act = original Regulation 2024/1689 + Digital Omnibus as separate instruments;
 #   the consolidated text (2026-07-27) is not used (it would count the same rules twice).
+# 2026-12-11 (Sara, branch a-v13-variants, after the V13 expert check; to be agreed by the group):
+#   (1) enforcement.law_level_backstop is applied AT AGGREGATION, as its description says, in
+#   scripts/tier2/index_and_stri.py and in V8 (src/tier2/validate.py aggregate): an instrument x dimension
+#   cell with strength >= 2 gets at least the instrument's general_enforcement. For the six frozen methods
+#   (backstop already applied per provision) validation and index are byte-identical (checked).
+#   (2) M1 rules v3 (src/tier2/m1_rules.py switches, defaults = frozen v2), tuned on split_v1/tune only
+#   (data/processed/tier2/scores_rules_v3/tune/tries.csv, 8 tries), run once on test (.../test/final,
+#   results/tier2/rules_v3/): enforcement per provision (law level at aggregation); provisions of a
+#   "not normative" instrument not relevant; "AA" PDF artefact of the Texas bill removed for the relevance
+#   test; relevance keywords from the dimension definitions (D05, D09, D11); D07 keywords restricted to
+#   registration and conformity. Tried and not kept: dimension keyword in the same sentence as the duty
+#   (worse on the tune expert items), skipping definition sentences (no effect). Test: 16/18 checks (V9
+#   irrelevant 0.899 fails as in v2; V11 enforcement-0 0.899 fails, expected when enforcement is per
+#   provision), index rho vs v2 = 0.983. The fixes were designed after reading the 35 V13 items.
+#   (3) Every method: the provision's `enforcement` = its provision level (enforcement_text, source "text");
+#   the law level is never applied per provision any more (src/tier2/common.py apply_backstop, llm_scoring.py
+#   to_row, m3_ws.py; M1 through the v3 switch, M1() defaults kept = frozen v2 for reproducibility). Existing
+#   scores converted without rerun (enforcement := enforcement_text; enforcement_text is computed before the
+#   backstop and nothing else depends on it): results/tier2/provision_enforcement/<method>/. Index identical to
+#   the frozen one for every method (checked). Checks on test: rules v3 16/18, nli 12/18, qwen 15/24,
+#   llama 11/24, mistral 11/24, m3 21/24 (V11 enforcement-0 now fails for all; V5 enforcement for llama and
+#   mistral). V13 enforcement within one level of the expert: 0.82-0.97 (0.64-0.73 before).
 #
 # One file, read by every scoring method:
 #   M1 rules and lexicons -> lexicons.* and axes.*.levels[*].cues
@@ -458,10 +480,11 @@ axes:
       description: >
         Penalties are often in a separate article. For each instrument we record once
         its general enforcement level (instruments[*].general_enforcement: 0-3, from its
-        penalties chapter). At aggregation, a provision with strength >= 2 and
-        enforcement lower than that level receives enforcement = general_enforcement,
-        flagged enforcement_source = "law". Keep the provision-level score in
-        enforcement_text for transparency.
+        penalties chapter). Each provision keeps its own level (enforcement = enforcement_text,
+        enforcement_source = "text"). At aggregation (instrument x dimension, after the max
+        over provisions), a cell with strength >= 2 and enforcement lower than that level
+        receives enforcement = general_enforcement (changelog 2026-12-11; before, the level
+        was given to each provision, which gives the same aggregated table).
       applies_when: strength >= 2 and the instrument's penalty article covers infringements of the provision's chapter (default yes for horizontal laws; check per instrument).
     edge_cases:
       - "Civil liability to pay damages (D08 provisions) counts as level 3 on this axis."
@@ -548,7 +571,7 @@ m1_rules:
     - "if match enforcement_order -> 2"
     - "if match enforcement_supervision -> 1"
     - "else -> 0"
-    - "then apply enforcement.law_level_backstop"
+    - "the law level (enforcement.law_level_backstop) is applied at aggregation, not here"
   confidence: "high if exactly one rule fired per axis, low if a default was used, medium otherwise"
   evidence: "the sentence containing the first matched cue"
 
