@@ -1,0 +1,8 @@
+{
+ "llm": "qwen2.5:7b",
+ "runtime": "Ollama",
+ "temperature": 0,
+ "run": "data\\processed\\m3\\all_notitles",
+ "config": "mpnet+gc_kmeans_k12",
+ "ollama_info": {}
+}

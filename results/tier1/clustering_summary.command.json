@@ -1,0 +1,5 @@
+{
+ "command": "python scripts/tier1/clustering_summary.py --out results/tier1/clustering_summary.csv --run laws_noheadings=data/processed/tier1/rebuild/laws --run laws_headings=data/processed/m3/laws",
+ "seed": 0,
+ "git_commit": ""
+}

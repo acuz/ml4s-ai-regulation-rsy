@@ -1,0 +1,248 @@
+{
+ "kmeans_keywords": {
+  "0": [
+   "gai / ai / content: gai, ai, content, data, gai systems, risks, systems, provenance",
+   "ai / models / general purpose: ai, models, general purpose, purpose ai, model, systems, general, purpose",
+   "shall / article / paragraph: shall, article, paragraph, supervisory authority, authority, supervisory, commission, referred",
+   "ai / systems / ai systems: ai, systems, ai systems, human, did, data, use, trustworthy",
+   "product / manufacturer / damage: product, manufacturer, damage, directive, liability, injured, injured person, market",
+   "risk / data / model: risk, data, model, use, information, ai, including, development",
+   "regulation / shall / article: regulation, shall, article, union, european, large online, online, member",
+   "ai / risk / risks: ai, risk, risks, systems, ai systems, general purpose, purpose ai, management",
+   "data / personal data / personal: data, personal data, personal, processing, controller, data subject, protection, subject",
+   "ai / regulation / systems: ai, regulation, systems, ai systems, risk ai, shall, risk, article",
+   "content / ai / generated: content, ai, generated, information, ai generated, synthetic content, data, intimate",
+   "artificial / artificial intelligence / intelligence: artificial, artificial intelligence, intelligence, development, ai, technology, systems, research"
+  ],
+  "1": [
+   "online / large online / shall: online, large online, shall, services, online platforms, large, information, online search",
+   "ai / systems / ai systems: ai, systems, ai systems, human, data, did, use, trustworthy ai",
+   "product / defectiveness / manufacturer: product, defectiveness, manufacturer, defective, damage, market, defectiveness product, software",
+   "regulation / article / european: regulation, article, european, shall, union, eu, member, directive",
+   "ai / general purpose / purpose ai: ai, general purpose, purpose ai, models, general, purpose, systems, model",
+   "gai / ai / data: gai, ai, data, content, gai systems, risks, systems, use",
+   "shall / article / supervisory authority: shall, article, supervisory authority, supervisory, authority, paragraph, member, referred",
+   "ai / regulation / ai systems: ai, regulation, ai systems, systems, risk ai, shall, article, high risk",
+   "content / ai / generated: content, ai, generated, ai generated, data, models, information, synthetic content",
+   "data / personal data / personal: data, personal data, personal, processing, controller, data subject, protection, subject",
+   "artificial / artificial intelligence / intelligence: artificial, artificial intelligence, intelligence, ai, development, technology, systems, research",
+   "ai / risk / risks: ai, risk, risks, systems, ai systems, general purpose, purpose ai, models"
+  ],
+  "2": [
+   "shall / article / supervisory authority: shall, article, supervisory authority, authority, supervisory, paragraph, commission, member",
+   "gai / content / ai: gai, content, ai, data, gai systems, generated, information, systems",
+   "article / european / regulation: article, european, regulation, shall, union, eu, council, parliament",
+   "product / manufacturer / damage: product, manufacturer, damage, directive, injured, liability, liable, injured person",
+   "risk / data / ai: risk, data, ai, model, use, systems, risks, measures",
+   "ai / general purpose / purpose ai: ai, general purpose, purpose ai, models, model, systems, general, purpose",
+   "ai / systems / ai systems: ai, systems, ai systems, human, data, did, use, trustworthy",
+   "data / personal data / personal: data, personal data, personal, processing, controller, data subject, subject, protection",
+   "ai / regulation / ai systems: ai, regulation, ai systems, systems, risk ai, shall, article, high risk",
+   "ai / risk / risks: ai, risk, risks, systems, ai systems, general purpose, purpose ai, models",
+   "intelligence / artificial intelligence / artificial: intelligence, artificial intelligence, artificial, development, ai, intelligence systems, technology, systems",
+   "large online / online / services: large online, online, services, shall, online search, large, information, online platforms"
+  ]
+ },
+ "ward": {
+  "0": [
+   "product / manufacturer / defectiveness: product, manufacturer, defectiveness, defective, directive, damage, market, liability",
+   "shall / article / supervisory authority: shall, article, supervisory authority, member, regulation, union, supervisory, authority",
+   "ai / artificial / artificial intelligence: ai, artificial, artificial intelligence, intelligence, systems, development, technology, intelligence systems",
+   "ai / regulation / systems: ai, regulation, systems, ai systems, shall, risk, risk ai, high risk",
+   "ai / systems / risk: ai, systems, risk, ai systems, did, risks, use, data",
+   "ai / general purpose / purpose ai: ai, general purpose, purpose ai, systems, general, data, model, purpose",
+   "gai / ai / content: gai, ai, content, data, risks, provenance, gai systems, systems",
+   "data / personal data / personal: data, personal data, personal, controller, processing, data subject, subject, regulation",
+   "large online / online / online search: large online, online, online search, large, online platforms, shall, search, providers",
+   "ai / data / risk: ai, data, risk, model, red, systems, use, risks",
+   "ai / systems / ai systems: ai, systems, ai systems, risks, general purpose, risk, purpose ai, models",
+   "content / ai / generated: content, ai, generated, generated synthetic, synthetic content, intimate, shall, ai generated"
+  ],
+  "1": [
+   "ai / risk / risks: ai, risk, risks, systems, ai systems, models, general purpose, purpose ai",
+   "ai / data / content: ai, data, content, systems, generated, ai systems, use, bias",
+   "shall / article / regulation: shall, article, regulation, supervisory, supervisory authority, commission, paragraph, member",
+   "ai / regulation / systems: ai, regulation, systems, ai systems, shall, risk, risk ai, article",
+   "ai / systems / general purpose: ai, systems, general purpose, purpose ai, ai systems, general, models, purpose",
+   "ai / systems / ai systems: ai, systems, ai systems, trustworthy, trustworthy ai, human, data, use",
+   "settlement / dispute settlement / shall: settlement, dispute settlement, shall, risk, information, ai, dispute, service",
+   "artificial / artificial intelligence / intelligence: artificial, artificial intelligence, intelligence, ai, development, systems, intelligence systems, technology",
+   "large online / online / shall: large online, online, shall, online search, services, large, online platforms, digital services",
+   "data / personal data / personal: data, personal data, personal, controller, processing, data subject, subject, protection",
+   "product / manufacturer / defectiveness: product, manufacturer, defectiveness, defective, damage, directive, injured, injured person",
+   "gai / ai / content: gai, ai, content, data, risks, information, gai systems, systems"
+  ],
+  "2": [
+   "ai / gai / content: ai, gai, content, data, systems, bias, information, generated",
+   "data / biometric / law: data, biometric, law, risk, ai, article, rights, red",
+   "ai / risk / risks: ai, risk, risks, models, systems, ai systems, general purpose, purpose ai",
+   "ai / systems / ai systems: ai, systems, ai systems, data, did, model, human, use",
+   "shall / article / supervisory authority: shall, article, supervisory authority, regulation, supervisory, commission, paragraph, authority",
+   "data / personal / personal data: data, personal, personal data, processing, controller, data subject, protection, subject",
+   "ai / regulation / ai systems: ai, regulation, ai systems, systems, shall, article, risk ai, high risk",
+   "online / large online / services: online, large online, services, shall, information, large, digital services, online search",
+   "artificial intelligence / intelligence / artificial: artificial intelligence, intelligence, artificial, ai, development, technology, systems, shall",
+   "ai / models / general purpose: ai, models, general purpose, systems, purpose ai, general, training, purpose",
+   "product / defectiveness / manufacturer: product, defectiveness, manufacturer, defective, damage, liability, directive, defectiveness product",
+   "ai / systems / ai systems: ai, systems, ai systems, trustworthy, human, data, trustworthy ai, use"
+  ]
+ },
+ "normative_ward": {
+  "0": [
+   "ai / systems / ai systems: ai, systems, ai systems, risk, risks, models, model, general purpose",
+   "ai / systems / data: ai, systems, data, ai systems, purpose ai, general purpose, use, purpose",
+   "online / large online / services: online, large online, services, shall, large, information, online platforms, online search",
+   "data / shall / supervisory authority: data, shall, supervisory authority, article, supervisory, controller, authority, processor",
+   "ai / regulation / systems: ai, regulation, systems, ai systems, risk ai, risk, article, high risk",
+   "data / personal data / personal: data, personal data, personal, processing, data subject, controller, subject, protection",
+   "article / shall / member: article, shall, member, european, union, regulation, authority, supervisory authority",
+   "product / manufacturer / damage: product, manufacturer, damage, directive, liability, injured, market, injured person",
+   "content / ai / generated: content, ai, generated, ai generated, data, information, synthetic content, generative",
+   "shall / fines / article: shall, fines, article, administrative fines, imposed, fine, penalty, administrative",
+   "intelligence / artificial / artificial intelligence: intelligence, artificial, artificial intelligence, ai, development, technology, research, utilization",
+   "shall / article / commission: shall, article, commission, paragraph, referred, regulation, board, committee"
+  ],
+  "1": [
+   "intelligence / artificial intelligence / artificial: intelligence, artificial intelligence, artificial, ai, development, shall, technology, research",
+   "content / ai / generated: content, ai, generated, biometric, data, generated synthetic, synthetic content, intimate",
+   "ai / regulation / ai systems: ai, regulation, ai systems, systems, article, risk, risk ai, high risk",
+   "article / european / regulation: article, european, regulation, eu, shall, council, parliament, european parliament",
+   "ai / systems / risk: ai, systems, risk, ai systems, models, model, risks, general purpose",
+   "data / personal / personal data: data, personal, personal data, processing, controller, protection, subject, data subject",
+   "shall / services coordinator / digital services: shall, services coordinator, digital services, services, information, coordinator, article, regulation",
+   "product / manufacturer / damage: product, manufacturer, damage, directive, liability, injured, market, software",
+   "attorney / shall / attorney general: attorney, shall, attorney general, article, imposed, fines, law, penalty",
+   "large online / online / online search: large online, online, online search, large, online platforms, information, shall, providers",
+   "shall / article / paragraph: shall, article, paragraph, supervisory, supervisory authority, authority, referred, commission",
+   "ai / systems / ai systems: ai, systems, ai systems, data, general purpose, purpose ai, use, human"
+  ],
+  "2": [
+   "ai / risk / models: ai, risk, models, risks, model, systems, ai systems, data",
+   "shall / article / supervisory: shall, article, supervisory, supervisory authority, authority, paragraph, commission, member",
+   "online / large online / services: online, large online, services, shall, large, information, providers, online platforms",
+   "content / generated / ai: content, generated, ai, ai generated, synthetic content, data, provenance, information",
+   "ai / systems / ai systems: ai, systems, ai systems, general purpose, purpose ai, models, data, risks",
+   "ai / regulation / ai systems: ai, regulation, ai systems, systems, article, eu, risk ai, high risk",
+   "data / controller / shall: data, controller, shall, processor, controller processor, processing, supervisory authority, authority",
+   "intelligence / artificial intelligence / artificial: intelligence, artificial intelligence, artificial, ai, development, systems, technology, research",
+   "fines / shall / article: fines, shall, article, imposed, administrative fines, attorney, fine, administrative",
+   "product / defective / defectiveness: product, defective, defectiveness, manufacturer, damage, directive, liability, injured",
+   "data / personal data / personal: data, personal data, personal, processing, controller, subject, data subject, protection",
+   "article / european / shall: article, european, shall, council, eu, regulation, european parliament, parliament"
+  ]
+ },
+ "topics_hdbscan": {
+  "0": [
+   "ai / systems / artificial: ai, systems, artificial, artificial intelligence, intelligence, shall, article, regulation",
+   "ai / risk / risks: ai, risk, risks, systems, general purpose, purpose ai, models, ai systems",
+   "shall / article / supervisory authority: shall, article, supervisory authority, regulation, supervisory, authority, commission, paragraph",
+   "product / defective / manufacturer: product, defective, manufacturer, directive, eu, damage, european, market",
+   "ai / systems / general purpose: ai, systems, general purpose, purpose ai, ai systems, general, models, purpose",
+   "content / ai / generated: content, ai, generated, information, ai generated, synthetic content, data, identifiers",
+   "ai / risks / govern: ai, risks, govern, map, ai actors, risk, documented, systems",
+   "ai / systems / ai systems: ai, systems, ai systems, data, did, human, use, trustworthy",
+   "data / personal data / personal: data, personal data, personal, controller, processing, data subject, protection, subject",
+   "gai / ai / content: gai, ai, content, risks, data, provenance, content provenance, gai systems",
+   "large online / online / online platforms: large online, online, online platforms, services, shall, digital services, online search, large",
+   "energy / ai / emissions: energy, ai, emissions, data, carbon, use, purpose ai, general purpose"
+  ],
+  "1": [
+   "ai / intelligence / artificial: ai, intelligence, artificial, artificial intelligence, systems, ai systems, development, data",
+   "ai / risk / risks: ai, risk, risks, systems, ai systems, did, general purpose, purpose ai",
+   "ai / biological / systems: ai, biological, systems, general purpose, chemical, purpose ai, resilience, capabilities",
+   "product / manufacturer / defectiveness: product, manufacturer, defectiveness, directive, damage, liability, economic operator, member",
+   "gai / ai / data: gai, ai, data, risks, content, provenance, content provenance, systems",
+   "data / personal data / personal: data, personal data, personal, processing, controller, regulation, shall, article",
+   "ai / general purpose / purpose ai: ai, general purpose, purpose ai, systems, models, general, data, purpose",
+   "shall / article / regulation: shall, article, regulation, supervisory authority, paragraph, commission, european, union",
+   "content / ai / generated: content, ai, generated, information, ai generated, violent, identifiers, dangerous violent",
+   "ai / regulation / systems: ai, regulation, systems, ai systems, risk ai, shall, article, high risk",
+   "large online / online / shall: large online, online, shall, services, online search, digital services, large, online platforms",
+   "ai / models / model: ai, models, model, training, weight, general purpose, systems, open weight"
+  ],
+  "2": [
+   "data / personal data / personal: data, personal data, personal, controller, processing, processor, data subject, subject",
+   "shall / article / regulation: shall, article, regulation, supervisory, supervisory authority, member, authority, commission",
+   "ai / risk / systems: ai, risk, systems, risks, ai systems, did, use, risk management",
+   "artificial / artificial intelligence / intelligence: artificial, artificial intelligence, intelligence, article, ai, development, technology, law",
+   "ai / general purpose / purpose ai: ai, general purpose, purpose ai, models, systems, capabilities, general, purpose",
+   "content / ai / generated: content, ai, generated, ai generated, identifiers, generated synthetic, shall, synthetic content",
+   "large online / online / shall: large online, online, shall, services, online search, online platforms, digital services, regulation",
+   "energy / ai / emissions: energy, ai, emissions, data, data centre, purpose ai, general purpose, carbon",
+   "ai / systems / ai systems: ai, systems, ai systems, data, trustworthy, trustworthy ai, human, rights",
+   "ai / regulation / systems: ai, regulation, systems, shall, ai systems, risk ai, article, high risk",
+   "product / manufacturer / defective: product, manufacturer, defective, directive, damage, market, liability, injured",
+   "gai / content / ai: gai, content, ai, data, gai systems, risks, information, violent"
+  ]
+ },
+ "random": {
+  "0": [
+   "ai / systems / data: ai, systems, data, ai systems, shall, risk, information, article",
+   "ai / data / systems: ai, data, systems, shall, article, risk, information, ai systems",
+   "ai / data / systems: ai, data, systems, regulation, shall, risk, ai systems, article",
+   "ai / data / systems: ai, data, systems, ai systems, regulation, risk, shall, article",
+   "ai / data / systems: ai, data, systems, shall, article, risk, ai systems, information",
+   "ai / data / systems: ai, data, systems, shall, ai systems, information, article, regulation",
+   "ai / data / systems: ai, data, systems, shall, ai systems, information, article, regulation",
+   "ai / data / systems: ai, data, systems, risk, ai systems, shall, article, use",
+   "ai / systems / ai systems: ai, systems, ai systems, shall, regulation, risk, data, article",
+   "ai / systems / data: ai, systems, data, shall, article, ai systems, information, risk",
+   "ai / systems / data: ai, systems, data, shall, article, risk, ai systems, regulation",
+   "ai / systems / shall: ai, systems, shall, data, ai systems, risk, article, information"
+  ],
+  "1": [
+   "ai / systems / data: ai, systems, data, shall, ai systems, regulation, article, information",
+   "ai / data / systems: ai, data, systems, shall, article, risk, ai systems, regulation",
+   "ai / systems / data: ai, systems, data, ai systems, shall, risk, information, article",
+   "ai / data / systems: ai, data, systems, risk, regulation, article, shall, ai systems",
+   "ai / data / systems: ai, data, systems, shall, article, regulation, ai systems, risk",
+   "ai / data / systems: ai, data, systems, shall, information, article, ai systems, risk",
+   "ai / data / systems: ai, data, systems, shall, ai systems, article, information, regulation",
+   "ai / systems / data: ai, systems, data, shall, risk, article, use, ai systems",
+   "ai / data / systems: ai, data, systems, shall, risk, information, models, article",
+   "ai / data / systems: ai, data, systems, shall, ai systems, information, content, including",
+   "ai / systems / data: ai, systems, data, shall, ai systems, article, regulation, risk",
+   "ai / systems / shall: ai, systems, shall, data, article, risk, ai systems, information"
+  ],
+  "2": [
+   "ai / systems / data: ai, systems, data, shall, risk, ai systems, information, risks",
+   "ai / data / systems: ai, data, systems, shall, article, information, including, ai systems",
+   "ai / systems / data: ai, systems, data, ai systems, risk, shall, regulation, article",
+   "ai / data / systems: ai, data, systems, shall, risk, regulation, information, ai systems",
+   "ai / systems / data: ai, systems, data, shall, information, ai systems, risk, regulation",
+   "ai / data / systems: ai, data, systems, ai systems, article, shall, risk, regulation",
+   "ai / data / systems: ai, data, systems, shall, article, information, risk, ai systems",
+   "ai / data / systems: ai, data, systems, shall, article, regulation, ai systems, risk",
+   "ai / data / systems: ai, data, systems, shall, ai systems, article, purpose, general",
+   "ai / data / systems: ai, data, systems, shall, article, ai systems, regulation, information",
+   "ai / systems / data: ai, systems, data, article, ai systems, information, risk, use",
+   "ai / systems / data: ai, systems, data, shall, risk, ai systems, law, including"
+  ]
+ },
+ "topdown_hleg7": {
+  "0": [
+   "Human agency and oversight",
+   "Technical robustness and safety",
+   "Privacy and data governance",
+   "Transparency",
+   "Diversity, non-discrimination and fairness",
+   "Societal and environmental well-being",
+   "Accountability"
+  ]
+ },
+ "topdown_jobin11": {
+  "0": [
+   "Transparency",
+   "Justice and fairness",
+   "Non-maleficence",
+   "Responsibility",
+   "Privacy",
+   "Beneficence",
+   "Freedom and autonomy",
+   "Trust",
+   "Sustainability",
+   "Dignity",
+   "Solidarity"
+  ]
+ }
+}

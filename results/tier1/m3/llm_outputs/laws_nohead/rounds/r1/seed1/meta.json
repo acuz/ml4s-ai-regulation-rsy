@@ -1,0 +1,23 @@
+{
+ "corpus": "laws",
+ "model": "mpnet",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 1,
+ "llm": "qwen2.5:7b",
+ "round": "r1",
+ "wide": false,
+ "n_dims_target": [
+  10,
+  15
+ ],
+ "rules": 38,
+ "attempts": 1,
+ "problems": [],
+ "dropped": [
+  {
+   "label": "Registration of High-Risk AI Systems",
+   "support": 3
+  }
+ ]
+}
