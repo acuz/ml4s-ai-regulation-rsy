@@ -41,6 +41,33 @@ def out_file(path: Path, force: bool = False) -> Path:
     return path
 
 
+def tracked_in_git(path: Path) -> bool:
+    """True if `path` is a file committed in this repository (`git ls-files`). False without git (copied folder)."""
+    import subprocess
+    try:
+        rel = Path(path).resolve().relative_to(ROOT)
+        r = subprocess.run(["git", "-C", str(ROOT), "ls-files", "--error-unmatch", str(rel)],
+                           capture_output=True, text=True)
+    except (OSError, ValueError):
+        return False
+    return r.returncode == 0
+
+
+def may_rebuild(path: Path, force: bool = False) -> bool:
+    """Rule for the rebuilt Tier 1 inputs (corpus, embeddings, clusters under data/processed/tier1/rebuild/):
+    - missing file                -> built;
+    - existing file NOT in git    -> rebuilt (a local copy: the code in the repo is the reference);
+    - existing file in git        -> kept, unless --force (a committed input is never replaced by accident)."""
+    path = Path(path)
+    if not path.exists() or not tracked_in_git(path):
+        return True
+    if force:
+        print(f"rebuilt {path} (in git, --force given)")
+        return True
+    print(f"kept {path} (in git; pass --force to rebuild it)")
+    return False
+
+
 def write_run_info(target: Path, argv: list[str], extra: dict | None = None):
     """Sidecar <target>.command.json (or <folder>/command.json): exact command, seed and git commit.
     A sidecar that already exists is kept and a numbered one is written next to it."""

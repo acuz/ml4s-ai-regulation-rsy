@@ -19,8 +19,13 @@ Next to every result there is a `command.json` with the exact command, the seed 
 | Saved Tier 1 LLM outputs (rules read, r0, rc, r1) and model tag | `scripts/tier1/export_llm_outputs.py` | `results/tier1/m3/llm_outputs/` | CPU |
 
 The corpus, embeddings and clusters these results need are rebuilt by `scripts/tier1/build_runs.py`
-(it calls `src/method3.py` unchanged) into `data/processed/tier1/rebuild/`. That folder is not in git
-(`.npy` files are ignored). The numbers, their files and the known limits are in `results/tier1/FACTS_B.md`.
+(it calls `src/method3.py` unchanged) into `data/processed/tier1/rebuild/`. That folder is in `.gitignore`: it is a
+local copy, rebuilt at every run, so the code in the repository is always the reference. The rule of `build_runs.py`
+for a file that already exists: not in git → rebuilt; in git → kept, unless `--force` (`FORCE=1` for the job), so a
+committed input is never replaced by accident. The laws corpus is built from the raw law texts when all 24 are
+present (step 2), otherwise copied from the saved final corpus `data/processed/m3/laws_nohead/corpus.csv` (in git;
+`--corpus-source auto|raw|saved`, `CORPUS_SOURCE=...` for the job). The numbers, their files and the known limits are
+in `results/tier1/FACTS_B.md`.
 
 ## 1. Set up
 
@@ -47,25 +52,28 @@ python scripts/download_laws.py --check --dest data      # expected: 24 / 24 tex
 ```
 
 Some official sites block scripts: for those, the script prints the URL and the exact path where to save the file
-by hand. A file whose hash differs is never overwritten. Everything after this step can also be checked without the
-raw texts: the final corpus is in git (`data/processed/m3/laws_nohead/corpus.csv`).
+by hand. A file whose hash differs is never overwritten. Without the raw texts, step 3 still runs: it uses the
+final corpus that is in git (`data/processed/m3/laws_nohead/corpus.csv`), which a full rebuild reproduces exactly.
 
 ## 3. Run: corpus, embeddings, clusters, counts, stability, choice of k, baselines
 
-On a SLURM cluster (about 30 minutes on one L40S GPU):
+On a SLURM cluster (about 30 minutes on one L40S GPU), from the repository root (setup of the cluster:
+`scripts/kuma/README.md`):
 
 ```bash
 sbatch scripts/kuma/b_tier1.sbatch
 squeue -u $USER
-tail -f ~/cs433/logs/cs433-b-tier1-<jobid>.out
+tail -f logs/ml4s-b-tier1-<jobid>.out
 ```
 
-The job script was written for the EPFL Kuma cluster: adapt `--partition`, `--qos`, `--account` and the paths in
-`scripts/kuma/env.sh` (project folder, virtual environment, model cache) to your cluster. A step whose
-`command.json` already exists is skipped, so a failed job can be resubmitted after fixing the cause.
+The job script was written for the EPFL Kuma cluster: adapt `--partition`, `--qos` and `--account` to your cluster;
+`VENV` and `SCR` (virtual environment, model cache) can be set before submitting. A result step whose
+`command.json` already exists is skipped, so a failed job can be resubmitted after fixing the cause; to write the
+results into a new folder, `sbatch --export=ALL,RES=results/tier1_rerun scripts/kuma/b_tier1.sbatch`.
 
-Without SLURM, run the commands of `scripts/kuma/b_tier1.sbatch` one by one from the repository root,
-with `--device cpu` (or `mps` on a Mac) instead of `--device cuda`.
+Without SLURM, the same script runs with bash from the repository root (the `#SBATCH` lines are comments):
+`DEVICE=cpu bash scripts/kuma/b_tier1.sbatch` (or `DEVICE=mps` on a Mac), with the virtual environment in `.venv`
+(or `VENV=<path>`).
 
 What to check in the log:
 - `laws mpnet (3778, 768)`: the corpus without headings has 3,778 units, as in the report;
