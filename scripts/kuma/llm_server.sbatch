@@ -13,7 +13,7 @@
 #SBATCH --qos=academic
 #SBATCH --gpus=1
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=48G
+#SBATCH --mem=40G                  # l40s: at most 5.9 GB per CPU (8 CPUs)
 #SBATCH --time=04:00:00
 #SBATCH --output=/home/%u/cs433/logs/%x-%j.out
 #SBATCH --account=cs-433

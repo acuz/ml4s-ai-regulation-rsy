@@ -17,6 +17,29 @@ python scripts/kuma/download_models.py --tier1 --provisions --awq   # NLI, Llama
 python scripts/download_laws.py --dest data     # B2: raw law texts (b_tier1 and a_provisions read them)
 ```
 
+**Raw texts that changed online.** On 12 Dec the official sites of Korea (`KR_AIBASIC_2026`) and Japan
+(`JP_AIPROMO_2025`) served a newer file than ours (`HASH DIFFERS`). Copy our versions over them (team shared folder,
+or `scp` from a computer that has them), then `python scripts/download_laws.py --check --dest data` must say 24 / 24.
+Until then `run_all.sh` uses the saved Tier 1 corpus and does not rebuild the provisions.
+
+**Check the environment** before the first run (login node, after `source scripts/kuma/env.sh`):
+
+```bash
+pip check
+python -c "import torch, transformers, vllm, sentence_transformers as st, snorkel, tier2.validate, google.protobuf as pb; print('torch', torch.__version__, '| transformers', transformers.__version__, '| vllm', vllm.__version__, '| st', st.__version__, '| snorkel', snorkel.__version__, '| protobuf', pb.__version__)"
+python -c "from snorkel.labeling.model import LabelModel; LabelModel(cardinality=4, verbose=False); print('snorkel LabelModel ok')"
+```
+
+Expected: `pip check` prints `No broken requirements found`, and the second command prints, with no error,
+`transformers 4.51.3`, `vllm 0.8.5.post1`, `sentence-transformers` 4.x, `snorkel` (0.10.0 on 12 Dec) and the protobuf
+version of the pinned install (4.25.9 on 12 Dec); the third prints `snorkel LabelModel ok` (M3). On the login node
+vLLM also prints "No platform detected" (no GPU there): normal. `tier2.validate` importing shows that `src/` is on the path
+(`pip install -e .` or `PYTHONPATH` from `env.sh`). If `pip check` reports protobuf (`opentelemetry-proto ...
+requires protobuf<5.0`, or `tensorboard ... requires protobuf>=6.31.1`): `pip install "tensorboard==2.19.0"
+"protobuf==4.25.9"`. On 12 Dec the snorkel install pulled tensorboard 2.22, which upgraded protobuf; `setup_kuma.sh`
+now installs tensorboard 2.19.0 and keeps the pinned protobuf. Protobuf changes no score, but vLLM depends on it.
+Then save the versions with the results: `pip freeze > ~/cs433/logs/pip_freeze_kuma.txt`.
+
 - Everything of CS-433 on Kuma lives in its own folders, apart from other courses (as for the runs of 4-11 Dec):
   the clone in `~/cs433/ml4s-ai-regulation-rsy`, the virtual environment in `~/venvs/cs433-ml4s` (`VENV`), model
   caches in `/scratch/$USER/cs433` (`SCR`, not backed up), job logs in `~/cs433/logs` (`LOGS`), jobs named `cs433-…`.

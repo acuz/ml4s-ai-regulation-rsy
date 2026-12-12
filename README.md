@@ -17,6 +17,22 @@ pipeline in two tiers:
 saved with their outputs, so they can be read on GitHub without running anything. Every result file, the command
 that made it and its seed: [`docs/RESULTS.md`](docs/RESULTS.md).
 
+## Where to start
+
+| You want to… | Read | Then run |
+|---|---|---|
+| see the results, without running anything | [`notebooks/tier1_results.ipynb`](notebooks/tier1_results.ipynb), [`notebooks/tier2_results.ipynb`](notebooks/tier2_results.ipynb) | nothing (saved with their outputs) |
+| check that the results come from the code, on a laptop (CPU) | "Mode 2" below | `python scripts/recompute_all.py --work /tmp/rc` |
+| rerun everything with the models (GPU cluster) | [`scripts/kuma/README.md`](scripts/kuma/README.md), sections 1 and 2 | `bash scripts/kuma/run_all.sh all` (or `tier1`, `tier2`), then `SUMMARY.txt` |
+| rerun one result | [`docs/RESULTS.md`](docs/RESULTS.md): one row per result file, with its command and seed | the command of that row |
+| rerun Qwen or Mistral as they were made | "Mode 3" below | `notebooks/tier2/m4_final_colab.ipynb`, `m4_mistral_colab.ipynb` (Colab) |
+| rerun the Tier 1 LLM rounds (Method 3) | [`README_tier1.md`](README_tier1.md) | `notebooks/tier1_final.ipynb`, `MODE = "full"` |
+| understand or change how a provision is scored | [`docs/tier2/codebook.yaml`](docs/tier2/codebook.yaml) (with its changelog), `docs/tier2/validation_protocol.tex` | then `scripts/recompute_all.py` to see what changed |
+
+Labels used in the docs: **A, B, C** are the three work packages (A: Sara El Harti, B: Yahya Skalli, C: Rania El
+Kasmi), and a result is named by its package and number (e.g. A4 = trivial baselines, B6 = Tier 1 baselines; the full
+list is `docs/RESULTS.md`). **V1–V13** are the validation checks of Tier 2 (`docs/tier2/validation_protocol.tex`).
+
 ## Three ways to run
 
 | Mode | What it does | Needs | Time |
@@ -68,7 +84,8 @@ nohup bash scripts/kuma/run_all.sh all > ~/cs433/logs/run_all.out 2>&1 &     # o
 cat results/rerun_<date>_<time>_all_v3/SUMMARY.txt                            # once the last job has finished
 ```
 
-Setup and details: [`scripts/kuma/README.md`](scripts/kuma/README.md). Expected: deterministic steps identical
+Setup, the environment check (`pip check` and the version line: transformers 4.51.3, vLLM 0.8.5.post1, snorkel,
+protobuf of the pinned install) and details: [`scripts/kuma/README.md`](scripts/kuma/README.md), section 1. Expected: deterministic steps identical
 (apart from the known gaps below); model steps identical or a few rows apart (other GPU or vLLM version), with the
 same check verdicts. The table below lists how each part can also be run on its own.
 

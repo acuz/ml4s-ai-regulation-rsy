@@ -31,11 +31,18 @@ python -c "import snorkel" 2>/dev/null || echo "WARNING: snorkel is not installe
 python -c "import tier2.scoring_version" || { echo "src/ is not importable: source scripts/kuma/env.sh (PYTHONPATH) or pip install --no-deps -e ."; exit 1; }
 git diff --quiet HEAD -- src scripts docs || echo "WARNING: uncommitted changes in src/ scripts/ docs/: the jobs run them, the deterministic check runs the commit"
 
+TEXTS_OK=1                           # all 24 raw texts present with the SHA-256 of data/raw/SOURCES.csv
 if [ "${2:-}" != "--no-download" ]; then
   echo "=== B2: raw law texts, checked by SHA-256"
-  python scripts/download_laws.py --dest data || echo "!! some texts are missing: Tier 1 uses the saved corpus, the provisions are not rebuilt"
+  python scripts/download_laws.py --dest data || TEXTS_OK=0
   echo "=== models into the cache (already downloaded files are kept)"
   python scripts/kuma/download_models.py --tier1 --provisions --awq
+else
+  python scripts/download_laws.py --check --dest data || TEXTS_OK=0
+fi
+if [ "$TEXTS_OK" = 0 ]; then         # a site may serve a newer version (12 Dec: Korea, Japan): never rebuild from it
+  echo "!! not all 24 texts match SOURCES.csv: Tier 1 uses the saved corpus (CORPUS_SOURCE=saved), the provisions are"
+  echo "   not rebuilt. To rebuild them: copy our versions over the files listed above (shared folder), then rerun."
 fi
 
 sub() { sbatch --parsable "$@"; }
@@ -43,10 +50,15 @@ JOBS=""
 add() { JOBS="${JOBS:+$JOBS:}$1"; }
 echo "=== submitting (logs in $LOGS)"
 if [ "$TIER" != "tier2" ]; then
-  J=$(sub --export=ALL,RES="$RUN/tier1" scripts/kuma/b_tier1.sbatch); add "$J"; echo "b_tier1          $J  Tier 1 B3-B7 -> $RUN/tier1"
+  CS=auto; [ "$TEXTS_OK" = 1 ] || CS=saved
+  J=$(sub --export=ALL,RES="$RUN/tier1",CORPUS_SOURCE=$CS scripts/kuma/b_tier1.sbatch); add "$J"; echo "b_tier1          $J  Tier 1 B3-B7 -> $RUN/tier1 (corpus: $CS)"
 fi
 if [ "$TIER" != "tier1" ]; then
-  J=$(sub --export=ALL,T2_OUT="$T2/rerun$OUTTAG" scripts/kuma/a_provisions.sbatch); add "$J"; echo "a_provisions     $J  provisions -> data/processed/tier2/rerun$OUTTAG"
+  if [ "$TEXTS_OK" = 1 ]; then
+    J=$(sub --export=ALL,T2_OUT="$T2/rerun$OUTTAG" scripts/kuma/a_provisions.sbatch); add "$J"; echo "a_provisions     $J  provisions -> data/processed/tier2/rerun$OUTTAG"
+  else
+    echo "a_provisions     skipped: the raw texts do not all match SOURCES.csv"
+  fi
   J=$(sub --export=ALL,OUT="$T2/rerun$OUTTAG/tuning_m2" scripts/kuma/b_tune_m2.sbatch); add "$J"; echo "b_tune_m2        $J  NLI tuning"
   J=$(sub --export=ALL,OUTTAG="$OUTTAG" scripts/kuma/b_final.sbatch); add "$J"; echo "b_final          $J  NLI"
   J=$(sub --export=ALL,OUTTAG="$OUTTAG" scripts/kuma/b_llama_final.sbatch); add "$J"; echo "b_llama_final    $J  Llama"
