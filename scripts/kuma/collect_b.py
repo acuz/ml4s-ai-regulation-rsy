@@ -127,8 +127,8 @@ def compare(out: Path, committed: Path, only_rerun_files: bool = False, rows: li
         old &= new
     bad = 0
     for rel in sorted(new | old, key=str):
-        if rel.name == "command.json":
-            continue                                                       # holds the paths of the run
+        if rel.name.endswith("command.json"):
+            continue                                       # command, date and commit of the run: always differ
         rec = {"run": out.name, "file": rel.as_posix(), "status": "", "rows_differing": "", "rows": ""}
         if rel not in old:
             rec["status"] = "only in the rerun"
@@ -139,6 +139,9 @@ def compare(out: Path, committed: Path, only_rerun_files: bool = False, rows: li
         elif lf_bytes(out / rel) == lf_bytes(committed / rel):
             rec["status"] = "same"
             print(f"  same                {rel}")
+        elif rel.suffix.lower() in {".png", ".pdf", ".svg"}:
+            rec["status"] = "image differs (look at both)"   # bytes change with the plotting library version
+            print(f"  image differs       {rel} (not counted: compare the two pictures)")
         else:
             bad += 1
             rec["status"], msg = "DIFF", ""
@@ -193,18 +196,31 @@ def main():
         if out.exists():
             sys.exit(f"{out} exists: not overwritten (choose a new --out)")
         print(f"== {name} -> {out}", flush=True)
-        if name == "nli":
-            collect_nli(a.nli_run, a.v10_run, out)
-        else:
-            collect_llama(a.llama_try5, a.v10_run, out)
+        try:                                   # a failed or missing job: record it and go on with the others
+            if name == "nli":
+                collect_nli(a.nli_run, a.v10_run, out)
+            else:
+                collect_llama(a.llama_try5, a.v10_run, out)
+        except SystemExit as e:
+            print(f"!! {name} not collected: {e}")
+            rows2.append({"run": name, "file": "", "status": f"NOT COLLECTED: {e}", "rows_differing": "", "rows": ""})
+            total += 1
+            continue
         print(f"== compare {out} with {COMMITTED / name}")
         total += compare(out, COMMITTED / name, rows=rows2)
     if a.only:
+        a.out.mkdir(parents=True, exist_ok=True)
         write_report(a.out, rows2)
     if a.tier1_rerun:
         print(f"== compare {a.tier1_rerun} with {ROOT / 'results/tier1'} (files of the rerun only)")
         rows1: list = []
-        total += compare(a.tier1_rerun, ROOT / "results/tier1", only_rerun_files=True, rows=rows1)
+        if a.tier1_rerun.is_dir():
+            total += compare(a.tier1_rerun, ROOT / "results/tier1", only_rerun_files=True, rows=rows1)
+        else:
+            print(f"!! {a.tier1_rerun} does not exist: the Tier 1 job did not write its results")
+            rows1.append({"run": "tier1", "file": "", "status": "NOT FOUND (b_tier1 failed?)", "rows_differing": "", "rows": ""})
+            total += 1
+            a.tier1_rerun.mkdir(parents=True)
         write_report(a.tier1_rerun, rows1)
         print("  note: m3/llm_outputs/*/MANIFEST.csv and model.json in git were written on Windows (paths with \\);"
               " a rerun writes / (export_llm_outputs.py, 12 Dec): same files, other separators")
