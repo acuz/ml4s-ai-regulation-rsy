@@ -217,9 +217,9 @@ def to_row(rec: dict, method: str, general: int) -> dict:
     if problems:
         notes += "; invalid evidence after retries"
     e_text = a["enforcement"]
-    # 2026-12-11 (codebook changelog): enforcement is the provision level; the law level (penalties written in
-    # another article, `general`) is applied at aggregation (index_and_stri.py, validate.py V8), not here
     e, source = e_text, "text"
+    if a["strength"] >= 2 and e_text < general:  # codebook: penalties written in another article
+        e, source = general, "law"
     return {"provision_id": rec["provision_id"], "dimension": rec["dimension"], "method": method,
             "relevant": a["relevant"], "strength": a["strength"], "breadth": a["breadth"], "enforcement": e,
             "enforcement_text": e_text, "enforcement_source": source,
