@@ -1,0 +1,84 @@
+scoring version v3: inputs final_B_rel0.5_v3, llama_bf16_try5_final_v3; compared with results/tier2/provision_enforcement/nli, results/tier2/provision_enforcement/llama
+== compare results/rerun_20261212_2027_all_v3/tier1 with /home/skalli/cs433/ml4s-ai-regulation-rsy/results/tier1 (files of the rerun only)
+  same                baselines_grid/per_seed.csv
+  same                baselines_grid/summary.csv
+  same                baselines_m3/descriptions.json
+  same                baselines_m3/labels/kmeans_keywords_seed0.csv
+  same                baselines_m3/labels/kmeans_keywords_seed1.csv
+  same                baselines_m3/labels/kmeans_keywords_seed2.csv
+  same                baselines_m3/labels/normative_ward_seed0.csv
+  same                baselines_m3/labels/normative_ward_seed1.csv
+  same                baselines_m3/labels/normative_ward_seed2.csv
+  same                baselines_m3/labels/random_seed0.csv
+  same                baselines_m3/labels/random_seed1.csv
+  same                baselines_m3/labels/random_seed2.csv
+  same                baselines_m3/labels/topdown_hleg7_seed0.csv
+  same                baselines_m3/labels/topdown_jobin11_seed0.csv
+  same                baselines_m3/labels/topics_hdbscan_seed0.csv
+  same                baselines_m3/labels/topics_hdbscan_seed1.csv
+  same                baselines_m3/labels/topics_hdbscan_seed2.csv
+  same                baselines_m3/labels/ward_seed0.csv
+  same                baselines_m3/labels/ward_seed1.csv
+  same                baselines_m3/labels/ward_seed2.csv
+  same                baselines_m3/per_seed.csv
+  same                baselines_m3/summary.csv
+  DIFF                clustering_summary.csv (5 of 19 rows differ)
+  image differs       clustering_summary.png (not counted: compare the two pictures)
+  DIFF                clustering_summary_pairs.csv (38 of 183 rows differ)
+  same                corpus_stats.csv
+  same                corpus_stats_by_text.csv
+  image differs       k/choose_k.png (not counted: compare the two pictures)
+  DIFF                k/elbow_silhouette.csv (28 of 42 rows differ)
+  same                k/k_sensitivity.csv
+  same                m3/llm_outputs/all_notitles/MANIFEST.csv
+  same                m3/llm_outputs/all_notitles/model.json
+  same                m3/llm_outputs/all_notitles/rounds/_cache/read_seed0.json
+  same                m3/llm_outputs/all_notitles/rounds/_cache/read_seed1.json
+  same                m3/llm_outputs/all_notitles/rounds/_cache/read_seed2.json
+  same                m3/llm_outputs/all_notitles/rounds/r0/seed0/dimensions.json
+  same                m3/llm_outputs/all_notitles/rounds/r0/seed0/meta.json
+  same                m3/llm_outputs/all_notitles/rounds/r0/seed1/dimensions.json
+  same                m3/llm_outputs/all_notitles/rounds/r0/seed1/meta.json
+  same                m3/llm_outputs/all_notitles/rounds/r0/seed2/dimensions.json
+  same                m3/llm_outputs/all_notitles/rounds/r0/seed2/meta.json
+  same                m3/llm_outputs/all_notitles/rounds/r1/seed0/dimensions.json
+  same                m3/llm_outputs/all_notitles/rounds/r1/seed0/meta.json
+  same                m3/llm_outputs/all_notitles/rounds/r1/seed1/dimensions.json
+  same                m3/llm_outputs/all_notitles/rounds/r1/seed1/meta.json
+  same                m3/llm_outputs/all_notitles/rounds/r1/seed2/dimensions.json
+  same                m3/llm_outputs/all_notitles/rounds/r1/seed2/meta.json
+  same                m3/llm_outputs/all_notitles/rounds/rc/consensus_rules.json
+  same                m3/llm_outputs/all_notitles/rounds/rc/seed0/dimensions.json
+  same                m3/llm_outputs/all_notitles/rounds/rc/seed0/meta.json
+  same                m3/llm_outputs/all_notitles/rounds/rc/seed1/dimensions.json
+  same                m3/llm_outputs/all_notitles/rounds/rc/seed1/meta.json
+  same                m3/llm_outputs/all_notitles/rounds/rc/seed2/dimensions.json
+  same                m3/llm_outputs/all_notitles/rounds/rc/seed2/meta.json
+  same                m3/llm_outputs/laws_nohead/MANIFEST.csv
+  same                m3/llm_outputs/laws_nohead/model.json
+  same                m3/llm_outputs/laws_nohead/rounds/_cache/read_seed0.json
+  same                m3/llm_outputs/laws_nohead/rounds/_cache/read_seed1.json
+  same                m3/llm_outputs/laws_nohead/rounds/_cache/read_seed2.json
+  same                m3/llm_outputs/laws_nohead/rounds/r0/seed0/dimensions.json
+  same                m3/llm_outputs/laws_nohead/rounds/r0/seed0/meta.json
+  same                m3/llm_outputs/laws_nohead/rounds/r0/seed1/dimensions.json
+  same                m3/llm_outputs/laws_nohead/rounds/r0/seed1/meta.json
+  same                m3/llm_outputs/laws_nohead/rounds/r0/seed2/dimensions.json
+  same                m3/llm_outputs/laws_nohead/rounds/r0/seed2/meta.json
+  same                m3/llm_outputs/laws_nohead/rounds/r1/seed0/dimensions.json
+  same                m3/llm_outputs/laws_nohead/rounds/r1/seed0/meta.json
+  same                m3/llm_outputs/laws_nohead/rounds/r1/seed1/dimensions.json
+  same                m3/llm_outputs/laws_nohead/rounds/r1/seed1/meta.json
+  same                m3/llm_outputs/laws_nohead/rounds/r1/seed2/dimensions.json
+  same                m3/llm_outputs/laws_nohead/rounds/r1/seed2/meta.json
+  same                m3/llm_outputs/laws_nohead/rounds/rc/consensus_rules.json
+  same                m3/llm_outputs/laws_nohead/rounds/rc/seed0/dimensions.json
+  same                m3/llm_outputs/laws_nohead/rounds/rc/seed0/meta.json
+  same                m3/llm_outputs/laws_nohead/rounds/rc/seed1/dimensions.json
+  same                m3/llm_outputs/laws_nohead/rounds/rc/seed1/meta.json
+  same                m3/llm_outputs/laws_nohead/rounds/rc/seed2/dimensions.json
+  same                m3/llm_outputs/laws_nohead/rounds/rc/seed2/meta.json
+comparison saved: results/rerun_20261212_2027_all_v3/tier1/compare_with_git.csv
+  note: m3/llm_outputs/*/MANIFEST.csv and model.json in git were written on Windows (paths with \); a rerun writes / (export_llm_outputs.py, 12 Dec): same files, other separators
+
+3 file(s) differ from git: expected for LLM reruns on another GPU or library version; read the rows above
