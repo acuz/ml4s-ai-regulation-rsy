@@ -1,5 +1,5 @@
-"""Version of the Tier 2 scoring rules: v2 (final, frozen scores of 7-8 Dec, deck of 9 Dec) or v3 (11 Dec, after
-the V13 expert check; to be finished after the hand-in). Codebook changelog 2026-12-11 and 2026-12-12.
+"""Version of the Tier 2 scoring rules: v3 (final; 11 Dec, after the V13 expert check) or v2 (frozen scores of
+7-8 Dec, deck of 9 Dec, kept as an option). Codebook changelog 2026-12-11 and 2026-12-12.
 
   v2  Enforcement: a provision with strength >= 2 gets at least its instrument's general enforcement level
       (codebook enforcement.law_level_backstop, enforcement_source = "law"); enforcement_text keeps its own level.
@@ -9,7 +9,7 @@ the V13 expert check; to be finished after the hand-in). Codebook changelog 2026
       same index. M1 rules: the frozen rules v3 switches (M1_V3 below: binding gate, extra relevance keywords,
       narrow D07, text cleaning, no law level per provision).
 
-Choose with the environment variable TIER2_VERSION (default v2), or the --version option of the entry points
+Choose with the environment variable TIER2_VERSION (default v3), or the --version option of the entry points
 (src/tier2/m2_nli.py, scripts/kuma/llm_vllm_a.py, scripts/tier2/run_m1.py, m1_try.py), which sets it.
 The aggregation (index, V8) is the same code for both: on v2 scores the law level is already in each provision,
 so applying it again changes nothing (checked 11 Dec: identical outputs).
@@ -19,7 +19,7 @@ from __future__ import annotations
 import os
 
 VERSIONS = ("v2", "v3")
-DEFAULT = "v2"
+DEFAULT = "v3"
 ENV = "TIER2_VERSION"
 
 # frozen rules v3 (data/processed/tier2/scores_rules_v3/test/final/snapshot/switches.json, try6 of 11 Dec)
@@ -28,7 +28,7 @@ M1_V3 = {"law_level_enforcement": False, "binding_gate": True, "clean_text": Tru
 
 
 def current() -> str:
-    """The version in use: TIER2_VERSION, default v2."""
+    """The version in use: TIER2_VERSION, default v3."""
     v = os.environ.get(ENV, DEFAULT)
     if v not in VERSIONS:
         raise ValueError(f"{ENV}={v!r}: expected one of {VERSIONS}")

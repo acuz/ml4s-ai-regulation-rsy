@@ -60,16 +60,21 @@ B2 (raw law texts, `data/raw/SOURCES.csv`) needs internet, so it runs on the log
 or `python scripts/download_laws.py --dest data`. `validation_report_v2/` of every method is made by person A's
 `scripts/tier2/run_validation_all.py` (A1), which reads `results/tier2/`.
 
-**Scoring version: v2 (final) or v3.** One setting chooses the scoring rules: `TIER2_VERSION=v2|v3` (default
-`v2`, set in `env.sh`), or `--version` on `m2_nli.py`, `llm_vllm_a.py`, `run_m1.py`, `m1_try.py`
-(`src/tier2/scoring_version.py`). v2, the final version: each provision gets its law's general enforcement level
-when its strength is 2 or more (codebook `enforcement.law_level_backstop`). v3 (Sara, 11 Dec, after V13): each
-provision keeps its own level, the law level is applied at aggregation (same index), and M1 uses the rules v3
-switches. A v3 job: `sbatch --export=ALL,TIER2_VERSION=v3 ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/<job>.sbatch`;
-its outputs go to folders ending in `_v3`, never mixed with v2. `collect_b.py` compares the v2 runs with git.
-Checked on 12 Dec: v2 reproduces `results/tier2/llama_try5/`, `nli/` and `rules/`, v3 reproduces
-`results/tier2/provision_enforcement/llama/`, `nli/` and `rules_v3/` (byte-identical scores; NLI enforcement on
-1,320 / 1,320 rows). For Llama, only the assembly from the cached answers differs: same prompt, same raw answers.
+**Scoring version: v3 (final) or v2.** One setting chooses the scoring rules: `TIER2_VERSION=v3|v2` (default
+`v3`, set in `env.sh`), or `--version` on `m2_nli.py`, `llm_vllm_a.py`, `run_m1.py`, `m1_try.py`
+(`src/tier2/scoring_version.py`). v3, the final version (Sara, 11 Dec, after V13; team decision of 12 Dec): each
+provision keeps its own enforcement level, the law's general level is applied at aggregation (same index), and M1
+uses the rules v3 switches. v2 (scores of 7-8 Dec, deck of 9 Dec), kept as an option: each provision gets its law's
+general enforcement level when its strength is 2 or more (codebook `enforcement.law_level_backstop`). Job outputs
+of v3 go to folders ending in `_v3`, those of v2 to the folders without suffix (the names of the 7-8 Dec runs), so
+the two are never mixed. A v2 job: `sbatch --export=ALL,TIER2_VERSION=v2 ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/<job>.sbatch`.
+`collect_b.py` compares a v3 run with `results/tier2/provision_enforcement/{nli,llama}/` and a v2 run with
+`results/tier2/{nli,llama_try5}/`.
+Checked on 12 Dec: v3 reproduces `results/tier2/provision_enforcement/llama/`, `nli/` and `rules_v3/`, v2 reproduces
+`results/tier2/llama_try5/`, `nli/` and `rules/` (byte-identical scores; NLI enforcement on 1,320 / 1,320 rows).
+Kuma reruns of 12 Dec: v3 in `results/rerun_20261212_v3/` (NLI identical, Llama 2 of 1,320 rows differ, 11/24
+checks as Sara), v2 in `results/rerun_20261212_0705/`. For Llama, only the assembly from the cached answers
+differs between versions: same prompt, same raw answers.
 
 ## 4. Llama: where the final enforcement comes from
 

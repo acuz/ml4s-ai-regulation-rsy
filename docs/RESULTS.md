@@ -1,5 +1,9 @@
 # Results: file, command, what it is
 
+**Final version: v3** (team decision of 12 Dec): the final Tier 2 scores, checks and index are the rows of
+`results/tier2/provision_enforcement/` and `rules_v3/` below. The method folders (`rules/`, `nli/`, `llama_try5/`, ...)
+and their `validation_report_v2/` are the v2 scores (deck of 9 Dec), kept as an option (`TIER2_VERSION=v2`).
+
 Run from the repository root. Seed: only the random baseline (A4) and the Tier 1 runs make random choices,
 with the seeds given on their line; the other commands only read existing scores. The LLM scores themselves
 were produced with seed 0 (see README, "Reproducibility"). Every command refuses to overwrite an existing output.

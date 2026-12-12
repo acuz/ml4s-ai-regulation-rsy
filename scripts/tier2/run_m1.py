@@ -20,7 +20,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--provisions", type=Path, required=True)
 ap.add_argument("--out", type=Path, required=True)
 ap.add_argument("--report", action="store_true")
-ap.add_argument("--version", choices=VERSIONS, help="M1 rules: v2 (frozen, default) or v3 (tier2/scoring_version.py M1_V3); default TIER2_VERSION, else v2")
+ap.add_argument("--version", choices=VERSIONS, help="M1 rules: v3 (tier2/scoring_version.py M1_V3, final) or v2 (frozen rules v2); default TIER2_VERSION, else v3")
 args = ap.parse_args()
 print('scoring version:', set_version(args.version))
 if args.out.exists():

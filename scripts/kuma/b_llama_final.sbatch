@@ -1,7 +1,7 @@
 #!/bin/bash
 # Llama 3.1 8B final run with the frozen shared prompt (try5, codebook 2026-12-05). From anywhere on Kuma:
 #     sbatch ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/b_llama_final.sbatch
-#     sbatch --export=ALL,TIER2_VERSION=v3 ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/b_llama_final.sbatch   (v3 rules)
+#     sbatch --export=ALL,TIER2_VERSION=v2 ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/b_llama_final.sbatch   (v2 rules; default v3)
 #     sbatch --export=ALL,LLAMA_TRY=<new name> scripts/kuma/b_llama_final.sbatch   (another prompt version)
 # Same steps as part 2 of b_final.sbatch, under its own try name: src/tier2/llm_runs.py refuses to resume a try
 # whose prompt files changed, so every prompt version gets its own folder (nothing is overwritten).

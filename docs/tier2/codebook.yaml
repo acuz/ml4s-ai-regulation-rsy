@@ -151,6 +151,11 @@
 #   every method + the frozen rules v3 switches for M1. Checked: v2 reproduces results/tier2/{llama_try5, nli,
 #   rules}/ and v3 reproduces results/tier2/provision_enforcement/{llama, nli}/ and rules_v3/ (byte-identical
 #   scores; NLI enforcement on 1,320 / 1,320 rows). The cluster jobs write v3 outputs to folders ending in _v3.
+# 2026-12-12 (Yahya, team decision of the evening): v3 is the final version, v2 is kept as an option. Only the
+#   default changes (src/tier2/scoring_version.py DEFAULT, scripts/kuma/env.sh): TIER2_VERSION=v3 unless set, so
+#   enforcement = the provision's own level, law level at aggregation, M1 = rules v3. Final scores:
+#   results/tier2/provision_enforcement/<method>/ (rules = rules_v3). v2: TIER2_VERSION=v2 or --version v2. Job
+#   folders keep their names (v3 ending in _v3, v2 without suffix). No codebook rule changes.
 #
 # One file, read by every scoring method:
 #   M1 rules and lexicons -> lexicons.* and axes.*.levels[*].cues

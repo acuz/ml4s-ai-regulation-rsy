@@ -29,7 +29,7 @@ ap.add_argument("--side", choices=["tune", "test"], required=True)
 ap.add_argument("--name", required=True)
 ap.add_argument("--root", type=Path, required=True)
 ap.add_argument("--full-provisions", type=Path)
-ap.add_argument("--version", choices=VERSIONS, help="M1 rules: v2 (frozen, default) or v3 (tier2/scoring_version.py M1_V3); default TIER2_VERSION, else v2")
+ap.add_argument("--version", choices=VERSIONS, help="M1 rules: v3 (tier2/scoring_version.py M1_V3, final) or v2 (frozen rules v2); default TIER2_VERSION, else v3")
 a = ap.parse_args()
 print('scoring version:', set_version(a.version))
 out, S = a.root / a.side / a.name, a.split / a.side

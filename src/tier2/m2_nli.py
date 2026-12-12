@@ -479,7 +479,7 @@ def main():
     ap.add_argument("--method", default="nli")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--version", choices=VERSIONS, help="scoring rules (tier2/scoring_version.py); default: "
-                    "TIER2_VERSION, else v2 (final). v3: enforcement = the provision level, law level at aggregation")
+                    "TIER2_VERSION, else v3 (final). v3: enforcement = the provision level, law level at aggregation")
     args = ap.parse_args()
     print("scoring version:", set_version(args.version))
 

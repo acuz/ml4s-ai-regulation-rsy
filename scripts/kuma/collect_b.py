@@ -8,9 +8,9 @@ writer uses \\r\\n, git stores \\n).
     python scripts/kuma/collect_b.py                         # default inputs below, --out results/tier2_rerun
     python scripts/kuma/collect_b.py --only nli              # one method
     python scripts/kuma/collect_b.py --tier1-rerun results/tier1_rerun   # Tier 1 B3-B7 (b_tier1.sbatch with RES=...)
-    TIER2_VERSION=v3 python scripts/kuma/collect_b.py --out results/tier2_rerun_v3   # a v3 run (or --version v3)
+    TIER2_VERSION=v2 python scripts/kuma/collect_b.py --out results/tier2_rerun_v2   # a v2 run (or --version v2)
 
-Scoring version (src/tier2/scoring_version.py; TIER2_VERSION, set by env.sh, or --version; default v2):
+Scoring version (src/tier2/scoring_version.py; TIER2_VERSION, set by env.sh, or --version; default v3):
   v2  inputs final_B_rel0.5/, llama_bf16_try5_final/, *_v10_segments.csv; compared with results/tier2/{nli,llama_try5}/
   v3  inputs with the suffix _v3 (as written by the jobs); compared with Sara's v3 scores
       results/tier2/provision_enforcement/{nli,llama}/ (no originals, V10, raw answers there: listed "only in the rerun")
@@ -184,15 +184,15 @@ def write_report(folder: Path, rows: list) -> None:
     commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     (folder / f"{REPORT}.command.json").write_text(json.dumps({
         "command": "python " + " ".join(sys.argv), "git_commit": commit,
-        "tier2_version": os.environ.get("TIER2_VERSION", "v2"), "compared_with": {
-            k: v.relative_to(ROOT).as_posix() for k, v in REFERENCE[os.environ.get("TIER2_VERSION", "v2")].items()}},
+        "tier2_version": os.environ.get("TIER2_VERSION", "v3"), "compared_with": {
+            k: v.relative_to(ROOT).as_posix() for k, v in REFERENCE[os.environ.get("TIER2_VERSION", "v3")].items()}},
         indent=1) + "\n")
     print(f"comparison saved: {csv_path}")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--version", choices=["v2", "v3"], help="scoring version of the run (default TIER2_VERSION, else v2)")
+    ap.add_argument("--version", choices=["v2", "v3"], help="scoring version of the run (default TIER2_VERSION, else v3)")
     ap.add_argument("--nli-run", type=Path, help="default data/processed/tier2/final_B_rel0.5[_v3]")
     ap.add_argument("--v10-run", type=Path, default=T2 / "v10_segments")
     ap.add_argument("--llama-try5", type=Path,
@@ -203,7 +203,7 @@ def main():
     ap.add_argument("--tier1-rerun", type=Path, help="results folder of b_tier1.sbatch (RES=...): compare with results/tier1")
     a = ap.parse_args()
     global SUF
-    version = a.version or os.environ.get("TIER2_VERSION", "v2")
+    version = a.version or os.environ.get("TIER2_VERSION", "v3")
     if version not in REFERENCE:
         sys.exit(f"scoring version {version!r}: expected v2 or v3")
     os.environ["TIER2_VERSION"] = version            # also used by validate.py and the report

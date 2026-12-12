@@ -187,7 +187,7 @@ def main():
     ap.add_argument("--max-model-len", type=int, default=8192)
     ap.add_argument("--gpu-mem", type=float, default=0.85)
     ap.add_argument("--version", choices=VERSIONS, help="scoring rules (tier2/scoring_version.py); default: "
-                    "TIER2_VERSION, else v2 (final). Only the assembly from the cached answers differs, not the prompt")
+                    "TIER2_VERSION, else v3 (final). Only the assembly from the cached answers differs, not the prompt")
     args = ap.parse_args()
     print("scoring version:", set_version(args.version), flush=True)
     STATE["engine"] = Engine(args.model or BF16[args.method], args.max_model_len, args.gpu_mem)

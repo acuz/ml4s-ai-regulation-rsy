@@ -1,7 +1,7 @@
 #!/bin/bash
 # Final M2 NLI run (person B, 7-8 Dec), on 100 % of provisions.csv. From anywhere on Kuma:
 #     sbatch ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/b_final.sbatch
-#     sbatch --export=ALL,TIER2_VERSION=v3 ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/b_final.sbatch   (v3 rules)
+#     sbatch --export=ALL,TIER2_VERSION=v2 ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/b_final.sbatch   (v2 rules; default v3)
 #   scores_nli.csv (English), scores_nli_original.csv (ko/zh/it/pt, multilingual model), scores on the validation
 #   inputs, V5 paraphrase, then src/tier2/validate.py. Frozen codebook docs/tier2/codebook.yaml.
 # Inputs (in git): data/processed/tier2/provisions_v3/provisions.csv, validation_inputs/, split_v1/.
