@@ -14,6 +14,44 @@ in the [shared data folder](https://alumnisssup-my.sharepoint.com/:f:/g/personal
 | [6. OECD Digital STRI](#6-oecd-digital-stri) | `external/oecd_stri/` | OECD terms (CC BY 4.0 type) |
 | [7. Other indices and datasets, not checked in detail](#7-other-indices-and-datasets-not-checked-in-detail) | no | see each |
 
+
+## 0. Where the pipeline's data lives
+
+Sections 1–7 describe the sources. This section maps `data/` to the pipeline: what each folder holds, which step
+makes it and which step reads it. The plan of 10 Dec proposed a `data/processed/tier1/` folder (task B1). We
+kept the Tier 1 data where the Tier 1 code reads it (`data/processed/m3/`, `translations/`, `titles/`,
+`data/reviewed/`) and document it here instead: a copy under `tier1/` would put every Tier 1 file in git twice,
+with nothing reading the copy, and the Tier 1 code must not change (decision of 12 Dec).
+
+| Folder | What | Made by | Read by | In git |
+|---|---|---|---|---|
+| `raw/SOURCES.csv` | the 24 law texts: official URL, date, file name, SHA-256 | B2 | `scripts/download_laws.py` | yes |
+| `policy/`, `national_laws/`, `eu_ai_act/` | raw law texts (sections 3–5) | `scripts/download_laws.py --dest data` | `src/data.py` (Tier 1 units, Tier 2 provisions) | `policy/`: the 17 documents whose licence allows it; the others: no |
+| `conferences/`, `scholarship/` | research abstracts (sections 1–2) | download of 2 Nov | `src/method3.py` (corpora `abstracts`, `all`, `all_bal`) | `conferences/`: yes; `scholarship/`: no (shared folder) |
+| `external/oecd_stri/` | OECD Digital STRI (section 6) | download of 10 Nov | `scripts/tier2/index_and_stri.py` | yes |
+| `processed/translations/` | Qwen 2.5 7B translations of the 5 non-English texts | `python src/data.py translate` | `src/data.py` | yes |
+| `processed/m3/laws_nohead/` | **Tier 1 final run**: corpus (3,778 units), rounds r0 / rc / r1 (`dimensions.json`, LLM cache), validation | `src/method3.py` | Tier 2 (`dimensions`), A8–A10, B6, `notebooks/tier1_final.ipynb` | yes, except `*.npy` |
+| `processed/m3/all_notitles/` | Tier 1, laws + abstracts without headings | `src/method3.py` | Tier 1 report section 12.4, B7 | yes, except `*.npy` |
+| `processed/m3/laws/`, `abstracts/`, `all/`, `all_bal/` | Tier 1 first iteration, with headings (robustness) | `src/method3.py` | A9 (`with_headings` rows), B3, B4 | yes, except `*.npy` |
+| `processed/m3/eu_ai_act_gold/` | earlier check: ARI on labelled AI Act paragraphs | `src/gold_ari.py` | not used by the reported numbers | yes |
+| `processed/m3_colab*/` | summary tables of the Colab matrix runs (the runs themselves are not in git) | Colab notebooks | Tier 1 report sections 9.3 and 13 | top-level CSVs only |
+| `processed/titles/` | dimensions from the headings of the national laws | `src/titles.py` | earlier check, not used by the reported numbers | yes |
+| `reviewed/` | reviewed dimension lists (human review of rc) | review, then A8 checks it (`results/tier1/m3/review/reviewed.json`) | r1 rounds | yes |
+| `processed/tier1/rebuild/` | Tier 1 corpus, embeddings and clusters rebuilt for B3–B6 | `scripts/tier1/build_runs.py` | B3–B6 | no (rebuilt at every run) |
+| `processed/tier2/units/`, `emb/` | Tier 2 units, ids of the embedded units | `scripts/tier2/build_units.py`, `embed.py` | `retrieve.py` | yes (embeddings `*.npy`: no) |
+| `processed/tier2/provisions_v3/` | **the 1,320 provisions scored by every method** | `scripts/tier2/retrieve.py` | every method, `validate.py`, the index | yes |
+| `processed/tier2/split_v1/`, `validation_inputs/`, `v10_segments/` | tune / test split, inputs of the checks (calibration, counterfactuals, controls, V5 sample), V10 segments | `make_split.py`, `make_validation_inputs.py`, `make_v10_segments.py` | `validate.py`, the LLM and NLI runs | yes |
+| `processed/tier2/dev_sample_v2/`, `silver_core/` | dev sample and Tier 1 silver labels (V4) | `scripts/tier2/make_dev_sample.py`, `silver_confidence.py` | M1 development, `check_retrieval.py` (V4), `tune_m2.py` | yes |
+| `processed/tier2/scores_rules_v2/`, `scores_qwen_vllm_v1/` | the runs that produced the final M1 and Qwen scores (tries on tune, final on test) | `m1_try.py`, `notebooks/tier2/m4_final_colab.ipynb` | copied to `results/tier2/rules/`, `qwen/` | yes |
+| `processed/tier2/scores_rules_v3/` | rules v3 (not the final version) | `rules_v3_try.py` | `results/tier2/rules_v3/` | yes |
+| `processed/tier2/final_B_rel0.5/`, `llm_tries/`, `tuning_m2/` | NLI and Llama runs on the cluster | `scripts/kuma/*.sbatch` | rebuilt into `results/tier2/nli/`, `llama_try5/` by `scripts/kuma/collect_b.py` | no (outputs of a rerun) |
+
+Not in git, and not in this folder on every machine: the `*.npy` files (`.gitignore`), so the embeddings, the
+k-means labels (`clusters/<cfg>/seed<s>.npy`) and the Tier 1 paragraph → dimension labels
+(`rounds/<cfg>/<round>/seed<s>/labels.npy`). Embeddings and clusters are rebuilt by `scripts/tier1/build_runs.py`.
+The `labels.npy` of the saved runs are not in git (the Tier 1 report, section 18, lists the shared Drive folder of the
+runs): until they are added, the numbers that need them (dimension ARI between seeds, the M3 rows of B6 other than
+the grid metrics) cannot be recomputed from git alone.
 ---
 
 ## 1. Conference papers
