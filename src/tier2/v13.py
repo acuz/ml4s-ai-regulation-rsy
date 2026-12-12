@@ -42,11 +42,12 @@ def load(sheet: Path, key: Path) -> pd.DataFrame:
 
 
 def expert_sample() -> pd.DataFrame | None:
-    """The 35 expert items with the LLM majority, or None when the sheet is not here (it is kept out of git with
-    its key, see docs/RESULTS.md V13): callers then leave their V13 columns empty and compute everything else."""
+    """The 35 expert items with the LLM majority, or None when the sheet or its key is not here (both are in
+    results/tier2/v13_sample/; the key is rebuilt by scripts/tier2/make_v13_key.py): callers then leave their V13
+    columns empty and compute everything else."""
     sheet, key = SAMPLE / "v13_sheet_v2_codified.xlsx", SAMPLE / "v13_key.csv"
     if not (sheet.exists() and key.exists()):
-        print(f"V13 skipped: {sheet.relative_to(REPO)} or its key is not here (kept out of git)")
+        print(f"V13 skipped: {sheet.relative_to(REPO)} or its key is not here")
         return None
     return llm_majority(load(sheet, key))
 

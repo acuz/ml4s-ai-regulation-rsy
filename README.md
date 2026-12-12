@@ -67,11 +67,8 @@ everything `same`, except:
 
 - **A4 / A5** (trivial baselines, "no law-level enforcement" ablation): their committed index and V8 files date from
   before the law level moved to aggregation (commit `a14e894`, 11 Dec); they reproduce exactly at the commit before.
-- **A10** needs the r1 labels of the final Tier 1 run (`labels.npy`, not yet in git; see "Known gaps").
 - **A9, B6 grid, C1** need the embedding model `all-mpnet-base-v2` (downloaded from Hugging Face): skipped where
   it cannot be downloaded.
-- **V13** needs the expert's sheet (`results/tier2/v13_sample/`, kept out of git with its key); without it the
-  final v3 scores are still recomputed, with empty V13 columns.
 
 ### Mode 3: full rerun
 
@@ -168,6 +165,7 @@ The 24 texts, their sources and their licences: [`data/README.md`](data/README.m
 | `tier1/baselines.py`, `baselines_grid.py` | Tier 1 baselines in the settings of Method 3, and scored on the heading grid (B6) |
 | `tier1/build_runs.py`, `export_llm_outputs.py`, `common.py` | rebuild corpus, embeddings and clusters without an LLM; save the LLM outputs with SHA-256 (B7); helpers |
 | `tier1/validate_grid.py`, `validate_grid_all.py`, `dimensions_table.py` | Method 3 vs the heading grid (A9, and C1 on the "all" corpus); the table of the 11 dimensions (A10) |
+| `tier1/rebuild_labels.py` | rebuilds the r1 label of every unit (input of A10) without the LLM, with two checks |
 | `tier2/build_units.py`, `embed.py`, `retrieve.py` | provisions: units, embeddings, top 5 per text × dimension (`provisions.csv`) |
 | `tier2/check_retrieval.py`, `silver_confidence.py`, `make_dev_sample.py` | V4 retrieval check against Tier 1 silver labels; silver-label confidence; dev sample for tuning |
 | `tier2/make_validation_inputs.py`, `make_split.py` | the shared validation inputs (calibration, counterfactuals, controls, V5 sample); the tune / test split |
@@ -178,6 +176,7 @@ The 24 texts, their sources and their licences: [`data/README.md`](data/README.m
 | `tier2/baselines.py`, `m1_ablation.py` | trivial baselines (A4); M1 with one rule off at a time (A5) |
 | `tier2/make_v10_segments.py`, `v10_originals.py`, `v10_summary.py` | V10: original vs translation of the same segments (A6) |
 | `tier2/v13_compare.py`, `v13_variants.py` | V13 expert check; fixes tested after it (experiment) |
+| `tier2/make_v13_key.py` | rebuilds the key of the expert's sheet from `results/tier2/v13/v13_items.csv` |
 | `tier2/provision_enforcement.py` | the final v3 scores of the six methods, their validation and index |
 | `tier2/bootstrap.py` | bootstrap intervals of the checks and the index (C2) |
 | `tier2/llm_enforcement_check.py` | checks that the LLM's `enforcement_text` is its own answer |
@@ -209,11 +208,11 @@ The 24 texts, their sources and their licences: [`data/README.md`](data/README.m
   (and 0–4 for the stability study). The command and seed of every result are in `docs/RESULTS.md`; the part B
   and part C folders also hold a `command.json` with the exact command.
 - No script overwrites an existing result: every run writes to a new file or folder.
-- **Known gaps** (to close before the hand-in):
-  - the r1 labels of the final Tier 1 run (`data/processed/m3/laws_nohead/rounds/mpnet_kmeans_k12/r1/seed*/labels.npy`,
-    3 small files) are only on one computer; `.gitignore` allows them, they need to be committed (A10 needs them);
-  - the expert's V13 sheet is kept out of git on purpose (with its key); V13 cannot be recomputed from a clone;
-  - the vLLM version of the Qwen run was not recorded (the notebook installed the latest `vllm` at run time), so
+- The r1 labels of the final Tier 1 run (`labels.npy`) were rebuilt from the repository on 12 Dec
+  (`scripts/tier1/rebuild_labels.py`: no LLM call; the counts of every dimension equal those recorded by the run,
+  and seed 0 equals the silver labels used by Tier 2); the expert's V13 sheet is in `results/tier2/v13_sample/`,
+  with its key rebuilt from `results/tier2/v13/v13_items.csv` (`scripts/tier2/make_v13_key.py`).
+- Limits: the vLLM version of the Qwen run was not recorded (the notebook installed the latest `vllm` at run time), so
     an exact rerun may differ slightly.
 
 ## Team

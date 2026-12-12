@@ -109,8 +109,7 @@ fi
   echo
   echo "How to read this:"
   echo " - Deterministic steps must be identical: '0 unexpected problem(s)'. Known differences are listed with their"
-  echo "   reason (A4, A5: committed files predate the law level at aggregation; A10: labels.npy not in git)."
-  echo "   V13 / V13v are skipped and PE 'differs as expected' in its V13 columns: the expert's sheet is not in git."
+  echo "   reason (A4, A5: committed files predate the law level at aggregation; team decision pending)."
   echo " - Model steps (embeddings, NLI, LLMs, M3) run on a GPU: identical, 'same except float noise', or a few rows"
   echo "   apart with the check verdicts compared (another GPU or library version gives slightly different numbers)."
   echo " - Tier 1: the stability and inertia tables (clustering_summary*, k/elbow_silhouette) come from GPU embeddings"

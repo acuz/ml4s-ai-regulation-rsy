@@ -13,10 +13,10 @@ output (bootstrap reads provision_enforcement/, ...) reads the recomputed file.
 What is not rerun here: model runs (LLM scores, NLI, M3 embeddings and label model, Tier 1 clustering): they need
 a GPU, and part B's are checked by scripts/kuma/collect_b.py. A step whose input is not in git is SKIPPED, with the
 reason: the embedding model all-mpnet-base-v2 (A9, B6 grid, C1; needs Hugging Face or its cache, e.g. on Kuma) and
-Angelo's V13 sheet results/tier2/v13_sample/ (kept local; copied into the work copy when this checkout has it).
+Angelo's V13 sheet results/tier2/v13_sample/ (in git since 12 Dec, with the key rebuilt by make_v13_key.py).
 Without the sheet, R3 and PE still run: their V13 columns stay empty ("differs as expected").
 
-Known differences (KNOWN below: A4, A5, A10) are listed with their reason and not counted as problems.
+Known differences (KNOWN below: A4, A5) are listed with their reason and not counted as problems.
 Comparison: text files after normalising line endings; a CSV that differs is compared again as a table, with
 numbers equal within 1e-9 counted as equal ("same (float noise)"). Images and *command.json files (they hold
 paths and dates) are listed, not compared. The table is written to <work>/compare.csv; exit code 1 if any differs.
@@ -54,7 +54,6 @@ KNOWN = {
     "A4": "committed files predate the law level applied at aggregation (commit a14e894, 11 Dec); they reproduce "
           "exactly at commit 80fff46; team decision pending",
     "A5": "row 'no law-level enforcement': committed files predate the law level applied at aggregation (a14e894)",
-    "A10": "needs the r1 labels.npy of the final Tier 1 run (data/processed/m3/laws_nohead/rounds/...), not in git yet",
 }
 V13_SHEET = "V13 sheet results/tier2/v13_sample/"
 
