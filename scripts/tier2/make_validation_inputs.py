@@ -6,7 +6,7 @@ so every method scores it exactly like provisions.csv (same script, same setting
                               (text before / after, occurrences replaced)
   controls_irrelevant.csv V9  per dimension, 20 provisions retrieved for an unrelated dimension
   v5_sample.csv           V5  100 provisions drawn at random (seed), rescored for stability (rerun, variants);
-                              until 12 Dec drawn in notebooks/tier2/m4_qwen.ipynb with the same line (identical file)
+                              until 12 Dec drawn in history/notebooks/tier2/m4_qwen.ipynb with the same line (identical file)
 
     .venv/bin/python scripts/tier2/make_validation_inputs.py \
         --provisions data/processed/tier2/provisions_v3/provisions.csv --out data/processed/tier2/validation_inputs/
