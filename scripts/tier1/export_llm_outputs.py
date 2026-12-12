@@ -72,12 +72,12 @@ def main():
     if log.exists():
         shutil.copy2(log, a.out / "tokens.jsonl")
         copied.append(a.out / "tokens.jsonl")
-    info = {"llm": a.ollama_tag, "runtime": "Ollama", "temperature": 0, "run": str(a.run), "config": a.cfg,
+    info = {"llm": a.ollama_tag, "runtime": "Ollama", "temperature": 0, "run": a.run.as_posix(), "config": a.cfg,
             "ollama_info": {p.name: p.read_text() for p in a.ollama_info}}
     if not a.ollama_info:
         print("warning: no `ollama list` / `ollama show` output given: the model digest is not recorded")
     (a.out / "model.json").write_text(json.dumps(info, indent=1))
-    pd.DataFrame([{"file": str(p.relative_to(a.out)), "bytes": p.stat().st_size, "sha256": sha256(p)}
+    pd.DataFrame([{"file": p.relative_to(a.out).as_posix(), "bytes": p.stat().st_size, "sha256": sha256(p)}
                   for p in copied]).to_csv(a.out / "MANIFEST.csv", index=False)
     write_run_info(a.out, sys.argv)
     print(f"{len(copied)} files -> {a.out}")

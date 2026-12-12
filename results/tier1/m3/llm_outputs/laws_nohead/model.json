@@ -2,7 +2,7 @@
  "llm": "qwen2.5:7b",
  "runtime": "Ollama",
  "temperature": 0,
- "run": "data\\processed\\m3\\laws_nohead",
+ "run": "data/processed/m3/laws_nohead",
  "config": "mpnet_kmeans_k12",
  "ollama_info": {}
 }

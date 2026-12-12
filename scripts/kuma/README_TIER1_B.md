@@ -55,9 +55,9 @@ Some official sites block scripts: for those, the script prints the URL and the 
 by hand. A file whose hash differs is never overwritten. Without the raw texts, step 3 still runs: it uses the
 final corpus that is in git (`data/processed/m3/laws_nohead/corpus.csv`), which a full rebuild reproduces exactly.
 
-## 3. Run: corpus, embeddings, clusters, counts, stability, choice of k, baselines
+## 3. Run: corpus, embeddings, clusters, counts, stability, choice of k, baselines, LLM outputs
 
-On a SLURM cluster (about 30 minutes on one L40S GPU), from the repository root (setup of the cluster:
+One job makes every result of B3–B7. On a SLURM cluster (about 1 hour on one L40S GPU), from the repository root (setup of the cluster:
 `scripts/kuma/README.md`):
 
 ```bash
@@ -75,17 +75,25 @@ Without SLURM, the same script runs with bash from the repository root (the `#SB
 `DEVICE=cpu bash scripts/kuma/b_tier1.sbatch` (or `DEVICE=mps` on a Mac), with the virtual environment in `.venv`
 (or `VENV=<path>`).
 
+The job rebuilds its inputs twice: without headings (`data/processed/tier1/rebuild/`, the final corpus) and with
+headings (`data/processed/tier1/rebuild_headings/`, a copy of the first-iteration corpus
+`data/processed/m3/laws/corpus.csv`, which the current code cannot rebuild from the raw texts because it removes
+headings). B4 compares both. To compare a rerun with git, write it to a new folder and run
+`python scripts/kuma/collect_b.py --tier1-rerun results/tier1_rerun`.
+
 What to check in the log:
-- `laws mpnet (3778, 768)`: the corpus without headings has 3,778 units, as in the report;
+- `laws mpnet (3778, 768)` and `laws mpnet (3996, 768)`: 3,778 units without headings, 3,996 with, as in the report;
 - `saved 3778 units, rebuilt 3778 units, identical texts and order: True`.
 
 ## 4. Baselines next to M3, on the scale of A9
 
-The job above writes `results/tier1/baselines/`, with the M3 rows only if `data/processed/m3/laws_nohead/rounds/`
-was present (it is in git; the M3 rows reuse the saved run, no LLM call). The committed results come from a copy
-without it, so M3 was added in a second run (`baselines_m3`). Then everything is scored with the grid rule of A9:
+The job above writes `baselines/` (the baselines alone), `baselines_m3/` (the same plus M3 r0 / rc / r1 of the saved
+run, `data/processed/m3/laws_nohead/rounds/`, no LLM call) and `baselines_grid/` (everything scored with the grid
+rule of A9). The commands of these three steps:
 
 ```bash
+python scripts/tier1/baselines.py --run data/processed/tier1/rebuild/laws --seeds 0 1 2 --device cuda \
+    --out results/tier1/baselines
 python scripts/tier1/baselines.py --run data/processed/tier1/rebuild/laws --seeds 0 1 2 --device cuda \
     --out results/tier1/baselines_m3 --m3-run data/processed/m3/laws_nohead --m3-cfg mpnet_kmeans_k12
 PYTHONPATH=src python scripts/tier1/baselines_grid.py --baselines results/tier1/baselines_m3 \

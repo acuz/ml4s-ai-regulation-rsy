@@ -70,9 +70,11 @@ data/processed/**/*.cache.jsonl
 
 # Tier 1 inputs rebuilt by scripts/tier1/build_runs.py (corpus copy, embeddings, clusters): rebuilt at every run
 data/processed/tier1/rebuild/
+data/processed/tier1/rebuild_headings/
 
 # Job logs of the cluster scripts (scripts/kuma/*.sbatch)
 logs/
+
 
 # Local files kept out of the repository (old development files, never committed); see scripts/kuma/README.md
 _local_archive/

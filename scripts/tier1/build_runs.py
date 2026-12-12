@@ -23,6 +23,11 @@ Laws corpus (--corpus-source):
         in the same order, checked at the end of scripts/kuma/b_tier1.sbatch)
   raw   from the raw law texts only: stops if one is missing
   saved copy of the saved final corpus (no raw texts needed)
+--saved-corpus: the corpus copied by "saved" (default the final corpus). The first iteration, WITH headings, is
+  data/processed/m3/laws/corpus.csv (3,996 units, in git); the current code cannot rebuild it from the raw texts
+  (it removes headings), so its embeddings and clusters (B4 "laws_headings") are rebuilt from that saved copy:
+    python scripts/tier1/build_runs.py corpus --out data/processed/tier1/rebuild_headings --laws-only \
+           --corpus-source saved --saved-corpus data/processed/m3/laws/corpus.csv
 """
 from __future__ import annotations
 
@@ -48,7 +53,7 @@ def laws_from_raw() -> pd.DataFrame:
     return df
 
 
-def write_laws(target: Path, source: str):
+def write_laws(target: Path, source: str, saved: Path = SAVED_LAWS):
     target.parent.mkdir(parents=True, exist_ok=True)
     if source in ("auto", "raw"):
         df = laws_from_raw()
@@ -61,8 +66,8 @@ def write_laws(target: Path, source: str):
             sys.exit(f"raw law texts missing for {missing}: run python scripts/download_laws.py --dest data")
         print(f"raw law texts missing for {len(missing)} texts ({', '.join(missing)}): "
               f"using the saved final corpus {SAVED_LAWS.relative_to(ROOT)}")
-    shutil.copyfile(SAVED_LAWS, target)
-    print(f"laws: {len(pd.read_csv(target))} units (copy of the saved final corpus)")
+    shutil.copyfile(saved, target)
+    print(f"laws: {len(pd.read_csv(target))} units (copy of {saved.resolve().relative_to(ROOT).as_posix()})")
 
 
 def main():
@@ -78,6 +83,8 @@ def main():
     ap.add_argument("--laws-only", action="store_true", help="corpus step: build only the laws corpus")
     ap.add_argument("--corpus-source", default="auto", choices=["auto", "raw", "saved"],
                     help="corpus step, laws: raw texts, the saved corpus in git, or auto (raw if complete)")
+    ap.add_argument("--saved-corpus", type=Path, default=SAVED_LAWS,
+                    help="corpus copied by --corpus-source saved (default: the final corpus, without headings)")
     ap.add_argument("--force", action="store_true", help="also rebuild files of --out that are in git")
     a = ap.parse_args()
     if a.out.resolve() == m3.M3.resolve():
@@ -90,7 +97,9 @@ def main():
         todo = [c for c in names if may_rebuild(a.out / c / "corpus.csv", a.force)]
         if a.laws_only:
             if todo:
-                write_laws(a.out / "laws" / "corpus.csv", a.corpus_source)
+                if a.saved_corpus.resolve() != SAVED_LAWS.resolve() and a.corpus_source != "saved":
+                    sys.exit("--saved-corpus needs --corpus-source saved")
+                write_laws(a.out / "laws" / "corpus.csv", a.corpus_source, a.saved_corpus)
         elif todo:
             if len(todo) < len(names):
                 sys.exit("some corpora are in git: pass --force to rebuild all four, or use --laws-only")
