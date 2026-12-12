@@ -20,6 +20,7 @@ pip install "vllm==0.8.5.post1" "transformers==4.51.3" "huggingface_hub>=0.30,<1
     beautifulsoup4 rank-bm25
 python -c "import torch, transformers, vllm, sentence_transformers as st; print('torch', torch.__version__, 'cuda', torch.version.cuda, '| transformers', transformers.__version__, '| vllm', vllm.__version__, '| sentence-transformers', st.__version__)"
 python -c "import transformers, sys; v = transformers.__version__; sys.exit(0 if v == '4.51.3' else f'transformers {v} instead of 4.51.3: vLLM 0.8.5 cannot load the models; stop')"
+pip install --no-deps -e "$PROJ"   # src/ importable as tier1, tier2, data, method3 (pyproject.toml)
 pip freeze > "$LOGS/pip_freeze_kuma.txt"   # exact versions of this environment: keep it with the results
 echo "setup done; versions in $LOGS/pip_freeze_kuma.txt. Next (models, once, still on the login node):"
 echo "  source ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/env.sh"

@@ -28,10 +28,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import grid_scores, mean_std, out_file, pairwise_ari, purity, write_run_info  # noqa: E402
-import approaches as ap_  # noqa: E402
-import method3 as m3  # noqa: E402
+from common import (grid_scores, mean_std, out_file, pairwise_ari, provide_memory_pressure, purity,
+                    write_run_info)
+import approaches as ap_
+import method3 as m3
+
 
 PRIMARY = ("11", m3.MATCH)
 
@@ -84,6 +85,7 @@ def main():
     ap.add_argument("--out", type=Path, default=Path("results/tier1/baselines"))
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
+    provide_memory_pressure()
     units = pd.read_csv(a.run / "corpus.csv")
     emb = np.load(a.run / "emb_mpnet.npy")
     assert len(units) == len(emb), "corpus.csv and emb_mpnet.npy differ in length"

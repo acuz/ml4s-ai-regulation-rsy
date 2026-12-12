@@ -36,11 +36,10 @@ import shutil
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import common  # noqa: E402  (puts src/ on the path)
-from common import ROOT, may_rebuild  # noqa: E402
-import method3 as m3  # noqa: E402
-import pandas as pd  # noqa: E402
+from common import ROOT, may_rebuild, provide_memory_pressure
+import method3 as m3
+import pandas as pd
+
 
 SAVED_LAWS = ROOT / "data/processed/m3/laws_nohead/corpus.csv"
 
@@ -87,6 +86,7 @@ def main():
                     help="corpus copied by --corpus-source saved (default: the final corpus, without headings)")
     ap.add_argument("--force", action="store_true", help="also rebuild files of --out that are in git")
     a = ap.parse_args()
+    provide_memory_pressure()
     if a.out.resolve() == m3.M3.resolve():
         sys.exit("--out must not be data/processed/m3 (saved runs are never overwritten)")
     m3.M3 = a.out                                   # every method3 function now reads and writes under --out

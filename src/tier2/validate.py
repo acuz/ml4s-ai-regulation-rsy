@@ -18,10 +18,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from tier2.counterfactuals import AXES, TRANSFORMS  # noqa: E402
-from tier2.format_check import METHODS, normalise  # noqa: E402
-from tier2.instruments import load_codebook  # noqa: E402
+from tier2.counterfactuals import AXES, TRANSFORMS
+from tier2.format_check import METHODS, normalise
+from tier2.instruments import load_codebook
+
 
 AXIS_SCORES = ("strength", "breadth", "enforcement", "enforcement_text")
 EVIDENCE_OF = {"strength": "evidence_strength", "breadth": "evidence_breadth", "enforcement_text": "evidence_enforcement"}
@@ -157,6 +157,111 @@ def v8_orderings(agg: pd.DataFrame, dims: list[str]) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------- main
+class Report:
+    """Rows of validation_summary.csv, in the order the checks add them."""
+
+    def __init__(self, method: str):
+        self.method, self.rows = method, []
+
+    def add(self, check, metric, value, threshold, passed):
+        self.rows.append({"method": self.method, "check": check, "metric": metric, "value": value,
+                          "threshold": threshold, "pass": passed})
+
+
+def check_v1(S: pd.DataFrame, prov: pd.DataFrame, rep: Report) -> pd.DataFrame:
+    """V1 format: every row valid, no provision x dimension missing. Returns the valid rows."""
+    valid = v1_valid(S, set(zip(prov.provision_id, prov.dimension)))
+    missing = len(set(zip(prov.provision_id, prov.dimension)) - set(zip(S.provision_id, S.dimension)))
+    rep.add("V1", "share of valid rows", round(valid.mean(), 4), "100 %", bool(valid.all()) and missing == 0)
+    rep.add("V1", "provision x dimension rows missing", missing, "0", missing == 0)
+    return S[valid]
+
+
+def check_v2(S: pd.DataFrame, texts: dict, out: Path, rep: Report) -> pd.DataFrame:
+    """V2 evidence: scores > 0 need a substring of the provision. Returns S with invalid axes set to 0."""
+    ev = v2_evidence(S, texts)
+    ev.to_csv(out / "v2_evidence.csv", index=False)
+    fail = 1 - ev.valid.mean() if len(ev) else 0.0
+    rep.add("V2", "share of scores > 0 without valid evidence", round(fail, 4), "< 5 %", fail < 0.05)
+    return zero_invalid(S, ev)
+
+
+def check_v3(input_scores: Path, cb: dict, out: Path, rep: Report) -> None:
+    """V3 calibration: the codebook's worked examples."""
+    cal = read(input_scores / "scores_calibration.csv")
+    n_ok, d3 = v3_calibration(cal, cb)
+    d3.to_csv(out / "v3_calibration.csv", index=False)
+    rep.add("V3", "axis scores equal to the worked examples (of 24)", n_ok, ">= 20", n_ok >= 20)
+
+
+def check_v5(S: pd.DataFrame, rerun_scores: list[Path], rep: Report) -> None:
+    """V5 stability: Krippendorff alpha per axis against each rerun or variant."""
+    if not rerun_scores:
+        rep.add("V5", "alpha (no rerun given)", "", ">= 0.80", None)
+        return
+    for p in rerun_scores:
+        R = read(p).set_index(["provision_id", "dimension"])
+        base = S.set_index(["provision_id", "dimension"])
+        common = base.index.intersection(R.index)
+        for axis in ("strength", "breadth", "enforcement"):
+            a = alpha(base.loc[common, axis].to_numpy(), R.loc[common, axis].to_numpy())
+            rep.add("V5", f"alpha {axis} vs {p.parent.name}/{p.name}", round(a, 4), ">= 0.80", a >= 0.80)
+
+
+def check_v7(S: pd.DataFrame, inputs: Path, input_scores: Path, out: Path, rep: Report) -> pd.DataFrame:
+    """V7 counterfactual edits (V2 rule applied to the counterfactual scores too). Returns the table per edit."""
+    log = pd.read_csv(inputs / "counterfactuals_log.csv", keep_default_na=False)
+    cf_prov = pd.read_csv(inputs / "counterfactuals.csv", keep_default_na=False)
+    CF = read(input_scores / "scores_counterfactuals.csv")
+    CF = zero_invalid(CF, v2_evidence(CF, dict(zip(cf_prov.provision_id, cf_prov.text_en))))
+    d7 = v7_counterfactuals(log, S, CF)
+    d7.to_csv(out / "v7_counterfactuals.csv", index=False)
+    t = d7[d7.status == "tested"]
+    per_cf = d7.groupby("cf_id").apply(lambda g: pd.Series({
+        "edited": len(g), "not_relevant_before": int((g.status == "not relevant before").sum()),
+        "floor_ceiling": int((g.status == "floor/ceiling").sum()), "tested": int((g.status == "tested").sum()),
+        "right": g[g.status == "tested"].right.mean(), "unchanged": g[g.status == "tested"].unchanged.mean(),
+        "wrong": g[g.status == "tested"].wrong.mean(), "mean_delta": g[g.status == "tested"].delta.mean(),
+        "specificity": g[g.status == "tested"].specific.mean()}), include_groups=False).round(3)
+    per_cf.to_csv(out / "v7_per_transform.csv")
+    r_all, s_all = (t.right.mean(), t.specific.mean()) if len(t) else (np.nan, np.nan)
+    rep.add("V7", f"share right (all tested edits, n={len(t)})", round(r_all, 4), ">= 80 %", r_all >= 0.8)
+    rep.add("V7", f"specificity (all tested edits, n={len(t)})", round(s_all, 4), ">= 80 %", s_all >= 0.8)
+    return per_cf
+
+
+def check_v8(S: pd.DataFrame, instrument_of: dict, cb: dict, out: Path, rep: Report) -> None:
+    """V8 expected orderings of the aggregated scores (law level applied at aggregation)."""
+    agg = aggregate(S, instrument_of, {i["id"]: int(i["general_enforcement"]) for i in cb["instruments"]})
+    agg.to_csv(out / "v8_aggregated.csv")
+    d8 = v8_orderings(agg, [d["id"] for d in cb["dimensions"]])
+    d8.to_csv(out / "v8_orderings.csv", index=False)
+    for lvl, g in d8.groupby("level"):
+        rep.add("V8", f"share of pairs respected ({lvl}, n={len(g)})", round(g.respected.mean(), 4), ">= 80 %",
+                g.respected.mean() >= 0.8)
+
+
+def check_v9(S: pd.DataFrame, instrument_of: dict, input_scores: Path, rep: Report) -> None:
+    """V9 controls: non-binding reports stay weak, irrelevant provisions are judged not relevant."""
+    ctrl = S[S.provision_id.map(instrument_of).isin(CONTROL_TEXTS)]
+    share = (ctrl.strength <= 1).mean()
+    rep.add("V9", f"AI Safety Reports: share strength <= 1 (n={len(ctrl)})", round(share, 4), ">= 90 %", share >= 0.9)
+    irr = read(input_scores / "scores_controls_irrelevant.csv")
+    share = (~irr.relevant).mean()
+    rep.add("V9", f"irrelevant provisions judged not relevant (n={len(irr)})", round(share, 4), ">= 90 %", share >= 0.9)
+
+
+def check_v11(S: pd.DataFrame, rep: Report) -> None:
+    """V11 no collapse: no level holds more than 80 % of the rows on an axis."""
+    for axis in ("strength", "breadth", "enforcement"):
+        top = S[axis].value_counts(normalize=True)
+        rep.add("V11", f"most frequent {axis} level (all rows) = {int(top.index[0])}", round(top.iloc[0], 4),
+                "<= 80 %", top.iloc[0] <= 0.8)
+        topr = S[S.relevant][axis].value_counts(normalize=True)
+        rep.add("V11", f"most frequent {axis} level (relevant rows, info) = {int(topr.index[0])}",
+                round(topr.iloc[0], 4), "info", None)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--method", required=True)
@@ -176,96 +281,23 @@ def main():
     prov = pd.read_csv(args.provisions, keep_default_na=False)
     texts = dict(zip(prov.provision_id, prov.text_en))
     instrument_of = dict(zip(prov.provision_id, prov.instrument_id))
-    S, res = read(args.scores), []
+    rep = Report(args.method)
 
-    def add(check, metric, value, threshold, passed):
-        res.append({"method": args.method, "check": check, "metric": metric, "value": value,
-                    "threshold": threshold, "pass": passed})
+    S = check_v1(read(args.scores), prov, rep)
+    S = check_v2(S, texts, args.out, rep)
+    check_v3(args.input_scores, cb, args.out, rep)
+    check_v5(S, args.rerun_scores, rep)
+    per_cf = check_v7(S, args.inputs, args.input_scores, args.out, rep)
+    check_v8(S, instrument_of, cb, args.out, rep)
+    check_v9(S, instrument_of, args.input_scores, rep)
+    check_v11(S, rep)
 
-    # V1
-    valid = v1_valid(S, set(zip(prov.provision_id, prov.dimension)))
-    missing = len(set(zip(prov.provision_id, prov.dimension)) - set(zip(S.provision_id, S.dimension)))
-    add("V1", "share of valid rows", round(valid.mean(), 4), "100 %", bool(valid.all()) and missing == 0)
-    add("V1", "provision x dimension rows missing", missing, "0", missing == 0)
-    S = S[valid]
-
-    # V2
-    ev = v2_evidence(S, texts)
-    ev.to_csv(args.out / "v2_evidence.csv", index=False)
-    fail = 1 - ev.valid.mean() if len(ev) else 0.0
-    add("V2", "share of scores > 0 without valid evidence", round(fail, 4), "< 5 %", fail < 0.05)
-    S = zero_invalid(S, ev)
-
-    # V3
-    cal = read(args.input_scores / "scores_calibration.csv")
-    n_ok, d3 = v3_calibration(cal, cb)
-    d3.to_csv(args.out / "v3_calibration.csv", index=False)
-    add("V3", "axis scores equal to the worked examples (of 24)", n_ok, ">= 20", n_ok >= 20)
-
-    # V5
-    if args.rerun_scores:
-        for p in args.rerun_scores:
-            R = read(p).set_index(["provision_id", "dimension"])
-            base = S.set_index(["provision_id", "dimension"])
-            common = base.index.intersection(R.index)
-            for axis in ("strength", "breadth", "enforcement"):
-                a = alpha(base.loc[common, axis].to_numpy(), R.loc[common, axis].to_numpy())
-                add("V5", f"alpha {axis} vs {p.parent.name}/{p.name}", round(a, 4), ">= 0.80", a >= 0.80)
-    else:
-        add("V5", "alpha (no rerun given)", "", ">= 0.80", None)
-
-    # V7 (V2 rule applied to the counterfactual scores too)
-    log = pd.read_csv(args.inputs / "counterfactuals_log.csv", keep_default_na=False)
-    cf_prov = pd.read_csv(args.inputs / "counterfactuals.csv", keep_default_na=False)
-    CF = read(args.input_scores / "scores_counterfactuals.csv")
-    CF = zero_invalid(CF, v2_evidence(CF, dict(zip(cf_prov.provision_id, cf_prov.text_en))))
-    d7 = v7_counterfactuals(log, S, CF)
-    d7.to_csv(args.out / "v7_counterfactuals.csv", index=False)
-    t = d7[d7.status == "tested"]
-    per_cf = d7.groupby("cf_id").apply(lambda g: pd.Series({
-        "edited": len(g), "not_relevant_before": int((g.status == "not relevant before").sum()),
-        "floor_ceiling": int((g.status == "floor/ceiling").sum()), "tested": int((g.status == "tested").sum()),
-        "right": g[g.status == "tested"].right.mean(), "unchanged": g[g.status == "tested"].unchanged.mean(),
-        "wrong": g[g.status == "tested"].wrong.mean(), "mean_delta": g[g.status == "tested"].delta.mean(),
-        "specificity": g[g.status == "tested"].specific.mean()}), include_groups=False).round(3)
-    per_cf.to_csv(args.out / "v7_per_transform.csv")
-    r_all, s_all = (t.right.mean(), t.specific.mean()) if len(t) else (np.nan, np.nan)
-    add("V7", f"share right (all tested edits, n={len(t)})", round(r_all, 4), ">= 80 %", r_all >= 0.8)
-    add("V7", f"specificity (all tested edits, n={len(t)})", round(s_all, 4), ">= 80 %", s_all >= 0.8)
-
-    # V8
-    agg = aggregate(S, instrument_of, {i["id"]: int(i["general_enforcement"]) for i in cb["instruments"]})
-    agg.to_csv(args.out / "v8_aggregated.csv")
-    d8 = v8_orderings(agg, [d["id"] for d in cb["dimensions"]])
-    d8.to_csv(args.out / "v8_orderings.csv", index=False)
-    for lvl, g in d8.groupby("level"):
-        add("V8", f"share of pairs respected ({lvl}, n={len(g)})", round(g.respected.mean(), 4), ">= 80 %",
-            g.respected.mean() >= 0.8)
-
-    # V9
-    ctrl = S[S.provision_id.map(instrument_of).isin(CONTROL_TEXTS)]
-    share = (ctrl.strength <= 1).mean()
-    add("V9", f"AI Safety Reports: share strength <= 1 (n={len(ctrl)})", round(share, 4), ">= 90 %", share >= 0.9)
-    irr = read(args.input_scores / "scores_controls_irrelevant.csv")
-    share = (~irr.relevant).mean()
-    add("V9", f"irrelevant provisions judged not relevant (n={len(irr)})", round(share, 4), ">= 90 %", share >= 0.9)
-
-    # V11
-    for axis in ("strength", "breadth", "enforcement"):
-        top = S[axis].value_counts(normalize=True)
-        add("V11", f"most frequent {axis} level (all rows) = {int(top.index[0])}", round(top.iloc[0], 4),
-            "<= 80 %", top.iloc[0] <= 0.8)
-        topr = S[S.relevant][axis].value_counts(normalize=True)
-        add("V11", f"most frequent {axis} level (relevant rows, info) = {int(topr.index[0])}",
-            round(topr.iloc[0], 4), "info", None)
-
-    out = pd.DataFrame(res)
+    out = pd.DataFrame(rep.rows)
     out.to_csv(summary_path, index=False)
     with pd.option_context("display.width", 200, "display.max_colwidth", 70):
         print(out[["check", "metric", "value", "threshold", "pass"]].to_string(index=False))
         print("\nV7 per transformation:\n" + per_cf.to_string())
     print(f"-> {args.out}")
-
 
 if __name__ == "__main__":
     main()

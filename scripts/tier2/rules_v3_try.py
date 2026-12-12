@@ -64,18 +64,22 @@ def validate(side: Path, out: Path) -> pd.DataFrame:
     return pd.read_csv(out / "validation_report/validation_summary.csv", keep_default_na=False)
 
 
+V13_COLUMNS = ("n", "expert_yes", "method_yes", "agreement", "cohen_kappa", "strength_all_rows_exact",
+               "breadth_all_rows_exact", "enforcement_all_rows_exact")
+
+
 def expert_items(side_name: str, scores: pd.DataFrame) -> dict:
-    """V13 on the expert's items of this side (provision in split.csv on that side)."""
-    d = v13.llm_majority(v13.load(v13.SAMPLE / "v13_sheet_v2_codified.xlsx", v13.SAMPLE / "v13_key.csv"))
+    """V13 on the expert's items of this side (provision in split.csv on that side); empty without the sheet."""
+    d = v13.expert_sample()
+    if d is None:
+        return {f"V13 {k}": None for k in V13_COLUMNS}
     split = pd.read_csv(SPLIT / "split.csv")
     d = d[d.provision_id.map(dict(zip(split.provision_id, split.side))) == side_name]
     # stratum D controls (provision x another dimension) are scored in the controls file, not here
     pairs = set(zip(scores.provision_id, scores.dimension))
     d = d[[(p, dim) in pairs for p, dim in zip(d.provision_id, d.dimension)]]
     row = v13.method_row(v13.with_scores(d, scores.astype(str), "rules"), "rules")
-    return {f"V13 {k}": row[k] for k in ("n", "expert_yes", "method_yes", "agreement", "cohen_kappa",
-                                         "strength_all_rows_exact", "breadth_all_rows_exact",
-                                         "enforcement_all_rows_exact")}
+    return {f"V13 {k}": row[k] for k in V13_COLUMNS}
 
 
 def qwen_agreement(scores: pd.DataFrame) -> dict:

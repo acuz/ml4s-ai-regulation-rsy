@@ -1,0 +1,22 @@
+# Makes the code in src/ importable from anywhere, so that every script and notebook imports it the same way
+# (`import tier2.validate`, `from data import SOURCES`) without editing sys.path:
+#     pip install -e .            (once, in the project's environment; dependencies: requirements.txt)
+# Without installing, `PYTHONPATH=src` from the repository root does the same (scripts/kuma/env.sh sets it).
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ml4s-ai-regulation"
+version = "1.0.0"
+description = "CS-433 Project 2 (EPFL): dimensions of AI regulation (Tier 1) and a stringency index (Tier 2)"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["tier1", "tier2"]
+# Tier 1 code (Method 3 and the approaches compared with it), read only
+py-modules = ["approaches", "data", "evaluate", "gold_ari", "method3", "titles"]
+
+[tool.setuptools.package-data]
+tier2 = ["*.yaml"]

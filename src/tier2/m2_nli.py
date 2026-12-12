@@ -48,8 +48,8 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from scoring_version import VERSIONS, current as scoring_version, set_version
-from common import (AXES, SCORE_COLUMNS, ResumableCSV, apply_backstop, calibration_provisions,
+from tier2.scoring_version import VERSIONS, current as scoring_version, set_version
+from tier2.common import (AXES, SCORE_COLUMNS, ResumableCSV, apply_backstop, calibration_provisions,
                     clip_words, dimension_info, level_hypotheses, load_codebook, read_provisions,
                     split_sentences)
 

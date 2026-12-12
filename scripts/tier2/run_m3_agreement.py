@@ -32,10 +32,10 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from tier2 import aggregate as A
+from tier2 import m3_ws as M3
+
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO / "src"))
-from tier2 import aggregate as A  # noqa: E402
-from tier2 import m3_ws as M3  # noqa: E402
 
 RESULTS = REPO / "results/tier2"
 PROV = REPO / "data/processed/tier2/provisions_v3/provisions.csv"

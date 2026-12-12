@@ -16,40 +16,46 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ap = argparse.ArgumentParser()
-ap.add_argument("--silver", type=Path, required=True)
-ap.add_argument("--tier1", type=Path, required=True)
-ap.add_argument("--cfg", default="mpnet_kmeans_k12")
-ap.add_argument("--seed", type=int, default=0)
-ap.add_argument("--out", type=Path, required=True)
-args = ap.parse_args()
-if args.out.exists():
-    sys.exit(f"{args.out} exists: not overwritten (choose a new path)")
 
-from sentence_transformers import SentenceTransformer  # noqa: E402
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--silver", type=Path, required=True)
+    ap.add_argument("--tier1", type=Path, required=True)
+    ap.add_argument("--cfg", default="mpnet_kmeans_k12")
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--out", type=Path, required=True)
+    args = ap.parse_args()
+    if args.out.exists():
+        sys.exit(f"{args.out} exists: not overwritten (choose a new path)")
 
-run = args.tier1 / "rounds" / args.cfg / "r1" / f"seed{args.seed}"
-corpus = pd.read_csv(args.tier1 / "corpus.csv")
-emb = np.load(args.tier1 / "emb_mpnet.npy")
-labels = np.load(run / "labels.npy")
-dims = json.loads((run / "dimensions.json").read_text())
-assert len(emb) == len(labels) == len(corpus)
+    from sentence_transformers import SentenceTransformer
 
-subs = [(i, f"{d.get('label')}: {s.get('label', '')}: {s.get('definition', '')}")
-        for i, d in enumerate(dims) for s in (d.get("subdimensions") or [d]) if isinstance(s, dict)]
-sub_emb = SentenceTransformer("sentence-transformers/all-mpnet-base-v2", device="cpu").encode(
-    [t for _, t in subs], normalize_embeddings=True)
-sim = emb @ sub_emb.T
-pred = np.array([subs[j][0] for j in sim.argmax(1)])
-# labels.npy holds indices of the pre-drop taxonomy; with no dimension dropped they equal dimensions.json indices
-assert sorted(np.unique(labels)) == list(range(len(dims))), "a dimension was dropped: remap before comparing"
-assert (pred == labels).all(), f"recomputed assignment differs from labels.npy on {(pred != labels).sum()} units"
+    run = args.tier1 / "rounds" / args.cfg / "r1" / f"seed{args.seed}"
+    corpus = pd.read_csv(args.tier1 / "corpus.csv")
+    emb = np.load(args.tier1 / "emb_mpnet.npy")
+    labels = np.load(run / "labels.npy")
+    dims = json.loads((run / "dimensions.json").read_text())
+    assert len(emb) == len(labels) == len(corpus)
 
-conf = pd.DataFrame({"unit_id": corpus.unit_id, "sim": sim.max(1).round(4)})
-silver = pd.read_csv(args.silver).merge(conf, on="unit_id", how="left")
-assert silver.sim.notna().all()
-silver["sim_rank_in_dim"] = (1 - silver.groupby("dimension").sim.rank(pct=True)).round(4)
-args.out.parent.mkdir(parents=True, exist_ok=True)
-silver.to_csv(args.out, index=False)
-print(silver.groupby("dimension").sim.describe()[["count", "25%", "50%", "75%"]].round(3).to_string())
-print(f"-> {args.out}")
+    subs = [(i, f"{d.get('label')}: {s.get('label', '')}: {s.get('definition', '')}")
+            for i, d in enumerate(dims) for s in (d.get("subdimensions") or [d]) if isinstance(s, dict)]
+    sub_emb = SentenceTransformer("sentence-transformers/all-mpnet-base-v2", device="cpu").encode(
+        [t for _, t in subs], normalize_embeddings=True)
+    sim = emb @ sub_emb.T
+    pred = np.array([subs[j][0] for j in sim.argmax(1)])
+    # labels.npy holds indices of the pre-drop taxonomy; with no dimension dropped they equal dimensions.json indices
+    assert sorted(np.unique(labels)) == list(range(len(dims))), "a dimension was dropped: remap before comparing"
+    assert (pred == labels).all(), f"recomputed assignment differs from labels.npy on {(pred != labels).sum()} units"
+
+    conf = pd.DataFrame({"unit_id": corpus.unit_id, "sim": sim.max(1).round(4)})
+    silver = pd.read_csv(args.silver).merge(conf, on="unit_id", how="left")
+    assert silver.sim.notna().all()
+    silver["sim_rank_in_dim"] = (1 - silver.groupby("dimension").sim.rank(pct=True)).round(4)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    silver.to_csv(args.out, index=False)
+    print(silver.groupby("dimension").sim.describe()[["count", "25%", "50%", "75%"]].round(3).to_string())
+    print(f"-> {args.out}")
+
+
+if __name__ == "__main__":
+    main()

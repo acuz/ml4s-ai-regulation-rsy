@@ -13,6 +13,7 @@ export PROJ="${PROJ:-$HOME/cs433/ml4s-ai-regulation-rsy}"   # the repository (an
 export VENV="${VENV:-$HOME/venvs/cs433-ml4s}"
 export LOGS="${LOGS:-$HOME/cs433/logs}"
 export T2="$PROJ/data/processed/tier2"
+export PYTHONPATH="$PROJ/src${PYTHONPATH:+:$PYTHONPATH}"   # the code in src/ (same as `pip install -e .`, pyproject.toml)
 export TIER2_VERSION="${TIER2_VERSION:-v3}"   # scoring rules, src/tier2/scoring_version.py: v3 (final) or v2
 case "$TIER2_VERSION" in v2) VSUF="" ;; v3) VSUF="_v3" ;; *) echo "env.sh: TIER2_VERSION must be v2 or v3"; return 1 2>/dev/null || exit 1 ;; esac
 export VSUF                                   # suffix of the output folders of a v3 run (v2: none, as in git)

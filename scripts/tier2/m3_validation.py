@@ -30,13 +30,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from tier2.aggregate import aligned, read
+from tier2.format_check import SCORE_COLUMNS, check_scores
+from tier2.instruments import load_codebook
+from tier2.m3_ws import ABSTAIN, EVIDENCE_OF, EVIDENCE_ORDER, LABEL_AXES, lf_votes, valid
+from tier2.scoring_version import law_level_per_provision
+
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src"))
-from tier2.aggregate import aligned, read  # noqa: E402
-from tier2.format_check import SCORE_COLUMNS, check_scores  # noqa: E402
-from tier2.instruments import load_codebook  # noqa: E402
-from tier2.m3_ws import ABSTAIN, EVIDENCE_OF, EVIDENCE_ORDER, LABEL_AXES, lf_votes, valid  # noqa: E402
-from tier2.scoring_version import law_level_per_provision  # noqa: E402
 
 RESULTS = ROOT / "results/tier2"
 MAIN = {"rules": "rules/scores_rules.csv", "nli": "nli/scores_nli.csv", "qwen": "qwen/scores_qwen.csv",

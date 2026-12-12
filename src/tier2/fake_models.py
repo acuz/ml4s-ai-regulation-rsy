@@ -14,7 +14,7 @@ import re
 
 import numpy as np
 
-from common import AXES, level_hypotheses, load_codebook, split_sentences
+from tier2.common import AXES, level_hypotheses, load_codebook, split_sentences
 
 
 def _has(text, words):

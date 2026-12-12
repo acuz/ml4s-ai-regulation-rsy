@@ -22,9 +22,8 @@ import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import mean_std, out_file, pairwise_ari, write_run_info  # noqa: E402
-import method3 as m3  # noqa: E402
+from common import mean_std, out_file, pairwise_ari, write_run_info
+import method3 as m3
 
 
 def main():

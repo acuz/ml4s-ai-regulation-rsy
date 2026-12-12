@@ -26,15 +26,14 @@ import sys
 import time
 from pathlib import Path
 
+import pandas as pd
+
+import tier2.llm_runs as R
+import tier2.llm_scoring as L
+from tier2.instruments import load_codebook
+from tier2.scoring_version import VERSIONS, set_version
+
 ROOT = Path(__file__).resolve().parents[2]          # repository root (scripts/kuma/ -> ../..)
-sys.path.insert(0, str(ROOT / "src"))
-
-import pandas as pd  # noqa: E402
-
-import tier2.llm_runs as R  # noqa: E402
-import tier2.llm_scoring as L  # noqa: E402
-from tier2.instruments import load_codebook  # noqa: E402
-from tier2.scoring_version import VERSIONS, set_version  # noqa: E402
 
 BF16 = {"llama": "meta-llama/Llama-3.1-8B-Instruct", "qwen": "Qwen/Qwen2.5-7B-Instruct",
         "mistral": "mistralai/Mistral-7B-Instruct-v0.3"}

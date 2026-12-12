@@ -41,6 +41,16 @@ def load(sheet: Path, key: Path) -> pd.DataFrame:
     return d
 
 
+def expert_sample() -> pd.DataFrame | None:
+    """The 35 expert items with the LLM majority, or None when the sheet is not here (it is kept out of git with
+    its key, see docs/RESULTS.md V13): callers then leave their V13 columns empty and compute everything else."""
+    sheet, key = SAMPLE / "v13_sheet_v2_codified.xlsx", SAMPLE / "v13_key.csv"
+    if not (sheet.exists() and key.exists()):
+        print(f"V13 skipped: {sheet.relative_to(REPO)} or its key is not here (kept out of git)")
+        return None
+    return llm_majority(load(sheet, key))
+
+
 def llm_majority(d: pd.DataFrame) -> pd.DataFrame:
     """Majority of the three LLMs per axis (value given by at least 2 of them), NaN when they all differ."""
     for ax in AXES:

@@ -19,10 +19,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-import common
-import fake_models
-import m2_nli
-from common import AXES, load_codebook, read_provisions
+from tier2 import common, fake_models, m2_nli
+from tier2.common import AXES, load_codebook, read_provisions
 
 MODELS = {"multi": m2_nli.DEFAULT_MODEL, "en_large": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli"}
 MODES = ["entail3", "entail_contra"]

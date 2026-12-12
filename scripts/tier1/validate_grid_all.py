@@ -19,8 +19,8 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from validate_grid import LEVELS, encoder, seed_rows, summary  # noqa: E402  (same rule as A9)
+from validate_grid import LEVELS, encoder, seed_rows, summary
+
 
 REPO = Path(__file__).resolve().parents[2]
 RUN = REPO / "data/processed/m3/all_notitles"

@@ -35,9 +35,9 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from tier2.validate import CONTROL_TEXTS, read, v2_evidence, zero_invalid
+
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO / "src"))
-from tier2.validate import CONTROL_TEXTS, read, v2_evidence, zero_invalid  # noqa: E402
 
 RESULTS = REPO / "results/tier2"
 TEST = REPO / "data/processed/tier2/split_v1/test"

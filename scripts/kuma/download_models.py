@@ -17,15 +17,21 @@ OTHERS = ["Qwen/Qwen2.5-7B-Instruct", "mistralai/Mistral-7B-Instruct-v0.3"]
 TIER1 = ["sentence-transformers/all-mpnet-base-v2", "BAAI/bge-base-en-v1.5", "intfloat/e5-base-v2"]
 PROVISIONS = ["sentence-transformers/all-mpnet-base-v2", "BAAI/bge-m3"]
 
-ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-ap.add_argument("--all-llm", action="store_true")
-ap.add_argument("--tier1", action="store_true")
-ap.add_argument("--provisions", action="store_true")
-args = ap.parse_args()
-repos = NLI + LLAMA + (OTHERS if args.all_llm else []) + (TIER1 if args.tier1 else []) \
-    + (PROVISIONS if args.provisions else [])
-for repo in dict.fromkeys(repos):
-    print("downloading", repo)
-    # skip the duplicate original/*.pth checkpoints (16 GB for Llama) - vLLM reads the safetensors
-    snapshot_download(repo, ignore_patterns=["original/*", "*.pth", "*.gguf", "*.onnx", "*.msgpack", "*.h5"])
-print("ok")
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--all-llm", action="store_true")
+    ap.add_argument("--tier1", action="store_true")
+    ap.add_argument("--provisions", action="store_true")
+    args = ap.parse_args()
+    repos = NLI + LLAMA + (OTHERS if args.all_llm else []) + (TIER1 if args.tier1 else []) \
+        + (PROVISIONS if args.provisions else [])
+    for repo in dict.fromkeys(repos):
+        print("downloading", repo)
+        # skip the duplicate original/*.pth checkpoints (16 GB for Llama) - vLLM reads the safetensors
+        snapshot_download(repo, ignore_patterns=["original/*", "*.pth", "*.gguf", "*.onnx", "*.msgpack", "*.h5"])
+    print("ok")
+
+
+if __name__ == "__main__":
+    main()

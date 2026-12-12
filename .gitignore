@@ -89,3 +89,10 @@ data/processed/tier2/v10_segments/scores_*
 data/policy/g7_hiroshima_code_of_conduct_2023.pdf
 data/policy/g7_hiroshima_guiding_principles_2023.pdf
 data/policy/un_ares_78_265_2024_en.pdf
+
+# pip install -e . (pyproject.toml)
+*.egg-info/
+
+# Tier 1 final run: the r1 labels of each paragraph (seeds 0-2, 3 x 3,778 integers), read by
+# scripts/tier1/dimensions_table.py (A10). Small, and not recomputable without the LLM rounds: kept in git.
+!data/processed/m3/laws_nohead/rounds/mpnet_kmeans_k12/r1/seed*/labels.npy

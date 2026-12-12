@@ -78,14 +78,18 @@ def index_unchanged(folder: Path, method: str, name: str) -> bool:
     return all(filecmp.cmp(ref / f, folder / "index" / f, shallow=False) for f in ("index.csv", "results.csv"))
 
 
-def expert(folder: Path, method: str, name: str, d: pd.DataFrame) -> dict:
-    """V13 on the 35 expert items (stratum D controls are in the controls file)."""
+V13_COLUMNS = ("agreement", "cohen_kappa", "strength_all_rows_exact", "breadth_all_rows_exact",
+               "enforcement_all_rows_exact", "enforcement_all_rows_within_1")
+
+
+def expert(folder: Path, method: str, name: str, d: pd.DataFrame | None) -> dict:
+    """V13 on the 35 expert items (stratum D controls are in the controls file); empty without the sheet."""
+    if d is None:
+        return {f"V13 {k}": None for k in V13_COLUMNS}
     rd = lambda f: pd.read_csv(f, keep_default_na=False, dtype=str)  # noqa: E731
     scored = pd.concat([rd(folder / f"scores_{name}.csv"), rd(folder / "validation/scores_controls_irrelevant.csv")])
     row = v13.method_row(v13.with_scores(d, scored.drop_duplicates(["provision_id", "dimension"]), method), method)
-    return {f"V13 {k}": round(row[k], 3) for k in ("agreement", "cohen_kappa", "strength_all_rows_exact",
-                                                   "breadth_all_rows_exact", "enforcement_all_rows_exact",
-                                                   "enforcement_all_rows_within_1")}
+    return {f"V13 {k}": round(row[k], 3) for k in V13_COLUMNS}
 
 
 def main():
@@ -95,7 +99,7 @@ def main():
     a = ap.parse_args()
     if a.out.exists():
         sys.exit(f"{a.out} exists: not overwritten")
-    d = v13.llm_majority(v13.load(v13.SAMPLE / "v13_sheet_v2_codified.xlsx", v13.SAMPLE / "v13_key.csv"))
+    d = v13.expert_sample()
     rows = []
     for method in ["rules", *SOURCES]:
         name = "rules" if method == "rules" else SOURCES[method][1]

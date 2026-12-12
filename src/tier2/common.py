@@ -23,10 +23,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-try:  # run as a script from src/tier2 (m2_nli.py) or imported as the tier2 package
-    from scoring_version import law_level_per_provision
-except ImportError:  # pragma: no cover
-    from tier2.scoring_version import law_level_per_provision
+from tier2.scoring_version import law_level_per_provision
 
 HERE = Path(__file__).resolve().parent
 # The frozen codebook (the source of truth, see CLAUDE.md). Until 11 Dec this pointed to a copy next to this file,
