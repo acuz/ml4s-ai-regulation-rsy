@@ -2,3 +2,5 @@ Rerun of NLI, Llama try5 and V10 with TIER2_VERSION=v3, 12 Dec 2026, commit 13a0
 Compared with results/tier2/provision_enforcement/ (Sara's v3 scores of 11 Dec, made from the original answers):
 NLI   : 0 of 1320 rows differ; enforcement_source law: 0; enforcement > 0: 80
 Llama : 2 of 1320 rows differ (vLLM not bit-exact on GPU); enforcement_source law: 0; enforcement > 0: 14
+Llama v3 validation (TEST side): 11/24 checks pass for Sara and for the rerun, no verdict changes; V5 alphas move by up to 0.03.
+NLI v3: scores identical, so the same validation (12/18 checks in results/tier2/provision_enforcement/summary.csv).
