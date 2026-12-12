@@ -1,0 +1,5 @@
+{
+ "command": "python scripts/kuma/collect_b.py --out results/rerun_20261212_0705/tier2 --tier1-rerun results/rerun_20261212_0705/tier1",
+ "git_commit": "adbb93337da6da095475514d8e96cec119b876a8",
+ "tier2_version": "v2"
+}

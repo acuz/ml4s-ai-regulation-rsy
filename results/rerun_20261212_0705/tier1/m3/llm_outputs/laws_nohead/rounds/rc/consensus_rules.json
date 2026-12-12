@@ -1,0 +1,706 @@
+[
+ {
+  "cluster": 1,
+  "label": "Joint and several liability",
+  "definition": "Ensures injured parties can seek compensation from multiple liable parties.",
+  "seeds": 3,
+  "variants": [
+   "Joint and Several Liability",
+   "Joint and several liability"
+  ],
+  "units": [
+   1696,
+   1702,
+   1707,
+   1731,
+   1735,
+   1780,
+   1781,
+   1782,
+   1784,
+   1806,
+   1811
+  ]
+ },
+ {
+  "cluster": 4,
+  "label": "Presumption of Defectiveness",
+  "definition": "Defectiveness of a product can be presumed in certain circumstances.",
+  "seeds": 2,
+  "variants": [
+   "Presumption of Defectiveness",
+   "Presumption of defectiveness"
+  ],
+  "units": [
+   1696,
+   1707,
+   1724,
+   1739,
+   1780,
+   1794,
+   1797,
+   1798,
+   1804
+  ]
+ },
+ {
+  "cluster": 5,
+  "label": "Defectiveness of AI products",
+  "definition": "Determines when a product is considered defective, including AI products.",
+  "seeds": 2,
+  "variants": [
+   "Defectiveness of AI products",
+   "Liability for AI component defects",
+   "Liability for AI products"
+  ],
+  "units": [
+   1670,
+   1671,
+   1674,
+   1676,
+   1686,
+   1691,
+   1696,
+   1700,
+   1702,
+   1707,
+   1711,
+   1724,
+   1725,
+   1727,
+   1731,
+   1734,
+   1735,
+   1739,
+   1743,
+   1750,
+   1753,
+   1763,
+   1768,
+   1774,
+   1778,
+   1780,
+   1781,
+   1782,
+   1784,
+   1793,
+   1794,
+   1797,
+   1798,
+   1799,
+   1802,
+   1803,
+   1804,
+   1805,
+   1806,
+   1807,
+   1817,
+   3423
+  ]
+ },
+ {
+  "cluster": 7,
+  "label": "Risk Management and Tiers",
+  "definition": "Involves defining and updating risk tiers for GAI systems based on various factors such as psychological impacts and security vulnerabilities.",
+  "seeds": 2,
+  "variants": [
+   "Risk Assessment and Management",
+   "Risk Management and Tiers"
+  ],
+  "units": [
+   2033,
+   2098,
+   2101,
+   2117,
+   2118,
+   2138,
+   2206,
+   2218,
+   2244,
+   2247,
+   2275,
+   2278
+  ]
+ },
+ {
+  "cluster": 8,
+  "label": "Incident Disclosure for GAI",
+  "definition": "Establish policies and procedures for documenting and responding to incidents involving GAI systems.",
+  "seeds": 2,
+  "variants": [
+   "Documentation of GAI Incidents",
+   "Incident Disclosure and Response",
+   "Incident Disclosure for GAI"
+  ],
+  "units": [
+   2111,
+   2118,
+   2133,
+   2134,
+   2138,
+   2244,
+   2275,
+   2278
+  ]
+ },
+ {
+  "cluster": 14,
+  "label": "Transparency of Data Processing",
+  "definition": "Controllers should ensure that data subjects are informed about the processing of their personal data and the purposes of such processing.",
+  "seeds": 3,
+  "variants": [
+   "Transparency of Data Processing",
+   "Transparency of data processing"
+  ],
+  "units": [
+   578,
+   979,
+   984,
+   994,
+   1218,
+   1508
+  ]
+ },
+ {
+  "cluster": 15,
+  "label": "Data Subject's Right of Access",
+  "definition": "Data subjects have the right to access their personal data and to be informed about the purposes of the processing.",
+  "seeds": 3,
+  "variants": [
+   "Data Subject's Right of Access"
+  ],
+  "units": [
+   578,
+   994,
+   997,
+   1002,
+   1144
+  ]
+ },
+ {
+  "cluster": 19,
+  "label": "Evaluation Gap",
+  "definition": "The discrepancy between benchmark performance and real-world utility of AI systems.",
+  "seeds": 3,
+  "variants": [
+   "Evaluation Gap",
+   "Evaluation Gap in AI Performance",
+   "Evaluation of AI performance"
+  ],
+  "units": [
+   3169,
+   3273,
+   3400,
+   3405,
+   3718
+  ]
+ },
+ {
+  "cluster": 21,
+  "label": "Future capabilities of AI",
+  "definition": "Addresses the uncertainty and potential future capabilities of AI, emphasizing the need for ongoing research and monitoring.",
+  "seeds": 2,
+  "variants": [
+   "Future capabilities of AI",
+   "Uncertainty in Future AI Capabilities"
+  ],
+  "units": [
+   3141,
+   3169,
+   3447,
+   3458,
+   3468
+  ]
+ },
+ {
+  "cluster": 22,
+  "label": "Standardization of AI Technology",
+  "definition": "Promoting the standardization of AI technology, learning data, and related matters.",
+  "seeds": 3,
+  "variants": [
+   "Standardization and Certification",
+   "Standardization of AI",
+   "Standardization of AI Technology"
+  ],
+  "units": [
+   2370,
+   2396,
+   2421,
+   2423,
+   2531,
+   2557,
+   2676
+  ]
+ },
+ {
+  "cluster": 23,
+  "label": "International cooperation on AI",
+  "definition": "Encourages international cooperation on AI research, development, and utilization.",
+  "seeds": 2,
+  "variants": [
+   "International Cooperation",
+   "International cooperation on AI"
+  ],
+  "units": [
+   2396,
+   2554,
+   3066,
+   3068,
+   3098
+  ]
+ },
+ {
+  "cluster": 25,
+  "label": "Registration of High-Risk AI Systems",
+  "definition": "Providers of high-risk AI systems must register their systems in an EU database.",
+  "seeds": 2,
+  "variants": [
+   "Conformity Assessment of High-Risk AI Systems",
+   "Conformity assessment of high-risk AI systems",
+   "Registration of High-Risk AI Systems",
+   "Registration of high-risk AI system providers"
+  ],
+  "units": [
+   62,
+   195,
+   196,
+   638,
+   653,
+   678,
+   725,
+   727,
+   742,
+   761,
+   2804
+  ]
+ },
+ {
+  "cluster": 26,
+  "label": "Risk Management Practices",
+  "definition": "Processes to identify, assess, and reduce risks associated with AI systems.",
+  "seeds": 3,
+  "variants": [
+   "Obligations of deployers of high-risk AI systems",
+   "Proper risk management practices for general-purpose AI",
+   "Risk Management Practices",
+   "Risk assessment and management",
+   "Risk management practices",
+   "Risk-based approach to AI development and deployment",
+   "Training and awareness"
+  ],
+  "units": [
+   41,
+   143,
+   156,
+   347,
+   449,
+   1515,
+   1846,
+   1851,
+   1894,
+   1917,
+   1930,
+   1943,
+   2097,
+   2811,
+   2971,
+   3036,
+   3040,
+   3093,
+   3398,
+   3604,
+   3605,
+   3610,
+   3616,
+   3629,
+   3644,
+   3698
+  ]
+ },
+ {
+  "cluster": 27,
+  "label": "Safety Measures for AI Systems",
+  "definition": "Ensuring AI systems do not harm human life, health, property, or the environment under defined conditions.",
+  "seeds": 3,
+  "variants": [
+   "Avoiding and mitigating harm",
+   "Minimizing societal harm",
+   "Mitigation of general-purpose AI risks",
+   "Preventing harm from AI systems",
+   "Prohibition of Certain AI Practices",
+   "Prohibition of Unacceptable Risks",
+   "Prohibition of high-risk AI systems",
+   "Proportionate and effective binding rules for AI systems",
+   "Safe operation of AI systems",
+   "Safety Measures for AI Systems",
+   "Safety and robustness of AI systems",
+   "Technical safeguards and security"
+  ],
+  "units": [
+   18,
+   36,
+   58,
+   85,
+   195,
+   216,
+   301,
+   420,
+   434,
+   449,
+   459,
+   497,
+   631,
+   655,
+   852,
+   900,
+   908,
+   1050,
+   1669,
+   1894,
+   1898,
+   2185,
+   2806,
+   2971,
+   3286,
+   3288,
+   3292,
+   3392,
+   3565,
+   3651,
+   3671
+  ]
+ },
+ {
+  "cluster": 28,
+  "label": "Ethical and Legal Compliance",
+  "definition": "Ensures that AI systems comply with ethical and legal standards, including transparency and accountability.",
+  "seeds": 3,
+  "variants": [
+   "AI Ethics and Principles",
+   "Ethical and Legal Compliance",
+   "Ethical principles in AI",
+   "Regulation of High-Impact AI",
+   "Regulatory compliance"
+  ],
+  "units": [
+   347,
+   436,
+   1311,
+   1385,
+   2026,
+   2370,
+   2380,
+   2480,
+   2499,
+   2532,
+   2719,
+   2878,
+   2884,
+   2886,
+   2980,
+   3249
+  ]
+ },
+ {
+  "cluster": 29,
+  "label": "Responsible information sharing and reporting",
+  "definition": "Promotes the responsible sharing and reporting of incidents among organizations developing advanced AI systems to ensure safety and security.",
+  "seeds": 2,
+  "variants": [
+   "Operationalizing Trustworthy AI",
+   "Responsible information sharing and reporting"
+  ],
+  "units": [
+   344,
+   584,
+   847,
+   911,
+   3027,
+   3038
+  ]
+ },
+ {
+  "cluster": 30,
+  "label": "Transparency in AI systems",
+  "definition": "Requires organizations to publicly report the capabilities, limitations, and appropriate use of advanced AI systems to increase accountability.",
+  "seeds": 3,
+  "variants": [
+   "Accountability for AI systems",
+   "Accountability for AI-generated harm",
+   "Accountability mechanisms for AI systems",
+   "Documentation and transparency",
+   "Documentation of AI risks and potential impacts",
+   "Transparency Reporting",
+   "Transparency and visibility of AI development",
+   "Transparency in AI systems",
+   "Transparency reporting for advanced AI systems"
+  ],
+  "units": [
+   344,
+   392,
+   436,
+   493,
+   532,
+   540,
+   584,
+   847,
+   865,
+   908,
+   909,
+   911,
+   2000,
+   2083,
+   2113,
+   2184,
+   2219,
+   2813,
+   2962,
+   3022,
+   3027,
+   3032,
+   3037,
+   3038,
+   3427,
+   3485,
+   3588
+  ]
+ },
+ {
+  "cluster": 33,
+  "label": "Explainability and Transparency",
+  "definition": "Requirement for clear and meaningful explanations regarding the criteria and principles used in AI outcomes.",
+  "seeds": 2,
+  "variants": [
+   "Explainability and Transparency",
+   "Explanation of AI outcomes"
+  ],
+  "units": [
+   2343,
+   2380,
+   2394,
+   2480,
+   2507,
+   2640
+  ]
+ },
+ {
+  "cluster": 34,
+  "label": "AI literacy for providers, deployers and affected persons",
+  "definition": "Ensures that providers, deployers and affected persons have the necessary knowledge to make informed decisions regarding AI systems.",
+  "seeds": 3,
+  "variants": [
+   "AI literacy for providers and users",
+   "AI literacy for providers, deployers and affected persons",
+   "Training and Literacy Pathways",
+   "Training and Literacy for AI Use",
+   "Training and education for AI"
+  ],
+  "units": [
+   12,
+   378,
+   490,
+   1842,
+   2380,
+   2395,
+   2480,
+   2531,
+   2532,
+   2534,
+   2707,
+   2916
+  ]
+ },
+ {
+  "cluster": 36,
+  "label": "Prohibition of generating non-consensual intimate material",
+  "definition": "Providers are prohibited from placing on the market or putting into service AI systems that generate or manipulate non-consensual intimate material.",
+  "seeds": 2,
+  "variants": [
+   "Prohibition of generating non-consensual intimate material",
+   "Prohibition of non-consensual AI-generated content"
+  ],
+  "units": [
+   66,
+   624,
+   625,
+   629,
+   2083,
+   2590
+  ]
+ },
+ {
+  "cluster": 37,
+  "label": "Disclosure of AI-generated content",
+  "definition": "Requires clear labeling of AI-generated content to prevent misinformation.",
+  "seeds": 2,
+  "variants": [
+   "Disclosure of AI-generated content"
+  ],
+  "units": [
+   65,
+   67,
+   206,
+   624,
+   625,
+   2495,
+   2607,
+   2615,
+   2823,
+   3330
+  ]
+ },
+ {
+  "cluster": 38,
+  "label": "Content Authentication and Provenance",
+  "definition": "Develop and deploy reliable mechanisms to authenticate and track the provenance of AI-generated content.",
+  "seeds": 3,
+  "variants": [
+   "Content Authentication and Provenance",
+   "Provenance Data Tracking",
+   "Technical safeguards for AI content",
+   "Technical safeguards for content authenticity"
+  ],
+  "units": [
+   2072,
+   2083,
+   2096,
+   2131,
+   2134,
+   2147,
+   2157,
+   2159,
+   2164,
+   2237,
+   2251,
+   2269,
+   3023,
+   3041,
+   3044,
+   3071,
+   3173,
+   3330,
+   3485,
+   3657,
+   3677,
+   3678
+  ]
+ },
+ {
+  "cluster": 40,
+  "label": "Compliance Function Independence",
+  "definition": "Establishes an independent compliance function within providers of very large online platforms and search engines.",
+  "seeds": 2,
+  "variants": [
+   "Compliance Function Independence"
+  ],
+  "units": [
+   1389,
+   1405,
+   1556
+  ]
+ },
+ {
+  "cluster": 41,
+  "label": "Supervisory Fee for Providers",
+  "definition": "Requires providers of very large online platforms and search engines to pay a supervisory fee to the Commission.",
+  "seeds": 2,
+  "variants": [
+   "Supervisory Fee for Providers"
+  ],
+  "units": [
+   1390,
+   1446,
+   1564,
+   1580
+  ]
+ },
+ {
+  "cluster": 42,
+  "label": "Supervisory Authority Cooperation",
+  "definition": "Supervisory authorities must cooperate and share information.",
+  "seeds": 3,
+  "variants": [
+   "Decision Notification and Cooperation",
+   "Information Sharing Among Authorities",
+   "Supervisory Authority Cooperation"
+  ],
+  "units": [
+   1042,
+   1245,
+   1246,
+   1261,
+   1266,
+   1299
+  ]
+ },
+ {
+  "cluster": 43,
+  "label": "Supervisory Authority Powers",
+  "definition": "Authorities have powers of supervision, inspection, and sanctions.",
+  "seeds": 2,
+  "variants": [
+   "Supervisory Authority Powers"
+  ],
+  "units": [
+   297,
+   649,
+   759,
+   779,
+   1259,
+   1299
+  ]
+ },
+ {
+  "cluster": 44,
+  "label": "Commission's Supervision Powers",
+  "definition": "Empowers the Commission to supervise and enforce the Regulation against providers of very large online platforms and search engines.",
+  "seeds": 2,
+  "variants": [
+   "Commission's Supervision Powers"
+  ],
+  "units": [
+   1416,
+   1599,
+   1625,
+   1630
+  ]
+ },
+ {
+  "cluster": 47,
+  "label": "Enforcement Cooperation Between Authorities",
+  "definition": "Authorities should cooperate to ensure consistent application of AI regulations.",
+  "seeds": 3,
+  "variants": [
+   "Compliance with AI Regulation",
+   "Consistency Mechanism for AI Supervision",
+   "Enforcement Cooperation",
+   "Enforcement Cooperation Between Authorities",
+   "Enforcement Cooperation for AI Regulation"
+  ],
+  "units": [
+   649,
+   654,
+   759,
+   767,
+   779,
+   782,
+   1050,
+   1266,
+   1284
+  ]
+ },
+ {
+  "cluster": 50,
+  "label": "Action Plan for Infringements",
+  "definition": "Requires providers to submit detailed action plans to address infringements of the Regulation.",
+  "seeds": 2,
+  "variants": [
+   "Action Plan for Infringements"
+  ],
+  "units": [
+   1413,
+   1420,
+   1635
+  ]
+ }
+]

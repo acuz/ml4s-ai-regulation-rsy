@@ -1,0 +1,27 @@
+{
+ "corpus": "all",
+ "model": "mpnet+gc",
+ "method": "kmeans",
+ "k": 12,
+ "seed": 2,
+ "llm": "qwen2.5:7b",
+ "round": "r1",
+ "wide": false,
+ "n_dims_target": [
+  10,
+  15
+ ],
+ "rules": 50,
+ "attempts": 1,
+ "problems": [],
+ "dropped": [
+  {
+   "label": "Data Security",
+   "support": 0
+  },
+  {
+   "label": "Complaint Mechanisms",
+   "support": 3
+  }
+ ]
+}

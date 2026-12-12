@@ -1,0 +1,363 @@
+{
+ "kmeans_keywords": {
+  "0": [
+   "gai / ai / content: gai, ai, content, data, gai systems, risks, systems, provenance",
+   "ai / models / general purpose: ai, models, general purpose, purpose ai, model, systems, general, purpose",
+   "shall / article / paragraph: shall, article, paragraph, supervisory authority, authority, supervisory, commission, referred",
+   "ai / systems / ai systems: ai, systems, ai systems, human, did, data, use, trustworthy",
+   "product / manufacturer / damage: product, manufacturer, damage, directive, liability, injured, injured person, market",
+   "risk / data / model: risk, data, model, use, information, ai, including, development",
+   "regulation / shall / article: regulation, shall, article, union, european, large online, online, member",
+   "ai / risk / risks: ai, risk, risks, systems, ai systems, general purpose, purpose ai, management",
+   "data / personal data / personal: data, personal data, personal, processing, controller, data subject, protection, subject",
+   "ai / regulation / systems: ai, regulation, systems, ai systems, risk ai, shall, risk, article",
+   "content / ai / generated: content, ai, generated, information, ai generated, synthetic content, data, intimate",
+   "artificial / artificial intelligence / intelligence: artificial, artificial intelligence, intelligence, development, ai, technology, systems, research"
+  ],
+  "1": [
+   "online / large online / shall: online, large online, shall, services, online platforms, large, information, online search",
+   "ai / systems / ai systems: ai, systems, ai systems, human, data, did, use, trustworthy ai",
+   "product / defectiveness / manufacturer: product, defectiveness, manufacturer, defective, damage, market, defectiveness product, software",
+   "regulation / article / european: regulation, article, european, shall, union, eu, member, directive",
+   "ai / general purpose / purpose ai: ai, general purpose, purpose ai, models, general, purpose, systems, model",
+   "gai / ai / data: gai, ai, data, content, gai systems, risks, systems, use",
+   "shall / article / supervisory authority: shall, article, supervisory authority, supervisory, authority, paragraph, member, referred",
+   "ai / regulation / ai systems: ai, regulation, ai systems, systems, risk ai, shall, article, high risk",
+   "content / ai / generated: content, ai, generated, ai generated, data, models, information, synthetic content",
+   "data / personal data / personal: data, personal data, personal, processing, controller, data subject, protection, subject",
+   "artificial / artificial intelligence / intelligence: artificial, artificial intelligence, intelligence, ai, development, technology, systems, research",
+   "ai / risk / risks: ai, risk, risks, systems, ai systems, general purpose, purpose ai, models"
+  ],
+  "2": [
+   "shall / article / supervisory authority: shall, article, supervisory authority, authority, supervisory, paragraph, commission, member",
+   "gai / content / ai: gai, content, ai, data, gai systems, generated, information, systems",
+   "article / european / regulation: article, european, regulation, shall, union, eu, council, parliament",
+   "product / manufacturer / damage: product, manufacturer, damage, directive, injured, liability, liable, injured person",
+   "risk / data / ai: risk, data, ai, model, use, systems, risks, measures",
+   "ai / general purpose / purpose ai: ai, general purpose, purpose ai, models, model, systems, general, purpose",
+   "ai / systems / ai systems: ai, systems, ai systems, human, data, did, use, trustworthy",
+   "data / personal data / personal: data, personal data, personal, processing, controller, data subject, subject, protection",
+   "ai / regulation / ai systems: ai, regulation, ai systems, systems, risk ai, shall, article, high risk",
+   "ai / risk / risks: ai, risk, risks, systems, ai systems, general purpose, purpose ai, models",
+   "intelligence / artificial intelligence / artificial: intelligence, artificial intelligence, artificial, development, ai, intelligence systems, technology, systems",
+   "large online / online / services: large online, online, services, shall, online search, large, information, online platforms"
+  ]
+ },
+ "ward": {
+  "0": [
+   "product / manufacturer / defectiveness: product, manufacturer, defectiveness, defective, directive, damage, market, liability",
+   "shall / article / supervisory authority: shall, article, supervisory authority, member, regulation, union, supervisory, authority",
+   "ai / artificial / artificial intelligence: ai, artificial, artificial intelligence, intelligence, systems, development, technology, intelligence systems",
+   "ai / regulation / systems: ai, regulation, systems, ai systems, shall, risk, risk ai, high risk",
+   "ai / systems / risk: ai, systems, risk, ai systems, did, risks, use, data",
+   "ai / general purpose / purpose ai: ai, general purpose, purpose ai, systems, general, data, model, purpose",
+   "gai / ai / content: gai, ai, content, data, risks, provenance, gai systems, systems",
+   "data / personal data / personal: data, personal data, personal, controller, processing, data subject, subject, regulation",
+   "large online / online / online search: large online, online, online search, large, online platforms, shall, search, providers",
+   "ai / data / risk: ai, data, risk, model, red, systems, use, risks",
+   "ai / systems / ai systems: ai, systems, ai systems, risks, general purpose, risk, purpose ai, models",
+   "content / ai / generated: content, ai, generated, generated synthetic, synthetic content, intimate, shall, ai generated"
+  ],
+  "1": [
+   "ai / risk / risks: ai, risk, risks, systems, ai systems, models, general purpose, purpose ai",
+   "ai / data / content: ai, data, content, systems, generated, ai systems, use, bias",
+   "shall / article / regulation: shall, article, regulation, supervisory, supervisory authority, commission, paragraph, member",
+   "ai / regulation / systems: ai, regulation, systems, ai systems, shall, risk, risk ai, article",
+   "ai / systems / general purpose: ai, systems, general purpose, purpose ai, ai systems, general, models, purpose",
+   "ai / systems / ai systems: ai, systems, ai systems, trustworthy, trustworthy ai, human, data, use",
+   "settlement / dispute settlement / shall: settlement, dispute settlement, shall, risk, information, ai, dispute, service",
+   "artificial / artificial intelligence / intelligence: artificial, artificial intelligence, intelligence, ai, development, systems, intelligence systems, technology",
+   "large online / online / shall: large online, online, shall, online search, services, large, online platforms, digital services",
+   "data / personal data / personal: data, personal data, personal, controller, processing, data subject, subject, protection",
+   "product / manufacturer / defectiveness: product, manufacturer, defectiveness, defective, damage, directive, injured, injured person",
+   "gai / ai / content: gai, ai, content, data, risks, information, gai systems, systems"
+  ],
+  "2": [
+   "ai / gai / content: ai, gai, content, data, systems, bias, information, generated",
+   "data / biometric / law: data, biometric, law, risk, ai, article, rights, red",
+   "ai / risk / risks: ai, risk, risks, models, systems, ai systems, general purpose, purpose ai",
+   "ai / systems / ai systems: ai, systems, ai systems, data, did, model, human, use",
+   "shall / article / supervisory authority: shall, article, supervisory authority, regulation, supervisory, commission, paragraph, authority",
+   "data / personal / personal data: data, personal, personal data, processing, controller, data subject, protection, subject",
+   "ai / regulation / ai systems: ai, regulation, ai systems, systems, shall, article, risk ai, high risk",
+   "online / large online / services: online, large online, services, shall, information, large, digital services, online search",
+   "artificial intelligence / intelligence / artificial: artificial intelligence, intelligence, artificial, ai, development, technology, systems, shall",
+   "ai / models / general purpose: ai, models, general purpose, systems, purpose ai, general, training, purpose",
+   "product / defectiveness / manufacturer: product, defectiveness, manufacturer, defective, damage, liability, directive, defectiveness product",
+   "ai / systems / ai systems: ai, systems, ai systems, trustworthy, human, data, trustworthy ai, use"
+  ]
+ },
+ "normative_ward": {
+  "0": [
+   "ai / systems / ai systems: ai, systems, ai systems, risk, risks, models, model, general purpose",
+   "ai / systems / data: ai, systems, data, ai systems, purpose ai, general purpose, use, purpose",
+   "online / large online / services: online, large online, services, shall, large, information, online platforms, online search",
+   "data / shall / supervisory authority: data, shall, supervisory authority, article, supervisory, controller, authority, processor",
+   "ai / regulation / systems: ai, regulation, systems, ai systems, risk ai, risk, article, high risk",
+   "data / personal data / personal: data, personal data, personal, processing, data subject, controller, subject, protection",
+   "article / shall / member: article, shall, member, european, union, regulation, authority, supervisory authority",
+   "product / manufacturer / damage: product, manufacturer, damage, directive, liability, injured, market, injured person",
+   "content / ai / generated: content, ai, generated, ai generated, data, information, synthetic content, generative",
+   "shall / fines / article: shall, fines, article, administrative fines, imposed, fine, penalty, administrative",
+   "intelligence / artificial / artificial intelligence: intelligence, artificial, artificial intelligence, ai, development, technology, research, utilization",
+   "shall / article / commission: shall, article, commission, paragraph, referred, regulation, board, committee"
+  ],
+  "1": [
+   "intelligence / artificial intelligence / artificial: intelligence, artificial intelligence, artificial, ai, development, shall, technology, research",
+   "content / ai / generated: content, ai, generated, biometric, data, generated synthetic, synthetic content, intimate",
+   "ai / regulation / ai systems: ai, regulation, ai systems, systems, article, risk, risk ai, high risk",
+   "article / european / regulation: article, european, regulation, eu, shall, council, parliament, european parliament",
+   "ai / systems / risk: ai, systems, risk, ai systems, models, model, risks, general purpose",
+   "data / personal / personal data: data, personal, personal data, processing, controller, protection, subject, data subject",
+   "shall / services coordinator / digital services: shall, services coordinator, digital services, services, information, coordinator, article, regulation",
+   "product / manufacturer / damage: product, manufacturer, damage, directive, liability, injured, market, software",
+   "attorney / shall / attorney general: attorney, shall, attorney general, article, imposed, fines, law, penalty",
+   "large online / online / online search: large online, online, online search, large, online platforms, information, shall, providers",
+   "shall / article / paragraph: shall, article, paragraph, supervisory, supervisory authority, authority, referred, commission",
+   "ai / systems / ai systems: ai, systems, ai systems, data, general purpose, purpose ai, use, human"
+  ],
+  "2": [
+   "ai / risk / models: ai, risk, models, risks, model, systems, ai systems, data",
+   "shall / article / supervisory: shall, article, supervisory, supervisory authority, authority, paragraph, commission, member",
+   "online / large online / services: online, large online, services, shall, large, information, providers, online platforms",
+   "content / generated / ai: content, generated, ai, ai generated, synthetic content, data, provenance, information",
+   "ai / systems / ai systems: ai, systems, ai systems, general purpose, purpose ai, models, data, risks",
+   "ai / regulation / ai systems: ai, regulation, ai systems, systems, article, eu, risk ai, high risk",
+   "data / controller / shall: data, controller, shall, processor, controller processor, processing, supervisory authority, authority",
+   "intelligence / artificial intelligence / artificial: intelligence, artificial intelligence, artificial, ai, development, systems, technology, research",
+   "fines / shall / article: fines, shall, article, imposed, administrative fines, attorney, fine, administrative",
+   "product / defective / defectiveness: product, defective, defectiveness, manufacturer, damage, directive, liability, injured",
+   "data / personal data / personal: data, personal data, personal, processing, controller, subject, data subject, protection",
+   "article / european / shall: article, european, shall, council, eu, regulation, european parliament, parliament"
+  ]
+ },
+ "topics_hdbscan": {
+  "0": [
+   "ai / systems / artificial: ai, systems, artificial, artificial intelligence, intelligence, shall, article, regulation",
+   "ai / risk / risks: ai, risk, risks, systems, general purpose, purpose ai, models, ai systems",
+   "shall / article / supervisory authority: shall, article, supervisory authority, regulation, supervisory, authority, commission, paragraph",
+   "product / defective / manufacturer: product, defective, manufacturer, directive, eu, damage, european, market",
+   "ai / systems / general purpose: ai, systems, general purpose, purpose ai, ai systems, general, models, purpose",
+   "content / ai / generated: content, ai, generated, information, ai generated, synthetic content, data, identifiers",
+   "ai / risks / govern: ai, risks, govern, map, ai actors, risk, documented, systems",
+   "ai / systems / ai systems: ai, systems, ai systems, data, did, human, use, trustworthy",
+   "data / personal data / personal: data, personal data, personal, controller, processing, data subject, protection, subject",
+   "gai / ai / content: gai, ai, content, risks, data, provenance, content provenance, gai systems",
+   "large online / online / online platforms: large online, online, online platforms, services, shall, digital services, online search, large",
+   "energy / ai / emissions: energy, ai, emissions, data, carbon, use, purpose ai, general purpose"
+  ],
+  "1": [
+   "ai / intelligence / artificial: ai, intelligence, artificial, artificial intelligence, systems, ai systems, development, data",
+   "ai / risk / risks: ai, risk, risks, systems, ai systems, did, general purpose, purpose ai",
+   "ai / biological / systems: ai, biological, systems, general purpose, chemical, purpose ai, resilience, capabilities",
+   "product / manufacturer / defectiveness: product, manufacturer, defectiveness, directive, damage, liability, economic operator, member",
+   "gai / ai / data: gai, ai, data, risks, content, provenance, content provenance, systems",
+   "data / personal data / personal: data, personal data, personal, processing, controller, regulation, shall, article",
+   "ai / general purpose / purpose ai: ai, general purpose, purpose ai, systems, models, general, data, purpose",
+   "shall / article / regulation: shall, article, regulation, supervisory authority, paragraph, commission, european, union",
+   "content / ai / generated: content, ai, generated, information, ai generated, violent, identifiers, dangerous violent",
+   "ai / regulation / systems: ai, regulation, systems, ai systems, risk ai, shall, article, high risk",
+   "large online / online / shall: large online, online, shall, services, online search, digital services, large, online platforms",
+   "ai / models / model: ai, models, model, training, weight, general purpose, systems, open weight"
+  ],
+  "2": [
+   "data / personal data / personal: data, personal data, personal, controller, processing, processor, data subject, subject",
+   "shall / article / regulation: shall, article, regulation, supervisory, supervisory authority, member, authority, commission",
+   "ai / risk / systems: ai, risk, systems, risks, ai systems, did, use, risk management",
+   "artificial / artificial intelligence / intelligence: artificial, artificial intelligence, intelligence, article, ai, development, technology, law",
+   "ai / general purpose / purpose ai: ai, general purpose, purpose ai, models, systems, capabilities, general, purpose",
+   "content / ai / generated: content, ai, generated, ai generated, identifiers, generated synthetic, shall, synthetic content",
+   "large online / online / shall: large online, online, shall, services, online search, online platforms, digital services, regulation",
+   "energy / ai / emissions: energy, ai, emissions, data, data centre, purpose ai, general purpose, carbon",
+   "ai / systems / ai systems: ai, systems, ai systems, data, trustworthy, trustworthy ai, human, rights",
+   "ai / regulation / systems: ai, regulation, systems, shall, ai systems, risk ai, article, high risk",
+   "product / manufacturer / defective: product, manufacturer, defective, directive, damage, market, liability, injured",
+   "gai / content / ai: gai, content, ai, data, gai systems, risks, information, violent"
+  ]
+ },
+ "random": {
+  "0": [
+   "ai / systems / data: ai, systems, data, ai systems, shall, risk, information, article",
+   "ai / data / systems: ai, data, systems, shall, article, risk, information, ai systems",
+   "ai / data / systems: ai, data, systems, regulation, shall, risk, ai systems, article",
+   "ai / data / systems: ai, data, systems, ai systems, regulation, risk, shall, article",
+   "ai / data / systems: ai, data, systems, shall, article, risk, ai systems, information",
+   "ai / data / systems: ai, data, systems, shall, ai systems, information, article, regulation",
+   "ai / data / systems: ai, data, systems, shall, ai systems, information, article, regulation",
+   "ai / data / systems: ai, data, systems, risk, ai systems, shall, article, use",
+   "ai / systems / ai systems: ai, systems, ai systems, shall, regulation, risk, data, article",
+   "ai / systems / data: ai, systems, data, shall, article, ai systems, information, risk",
+   "ai / systems / data: ai, systems, data, shall, article, risk, ai systems, regulation",
+   "ai / systems / shall: ai, systems, shall, data, ai systems, risk, article, information"
+  ],
+  "1": [
+   "ai / systems / data: ai, systems, data, shall, ai systems, regulation, article, information",
+   "ai / data / systems: ai, data, systems, shall, article, risk, ai systems, regulation",
+   "ai / systems / data: ai, systems, data, ai systems, shall, risk, information, article",
+   "ai / data / systems: ai, data, systems, risk, regulation, article, shall, ai systems",
+   "ai / data / systems: ai, data, systems, shall, article, regulation, ai systems, risk",
+   "ai / data / systems: ai, data, systems, shall, information, article, ai systems, risk",
+   "ai / data / systems: ai, data, systems, shall, ai systems, article, information, regulation",
+   "ai / systems / data: ai, systems, data, shall, risk, article, use, ai systems",
+   "ai / data / systems: ai, data, systems, shall, risk, information, models, article",
+   "ai / data / systems: ai, data, systems, shall, ai systems, information, content, including",
+   "ai / systems / data: ai, systems, data, shall, ai systems, article, regulation, risk",
+   "ai / systems / shall: ai, systems, shall, data, article, risk, ai systems, information"
+  ],
+  "2": [
+   "ai / systems / data: ai, systems, data, shall, risk, ai systems, information, risks",
+   "ai / data / systems: ai, data, systems, shall, article, information, including, ai systems",
+   "ai / systems / data: ai, systems, data, ai systems, risk, shall, regulation, article",
+   "ai / data / systems: ai, data, systems, shall, risk, regulation, information, ai systems",
+   "ai / systems / data: ai, systems, data, shall, information, ai systems, risk, regulation",
+   "ai / data / systems: ai, data, systems, ai systems, article, shall, risk, regulation",
+   "ai / data / systems: ai, data, systems, shall, article, information, risk, ai systems",
+   "ai / data / systems: ai, data, systems, shall, article, regulation, ai systems, risk",
+   "ai / data / systems: ai, data, systems, shall, ai systems, article, purpose, general",
+   "ai / data / systems: ai, data, systems, shall, article, ai systems, regulation, information",
+   "ai / systems / data: ai, systems, data, article, ai systems, information, risk, use",
+   "ai / systems / data: ai, systems, data, shall, risk, ai systems, law, including"
+  ]
+ },
+ "topdown_hleg7": {
+  "0": [
+   "Human agency and oversight",
+   "Technical robustness and safety",
+   "Privacy and data governance",
+   "Transparency",
+   "Diversity, non-discrimination and fairness",
+   "Societal and environmental well-being",
+   "Accountability"
+  ]
+ },
+ "topdown_jobin11": {
+  "0": [
+   "Transparency",
+   "Justice and fairness",
+   "Non-maleficence",
+   "Responsibility",
+   "Privacy",
+   "Beneficence",
+   "Freedom and autonomy",
+   "Trust",
+   "Sustainability",
+   "Dignity",
+   "Solidarity"
+  ]
+ },
+ "M3_r0": {
+  "0": [
+   "Data Protection and Privacy: Regulations concerning the protection of personal data and privacy in the context of AI systems.",
+   "AI System Registration and Compliance: Regulations concerning the registration, compliance, and monitoring of AI systems, particularly high-risk systems.",
+   "Safeguards and Risk Management: Regulations ensuring the safety, robustness, and risk management practices of AI systems.",
+   "Transparency and Accountability: Regulations ensuring transparency and accountability in the development, deployment, and use of AI systems.",
+   "Ethical and Legal Compliance: Regulations ensuring that AI systems comply with ethical and legal standards, including fairness and non-discrimination.",
+   "Incident Management and Reporting: Regulations concerning the management and reporting of incidents involving AI systems.",
+   "Supervision and Enforcement: Regulations concerning the powers, cooperation, and enforcement mechanisms of supervisory authorities.",
+   "Training and Literacy: Regulations ensuring the training and literacy of professionals and operators in AI systems.",
+   "Standardization and Certification: Regulations promoting the standardization of AI technology and related matters, and establishing certification procedures.",
+   "Future Capabilities and Research: Regulations addressing the future capabilities and research of AI systems."
+  ],
+  "1": [
+   "Supervisory Authority Cooperation: Promotes cooperation and information sharing among supervisory authorities to ensure consistent application of AI regulations.",
+   "AI Literacy for Providers, Deployers, and Affected Persons: Ensures that providers, deployers, and affected persons have the necessary knowledge to make informed decisions regarding AI systems.",
+   "Incident Disclosure and Response: Requires organizations to document and respond to incidents involving third-party AI systems and establish incident response plans.",
+   "Technical Safeguards for AI Content: Promotes the use of technical safeguards like watermarking to track and verify the authenticity of AI-generated content.",
+   "Risk Management Practices: Processes to identify, assess, and reduce risks associated with AI systems."
+  ],
+  "2": [
+   "Transparency and Accountability: Regulations that ensure transparency and accountability in the development, deployment, and use of AI systems.",
+   "Safety and Security: Regulations that ensure the safety and security of AI systems.",
+   "Liability and Compensation: Regulations that address liability and compensation for damages caused by AI systems.",
+   "Regulatory Compliance: Regulations that ensure adherence to legal and regulatory requirements for AI systems.",
+   "Training and Education: Regulations that ensure the training and education of professionals and operators in AI.",
+   "Risk Assessment and Management: Regulations that ensure the identification, assessment, and management of risks associated with AI systems.",
+   "Supervision and Enforcement: Regulations that ensure the supervision and enforcement of AI regulations.",
+   "High-Risk AI Systems: Regulations that address the registration and supervision of high-risk AI systems.",
+   "International Cooperation: Regulations that promote international cooperation on AI research, development, and utilization.",
+   "Ethical Principles: Regulations that promote the realization of ethical principles in AI development and utilization."
+  ]
+ },
+ "M3_rc": {
+  "0": [
+   "Risk Management and Tiers: Regulation of the identification, assessment, and mitigation of risks associated with AI systems, including the categorization of systems based on their potential impact.",
+   "Transparency and Accountability: Ensuring that AI systems are transparent and accountable, including the provision of clear explanations and the right of data subjects to access their data.",
+   "Safety and Defectiveness: Ensuring the safety and quality of AI systems, including the determination of when a product is considered defective.",
+   "Regulatory Compliance and Enforcement: Establishing regulatory frameworks and enforcement mechanisms to ensure compliance with AI regulations.",
+   "International Cooperation: Promoting international cooperation on AI research, development, and utilization.",
+   "Ethical and Legal Compliance: Ensuring that AI systems comply with ethical and legal standards, including transparency and accountability.",
+   "Standardization and Certification: Promoting the standardization of AI technology, learning data, and related matters.",
+   "Education and Awareness: Ensuring that providers, deployers, and affected persons have the necessary knowledge to make informed decisions regarding AI systems.",
+   "High-Risk AI Systems: Regulation of high-risk AI systems, including registration and compliance functions.",
+   "Content Authentication and Provenance: Developing and deploying reliable mechanisms to authenticate and track the provenance of AI-generated content."
+  ],
+  "1": [
+   "Transparency and Accountability: Ensures that organizations are transparent about the capabilities, limitations, and appropriate use of AI systems, and that data subjects are informed about the processing of their personal data.",
+   "Safety and Security: Ensures that AI systems do not harm human life, health, property, or the environment under defined conditions, and promotes the standardization of AI technology.",
+   "Regulatory Compliance and Enforcement: Establishes mechanisms for regulatory compliance, enforcement, and cooperation among authorities.",
+   "Risk Management and Proactive Measures: Involves defining and updating risk tiers for AI systems based on various factors such as psychological impacts and security vulnerabilities, and addresses the uncertainty and potential future capabilities of AI.",
+   "Registration and Documentation: Requires registration and documentation of high-risk AI systems and the disclosure of AI-generated content.",
+   "International Cooperation: Encourages international cooperation on AI research, development, and utilization.",
+   "Ethical and Legal Compliance: Ensures that AI systems comply with ethical and legal standards, including transparency and accountability.",
+   "Incident Management and Reporting: Establishes policies and procedures for documenting and responding to incidents involving AI systems.",
+   "Supervisory Fees and Action Plans: Requires providers to pay supervisory fees and submit detailed action plans to address infringements.",
+   "Joint and Several Liability: Ensures injured parties can seek compensation from multiple liable parties.",
+   "Prohibition of Harmful AI Systems: Prohibits the generation of non-consensual intimate material by AI systems.",
+   "Data Protection and Privacy: Ensures that data subjects are informed about the processing of their personal data and the purposes of such processing."
+  ],
+  "2": [
+   "Risk Management: Regulation of the processes and practices for identifying, assessing, and reducing risks associated with AI systems.",
+   "Transparency and Accountability: Ensuring transparency and accountability in the development, deployment, and use of AI systems.",
+   "Safety and Security: Ensuring the safety and security of AI systems and their users.",
+   "Legal Compliance: Ensuring AI systems comply with ethical and legal standards.",
+   "Content Integrity: Ensuring the integrity and authenticity of AI-generated content.",
+   "Incident Management: Policies and procedures for managing incidents involving AI systems.",
+   "International Cooperation: Promoting international cooperation on AI research, development, and utilization.",
+   "Provider Obligations: Obligations and responsibilities of providers of AI systems.",
+   "Data Protection: Ensuring the protection of personal data in AI systems.",
+   "Standardization: Promoting the standardization of AI technology and related matters.",
+   "High-Risk Systems: Regulation of high-risk AI systems."
+  ]
+ },
+ "M3_r1": {
+  "0": [
+   "Risk Management and Risk Tiers: Duties to identify, assess, and reduce the risks of AI systems, including classifying systems into risk tiers.",
+   "Safety and Incident Reporting: Requirements that AI systems operate safely and that incidents are documented and disclosed.",
+   "Data Protection and Privacy: Rules on processing personal data in AI systems and on the rights of data subjects.",
+   "Transparency and Explainability: Obligations to be transparent about AI systems and to explain their outputs.",
+   "Content Authentication and Disclosure: Rules to disclose AI-generated content and to verify its authenticity and provenance.",
+   "AI Literacy: Requirements that providers, deployers, and affected persons have adequate AI knowledge.",
+   "Registration of High-Risk AI Systems: Registration and internal compliance duties attached to high-risk AI systems.",
+   "Liability and Defectiveness: Rules on who compensates damage caused by AI systems and when an AI product is defective.",
+   "Supervisory Authority Powers and Cooperation: Powers of the authorities overseeing AI and cooperation between them.",
+   "Standardization and Evaluation: Technical standards for AI and methods to evaluate AI systems.",
+   "Prohibition of Harmful AI Uses: Specific AI uses that are banned."
+  ],
+  "1": [
+   "Risk Management and Risk Tiers: Processes and practices for identifying, assessing, and reducing risks associated with AI systems, including classification into risk tiers.",
+   "Safety and Incident Reporting: Requirements for AI systems to operate safely and for organizations to document and disclose incidents.",
+   "Data Protection and Privacy: Rules for processing personal data in AI systems and the rights of data subjects.",
+   "Transparency and Explainability: Obligations to be transparent about AI systems and to explain their outputs.",
+   "Content Authentication and Disclosure: Rules to disclose AI-generated content and to verify its authenticity and provenance.",
+   "AI Literacy: Requirements for providers, deployers, and affected persons to have adequate AI knowledge.",
+   "Liability and Defectiveness: Rules on who compensates damage caused by AI systems and when an AI product is defective.",
+   "Supervisory Authority Powers and Cooperation: Powers of the authorities overseeing AI and cooperation between them.",
+   "Standardization and Evaluation: Technical standards for AI and methods to evaluate AI systems.",
+   "Prohibition of Harmful AI Uses: Specific AI uses that are banned.",
+   "Accountability for AI Systems: Mechanisms to hold AI actors accountable for the development, deployment, and use of AI systems."
+  ],
+  "2": [
+   "Risk management and risk tiers: Duties to identify, assess, and reduce the risks of AI systems, including classifying systems into risk tiers.",
+   "Safety and incident reporting: Requirements that AI systems operate safely and that incidents are documented and disclosed.",
+   "Data protection and privacy: Rules on processing personal data in AI systems and on the rights of data subjects.",
+   "Transparency and explainability: Obligations to be transparent about AI systems and to explain their outputs.",
+   "Content authentication and disclosure: Rules to disclose AI-generated content and to verify its authenticity and provenance.",
+   "AI literacy: Requirements that providers, deployers, and affected persons have adequate AI knowledge.",
+   "Registration of high-risk AI systems: Registration and internal compliance duties attached to high-risk AI systems.",
+   "Liability and defectiveness: Rules on who compensates damage caused by AI systems and when an AI product is defective.",
+   "Supervisory authority powers and cooperation: Powers of the authorities overseeing AI and cooperation between them.",
+   "Standardization and evaluation: Technical standards for AI and methods to evaluate AI systems.",
+   "Prohibition of harmful AI uses: Specific AI uses that are banned."
+  ]
+ }
+}

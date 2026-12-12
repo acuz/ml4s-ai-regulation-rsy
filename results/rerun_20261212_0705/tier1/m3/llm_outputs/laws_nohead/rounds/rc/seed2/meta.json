@@ -1,0 +1,22 @@
+{
+ "corpus": "laws",
+ "model": "mpnet",
+ "method": "kmeans",
+ "k": 12,
+ "merge_seed": 2,
+ "llm": "qwen2.5:7b",
+ "round": "rc",
+ "wide": false,
+ "n_dims_target": [
+  10,
+  15
+ ],
+ "rules": 29,
+ "attempts": 3,
+ "problems": [
+  "bad dimension 'International Cooperation'",
+  "bad dimension 'Standardization'",
+  "bad dimension 'High-Risk Systems'"
+ ],
+ "dropped": []
+}

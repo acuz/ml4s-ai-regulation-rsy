@@ -1,0 +1,95 @@
+run folder: results/rerun_20261212_0705 | commit adbb93337da6da095475514d8e96cec119b876a8 | scoring version v2 | 2026-12-12 07:05
+=== B2: raw law texts, checked by SHA-256 (sites that block scripts: see the message and data/raw/SOURCES.csv)
+
+22 / 24 texts present with the expected SHA-256
+  HASH DIFFERS  KR_AIBASIC_2026      data/national_laws/korea/KR_AI_Basic_Act_current_Law21311_eff2026-07-21_ko_lawgokr.pdf
+                expected 82c21381cbdbc71764bd40c7618d8ff89ba52851239e4fd0952421b714cf2289
+                got      3b79c73c13ab7b5868cbdbe5e678a33d3e41ae5035d47f4f2f2e8f05d51d5b79
+                (the site may serve a newer version: keep ours from the shared folder)
+  HASH DIFFERS  JP_AIPROMO_2025      data/national_laws/japan/JP_AI_Promotion_Act_2025_Act53_en_MOJ_JLT.pdf
+                expected 6ae78a431758e83e5f449babc4509e164f033ec7312b36424473542686a0d631
+                got      fb22a4bdc9be31fbce44ec7c3cb79de9cfa9806b30d84438f890c2442731ce2c
+                (the site may serve a newer version: keep ours from the shared folder)
+!! some texts are missing: Tier 1 then uses the saved corpus in git
+=== models (NLI, Llama 3.1 8B, Tier 1 embeddings) into the cache; already downloaded files are kept
+downloading MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 1684.64it/s]
+downloading MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1669.64it/s]
+downloading meta-llama/Llama-3.1-8B-Instruct
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Fetching 14 files: 100%|██████████| 14/14 [00:00<00:00, 1974.65it/s]
+downloading sentence-transformers/all-mpnet-base-v2
+Fetching 19 files:   0%|          | 0/19 [00:00<?, ?it/s]Fetching 19 files:  89%|████████▉ | 17/19 [00:04<00:00,  4.16it/s]Fetching 19 files: 100%|██████████| 19/19 [00:05<00:00,  3.41it/s]
+downloading BAAI/bge-base-en-v1.5
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files:  92%|█████████▏| 12/13 [00:00<00:00, 31.33it/s]Fetching 13 files: 100%|██████████| 13/13 [00:02<00:00,  6.46it/s]
+downloading intfloat/e5-base-v2
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:  38%|███▊      | 8/21 [00:00<00:00, 27.99it/s]Fetching 21 files:  43%|████▎     | 9/21 [00:00<00:00, 31.44it/s]Fetching 21 files:  86%|████████▌ | 18/21 [00:00<00:00, 26.23it/s]Fetching 21 files: 100%|██████████| 21/21 [00:03<00:00,  5.65it/s]
+ok
+=== submitting (logs in /home/skalli/cs433/logs)
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : skalli            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+b_tier1         job 5283586  Tier 1 B3-B7 -> results/rerun_20261212_0705/tier1
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : skalli            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+b_tune_m2       job 5283587  NLI tuning
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : skalli            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+b_final         job 5283588  NLI
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : skalli            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+b_llama_final   job 5283589  Llama try5
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : skalli            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+b_v10_segments  job 5283590  V10
+sbatch: [ESTIMATION] The estimated cost of this job is CHF 0.00
+sbatch: ╭──────────────────────────────┬─────────────┬─────────────┬─────────────╮
+sbatch: │ [in CHF]                     │ Capping     │ Consumed    │ Queued ¹⁾ ²⁾│
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ account : cs-433             │ 0           │ 0.0         │ 0.0         │
+sbatch: ├──────────────────────────────┼─────────────┼─────────────┼─────────────┤
+sbatch: │ username : skalli            │ 0           │ 0.0         │ 0.0         │
+sbatch: ╰──────────────────────────────┴─────────────┴─────────────┴─────────────╯
+sbatch: ¹⁾ Estimated cost of the queued jobs and this job
+sbatch: ²⁾ Queued jobs costs are based on its walltime (option --time)
+b_collect       job 5283591  waits for the 5 jobs, then writes results/rerun_20261212_0705/SUMMARY.txt
+done submitting. Next morning: cat ~/cs433/ml4s-ai-regulation-rsy/results/rerun_20261212_0705/SUMMARY.txt
