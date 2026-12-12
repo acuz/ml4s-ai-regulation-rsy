@@ -48,6 +48,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from scoring_version import VERSIONS, current as scoring_version, set_version
 from common import (AXES, SCORE_COLUMNS, ResumableCSV, apply_backstop, calibration_provisions,
                     clip_words, dimension_info, level_hypotheses, load_codebook, read_provisions,
                     split_sentences)
@@ -56,6 +57,11 @@ DEFAULT_MODEL = "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7"
 
 
 # --------------------------------------------------------------------------- the model
+
+def _version_key() -> dict:
+    """The scoring version in the settings guard, only for v3: v2 settings stay as in the runs of 7-8 Dec."""
+    return {"tier2_version": scoring_version()} if scoring_version() != "v2" else {}
+
 class NLIModel:
     """Thin wrapper: entail(premises, hypotheses) -> P(entailment) for each pair (3-class softmax)."""
 
@@ -201,7 +207,7 @@ class M2Scorer:
     def settings(self) -> dict:
         return {"model": getattr(self.model, "name", "?"), "decision": self.rule, "tau": self.tau,
                 "rel_threshold": self.rel_threshold, "prob_mode": self.prob_mode,
-                "hypotheses": self.hypotheses_name}
+                "hypotheses": self.hypotheses_name, **_version_key()}
 
     def relevance_hypothesis(self, dim: str) -> str:
         label = dimension_info(self.cb, dim)["label"]
@@ -321,7 +327,7 @@ class CueScorer:
     def settings(self) -> dict:
         return {"model": getattr(self.model, "name", "?"), "hypotheses": "cues", "cue_threshold": self.t,
                 "rel_threshold": self.rel_threshold, "prob_mode": self.prob_mode,
-                "cues": {k: self.cues[k] for k in CUE_NAMES}, "relevance": self.rel_template}
+                "cues": {k: self.cues[k] for k in CUE_NAMES}, "relevance": self.rel_template, **_version_key()}
 
     def _premises(self, text: str) -> list[str]:
         sents = split_sentences(text)
@@ -472,7 +478,10 @@ def main():
     ap.add_argument("--cues-file", help="default: nli_cues.yaml next to this script")
     ap.add_argument("--method", default="nli")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--version", choices=VERSIONS, help="scoring rules (tier2/scoring_version.py); default: "
+                    "TIER2_VERSION, else v2 (final). v3: enforcement = the provision level, law level at aggregation")
     args = ap.parse_args()
+    print("scoring version:", set_version(args.version))
 
     cb = load_codebook(args.codebook)
     df = calibration_provisions(cb, args.calib) if args.calib else read_provisions(args.input)

@@ -14,16 +14,19 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from tier2.format_check import SCORE_COLUMNS, check_scores  # noqa: E402
 from tier2.m1_rules import M1  # noqa: E402
+from tier2.scoring_version import VERSIONS, m1_switches, set_version  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--provisions", type=Path, required=True)
 ap.add_argument("--out", type=Path, required=True)
 ap.add_argument("--report", action="store_true")
+ap.add_argument("--version", choices=VERSIONS, help="M1 rules: v2 (frozen, default) or v3 (tier2/scoring_version.py M1_V3); default TIER2_VERSION, else v2")
 args = ap.parse_args()
+print('scoring version:', set_version(args.version))
 if args.out.exists():
     sys.exit(f"{args.out} exists: not overwritten (choose a new path)")
 
-m1 = M1()
+m1 = M1(**m1_switches())
 prov = pd.read_csv(args.provisions, keep_default_na=False)
 rows = [{"provision_id": r.provision_id, "dimension": r.dimension, "method": "rules",
          **m1.score(r.text_en, r.dimension, r.instrument_id)} for r in prov.itertuples()]

@@ -36,6 +36,7 @@ from tier2.aggregate import aligned, read  # noqa: E402
 from tier2.format_check import SCORE_COLUMNS, check_scores  # noqa: E402
 from tier2.instruments import load_codebook  # noqa: E402
 from tier2.m3_ws import ABSTAIN, EVIDENCE_OF, EVIDENCE_ORDER, LABEL_AXES, lf_votes, valid  # noqa: E402
+from tier2.scoring_version import law_level_per_provision  # noqa: E402
 
 RESULTS = ROOT / "results/tier2"
 MAIN = {"rules": "rules/scores_rules.csv", "nli": "nli/scores_nli.csv", "qwen": "qwen/scores_qwen.csv",
@@ -99,7 +100,7 @@ def ws_rows(prov: pd.DataFrame, S: dict, pred: dict, conf: dict, general: dict) 
         lv = {a: int(pred[a][i]) if rel else 0 for a in LABEL_AXES}
         e, src = lv["enforcement_text"], "text"
         g = general.get(r.instrument_id, 0)
-        if lv["strength"] >= 2 and e < g:
+        if law_level_per_provision() and lv["strength"] >= 2 and e < g:   # v2; v3: at aggregation
             e, src = g, "law"
         ev, from_ = {}, []
         for a, col in EVIDENCE_OF.items():

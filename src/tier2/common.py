@@ -23,6 +23,11 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
+try:  # run as a script from src/tier2 (m2_nli.py) or imported as the tier2 package
+    from scoring_version import law_level_per_provision
+except ImportError:  # pragma: no cover
+    from tier2.scoring_version import law_level_per_provision
+
 HERE = Path(__file__).resolve().parent
 # The frozen codebook (the source of truth, see CLAUDE.md). Until 11 Dec this pointed to a copy next to this file,
 # which was never in git and was an older draft; the final runs always passed --codebook docs/tier2/codebook.yaml.
@@ -227,16 +232,17 @@ class ResumableCSV:
 
 # --------------------------------------------------------------------------- backstop (D8)
 def apply_backstop(row: dict, instrument_id, cb: dict) -> dict:
-    """Codebook enforcement.law_level_backstop.
+    """Codebook enforcement.law_level_backstop, version of tier2/scoring_version.py (TIER2_VERSION).
 
-    row["enforcement_text"] must hold the provision-level score. If strength >= 2 and the
-    instrument's general_enforcement is higher, enforcement := general_enforcement, source = "law".
-    Unknown instrument -> no backstop.
+    row["enforcement_text"] must hold the provision-level score.
+    v2 (default): if strength >= 2 and the instrument's general_enforcement is higher,
+    enforcement := general_enforcement, source = "law". Unknown instrument -> no backstop.
+    v3: enforcement = the provision level (source "text"); the law level is applied at aggregation.
     """
     e_text = safe_int(row.get("enforcement_text", row.get("enforcement", 0)))
     row["enforcement_text"] = e_text
     row["enforcement"], row["enforcement_source"] = e_text, "text"
-    if not row.get("relevant", True):
+    if not law_level_per_provision() or not row.get("relevant", True):
         return row
     gen = {i["id"]: i.get("general_enforcement", 0) for i in cb["instruments"]}.get(instrument_id)
     if gen is not None and safe_int(row.get("strength")) >= 2 and e_text < gen:

@@ -21,6 +21,7 @@ import tier2.llm_runs as R  # noqa: E402
 from tier2.format_check import SCORE_COLUMNS, check_scores  # noqa: E402
 from tier2.instruments import CODEBOOK  # noqa: E402
 from tier2.m1_rules import M1  # noqa: E402
+from tier2.scoring_version import VERSIONS, m1_switches, set_version  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--split", type=Path, required=True)
@@ -28,7 +29,9 @@ ap.add_argument("--side", choices=["tune", "test"], required=True)
 ap.add_argument("--name", required=True)
 ap.add_argument("--root", type=Path, required=True)
 ap.add_argument("--full-provisions", type=Path)
+ap.add_argument("--version", choices=VERSIONS, help="M1 rules: v2 (frozen, default) or v3 (tier2/scoring_version.py M1_V3); default TIER2_VERSION, else v2")
 a = ap.parse_args()
+print('scoring version:', set_version(a.version))
 out, S = a.root / a.side / a.name, a.split / a.side
 if out.exists():
     sys.exit(f"{out} exists: not overwritten (choose a new try name)")
@@ -36,7 +39,8 @@ if out.exists():
 for p in (ROOT / "src/tier2/m1_rules.py", CODEBOOK):
     shutil.copy(p, out / "snapshot" / p.name)
 
-m1 = M1()
+m1 = M1(**m1_switches())
+(out / "snapshot" / "switches.json").write_text(__import__("json").dumps(m1_switches(), indent=2) + "\n")
 
 
 def score(src: Path, dst: Path) -> pd.DataFrame:
