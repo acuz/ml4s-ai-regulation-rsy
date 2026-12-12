@@ -1,0 +1,5 @@
+JobID                       JobName      State    Elapsed ExitCode 
+------------ ---------------------- ---------- ---------- -------- 
+5284434               cs433-b-final  COMPLETED   00:21:52      0:0 
+5284435         cs433-b-llama-final  COMPLETED   00:05:18      0:0 
+5284436              cs433-b-v10seg  COMPLETED   00:04:45      0:0 
