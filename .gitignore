@@ -78,3 +78,14 @@ logs/
 
 # Local files kept out of the repository (old development files, never committed); see scripts/kuma/README.md
 _local_archive/
+
+# Outputs of the cluster jobs (scripts/kuma/*.sbatch): what is kept goes to results/rerun_*/ (collect_b.py)
+data/processed/tier2/final_B_rel*/
+data/processed/tier2/llm_tries/
+data/processed/tier2/tuning_m2/
+data/processed/tier2/v10_segments/scores_*
+
+# Raw texts fetched by scripts/download_laws.py whose licence does not allow redistribution (data/README.md, section 3)
+data/policy/g7_hiroshima_code_of_conduct_2023.pdf
+data/policy/g7_hiroshima_guiding_principles_2023.pdf
+data/policy/un_ares_78_265_2024_en.pdf

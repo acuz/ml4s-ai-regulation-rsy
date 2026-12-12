@@ -89,3 +89,13 @@ Reading: M3 r1 finds the most groups with high precision. HLEG 7 top-down comes 
 - Saved cluster `.npy` files are not in git, so rebuilt and saved clusters are not compared; the rebuilt corpus is identical.
 - Ollama model digest not recorded (only the tag `qwen2.5:7b`).
 - Five texts are read through a 7B machine translation (SOURCES.csv, column note).
+
+## Rerun on Kuma, 12 Dec 2026 (fresh clone, `scripts/kuma/run_all_b.sh`)
+Details: `results/rerun_20261212_0705/NOTES.md`, comparisons with git in `results/rerun_20261212_0705/*/compare_with_git.csv`.
+- Tier 1: 93 files identical (B3, B5 except inertia rounding, B6, B7, every k-means stability row). Only the WITH-headings
+  HDBSCAN and Ward stability rows move (up to 0.09 on the mean ARI), because their clusters were rebuilt from the saved
+  first-iteration corpus; the conclusion (k-means far more stable) is unchanged.
+- Tier 2 NLI: identical to git. Llama try5: 16 of 1,320 rows differ (vLLM not bit-exact on GPU); 12/24 checks pass in
+  both, no verdict changes.
+- Llama enforcement (v2): the model's own provision level is 0 on 1,306 of 1,320 rows; 223 of the 235 rows with final
+  enforcement > 0 get it from the law level (`results/tier2/llama_try5/enforcement_check/`). Limit for the report.

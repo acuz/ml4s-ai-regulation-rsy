@@ -181,13 +181,14 @@ def main():
     ap.add_argument("--nli-run", type=Path, default=T2 / "final_B_rel0.5")
     ap.add_argument("--v10-run", type=Path, default=T2 / "v10_segments")
     ap.add_argument("--llama-try5", type=Path, default=T2 / "llm_tries/llama/test/llama_bf16_try5_final")
-    ap.add_argument("--out", type=Path, default=ROOT / "results/tier2_rerun")
+    ap.add_argument("--out", type=Path, help="new folder for Tier 2 (default results/tier2_rerun)")
     ap.add_argument("--only", nargs="+", choices=["nli", "llama_try5"],
                     help="default: both, unless only --tier1-rerun is given")
     ap.add_argument("--tier1-rerun", type=Path, help="results folder of b_tier1.sbatch (RES=...): compare with results/tier1")
     a = ap.parse_args()
-    if a.only is None:
-        a.only = [] if a.tier1_rerun else ["nli", "llama_try5"]
+    if a.only is None:   # Tier 2 unless only --tier1-rerun was given (12 Dec: --out with --tier1-rerun did only Tier 1)
+        a.only = [] if (a.tier1_rerun and a.out is None) else ["nli", "llama_try5"]
+    a.out = a.out or ROOT / "results/tier2_rerun"
     if a.out.resolve() == COMMITTED.resolve():
         sys.exit("--out must not be results/tier2 (the committed results are never overwritten)")
     total, rows2 = 0, []
