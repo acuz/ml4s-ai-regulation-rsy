@@ -1,0 +1,55 @@
+commit: adbb93337da6da095475514d8e96cec119b876a8 | scoring version: v2
+=== NLI on the English segments: multilingual model, the same one that scored the originals
+scoring version: v2
+   kind                                  hypothesis      expected  entailm  neutral  contrad    ok
+general                  A person is playing music.    entailment    0.953    0.047    0.000  True
+general            Nobody is playing an instrument. contradiction    0.000    0.000    1.000  True
+general                 The man is a famous singer.       neutral    0.000    0.999    0.000  True
+  legal Providers are required to report incidents.    entailment    0.151    0.849    0.001 False
+  legal                      A fine can be imposed.    entailment    0.997    0.002    0.001  True 
+tokenizer round trip ok: True
+275 pairs, 0 already done, 275 to score
+Token indices sequence length is longer than the specified maximum sequence length for this model (747 > 512). Running this sequence through the model will result in indexing errors
+  25/275
+  50/275
+  75/275
+  100/275
+  125/275
+  150/275
+  175/275
+  200/275
+  225/275
+  250/275
+  275/275
+done: 275 new rows -> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/v10_segments/scores_nli_v10_segments.csv
+=== Llama try5 on the English segments (segments are long: context 16k)
+scoring version: v2
+INFO 12-12 07:13:06 [__init__.py:239] Automatically detected platform cuda.
+INFO 12-12 07:13:34 [config.py:717] This model supports multiple tasks: {'generate', 'reward', 'embed', 'score', 'classify'}. Defaulting to 'generate'.
+INFO 12-12 07:13:34 [config.py:2003] Chunked prefill is enabled with max_num_batched_tokens=8192.
+WARNING 12-12 07:13:34 [cuda.py:93] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+INFO 12-12 07:13:37 [core.py:58] Initializing a V1 LLM engine (v0.8.5.post1) with config: model='meta-llama/Llama-3.1-8B-Instruct', speculative_config=None, tokenizer='meta-llama/Llama-3.1-8B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=16384, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='auto', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=meta-llama/Llama-3.1-8B-Instruct, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=True, chunked_prefill_enabled=True, use_async_output_proc=False, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"splitting_ops":[],"compile_sizes":[],"cudagraph_capture_sizes":[],"max_capture_size":0}
+WARNING 12-12 07:13:41 [utils.py:2522] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x7f9118021a10>
+INFO 12-12 07:13:42 [parallel_state.py:1004] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0
+INFO 12-12 07:13:42 [cuda.py:221] Using Flash Attention backend on V1 engine.
+WARNING 12-12 07:13:42 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+INFO 12-12 07:13:42 [gpu_model_runner.py:1329] Starting to load model meta-llama/Llama-3.1-8B-Instruct...
+INFO 12-12 07:13:43 [weight_utils.py:265] Using model weights format ['*.safetensors', '*.bin', '*.pt']
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:06<00:20,  6.69s/it]
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:13<00:13,  6.56s/it]
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:14<00:04,  4.25s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:20<00:00,  4.97s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:20<00:00,  5.18s/it]
+
+INFO 12-12 07:14:03 [loader.py:458] Loading weights took 20.86 seconds
+INFO 12-12 07:14:04 [gpu_model_runner.py:1347] Model loading took 14.9889 GiB and 21.249423 seconds
+INFO 12-12 07:14:05 [kv_cache_utils.py:634] GPU KV cache size: 172,208 tokens
+INFO 12-12 07:14:05 [kv_cache_utils.py:637] Maximum concurrency for 16,384 tokens per request: 10.51x
+INFO 12-12 07:14:05 [core.py:159] init engine (profile, create kv cache, warmup model) took 1.71 seconds
+llama (vllm offline meta-llama/Llama-3.1-8B-Instruct, base, text_en, reasoning=False): 275 rows, 0 cached, 275 to do
+INFO 12-12 07:14:06 [chat_utils.py:397] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+  256/275  0.12 s/row, about 0 min left
+  275/275  0.14 s/row, about 0 min left
+-> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/v10_segments/scores_llama_v10_segments.csv (275 rows, 2.9% still invalid after retries)
+done -> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/v10_segments

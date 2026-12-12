@@ -1,0 +1,26 @@
+GPU visible: True
+commit: adbb93337da6da095475514d8e96cec119b876a8 | dev sample: /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/dev_sample_v2/dev_sample.csv
+[multi] tokenizer slow: general pairs ok = True, 'shall' read as obligation = False
+[en_large] tokenizer slow: general pairs ok = True, 'shall' read as obligation = True
+
+=== v1 (codebook hypotheses), best: {'model': 'en_large', 'prob_mode': 'entail3', 'rule': 'cascade', 'rel_threshold': np.float64(0.7), 'V3_24': np.int64(12)}
+=== v2 (cues), best: {'model': 'en_large', 'prob_mode': 'entail3', 'cue_threshold': np.float64(0.9), 'rel_threshold': np.float64(0.0), 'V3_24': np.int64(17), 'real_tune_27': np.int64(17), 'total_51': np.int64(34)}
+cue_threshold                         0.30  0.40  0.50  0.60  0.70  0.80  0.90  0.95
+model    prob_mode     rel_threshold                                                
+en_large entail3       0.0            29.0  30.0  30.0  30.0  32.0  32.0  34.0  33.0
+                       0.3            26.0  27.0  27.0  27.0  27.0  27.0  27.0  28.0
+                       0.5            26.0  27.0  27.0  27.0  27.0  27.0  27.0  28.0
+         entail_contra 0.0            14.0  13.0  13.0  15.0  19.0  24.0  27.0  29.0
+                       0.3            13.0  12.0  12.0  14.0  18.0  23.0  26.0  28.0
+                       0.5            13.0  12.0  12.0  14.0  18.0  23.0  26.0  28.0
+multi    entail3       0.0            24.0  24.0  23.0  26.0  25.0  26.0  26.0  28.0
+                       0.3            25.0  25.0  25.0  25.0  25.0  26.0  26.0  26.0
+                       0.5            25.0  25.0  25.0  25.0  25.0  26.0  26.0  26.0
+         entail_contra 0.0            13.0  13.0  12.0  13.0  13.0  17.0  17.0  19.0
+                       0.3            16.0  16.0  15.0  15.0  15.0  19.0  18.0  20.0
+                       0.5            19.0  19.0  18.0  18.0  18.0  22.0  21.0  23.0
+
+Suggested FROZEN (check tuning_dev.csv first):
+  HYP=cues MODEL=MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli PROB_MODE=entail3 CUE_T=0.9 REL_T=0.0
+tables in /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/tuning_m2
+done - read: /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/tuning_m2/*.csv and the 'Suggested FROZEN' line above
