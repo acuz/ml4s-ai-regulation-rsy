@@ -28,6 +28,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from common import provide_memory_pressure   # scripts/tier1/common.py: src/data.py calls a macOS tool before a model loads
+
 REPO = Path(__file__).resolve().parents[2]
 SILVER = REPO / "data/processed/tier2/dev_sample_v2/tier1_silver_labels.csv"
 REBUILT_EMB = REPO / "data/processed/tier1/rebuild/laws/emb_mpnet.npy"
@@ -75,6 +77,7 @@ def main() -> int:
     ap.add_argument("--report", type=Path, default=REPO / "results/tier1/m3/labels_rebuild.csv")
     ap.add_argument("--check-only", action="store_true", help="compare, write nothing")
     a = ap.parse_args()
+    provide_memory_pressure()
 
     emb, emb_source = unit_embeddings(a.run, a.emb, a.device)
     import method3
