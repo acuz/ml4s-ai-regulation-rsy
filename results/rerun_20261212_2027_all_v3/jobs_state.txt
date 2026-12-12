@@ -1,0 +1,11 @@
+JobID                       JobName      State    Elapsed ExitCode 
+------------ ---------------------- ---------- ---------- -------- 
+5286929               cs433-b-tier1  COMPLETED   00:10:17      0:0 
+5286930          cs433-a-provisions  COMPLETED   00:02:29      0:0 
+5286931             cs433-b-tune-m2  COMPLETED   00:01:20      0:0 
+5286932               cs433-b-final  COMPLETED   00:21:29      0:0 
+5286933         cs433-b-llama-final  COMPLETED   00:05:18      0:0 
+5286934              cs433-b-v10seg  COMPLETED   00:04:14      0:0 
+5286935            cs433-llm-server  COMPLETED   00:06:37      0:0 
+5286936            cs433-llm-server  COMPLETED   00:11:21      0:0 
+5286937                    cs433-m3  COMPLETED   00:00:43      0:0 

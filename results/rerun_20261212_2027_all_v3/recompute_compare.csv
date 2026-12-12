@@ -1,0 +1,498 @@
+step,file,status,detail
+VI,data/processed/tier2/validation_inputs/calibration.csv,same,
+VI,data/processed/tier2/validation_inputs/controls_irrelevant.csv,same,
+VI,data/processed/tier2/validation_inputs/counterfactuals.csv,same,
+VI,data/processed/tier2/validation_inputs/counterfactuals_log.csv,same,
+VI,data/processed/tier2/validation_inputs/v5_sample.csv,same,
+SP,data/processed/tier2/split_v1/split.csv,same,
+SP,data/processed/tier2/split_v1/split_summary.csv,same,
+SP,data/processed/tier2/split_v1/test/provisions.csv,same,
+SP,data/processed/tier2/split_v1/test/validation_inputs/calibration.csv,same,
+SP,data/processed/tier2/split_v1/test/validation_inputs/controls_irrelevant.csv,same,
+SP,data/processed/tier2/split_v1/test/validation_inputs/counterfactuals.csv,same,
+SP,data/processed/tier2/split_v1/test/validation_inputs/counterfactuals_log.csv,same,
+SP,data/processed/tier2/split_v1/test/validation_inputs/v5_sample.csv,same,
+SP,data/processed/tier2/split_v1/tune/provisions.csv,same,
+SP,data/processed/tier2/split_v1/tune/validation_inputs/calibration.csv,same,
+SP,data/processed/tier2/split_v1/tune/validation_inputs/controls_irrelevant.csv,same,
+SP,data/processed/tier2/split_v1/tune/validation_inputs/counterfactuals.csv,same,
+SP,data/processed/tier2/split_v1/tune/validation_inputs/counterfactuals_log.csv,same,
+SP,data/processed/tier2/split_v1/tune/validation_inputs/v5_sample.csv,same,
+M1,data/processed/tier2/scores_rules_v2/test/final/all/scores_rules.csv,same,
+M1,data/processed/tier2/scores_rules_v2/test/final/scores_rules.csv,same,
+M1,data/processed/tier2/scores_rules_v2/test/final/snapshot/codebook.yaml,not compared,snapshot of the code of the day
+M1,data/processed/tier2/scores_rules_v2/test/final/snapshot/m1_rules.py,not compared,snapshot of the code of the day
+M1,data/processed/tier2/scores_rules_v2/test/final/snapshot/switches.json,only in the rerun,
+M1,data/processed/tier2/scores_rules_v2/test/final/v5/rerun/scores_rules.csv,same,
+M1,data/processed/tier2/scores_rules_v2/test/final/validation/scores_calibration.csv,same,
+M1,data/processed/tier2/scores_rules_v2/test/final/validation/scores_controls_irrelevant.csv,same,
+M1,data/processed/tier2/scores_rules_v2/test/final/validation/scores_counterfactuals.csv,same,
+M1,data/processed/tier2/scores_rules_v2/test/final/validation_report/v2_evidence.csv,same,
+M1,data/processed/tier2/scores_rules_v2/test/final/validation_report/v3_calibration.csv,same,
+M1,data/processed/tier2/scores_rules_v2/test/final/validation_report/v7_counterfactuals.csv,same,
+M1,data/processed/tier2/scores_rules_v2/test/final/validation_report/v7_per_transform.csv,same,
+M1,data/processed/tier2/scores_rules_v2/test/final/validation_report/v8_aggregated.csv,same,
+M1,data/processed/tier2/scores_rules_v2/test/final/validation_report/v8_orderings.csv,same,
+M1,data/processed/tier2/scores_rules_v2/test/final/validation_report/validation_summary.csv,same,
+A1,results/tier2/llama_try5/validation_report_v2/v2_evidence.csv,same,
+A1,results/tier2/llama_try5/validation_report_v2/v3_calibration.csv,same,
+A1,results/tier2/llama_try5/validation_report_v2/v7_counterfactuals.csv,same,
+A1,results/tier2/llama_try5/validation_report_v2/v7_per_transform.csv,same,
+A1,results/tier2/llama_try5/validation_report_v2/v8_aggregated.csv,same,
+A1,results/tier2/llama_try5/validation_report_v2/v8_orderings.csv,same,
+A1,results/tier2/llama_try5/validation_report_v2/validation_summary.csv,same,
+A1,results/tier2/mistral/validation_report_v2/v2_evidence.csv,same,
+A1,results/tier2/mistral/validation_report_v2/v3_calibration.csv,same,
+A1,results/tier2/mistral/validation_report_v2/v7_counterfactuals.csv,same,
+A1,results/tier2/mistral/validation_report_v2/v7_per_transform.csv,same,
+A1,results/tier2/mistral/validation_report_v2/v8_aggregated.csv,same,
+A1,results/tier2/mistral/validation_report_v2/v8_orderings.csv,same,
+A1,results/tier2/mistral/validation_report_v2/validation_summary.csv,same,
+A1,results/tier2/nli/validation_report_v2/v2_evidence.csv,same,
+A1,results/tier2/nli/validation_report_v2/v3_calibration.csv,same,
+A1,results/tier2/nli/validation_report_v2/v7_counterfactuals.csv,same,
+A1,results/tier2/nli/validation_report_v2/v7_per_transform.csv,same,
+A1,results/tier2/nli/validation_report_v2/v8_aggregated.csv,same,
+A1,results/tier2/nli/validation_report_v2/v8_orderings.csv,same,
+A1,results/tier2/nli/validation_report_v2/validation_summary.csv,same,
+A1,results/tier2/qwen/validation_report_v2/v2_evidence.csv,same,
+A1,results/tier2/qwen/validation_report_v2/v3_calibration.csv,same,
+A1,results/tier2/qwen/validation_report_v2/v7_counterfactuals.csv,same,
+A1,results/tier2/qwen/validation_report_v2/v7_per_transform.csv,same,
+A1,results/tier2/qwen/validation_report_v2/v8_aggregated.csv,same,
+A1,results/tier2/qwen/validation_report_v2/v8_orderings.csv,same,
+A1,results/tier2/qwen/validation_report_v2/validation_summary.csv,same,
+A1,results/tier2/rules/validation_report_v2/v2_evidence.csv,same,
+A1,results/tier2/rules/validation_report_v2/v3_calibration.csv,same,
+A1,results/tier2/rules/validation_report_v2/v7_counterfactuals.csv,same,
+A1,results/tier2/rules/validation_report_v2/v7_per_transform.csv,same,
+A1,results/tier2/rules/validation_report_v2/v8_aggregated.csv,same,
+A1,results/tier2/rules/validation_report_v2/v8_orderings.csv,same,
+A1,results/tier2/rules/validation_report_v2/validation_summary.csv,same,
+A1,results/tier2/ws_validation/validation_report_v2/v2_evidence.csv,same,
+A1,results/tier2/ws_validation/validation_report_v2/v3_calibration.csv,same,
+A1,results/tier2/ws_validation/validation_report_v2/v7_counterfactuals.csv,same,
+A1,results/tier2/ws_validation/validation_report_v2/v7_per_transform.csv,same,
+A1,results/tier2/ws_validation/validation_report_v2/v8_aggregated.csv,same,
+A1,results/tier2/ws_validation/validation_report_v2/v8_orderings.csv,same,
+A1,results/tier2/ws_validation/validation_report_v2/validation_summary.csv,same,
+A2,results/tier2/v7_counts/v7_counts_llama_try5.csv,same,
+A2,results/tier2/v7_counts/v7_counts_m3.csv,same,
+A2,results/tier2/v7_counts/v7_counts_mistral.csv,same,
+A2,results/tier2/v7_counts/v7_counts_nli.csv,same,
+A2,results/tier2/v7_counts/v7_counts_qwen.csv,same,
+A2,results/tier2/v7_counts/v7_counts_rules.csv,same,
+A3,results/tier2/index/llama/index.csv,same,
+A3,results/tier2/index/llama/index_bar.png,not compared,image or command log
+A3,results/tier2/index/llama/index_heatmap.png,not compared,image or command log
+A3,results/tier2/index/llama/instrument_dimension.csv,same,
+A3,results/tier2/index/llama/results.csv,same,
+A3,results/tier2/index/llama/stri_comparison.csv,same,
+A3,results/tier2/index/llama/stri_scatter.png,not compared,image or command log
+A3,results/tier2/index/llama/stri_summary.txt,same,
+A3,results/tier2/index/m3/index.csv,same,
+A3,results/tier2/index/m3/index_bar.png,not compared,image or command log
+A3,results/tier2/index/m3/index_heatmap.png,not compared,image or command log
+A3,results/tier2/index/m3/instrument_dimension.csv,same,
+A3,results/tier2/index/m3/results.csv,same,
+A3,results/tier2/index/m3/stri_comparison.csv,same,
+A3,results/tier2/index/m3/stri_scatter.png,not compared,image or command log
+A3,results/tier2/index/m3/stri_summary.txt,same,
+A3,results/tier2/index/mistral/index.csv,same,
+A3,results/tier2/index/mistral/index_bar.png,not compared,image or command log
+A3,results/tier2/index/mistral/index_heatmap.png,not compared,image or command log
+A3,results/tier2/index/mistral/instrument_dimension.csv,same,
+A3,results/tier2/index/mistral/results.csv,same,
+A3,results/tier2/index/mistral/stri_comparison.csv,same,
+A3,results/tier2/index/mistral/stri_scatter.png,not compared,image or command log
+A3,results/tier2/index/mistral/stri_summary.txt,same,
+A3,results/tier2/index/nli/index.csv,same (row order),"same rows, 2 in another order (ties)"
+A3,results/tier2/index/nli/index_bar.png,not compared,image or command log
+A3,results/tier2/index/nli/index_heatmap.png,not compared,image or command log
+A3,results/tier2/index/nli/instrument_dimension.csv,same,
+A3,results/tier2/index/nli/results.csv,same,
+A3,results/tier2/index/nli/stri_comparison.csv,same,
+A3,results/tier2/index/nli/stri_scatter.png,not compared,image or command log
+A3,results/tier2/index/nli/stri_summary.txt,same,
+A3,results/tier2/index/qwen/index.csv,same (row order),"same rows, 2 in another order (ties)"
+A3,results/tier2/index/qwen/index_bar.png,not compared,image or command log
+A3,results/tier2/index/qwen/index_heatmap.png,not compared,image or command log
+A3,results/tier2/index/qwen/instrument_dimension.csv,same,
+A3,results/tier2/index/qwen/results.csv,same,
+A3,results/tier2/index/qwen/stri_comparison.csv,same,
+A3,results/tier2/index/qwen/stri_scatter.png,not compared,image or command log
+A3,results/tier2/index/qwen/stri_summary.txt,same,
+A3,results/tier2/index/rules/index.csv,same,
+A3,results/tier2/index/rules/index_bar.png,not compared,image or command log
+A3,results/tier2/index/rules/index_heatmap.png,not compared,image or command log
+A3,results/tier2/index/rules/instrument_dimension.csv,same,
+A3,results/tier2/index/rules/results.csv,same,
+A3,results/tier2/index/rules/stri_comparison.csv,same,
+A3,results/tier2/index/rules/stri_scatter.png,not compared,image or command log
+A3,results/tier2/index/rules/stri_summary.txt,same,
+A4,results/tier2/baseline_bm25_rank/index/index.csv,known difference,"DIFF 5 of 10 rows differ | committed files predate the law level applied at aggregation (commit a14e894, 11 Dec); they reproduce exactly at commit 80fff46; team decision pending"
+A4,results/tier2/baseline_bm25_rank/index/index_bar.png,not compared,image or command log
+A4,results/tier2/baseline_bm25_rank/index/index_heatmap.png,not compared,image or command log
+A4,results/tier2/baseline_bm25_rank/index/instrument_dimension.csv,same,
+A4,results/tier2/baseline_bm25_rank/index/results.csv,same,
+A4,results/tier2/baseline_bm25_rank/index/stri_comparison.csv,same,
+A4,results/tier2/baseline_bm25_rank/index/stri_scatter.png,not compared,image or command log
+A4,results/tier2/baseline_bm25_rank/index/stri_summary.txt,same,
+A4,results/tier2/baseline_bm25_rank/scores_bm25_rank.csv,same,
+A4,results/tier2/baseline_bm25_rank/v5/rerun/scores_bm25_rank.csv,same,
+A4,results/tier2/baseline_bm25_rank/validation/scores_calibration.csv,same,
+A4,results/tier2/baseline_bm25_rank/validation/scores_controls_irrelevant.csv,same,
+A4,results/tier2/baseline_bm25_rank/validation/scores_counterfactuals.csv,same,
+A4,results/tier2/baseline_bm25_rank/validation_report/v2_evidence.csv,same,
+A4,results/tier2/baseline_bm25_rank/validation_report/v3_calibration.csv,same,
+A4,results/tier2/baseline_bm25_rank/validation_report/v7_counterfactuals.csv,same,
+A4,results/tier2/baseline_bm25_rank/validation_report/v7_per_transform.csv,same,
+A4,results/tier2/baseline_bm25_rank/validation_report/v8_aggregated.csv,known difference,"DIFF 18 of 242 rows differ | committed files predate the law level applied at aggregation (commit a14e894, 11 Dec); they reproduce exactly at commit 80fff46; team decision pending"
+A4,results/tier2/baseline_bm25_rank/validation_report/v8_orderings.csv,known difference,"DIFF 7 of 97 rows differ | committed files predate the law level applied at aggregation (commit a14e894, 11 Dec); they reproduce exactly at commit 80fff46; team decision pending"
+A4,results/tier2/baseline_bm25_rank/validation_report/validation_summary.csv,known difference,"DIFF 4 of 21 rows differ | committed files predate the law level applied at aggregation (commit a14e894, 11 Dec); they reproduce exactly at commit 80fff46; team decision pending"
+A4,results/tier2/baseline_constant/index/index.csv,known difference,"DIFF 5 of 10 rows differ | committed files predate the law level applied at aggregation (commit a14e894, 11 Dec); they reproduce exactly at commit 80fff46; team decision pending"
+A4,results/tier2/baseline_constant/index/index_bar.png,not compared,image or command log
+A4,results/tier2/baseline_constant/index/index_heatmap.png,not compared,image or command log
+A4,results/tier2/baseline_constant/index/instrument_dimension.csv,same,
+A4,results/tier2/baseline_constant/index/results.csv,same,
+A4,results/tier2/baseline_constant/index/stri_comparison.csv,same,
+A4,results/tier2/baseline_constant/index/stri_scatter.png,not compared,image or command log
+A4,results/tier2/baseline_constant/index/stri_summary.txt,same,
+A4,results/tier2/baseline_constant/scores_constant.csv,same,
+A4,results/tier2/baseline_constant/v5/rerun/scores_constant.csv,same,
+A4,results/tier2/baseline_constant/validation/scores_calibration.csv,same,
+A4,results/tier2/baseline_constant/validation/scores_controls_irrelevant.csv,same,
+A4,results/tier2/baseline_constant/validation/scores_counterfactuals.csv,same,
+A4,results/tier2/baseline_constant/validation_report/v2_evidence.csv,same,
+A4,results/tier2/baseline_constant/validation_report/v3_calibration.csv,same,
+A4,results/tier2/baseline_constant/validation_report/v7_counterfactuals.csv,same,
+A4,results/tier2/baseline_constant/validation_report/v7_per_transform.csv,same,
+A4,results/tier2/baseline_constant/validation_report/v8_aggregated.csv,same,
+A4,results/tier2/baseline_constant/validation_report/v8_orderings.csv,same,
+A4,results/tier2/baseline_constant/validation_report/validation_summary.csv,same,
+A4,results/tier2/baseline_random/index/index.csv,known difference,"DIFF 8 of 10 rows differ | committed files predate the law level applied at aggregation (commit a14e894, 11 Dec); they reproduce exactly at commit 80fff46; team decision pending"
+A4,results/tier2/baseline_random/index/index_bar.png,not compared,image or command log
+A4,results/tier2/baseline_random/index/index_heatmap.png,not compared,image or command log
+A4,results/tier2/baseline_random/index/instrument_dimension.csv,known difference,"DIFF 37 of 264 rows differ | committed files predate the law level applied at aggregation (commit a14e894, 11 Dec); they reproduce exactly at commit 80fff46; team decision pending"
+A4,results/tier2/baseline_random/index/results.csv,known difference,"DIFF 31 of 110 rows differ | committed files predate the law level applied at aggregation (commit a14e894, 11 Dec); they reproduce exactly at commit 80fff46; team decision pending"
+A4,results/tier2/baseline_random/index/stri_comparison.csv,known difference,"DIFF 6 of 8 rows differ | committed files predate the law level applied at aggregation (commit a14e894, 11 Dec); they reproduce exactly at commit 80fff46; team decision pending"
+A4,results/tier2/baseline_random/index/stri_scatter.png,not compared,image or command log
+A4,results/tier2/baseline_random/index/stri_summary.txt,known difference,"DIFF | committed files predate the law level applied at aggregation (commit a14e894, 11 Dec); they reproduce exactly at commit 80fff46; team decision pending"
+A4,results/tier2/baseline_random/scores_random.csv,same,
+A4,results/tier2/baseline_random/v5/rerun/scores_random.csv,same,
+A4,results/tier2/baseline_random/validation/scores_calibration.csv,same,
+A4,results/tier2/baseline_random/validation/scores_controls_irrelevant.csv,same,
+A4,results/tier2/baseline_random/validation/scores_counterfactuals.csv,same,
+A4,results/tier2/baseline_random/validation_report/v2_evidence.csv,same,
+A4,results/tier2/baseline_random/validation_report/v3_calibration.csv,same,
+A4,results/tier2/baseline_random/validation_report/v7_counterfactuals.csv,same,
+A4,results/tier2/baseline_random/validation_report/v7_per_transform.csv,same,
+A4,results/tier2/baseline_random/validation_report/v8_aggregated.csv,known difference,"DIFF 32 of 203 rows differ | committed files predate the law level applied at aggregation (commit a14e894, 11 Dec); they reproduce exactly at commit 80fff46; team decision pending"
+A4,results/tier2/baseline_random/validation_report/v8_orderings.csv,known difference,"DIFF 6 of 95 rows differ | committed files predate the law level applied at aggregation (commit a14e894, 11 Dec); they reproduce exactly at commit 80fff46; team decision pending"
+A4,results/tier2/baseline_random/validation_report/validation_summary.csv,same,
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/index/index.csv,same,
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/index/index_bar.png,not compared,image or command log
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/index/index_heatmap.png,not compared,image or command log
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/index/instrument_dimension.csv,same,
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/index/results.csv,same,
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/index/stri_comparison.csv,same,
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/index/stri_scatter.png,not compared,image or command log
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/index/stri_summary.txt,same,
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/scores_rules.csv,same,
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/v5/rerun/scores_rules.csv,same,
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/validation/scores_calibration.csv,same,
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/validation/scores_controls_irrelevant.csv,same,
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/validation/scores_counterfactuals.csv,same,
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/validation_report/v2_evidence.csv,same,
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/validation_report/v3_calibration.csv,same,
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/validation_report/v7_counterfactuals.csv,same,
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/validation_report/v7_per_transform.csv,same,
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/validation_report/v8_aggregated.csv,same,
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/validation_report/v8_orderings.csv,same,
+A5,results/tier2/rules_ablation/breadth_from_any_sentence/validation_report/validation_summary.csv,same,
+A5,results/tier2/rules_ablation/full_M1/index/index.csv,same,
+A5,results/tier2/rules_ablation/full_M1/index/index_bar.png,not compared,image or command log
+A5,results/tier2/rules_ablation/full_M1/index/index_heatmap.png,not compared,image or command log
+A5,results/tier2/rules_ablation/full_M1/index/instrument_dimension.csv,same,
+A5,results/tier2/rules_ablation/full_M1/index/results.csv,same,
+A5,results/tier2/rules_ablation/full_M1/index/stri_comparison.csv,same,
+A5,results/tier2/rules_ablation/full_M1/index/stri_scatter.png,not compared,image or command log
+A5,results/tier2/rules_ablation/full_M1/index/stri_summary.txt,same,
+A5,results/tier2/rules_ablation/full_M1/scores_rules.csv,same,
+A5,results/tier2/rules_ablation/full_M1/v5/rerun/scores_rules.csv,same,
+A5,results/tier2/rules_ablation/full_M1/validation/scores_calibration.csv,same,
+A5,results/tier2/rules_ablation/full_M1/validation/scores_controls_irrelevant.csv,same,
+A5,results/tier2/rules_ablation/full_M1/validation/scores_counterfactuals.csv,same,
+A5,results/tier2/rules_ablation/full_M1/validation_report/v2_evidence.csv,same,
+A5,results/tier2/rules_ablation/full_M1/validation_report/v3_calibration.csv,same,
+A5,results/tier2/rules_ablation/full_M1/validation_report/v7_counterfactuals.csv,same,
+A5,results/tier2/rules_ablation/full_M1/validation_report/v7_per_transform.csv,same,
+A5,results/tier2/rules_ablation/full_M1/validation_report/v8_aggregated.csv,same,
+A5,results/tier2/rules_ablation/full_M1/validation_report/v8_orderings.csv,same,
+A5,results/tier2/rules_ablation/full_M1/validation_report/validation_summary.csv,same,
+A5,results/tier2/rules_ablation/m1_ablation.csv,known difference,DIFF 1 of 6 rows differ | row 'no law-level enforcement': committed files predate the law level applied at aggregation (a14e894)
+A5,results/tier2/rules_ablation/mean_over_sentences/index/index.csv,same (row order),"same rows, 2 in another order (ties)"
+A5,results/tier2/rules_ablation/mean_over_sentences/index/index_bar.png,not compared,image or command log
+A5,results/tier2/rules_ablation/mean_over_sentences/index/index_heatmap.png,not compared,image or command log
+A5,results/tier2/rules_ablation/mean_over_sentences/index/instrument_dimension.csv,same,
+A5,results/tier2/rules_ablation/mean_over_sentences/index/results.csv,same,
+A5,results/tier2/rules_ablation/mean_over_sentences/index/stri_comparison.csv,same,
+A5,results/tier2/rules_ablation/mean_over_sentences/index/stri_scatter.png,not compared,image or command log
+A5,results/tier2/rules_ablation/mean_over_sentences/index/stri_summary.txt,same,
+A5,results/tier2/rules_ablation/mean_over_sentences/scores_rules.csv,same,
+A5,results/tier2/rules_ablation/mean_over_sentences/v5/rerun/scores_rules.csv,same,
+A5,results/tier2/rules_ablation/mean_over_sentences/validation/scores_calibration.csv,same,
+A5,results/tier2/rules_ablation/mean_over_sentences/validation/scores_controls_irrelevant.csv,same,
+A5,results/tier2/rules_ablation/mean_over_sentences/validation/scores_counterfactuals.csv,same,
+A5,results/tier2/rules_ablation/mean_over_sentences/validation_report/v2_evidence.csv,same,
+A5,results/tier2/rules_ablation/mean_over_sentences/validation_report/v3_calibration.csv,same,
+A5,results/tier2/rules_ablation/mean_over_sentences/validation_report/v7_counterfactuals.csv,same,
+A5,results/tier2/rules_ablation/mean_over_sentences/validation_report/v7_per_transform.csv,same,
+A5,results/tier2/rules_ablation/mean_over_sentences/validation_report/v8_aggregated.csv,same,
+A5,results/tier2/rules_ablation/mean_over_sentences/validation_report/v8_orderings.csv,same,
+A5,results/tier2/rules_ablation/mean_over_sentences/validation_report/validation_summary.csv,same,
+A5,results/tier2/rules_ablation/no_false_cues/index/index.csv,same,
+A5,results/tier2/rules_ablation/no_false_cues/index/index_bar.png,not compared,image or command log
+A5,results/tier2/rules_ablation/no_false_cues/index/index_heatmap.png,not compared,image or command log
+A5,results/tier2/rules_ablation/no_false_cues/index/instrument_dimension.csv,same,
+A5,results/tier2/rules_ablation/no_false_cues/index/results.csv,same,
+A5,results/tier2/rules_ablation/no_false_cues/index/stri_comparison.csv,same,
+A5,results/tier2/rules_ablation/no_false_cues/index/stri_scatter.png,not compared,image or command log
+A5,results/tier2/rules_ablation/no_false_cues/index/stri_summary.txt,same,
+A5,results/tier2/rules_ablation/no_false_cues/scores_rules.csv,same,
+A5,results/tier2/rules_ablation/no_false_cues/v5/rerun/scores_rules.csv,same,
+A5,results/tier2/rules_ablation/no_false_cues/validation/scores_calibration.csv,same,
+A5,results/tier2/rules_ablation/no_false_cues/validation/scores_controls_irrelevant.csv,same,
+A5,results/tier2/rules_ablation/no_false_cues/validation/scores_counterfactuals.csv,same,
+A5,results/tier2/rules_ablation/no_false_cues/validation_report/v2_evidence.csv,same,
+A5,results/tier2/rules_ablation/no_false_cues/validation_report/v3_calibration.csv,same,
+A5,results/tier2/rules_ablation/no_false_cues/validation_report/v7_counterfactuals.csv,same,
+A5,results/tier2/rules_ablation/no_false_cues/validation_report/v7_per_transform.csv,same,
+A5,results/tier2/rules_ablation/no_false_cues/validation_report/v8_aggregated.csv,same,
+A5,results/tier2/rules_ablation/no_false_cues/validation_report/v8_orderings.csv,same,
+A5,results/tier2/rules_ablation/no_false_cues/validation_report/validation_summary.csv,same,
+A5,results/tier2/rules_ablation/no_law_level_enforcement/index/index.csv,known difference,DIFF 9 of 10 rows differ | row 'no law-level enforcement': committed files predate the law level applied at aggregation (a14e894)
+A5,results/tier2/rules_ablation/no_law_level_enforcement/index/index_bar.png,not compared,image or command log
+A5,results/tier2/rules_ablation/no_law_level_enforcement/index/index_heatmap.png,not compared,image or command log
+A5,results/tier2/rules_ablation/no_law_level_enforcement/index/instrument_dimension.csv,known difference,DIFF 72 of 264 rows differ | row 'no law-level enforcement': committed files predate the law level applied at aggregation (a14e894)
+A5,results/tier2/rules_ablation/no_law_level_enforcement/index/results.csv,known difference,DIFF 73 of 110 rows differ | row 'no law-level enforcement': committed files predate the law level applied at aggregation (a14e894)
+A5,results/tier2/rules_ablation/no_law_level_enforcement/index/stri_comparison.csv,known difference,DIFF 7 of 8 rows differ | row 'no law-level enforcement': committed files predate the law level applied at aggregation (a14e894)
+A5,results/tier2/rules_ablation/no_law_level_enforcement/index/stri_scatter.png,not compared,image or command log
+A5,results/tier2/rules_ablation/no_law_level_enforcement/index/stri_summary.txt,known difference,DIFF | row 'no law-level enforcement': committed files predate the law level applied at aggregation (a14e894)
+A5,results/tier2/rules_ablation/no_law_level_enforcement/scores_rules.csv,same,
+A5,results/tier2/rules_ablation/no_law_level_enforcement/v5/rerun/scores_rules.csv,same,
+A5,results/tier2/rules_ablation/no_law_level_enforcement/validation/scores_calibration.csv,same,
+A5,results/tier2/rules_ablation/no_law_level_enforcement/validation/scores_controls_irrelevant.csv,same,
+A5,results/tier2/rules_ablation/no_law_level_enforcement/validation/scores_counterfactuals.csv,same,
+A5,results/tier2/rules_ablation/no_law_level_enforcement/validation_report/v2_evidence.csv,same,
+A5,results/tier2/rules_ablation/no_law_level_enforcement/validation_report/v3_calibration.csv,same,
+A5,results/tier2/rules_ablation/no_law_level_enforcement/validation_report/v7_counterfactuals.csv,same,
+A5,results/tier2/rules_ablation/no_law_level_enforcement/validation_report/v7_per_transform.csv,same,
+A5,results/tier2/rules_ablation/no_law_level_enforcement/validation_report/v8_aggregated.csv,known difference,DIFF 62 of 162 rows differ | row 'no law-level enforcement': committed files predate the law level applied at aggregation (a14e894)
+A5,results/tier2/rules_ablation/no_law_level_enforcement/validation_report/v8_orderings.csv,known difference,DIFF 10 of 89 rows differ | row 'no law-level enforcement': committed files predate the law level applied at aggregation (a14e894)
+A5,results/tier2/rules_ablation/no_law_level_enforcement/validation_report/validation_summary.csv,known difference,DIFF 4 of 21 rows differ | row 'no law-level enforcement': committed files predate the law level applied at aggregation (a14e894)
+A5,results/tier2/rules_ablation/no_relevance_gate/index/index.csv,same,
+A5,results/tier2/rules_ablation/no_relevance_gate/index/index_bar.png,not compared,image or command log
+A5,results/tier2/rules_ablation/no_relevance_gate/index/index_heatmap.png,not compared,image or command log
+A5,results/tier2/rules_ablation/no_relevance_gate/index/instrument_dimension.csv,same,
+A5,results/tier2/rules_ablation/no_relevance_gate/index/results.csv,same,
+A5,results/tier2/rules_ablation/no_relevance_gate/index/stri_comparison.csv,same,
+A5,results/tier2/rules_ablation/no_relevance_gate/index/stri_scatter.png,not compared,image or command log
+A5,results/tier2/rules_ablation/no_relevance_gate/index/stri_summary.txt,same,
+A5,results/tier2/rules_ablation/no_relevance_gate/scores_rules.csv,same,
+A5,results/tier2/rules_ablation/no_relevance_gate/v5/rerun/scores_rules.csv,same,
+A5,results/tier2/rules_ablation/no_relevance_gate/validation/scores_calibration.csv,same,
+A5,results/tier2/rules_ablation/no_relevance_gate/validation/scores_controls_irrelevant.csv,same,
+A5,results/tier2/rules_ablation/no_relevance_gate/validation/scores_counterfactuals.csv,same,
+A5,results/tier2/rules_ablation/no_relevance_gate/validation_report/v2_evidence.csv,same,
+A5,results/tier2/rules_ablation/no_relevance_gate/validation_report/v3_calibration.csv,same,
+A5,results/tier2/rules_ablation/no_relevance_gate/validation_report/v7_counterfactuals.csv,same,
+A5,results/tier2/rules_ablation/no_relevance_gate/validation_report/v7_per_transform.csv,same,
+A5,results/tier2/rules_ablation/no_relevance_gate/validation_report/v8_aggregated.csv,same,
+A5,results/tier2/rules_ablation/no_relevance_gate/validation_report/v8_orderings.csv,same,
+A5,results/tier2/rules_ablation/no_relevance_gate/validation_report/validation_summary.csv,same,
+A6,results/tier2/v10/v10_per_language.csv,same,
+A6,results/tier2/v10/v10_summary.csv,same,
+A8,results/tier1/m3/review/reviewed.json,same,
+A9,results/tier1/m3/validation_r0_no_headings.csv,same,
+A9,results/tier1/m3/validation_r0_with_headings.csv,same,
+A9,results/tier1/m3/validation_r1_no_headings.csv,same,
+A9,results/tier1/m3/validation_r1_with_headings.csv,same,
+A9,results/tier1/m3/validation_rc_no_headings.csv,same,
+A9,results/tier1/m3/validation_rc_with_headings.csv,same,
+A9,results/tier1/m3/validation_summary.csv,same,
+A10,,known difference,"FAILED exit 1, see logs/A10.log | needs the r1 labels.npy of the final Tier 1 run (data/processed/m3/laws_nohead/rounds/...), not in git yet"
+A10,results/tier1/dimensions_final.csv,known difference,"MISSING in the rerun | needs the r1 labels.npy of the final Tier 1 run (data/processed/m3/laws_nohead/rounds/...), not in git yet"
+B6g,results/tier1/baselines_grid/command.json,not compared,image or command log
+B6g,results/tier1/baselines_grid/per_seed.csv,same,
+B6g,results/tier1/baselines_grid/summary.csv,same,
+C1,results/tier1/m3/all_noheadings/command.json,not compared,image or command log
+C1,results/tier1/m3/all_noheadings/validation_per_seed.csv,same,
+C1,results/tier1/m3/all_noheadings/validation_summary.csv,same,
+V13,,SKIPPED,needs V13 sheet results/tier2/v13_sample/
+V13v,,SKIPPED,needs V13 sheet results/tier2/v13_sample/
+R3,data/processed/tier2/scores_rules_v3/test/final/all/scores_rules.csv,same,
+R3,data/processed/tier2/scores_rules_v3/test/final/scores_rules.csv,same,
+R3,data/processed/tier2/scores_rules_v3/test/final/snapshot/codebook.yaml,not compared,snapshot of the code of the day
+R3,data/processed/tier2/scores_rules_v3/test/final/snapshot/m1_rules.py,not compared,snapshot of the code of the day
+R3,data/processed/tier2/scores_rules_v3/test/final/snapshot/switches.json,not compared,snapshot of the code of the day
+R3,data/processed/tier2/scores_rules_v3/test/final/v5/rerun/scores_rules.csv,same,
+R3,data/processed/tier2/scores_rules_v3/test/final/validation/scores_calibration.csv,same,
+R3,data/processed/tier2/scores_rules_v3/test/final/validation/scores_controls_irrelevant.csv,same,
+R3,data/processed/tier2/scores_rules_v3/test/final/validation/scores_counterfactuals.csv,same,
+R3,data/processed/tier2/scores_rules_v3/test/final/validation_report/v2_evidence.csv,same,
+R3,data/processed/tier2/scores_rules_v3/test/final/validation_report/v3_calibration.csv,same,
+R3,data/processed/tier2/scores_rules_v3/test/final/validation_report/v7_counterfactuals.csv,same,
+R3,data/processed/tier2/scores_rules_v3/test/final/validation_report/v7_per_transform.csv,same,
+R3,data/processed/tier2/scores_rules_v3/test/final/validation_report/v8_aggregated.csv,same,
+R3,data/processed/tier2/scores_rules_v3/test/final/validation_report/v8_orderings.csv,same,
+R3,data/processed/tier2/scores_rules_v3/test/final/validation_report/validation_summary.csv,same,
+PE,results/tier2/provision_enforcement/llama/index/index.csv,same,
+PE,results/tier2/provision_enforcement/llama/index/index_bar.png,not compared,image or command log
+PE,results/tier2/provision_enforcement/llama/index/index_heatmap.png,not compared,image or command log
+PE,results/tier2/provision_enforcement/llama/index/instrument_dimension.csv,same,
+PE,results/tier2/provision_enforcement/llama/index/results.csv,same,
+PE,results/tier2/provision_enforcement/llama/index/stri_comparison.csv,same,
+PE,results/tier2/provision_enforcement/llama/index/stri_scatter.png,not compared,image or command log
+PE,results/tier2/provision_enforcement/llama/index/stri_summary.txt,same,
+PE,results/tier2/provision_enforcement/llama/scores_llama.csv,same,
+PE,results/tier2/provision_enforcement/llama/v5/paraphrase/scores_llama.csv,same,
+PE,results/tier2/provision_enforcement/llama/v5/rerun/scores_llama.csv,same,
+PE,results/tier2/provision_enforcement/llama/v5/reverse_fewshot/scores_llama.csv,same,
+PE,results/tier2/provision_enforcement/llama/validation/scores_calibration.csv,same,
+PE,results/tier2/provision_enforcement/llama/validation/scores_controls_irrelevant.csv,same,
+PE,results/tier2/provision_enforcement/llama/validation/scores_counterfactuals.csv,same,
+PE,results/tier2/provision_enforcement/llama/validation_report/v2_evidence.csv,same,
+PE,results/tier2/provision_enforcement/llama/validation_report/v3_calibration.csv,same,
+PE,results/tier2/provision_enforcement/llama/validation_report/v7_counterfactuals.csv,same,
+PE,results/tier2/provision_enforcement/llama/validation_report/v7_per_transform.csv,same,
+PE,results/tier2/provision_enforcement/llama/validation_report/v8_aggregated.csv,same,
+PE,results/tier2/provision_enforcement/llama/validation_report/v8_orderings.csv,same,
+PE,results/tier2/provision_enforcement/llama/validation_report/validation_summary.csv,same,
+PE,results/tier2/provision_enforcement/m3/index/index.csv,same,
+PE,results/tier2/provision_enforcement/m3/index/index_bar.png,not compared,image or command log
+PE,results/tier2/provision_enforcement/m3/index/index_heatmap.png,not compared,image or command log
+PE,results/tier2/provision_enforcement/m3/index/instrument_dimension.csv,same,
+PE,results/tier2/provision_enforcement/m3/index/results.csv,same,
+PE,results/tier2/provision_enforcement/m3/index/stri_comparison.csv,same,
+PE,results/tier2/provision_enforcement/m3/index/stri_scatter.png,not compared,image or command log
+PE,results/tier2/provision_enforcement/m3/index/stri_summary.txt,same,
+PE,results/tier2/provision_enforcement/m3/scores_ws.csv,same,
+PE,results/tier2/provision_enforcement/m3/v5/paraphrase/scores_ws.csv,same,
+PE,results/tier2/provision_enforcement/m3/v5/rerun/scores_ws.csv,same,
+PE,results/tier2/provision_enforcement/m3/v5/reverse_fewshot/scores_ws.csv,same,
+PE,results/tier2/provision_enforcement/m3/validation/scores_calibration.csv,same,
+PE,results/tier2/provision_enforcement/m3/validation/scores_controls_irrelevant.csv,same,
+PE,results/tier2/provision_enforcement/m3/validation/scores_counterfactuals.csv,same,
+PE,results/tier2/provision_enforcement/m3/validation_report/v2_evidence.csv,same,
+PE,results/tier2/provision_enforcement/m3/validation_report/v3_calibration.csv,same,
+PE,results/tier2/provision_enforcement/m3/validation_report/v7_counterfactuals.csv,same,
+PE,results/tier2/provision_enforcement/m3/validation_report/v7_per_transform.csv,same,
+PE,results/tier2/provision_enforcement/m3/validation_report/v8_aggregated.csv,same,
+PE,results/tier2/provision_enforcement/m3/validation_report/v8_orderings.csv,same,
+PE,results/tier2/provision_enforcement/m3/validation_report/validation_summary.csv,same,
+PE,results/tier2/provision_enforcement/mistral/index/index.csv,same,
+PE,results/tier2/provision_enforcement/mistral/index/index_bar.png,not compared,image or command log
+PE,results/tier2/provision_enforcement/mistral/index/index_heatmap.png,not compared,image or command log
+PE,results/tier2/provision_enforcement/mistral/index/instrument_dimension.csv,same,
+PE,results/tier2/provision_enforcement/mistral/index/results.csv,same,
+PE,results/tier2/provision_enforcement/mistral/index/stri_comparison.csv,same,
+PE,results/tier2/provision_enforcement/mistral/index/stri_scatter.png,not compared,image or command log
+PE,results/tier2/provision_enforcement/mistral/index/stri_summary.txt,same,
+PE,results/tier2/provision_enforcement/mistral/scores_mistral.csv,same,
+PE,results/tier2/provision_enforcement/mistral/v5/paraphrase/scores_mistral.csv,same,
+PE,results/tier2/provision_enforcement/mistral/v5/rerun/scores_mistral.csv,same,
+PE,results/tier2/provision_enforcement/mistral/v5/reverse_fewshot/scores_mistral.csv,same,
+PE,results/tier2/provision_enforcement/mistral/validation/scores_calibration.csv,same,
+PE,results/tier2/provision_enforcement/mistral/validation/scores_controls_irrelevant.csv,same,
+PE,results/tier2/provision_enforcement/mistral/validation/scores_counterfactuals.csv,same,
+PE,results/tier2/provision_enforcement/mistral/validation_report/v2_evidence.csv,same,
+PE,results/tier2/provision_enforcement/mistral/validation_report/v3_calibration.csv,same,
+PE,results/tier2/provision_enforcement/mistral/validation_report/v7_counterfactuals.csv,same,
+PE,results/tier2/provision_enforcement/mistral/validation_report/v7_per_transform.csv,same,
+PE,results/tier2/provision_enforcement/mistral/validation_report/v8_aggregated.csv,same,
+PE,results/tier2/provision_enforcement/mistral/validation_report/v8_orderings.csv,same,
+PE,results/tier2/provision_enforcement/mistral/validation_report/validation_summary.csv,same,
+PE,results/tier2/provision_enforcement/nli/index/index.csv,same (row order),"same rows, 2 in another order (ties)"
+PE,results/tier2/provision_enforcement/nli/index/index_bar.png,not compared,image or command log
+PE,results/tier2/provision_enforcement/nli/index/index_heatmap.png,not compared,image or command log
+PE,results/tier2/provision_enforcement/nli/index/instrument_dimension.csv,same,
+PE,results/tier2/provision_enforcement/nli/index/results.csv,same,
+PE,results/tier2/provision_enforcement/nli/index/stri_comparison.csv,same,
+PE,results/tier2/provision_enforcement/nli/index/stri_scatter.png,not compared,image or command log
+PE,results/tier2/provision_enforcement/nli/index/stri_summary.txt,same,
+PE,results/tier2/provision_enforcement/nli/scores_nli.csv,same,
+PE,results/tier2/provision_enforcement/nli/v5/paraphrase/scores_nli.csv,same,
+PE,results/tier2/provision_enforcement/nli/validation/scores_calibration.csv,same,
+PE,results/tier2/provision_enforcement/nli/validation/scores_controls_irrelevant.csv,same,
+PE,results/tier2/provision_enforcement/nli/validation/scores_counterfactuals.csv,same,
+PE,results/tier2/provision_enforcement/nli/validation_report/v2_evidence.csv,same,
+PE,results/tier2/provision_enforcement/nli/validation_report/v3_calibration.csv,same,
+PE,results/tier2/provision_enforcement/nli/validation_report/v7_counterfactuals.csv,same,
+PE,results/tier2/provision_enforcement/nli/validation_report/v7_per_transform.csv,same,
+PE,results/tier2/provision_enforcement/nli/validation_report/v8_aggregated.csv,same,
+PE,results/tier2/provision_enforcement/nli/validation_report/v8_orderings.csv,same,
+PE,results/tier2/provision_enforcement/nli/validation_report/validation_summary.csv,same,
+PE,results/tier2/provision_enforcement/qwen/index/index.csv,same (row order),"same rows, 2 in another order (ties)"
+PE,results/tier2/provision_enforcement/qwen/index/index_bar.png,not compared,image or command log
+PE,results/tier2/provision_enforcement/qwen/index/index_heatmap.png,not compared,image or command log
+PE,results/tier2/provision_enforcement/qwen/index/instrument_dimension.csv,same,
+PE,results/tier2/provision_enforcement/qwen/index/results.csv,same,
+PE,results/tier2/provision_enforcement/qwen/index/stri_comparison.csv,same,
+PE,results/tier2/provision_enforcement/qwen/index/stri_scatter.png,not compared,image or command log
+PE,results/tier2/provision_enforcement/qwen/index/stri_summary.txt,same,
+PE,results/tier2/provision_enforcement/qwen/scores_qwen.csv,same,
+PE,results/tier2/provision_enforcement/qwen/v5/paraphrase/scores_qwen.csv,same,
+PE,results/tier2/provision_enforcement/qwen/v5/rerun/scores_qwen.csv,same,
+PE,results/tier2/provision_enforcement/qwen/v5/reverse_fewshot/scores_qwen.csv,same,
+PE,results/tier2/provision_enforcement/qwen/validation/scores_calibration.csv,same,
+PE,results/tier2/provision_enforcement/qwen/validation/scores_controls_irrelevant.csv,same,
+PE,results/tier2/provision_enforcement/qwen/validation/scores_counterfactuals.csv,same,
+PE,results/tier2/provision_enforcement/qwen/validation_report/v2_evidence.csv,same,
+PE,results/tier2/provision_enforcement/qwen/validation_report/v3_calibration.csv,same,
+PE,results/tier2/provision_enforcement/qwen/validation_report/v7_counterfactuals.csv,same,
+PE,results/tier2/provision_enforcement/qwen/validation_report/v7_per_transform.csv,same,
+PE,results/tier2/provision_enforcement/qwen/validation_report/v8_aggregated.csv,same,
+PE,results/tier2/provision_enforcement/qwen/validation_report/v8_orderings.csv,same,
+PE,results/tier2/provision_enforcement/qwen/validation_report/validation_summary.csv,same,
+PE,results/tier2/provision_enforcement/rules/index/index.csv,same,
+PE,results/tier2/provision_enforcement/rules/index/index_bar.png,not compared,image or command log
+PE,results/tier2/provision_enforcement/rules/index/index_heatmap.png,not compared,image or command log
+PE,results/tier2/provision_enforcement/rules/index/instrument_dimension.csv,same,
+PE,results/tier2/provision_enforcement/rules/index/results.csv,same,
+PE,results/tier2/provision_enforcement/rules/index/stri_comparison.csv,same,
+PE,results/tier2/provision_enforcement/rules/index/stri_scatter.png,not compared,image or command log
+PE,results/tier2/provision_enforcement/rules/index/stri_summary.txt,same,
+PE,results/tier2/provision_enforcement/rules/scores_rules.csv,same,
+PE,results/tier2/provision_enforcement/rules/v5/rerun/scores_rules.csv,same,
+PE,results/tier2/provision_enforcement/rules/validation/scores_calibration.csv,same,
+PE,results/tier2/provision_enforcement/rules/validation/scores_controls_irrelevant.csv,same,
+PE,results/tier2/provision_enforcement/rules/validation/scores_counterfactuals.csv,same,
+PE,results/tier2/provision_enforcement/rules/validation_report/v2_evidence.csv,same,
+PE,results/tier2/provision_enforcement/rules/validation_report/v3_calibration.csv,same,
+PE,results/tier2/provision_enforcement/rules/validation_report/v7_counterfactuals.csv,same,
+PE,results/tier2/provision_enforcement/rules/validation_report/v7_per_transform.csv,same,
+PE,results/tier2/provision_enforcement/rules/validation_report/v8_aggregated.csv,same,
+PE,results/tier2/provision_enforcement/rules/validation_report/v8_orderings.csv,same,
+PE,results/tier2/provision_enforcement/rules/validation_report/validation_summary.csv,same,
+PE,results/tier2/provision_enforcement/summary.csv,differs as expected,V13 columns empty without the sheet (6 of 6 rows differ)
+LE,results/tier2/llama_try5/enforcement_check/command.json,not compared,image or command log
+LE,results/tier2/llama_try5/enforcement_check/enforcement_check_summary.csv,same,
+LE,results/tier2/llama_try5/enforcement_check/enforcement_levels.csv,same,
+LE,results/tier2/llama_try5/enforcement_check/enforcement_source.csv,same,
+C2,results/tier2/bootstrap/checks_ci.csv,same,
+C2,results/tier2/bootstrap/command.json,not compared,image or command log
+C2,results/tier2/bootstrap/index_bootstrap.png,not compared,image or command log
+C2,results/tier2/bootstrap/index_ci.csv,same,
+C4,results/tier2/agreement_final/agreement_final.csv,same,
+C4,results/tier2/agreement_final/command.json,not compared,image or command log
+C4,results/tier2/agreement_final/disagreements_final.csv,same,
+C4,results/tier2/agreement_final/index_final.csv,same (row order),"same rows, 4 in another order (ties)"
+C4,results/tier2/agreement_final/results_final.csv,same,
+C4,results/tier2/agreement_final/v12_final.csv,same,
+C4,results/tier2/agreement_frozen/agreement_frozen.csv,same,
+C4,results/tier2/agreement_frozen/command.json,not compared,image or command log
+C4,results/tier2/agreement_frozen/disagreements_frozen.csv,same,
+C4,results/tier2/agreement_frozen/index_frozen.csv,same (row order),"same rows, 4 in another order (ties)"
+C4,results/tier2/agreement_frozen/results_frozen.csv,same,
+C4,results/tier2/agreement_frozen/v12_frozen.csv,same,

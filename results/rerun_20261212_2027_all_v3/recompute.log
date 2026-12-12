@@ -1,0 +1,27 @@
+code: 3bcba229540b64bd9b8f2128f5e7a5497d2fc3cb | compared with 3bcba229540b64bd9b8f2128f5e7a5497d2fc3cb | work copy /home/skalli/cs433/ml4s-ai-regulation-rsy/results/rerun_20261212_2027_all_v3/recompute_work/repo
+VI        1s  5 same
+SP        1s  14 same
+M1        4s  13 same, 2 not compared, 1 only in the rerun
+A1        6s  42 same
+A2        1s  6 same
+A3       13s  30 same, 18 not compared
+A4        9s  12 known difference, 9 not compared, 39 same
+A5       36s  94 same, 18 not compared, 9 known difference
+A6        1s  2 same
+A8        0s  1 same
+A9       23s  7 same
+A10       1s  2 known difference
+B6g      15s  1 not compared, 2 same
+C1       11s  1 not compared, 2 same
+V13   SKIPPED: needs V13 sheet results/tier2/v13_sample/
+V13v  SKIPPED: needs V13 sheet results/tier2/v13_sample/
+R3        7s  13 same, 3 not compared
+PE       28s  110 same, 18 not compared, 1 differs as expected
+LE        0s  1 not compared, 3 same
+C2        3s  2 same, 2 not compared
+C4        3s  10 same, 2 not compared
+  A10  known difference: needs the r1 labels.npy of the final Tier 1 run (data/processed/m3/laws_nohead/rounds/...), not in git yet
+  A4   known difference: committed files predate the law level applied at aggregation (commit a14e894, 11 Dec); they reproduce exactly at commit 80fff46; team decision pending
+  A5   known difference: row 'no law-level enforcement': committed files predate the law level applied at aggregation (a14e894)
+
+0 unexpected problem(s), 3 step(s) with a known difference; table: /home/skalli/cs433/ml4s-ai-regulation-rsy/results/rerun_20261212_2027_all_v3/recompute_work/compare.csv

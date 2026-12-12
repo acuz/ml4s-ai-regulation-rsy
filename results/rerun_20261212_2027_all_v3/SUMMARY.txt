@@ -1,0 +1,88 @@
+Full rerun (all), checked 2026-12-12 21:20 | commit 3bcba229540b64bd9b8f2128f5e7a5497d2fc3cb | scoring version v3 | steps tier1,tier2,models,recompute
+
+== jobs (sacct)
+JobID                       JobName      State    Elapsed ExitCode 
+------------ ---------------------- ---------- ---------- -------- 
+5286929               cs433-b-tier1  COMPLETED   00:10:17      0:0 
+5286930          cs433-a-provisions  COMPLETED   00:02:29      0:0 
+5286931             cs433-b-tune-m2  COMPLETED   00:01:20      0:0 
+5286932               cs433-b-final  COMPLETED   00:21:29      0:0 
+5286933         cs433-b-llama-final  COMPLETED   00:05:18      0:0 
+5286934              cs433-b-v10seg  COMPLETED   00:04:14      0:0 
+5286935            cs433-llm-server  COMPLETED   00:06:37      0:0 
+5286936            cs433-llm-server  COMPLETED   00:11:21      0:0 
+5286937                    cs433-m3  COMPLETED   00:00:43      0:0 
+== Tier 1: model steps (b_tier1) vs git
+collect_b.py (Tier 1) exit code: 0
+== Tier 2: NLI and Llama (collect_b.py)
+collect_b.py (Tier 2) exit code: 0
+== Tier 2: Qwen, Mistral, M3, provisions (compare_scores.py)
+compare_scores.py exit code: 0
+== deterministic steps from the committed code (recompute_all.py)
+recompute_all.py exit code: 0 (1 = some file differs: see below)
+
+== results (all other files: same)
+-- results/rerun_20261212_2027_all_v3/tier1/compare_with_git.csv:       3 DIFF;      2 image differs (look at both);     73 same;
+   tier1,clustering_summary.csv,DIFF,5,19
+   tier1,clustering_summary.png,image differs (look at both),,
+   tier1,clustering_summary_pairs.csv,DIFF,38,183
+   tier1,k/choose_k.png,image differs (look at both),,
+   tier1,k/elbow_silhouette.csv,DIFF,28,42
+-- results/rerun_20261212_2027_all_v3/tier2/compare_with_git.csv:       2 DIFF;     12 only in the rerun;     24 same;
+   nli,scores_nli_original.csv,only in the rerun,,
+   nli,scores_nli_v10_segments.csv,only in the rerun,,
+   nli,validation_report/v10_strength_differs.csv,only in the rerun,,
+   nli,validation_report/v10_summary.csv,only in the rerun,,
+   llama_try5,enforcement_check/enforcement_check_summary.csv,only in the rerun,,
+   llama_try5,enforcement_check/enforcement_levels.csv,only in the rerun,,
+   llama_try5,enforcement_check/enforcement_source.csv,only in the rerun,,
+   llama_try5,raw_answers/scores_llama.cache.jsonl,only in the rerun,,
+   llama_try5,scores_llama.csv,DIFF,1,1320
+   llama_try5,scores_llama_original.csv,only in the rerun,,
+   llama_try5,scores_llama_v10_segments.csv,only in the rerun,,
+   llama_try5,validation/scores_counterfactuals.csv,DIFF,1,554
+   llama_try5,validation_report/v10_strength_differs.csv,only in the rerun,,
+   llama_try5,validation_report/v10_summary.csv,only in the rerun,,
+-- Qwen, Mistral, M3, provisions:
+   provisions table              same except float noise 358 of 1320 rows differ  score_dense 358 rows, max |diff| 2.0e-06
+   qwen       table              DIFF             24 of 1320 rows differ  relevant 14; strength 14; breadth 13; enforcement 6; enforcement_text 6; evidence_strength 16; evidence_breadth 18; evidence_enforcement 9; notes 1
+   mistral    table              DIFF             569 of 1320 rows differ  relevant 33; strength 113; breadth 189; enforcement 69; enforcement_text 69; evidence_strength 159; evidence_breadth 381; evidence_enforcement 80; confidence 47; notes 
+   m3         table              DIFF             88 of 1320 rows differ  relevant 33; strength 24; breadth 78; enforcement 20; enforcement_text 20; evidence_strength 24; evidence_breadth 66; evidence_enforcement 17; confidence 19; notes 1320
+   qwen       validation summary VERDICTS DIFFER  rerun 13/24 | committed 15/24  V11 most frequent strength level (all rows) = 0: True -> False; V5 alpha enforcement vs reverse_fewshot/scores_qwen.c: True -> False
+   mistral    validation summary VERDICTS DIFFER  rerun 13/24 | committed 11/24  V5 alpha enforcement vs rerun/scores_mistral.csv: False -> True; V5 alpha strength vs paraphrase/scores_mistral.csv: False -> True
+-- deterministic steps:
+   VI        1s  5 same
+   SP        1s  14 same
+   M1        4s  13 same, 2 not compared, 1 only in the rerun
+   A1        6s  42 same
+   A2        1s  6 same
+   A3       13s  30 same, 18 not compared
+   A4        9s  12 known difference, 9 not compared, 39 same
+   A5       36s  94 same, 18 not compared, 9 known difference
+   A6        1s  2 same
+   A8        0s  1 same
+   A9       23s  7 same
+   A10       1s  2 known difference
+   B6g      15s  1 not compared, 2 same
+   C1       11s  1 not compared, 2 same
+   V13   SKIPPED: needs V13 sheet results/tier2/v13_sample/
+   V13v  SKIPPED: needs V13 sheet results/tier2/v13_sample/
+   R3        7s  13 same, 3 not compared
+   PE       28s  110 same, 18 not compared, 1 differs as expected
+   LE        0s  1 not compared, 3 same
+   C2        3s  2 same, 2 not compared
+   C4        3s  10 same, 2 not compared
+     A10  known difference: needs the r1 labels.npy of the final Tier 1 run (data/processed/m3/laws_nohead/rounds/...), not in git yet
+     A4   known difference: committed files predate the law level applied at aggregation (commit a14e894, 11 Dec); they reproduce exactly at commit 80fff46; team decision pending
+     A5   known difference: row 'no law-level enforcement': committed files predate the law level applied at aggregation (a14e894)
+   0 unexpected problem(s), 3 step(s) with a known difference; table: /home/skalli/cs433/ml4s-ai-regulation-rsy/results/rerun_20261212_2027_all_v3/recompute_work/compare.csv
+
+How to read this:
+ - Deterministic steps must be identical: '0 unexpected problem(s)'. Known differences are listed with their
+   reason (A4, A5: committed files predate the law level at aggregation; A10: labels.npy not in git).
+   V13 / V13v are skipped and PE 'differs as expected' in its V13 columns: the expert's sheet is not in git.
+ - Model steps (embeddings, NLI, LLMs, M3) run on a GPU: identical, 'same except float noise', or a few rows
+   apart with the check verdicts compared (another GPU or library version gives slightly different numbers).
+ - Tier 1: the stability and inertia tables (clustering_summary*, k/elbow_silhouette) come from GPU embeddings
+   and differ in a few rows by float noise (as in every rerun since 12 Dec); the rebuilt corpus must be identical.
+ - Look at: jobs not COMPLETED (logs/), 'NOT COLLECTED' or 'NOT FOUND' rows, unexpected problems.
