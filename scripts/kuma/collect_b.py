@@ -19,11 +19,17 @@ Steps (each reproduces how the committed files were made):
              side), + V10 as above, + raw_answers/ (the vLLM cache) and enforcement_check/
 validation_report_v2/ (all six methods) is made by scripts/tier2/run_validation_all.py (person A, task A1).
 Never overwrites: stops if --out/<method> exists.
+The comparison is also written to a file next to the rerun, to keep with the results:
+  <out>/compare_with_git.csv            Tier 2: one row per file (method, file, status, rows differing, rows)
+  <tier1-rerun>/compare_with_git.csv    Tier 1, same columns
+  + compare_with_git.command.json       the command, the git commit and the scoring version of the comparison
 """
 from __future__ import annotations
 
 import argparse
 import io
+import json
+import os
 import shutil
 import subprocess
 import sys
@@ -107,10 +113,14 @@ def collect_llama(src: Path, v10_dir: Path, out: Path) -> None:
          "--scores", out / "scores_llama.csv", "--out", out / "enforcement_check"])
 
 
-def compare(out: Path, committed: Path, only_rerun_files: bool = False) -> int:
+REPORT = "compare_with_git"
+
+
+def compare(out: Path, committed: Path, only_rerun_files: bool = False, rows: list | None = None) -> int:
     """Print one line per file: same / DIFF / only in the rerun / only in git. Return the number of differences.
-    only_rerun_files: compare only the files the rerun made (results/tier1/ also holds person A's files)."""
-    new = {p.relative_to(out) for p in out.rglob("*") if p.is_file()}
+    only_rerun_files: compare only the files the rerun made (results/tier1/ also holds person A's files).
+    rows: if given, one dict per file is appended (written to compare_with_git.csv by main)."""
+    new = {p.relative_to(out) for p in out.rglob("*") if p.is_file() and not p.name.startswith(REPORT)}
     old = {p.relative_to(committed) for p in committed.rglob("*") if p.is_file()
            and "validation_report_v2" not in p.parts}                      # made by run_validation_all.py (A1)
     if only_rerun_files:
@@ -119,24 +129,48 @@ def compare(out: Path, committed: Path, only_rerun_files: bool = False) -> int:
     for rel in sorted(new | old, key=str):
         if rel.name == "command.json":
             continue                                                       # holds the paths of the run
+        rec = {"run": out.name, "file": rel.as_posix(), "status": "", "rows_differing": "", "rows": ""}
         if rel not in old:
+            rec["status"] = "only in the rerun"
             print(f"  only in the rerun   {rel}")
         elif rel not in new:
+            rec["status"] = "only in git"
             print(f"  only in git         {rel}"); bad += 1
         elif lf_bytes(out / rel) == lf_bytes(committed / rel):
+            rec["status"] = "same"
             print(f"  same                {rel}")
         else:
             bad += 1
-            msg = ""
+            rec["status"], msg = "DIFF", ""
             if rel.suffix == ".csv":
                 a = pd.read_csv(io.BytesIO(lf_bytes(out / rel)), keep_default_na=False, dtype=str)
                 b = pd.read_csv(io.BytesIO(lf_bytes(committed / rel)), keep_default_na=False, dtype=str)
                 if a.shape == b.shape and list(a.columns) == list(b.columns):
-                    msg = f"({int((a.values != b.values).any(axis=1).sum())} of {len(a)} rows differ)"
+                    n = int((a.values != b.values).any(axis=1).sum())
+                    rec["rows_differing"], rec["rows"] = n, len(a)
+                    msg = f"({n} of {len(a)} rows differ)"
                 else:
                     msg = f"(shape {a.shape} vs {b.shape})"
+                    rec["rows"] = f"{a.shape[0]} vs {b.shape[0]}"
             print(f"  DIFF                {rel} {msg}")
+        if rows is not None:
+            rows.append(rec)
     return bad
+
+
+def write_report(folder: Path, rows: list) -> None:
+    """compare_with_git.csv (+ .command.json) in the rerun folder; refuses to overwrite."""
+    import subprocess
+    csv_path = folder / f"{REPORT}.csv"
+    if csv_path.exists():
+        sys.exit(f"{csv_path} exists: not overwritten")
+    pd.DataFrame(rows, columns=["run", "file", "status", "rows_differing", "rows"]).to_csv(
+        csv_path, index=False, lineterminator="\n")
+    commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    (folder / f"{REPORT}.command.json").write_text(json.dumps({
+        "command": "python " + " ".join(sys.argv), "git_commit": commit,
+        "tier2_version": os.environ.get("TIER2_VERSION", "v2")}, indent=1) + "\n")
+    print(f"comparison saved: {csv_path}")
 
 
 def main():
@@ -153,7 +187,7 @@ def main():
         a.only = [] if a.tier1_rerun else ["nli", "llama_try5"]
     if a.out.resolve() == COMMITTED.resolve():
         sys.exit("--out must not be results/tier2 (the committed results are never overwritten)")
-    total = 0
+    total, rows2 = 0, []
     for name in a.only:
         out = a.out / name
         if out.exists():
@@ -164,10 +198,14 @@ def main():
         else:
             collect_llama(a.llama_try5, a.v10_run, out)
         print(f"== compare {out} with {COMMITTED / name}")
-        total += compare(out, COMMITTED / name)
+        total += compare(out, COMMITTED / name, rows=rows2)
+    if a.only:
+        write_report(a.out, rows2)
     if a.tier1_rerun:
         print(f"== compare {a.tier1_rerun} with {ROOT / 'results/tier1'} (files of the rerun only)")
-        total += compare(a.tier1_rerun, ROOT / "results/tier1", only_rerun_files=True)
+        rows1: list = []
+        total += compare(a.tier1_rerun, ROOT / "results/tier1", only_rerun_files=True, rows=rows1)
+        write_report(a.tier1_rerun, rows1)
         print("  note: m3/llm_outputs/*/MANIFEST.csv and model.json in git were written on Windows (paths with \\);"
               " a rerun writes / (export_llm_outputs.py, 12 Dec): same files, other separators")
     print(f"\n{total} file(s) differ from git" + (": expected for LLM reruns on another GPU or library version; "
