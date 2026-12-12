@@ -13,7 +13,7 @@ git clone https://github.com/acuz/ml4s-ai-regulation-rsy.git && cd ml4s-ai-regul
 bash ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/setup_kuma.sh        # ~/venvs/cs433-ml4s: vLLM 0.8.5.post1, transformers 4.51.3, ... (~10 min)
 source ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/env.sh              # activates the environment and goes to ~/cs433/ml4s-ai-regulation-rsy
 hf auth login                                   # READ token, after accepting the Llama 3.1 licence on huggingface.co
-python scripts/kuma/download_models.py --tier1 --provisions   # NLI, Llama, embedding models -> /scratch (~20 GB)
+python scripts/kuma/download_models.py --tier1 --provisions --awq   # NLI, Llama, Qwen and Mistral (AWQ), embedding models -> /scratch
 python scripts/download_laws.py --dest data     # B2: raw law texts (b_tier1 and a_provisions read them)
 ```
 
@@ -26,7 +26,34 @@ python scripts/download_laws.py --dest data     # B2: raw law texts (b_tier1 and
 - The jobs run offline (`HF_HUB_OFFLINE=1`): every model must be downloaded first.
 - SLURM account `cs-433`, QOS `academic`, partition `l40s` are in the `#SBATCH` lines; adapt them on another cluster.
 
-## 2. Rerun everything of part B with one command
+## 2. Rerun everything (Tier 1, Tier 2 or both) with one command
+
+```bash
+nohup bash ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/run_all.sh all > ~/cs433/logs/run_all.out 2>&1 &   # or: tier1, tier2
+squeue -u $USER                           # the jobs; the last one (cs433-check-all) waits for the others
+cat ~/cs433/ml4s-ai-regulation-rsy/results/rerun_<date>_<time>_all_v3/SUMMARY.txt                     # the result
+```
+
+`run_all.sh` downloads the texts and models (skip with `--no-download` as second argument), then submits:
+
+| Tier | Job | What it reruns | Compared with |
+|---|---|---|---|
+| 1 | `b_tier1.sbatch` | corpus from the raw texts, embeddings (mpnet, BGE, E5), clusters, B3–B7 | `results/tier1/` (`collect_b.py --tier1-rerun`) |
+| 2 | `a_provisions.sbatch` | units, embeddings, hybrid retrieval → `provisions.csv` | `data/processed/tier2/provisions_v3/` |
+| 2 | `b_tune_m2.sbatch`, `b_final.sbatch` | NLI tuning, NLI (M2) | `results/tier2/provision_enforcement/nli/` (`collect_b.py`) |
+| 2 | `b_llama_final.sbatch`, `b_v10_segments.sbatch` | Llama (M4), V10 segments | `results/tier2/provision_enforcement/llama/` (`collect_b.py`) |
+| 2 | `llm_server.sbatch` (×2) | Qwen and Mistral (M4): vLLM server with the AWQ weights, as on Colab (`llm_server_run.py`) | `results/tier2/provision_enforcement/{qwen,mistral}/` (`compare_scores.py`) |
+| 2 | `m3.sbatch` | weak supervision (M3): bge-m3 embeddings, Snorkel label model | `results/tier2/provision_enforcement/m3/` |
+| last | `check_all.sbatch` | waits for the jobs, compares, then reruns every deterministic step of `docs/RESULTS.md` from the committed code (`scripts/recompute_all.py`) | git |
+
+Every job writes into a folder tagged with the run (`data/processed/tier2/*_run<date>_<time>`), so nothing is
+resumed from an earlier run and nothing is overwritten. The run folder `results/rerun_<date>_<time>_<tier>_v3/`
+keeps `SUMMARY.txt`, the job states and logs, every comparison table and the small outputs of the model runs.
+Not rerun: the LLM rounds of Tier 1 Method 3 (saved with SHA-256 in `results/tier1/m3/llm_outputs/`; rerun with
+`notebooks/tier1_final.ipynb`, `MODE = "full"`) and the human review (applied by code, A8).
+On an environment set up before 12 Dec, once: `pip install --no-deps -e . && pip install snorkel "transformers==4.51.3"`.
+
+## 2b. Rerun only part B (NLI, Llama, Tier 1 B3–B7)
 
 ```bash
 bash ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/run_all_b.sh            # login node: B2 download, models, then submits the 5 jobs below

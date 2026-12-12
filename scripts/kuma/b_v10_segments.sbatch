@@ -18,8 +18,9 @@ set -euo pipefail
 PROJ="${PROJ:-$HOME/cs433/ml4s-ai-regulation-rsy}"   # the repository on Kuma
 source "$PROJ/scripts/kuma/env.sh"      # venv, model caches, logs, cd to the repository
 export HF_HUB_OFFLINE=1
-OUT="$T2/v10_segments"
-P10="$OUT/provisions_v10.csv"
+P10="$T2/v10_segments/provisions_v10.csv"   # input (in git)
+OUT="$T2/v10_segments${OUTTAG:-}"           # outputs; OUTTAG (run_all.sh): a fresh folder per run
+mkdir -p "$OUT"
 CB="docs/tier2/codebook.yaml"
 [ -f "$P10" ] || { echo "missing $P10 (python scripts/tier2/make_v10_segments.py)"; exit 1; }
 echo "commit: $(git rev-parse HEAD) | scoring version: $TIER2_VERSION"

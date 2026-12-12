@@ -21,7 +21,7 @@ PROJ="${PROJ:-$HOME/cs433/ml4s-ai-regulation-rsy}"   # the repository on Kuma
 source "$PROJ/scripts/kuma/env.sh"      # venv, model caches, logs, cd to the repository
 export HF_HUB_OFFLINE=1
 P="$T2/provisions_v3/provisions.csv"
-TRY="${LLAMA_TRY:-llama_bf16_try5_final$VSUF}"   # v3 runs: llama_bf16_try5_final_v3
+TRY="${LLAMA_TRY:-llama_bf16_try5_final$VSUF${OUTTAG:-}}"   # v3 runs: llama_bf16_try5_final_v3; OUTTAG: run_all.sh
 for f in "$P" "$T2/validation_inputs/counterfactuals.csv" "$T2/split_v1/split.csv"; do
   [ -e "$f" ] || { echo "missing $f"; exit 1; }
 done

@@ -84,6 +84,10 @@ data/processed/tier2/final_B_rel*/
 data/processed/tier2/llm_tries/
 data/processed/tier2/tuning_m2/
 data/processed/tier2/v10_segments/scores_*
+# outputs of scripts/kuma/run_all.sh (one tagged folder per run)
+data/processed/tier2/v10_segments_*/
+data/processed/tier2/llm_server*/
+data/processed/tier2/rerun_*/
 
 # Raw texts fetched by scripts/download_laws.py whose licence does not allow redistribution (data/README.md, section 3)
 data/policy/g7_hiroshima_code_of_conduct_2023.pdf

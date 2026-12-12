@@ -5,6 +5,7 @@ internet access from the compute nodes.
   python scripts/kuma/download_models.py --tier1       # + the 3 Tier 1 embedding models (b_tier1.sbatch)
   python scripts/kuma/download_models.py --provisions  # + mpnet and bge-m3 for the Tier 2 retrieval (a_provisions.sbatch)
   python scripts/kuma/download_models.py --all-llm     # + Qwen 2.5 7B and Mistral 7B (bf16, llm_vllm_a.py --method)
+  python scripts/kuma/download_models.py --awq         # + the AWQ weights of the final Qwen and Mistral runs (llm_server.sbatch)
 """
 import argparse
 
@@ -16,6 +17,8 @@ LLAMA = ["meta-llama/Llama-3.1-8B-Instruct"]   # gated: accept the licence on hu
 OTHERS = ["Qwen/Qwen2.5-7B-Instruct", "mistralai/Mistral-7B-Instruct-v0.3"]
 TIER1 = ["sentence-transformers/all-mpnet-base-v2", "BAAI/bge-base-en-v1.5", "intfloat/e5-base-v2"]
 PROVISIONS = ["sentence-transformers/all-mpnet-base-v2", "BAAI/bge-m3"]
+# the weights of the final Qwen and Mistral runs on Colab (src/tier2/llm_scoring.py VLLM_MODELS)
+AWQ = ["Qwen/Qwen2.5-7B-Instruct-AWQ", "solidrust/Mistral-7B-Instruct-v0.3-AWQ"]
 
 
 def main() -> None:
@@ -23,9 +26,10 @@ def main() -> None:
     ap.add_argument("--all-llm", action="store_true")
     ap.add_argument("--tier1", action="store_true")
     ap.add_argument("--provisions", action="store_true")
+    ap.add_argument("--awq", action="store_true")
     args = ap.parse_args()
     repos = NLI + LLAMA + (OTHERS if args.all_llm else []) + (TIER1 if args.tier1 else []) \
-        + (PROVISIONS if args.provisions else [])
+        + (PROVISIONS if args.provisions else []) + (AWQ if args.awq else [])
     for repo in dict.fromkeys(repos):
         print("downloading", repo)
         # skip the duplicate original/*.pth checkpoints (16 GB for Llama) - vLLM reads the safetensors

@@ -26,7 +26,7 @@ P="$T2/provisions_v3/provisions.csv"
 I="$T2/validation_inputs"
 CB="docs/tier2/codebook.yaml"
 NLI_REL="${NLI_REL:-0.5}"
-OUT="$T2/final_B_rel$NLI_REL$VSUF"         # v3 runs: final_B_rel0.5_v3
+OUT="$T2/final_B_rel$NLI_REL$VSUF${OUTTAG:-}"   # v3 runs: final_B_rel0.5_v3; OUTTAG (run_all.sh): a fresh folder per run
 for f in "$P" "$I/counterfactuals.csv" "$I/v5_sample.csv" "$T2/split_v1/split.csv"; do
   [ -e "$f" ] || { echo "missing $f"; exit 1; }
 done
