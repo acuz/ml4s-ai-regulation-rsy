@@ -28,7 +28,7 @@ TEXT_COLUMNS = ["rules_evidence_strength", "text_original"]
 def load(sheet: Path, key: Path) -> pd.DataFrame:
     """One row per item: the key (ids, stratum, method scores) and the expert's answers."""
     s = pd.read_excel(sheet, sheet_name="Provisions").rename(columns=SHEET_COLUMNS)
-    k = pd.read_csv(key).drop(columns=TEXT_COLUMNS)
+    k = pd.read_csv(key).drop(columns=TEXT_COLUMNS, errors="ignore")   # law text: never needed, may be absent
     d = k.merge(s[["item", *SHEET_COLUMNS.values()]], on="item", validate="one_to_one")
     assert len(d) == len(k) == len(s), "sheet and key do not have the same items"
     d["expert_relevant"] = d.expert_relevant.astype(str).str.strip().str.lower().map({"yes": True, "no": False})
