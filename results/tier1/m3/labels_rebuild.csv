@@ -1,0 +1,35 @@
+seed,dimension,check,recorded,rebuilt,equal
+0,Risk Management and Risk Tiers,units per dimension,453,453,True
+0,Safety and Incident Reporting,units per dimension,96,96,True
+0,Data Protection and Privacy,units per dimension,507,507,True
+0,Transparency and Explainability,units per dimension,180,180,True
+0,Content Authentication and Disclosure,units per dimension,165,165,True
+0,AI Literacy,units per dimension,354,354,True
+0,Registration of High-Risk AI Systems,units per dimension,364,364,True
+0,Liability and Defectiveness,units per dimension,236,236,True
+0,Supervisory Authority Powers and Cooperation,units per dimension,588,588,True
+0,Standardization and Evaluation,units per dimension,331,331,True
+0,Prohibition of Harmful AI Uses,units per dimension,504,504,True
+0,all,units with the label of tier1_silver_labels.csv,3778,3778,True
+1,Risk Management and Risk Tiers,units per dimension,341,341,True
+1,Safety and Incident Reporting,units per dimension,287,287,True
+1,Data Protection and Privacy,units per dimension,491,491,True
+1,Transparency and Explainability,units per dimension,202,202,True
+1,Content Authentication and Disclosure,units per dimension,92,92,True
+1,AI Literacy,units per dimension,75,75,True
+1,Liability and Defectiveness,units per dimension,146,146,True
+1,Supervisory Authority Powers and Cooperation,units per dimension,760,760,True
+1,Standardization and Evaluation,units per dimension,269,269,True
+1,Prohibition of Harmful AI Uses,units per dimension,733,733,True
+1,Accountability for AI Systems,units per dimension,382,382,True
+2,Risk management and risk tiers,units per dimension,392,392,True
+2,Safety and incident reporting,units per dimension,440,440,True
+2,Data protection and privacy,units per dimension,810,810,True
+2,Transparency and explainability,units per dimension,114,114,True
+2,Content authentication and disclosure,units per dimension,137,137,True
+2,AI literacy,units per dimension,138,138,True
+2,Registration of high-risk AI systems,units per dimension,232,232,True
+2,Liability and defectiveness,units per dimension,199,199,True
+2,Supervisory authority powers and cooperation,units per dimension,742,742,True
+2,Standardization and evaluation,units per dimension,188,188,True
+2,Prohibition of harmful AI uses,units per dimension,386,386,True
