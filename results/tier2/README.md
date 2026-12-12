@@ -9,8 +9,7 @@ Same rows, order and texts as Sara's file; B's copy was rebuilt on Kuma with A's
 | Folder | Method | Settings | Use |
 |---|---|---|---|
 | `nli/` | M2 zero-shot NLI | DeBERTa-v3-large-mnli-fever-anli-ling-wanli (English), mDeBERTa-v3-base-xnli-multilingual-nli-2mil7 (originals); cue hypotheses (`src/tier2/nli_cues.yaml`), prob mode entail3, cue threshold 0.9, relevance threshold 0.5 (codebook) | final |
-| `llama_try5/` | M4 Llama 3.1 8B Instruct | bf16, vLLM 0.8.5 on Kuma (L40S); Sara's shared prompt **try5** (codebook 2026-12-05) and checks, unchanged; temperature 0, seed 0, JSON, up to 3 retries | final (if try5 stays frozen) |
-| `llama_v1/` | M4 Llama 3.1 8B Instruct | same, with the shared prompt **v1.0** | comparison only |
+| `llama_try5/` | M4 Llama 3.1 8B Instruct | bf16, vLLM 0.8.5 on Kuma (L40S); Sara's shared prompt **try5** (codebook 2026-12-05) and checks, unchanged; temperature 0, seed 0, JSON, up to 3 retries | final |
 
 In each folder:
 - `scores_<method>.csv`: all 1,320 rows, English text.
@@ -18,7 +17,7 @@ In each folder:
 - `validation_report/`: output of A's `src/tier2/validate.py`.
 
 Notes:
-- All three are validated on the TEST side of split_v1 (70 %). For NLI, `validation_report/` was rerun on the
+- Both are validated on the TEST side of split_v1 (70 %). For NLI, `validation_report/` was rerun on the
   test rows on 5 December (scores kept only for the test provisions; nothing rescored).
 - V10 on the same content (codebook 2026-12-07): `scores_<m>_v10_segments.csv` = the method on the English translation
   of the whole original segment (`text_en` of A's provisions_v10.csv; NLI with the multilingual model, as the originals;
@@ -27,7 +26,8 @@ Notes:
   NLI α 0.56 / 0.64 / 0.49, same relevance 84 %; Llama try5 α 0.65 / 0.41 / 0.63, same relevance 94 % (threshold 0.67).
   The earlier comparison (original segment vs short English provision) gave α around 0.2 for every method.
 - Scripts for V10: `scripts/kuma/b_v10_segments.sbatch`, `llm_vllm_a.py --score-file`.
-- Scripts: `scripts/kuma/b_final.sbatch` (NLI), `scripts/kuma/b_llama_final.sbatch` and `llm_vllm_a.py` (Llama).
+- Scripts: `scripts/kuma/b_final.sbatch` (NLI), `scripts/kuma/b_llama_final.sbatch` and `llm_vllm_a.py` (Llama);
+  `scripts/kuma/collect_b.py` rebuilds these folders from the job outputs and compares them with git.
 
 # Tier 2 results — person A (M1 rules and Qwen)
 

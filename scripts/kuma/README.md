@@ -84,7 +84,6 @@ Llama's enforcement scores are almost entirely the law-level backstop.
 | `src/tier2/codebook.yaml` (old draft copy) | moved to `_local_archive/` | `src/tier2/common.py` now defaults to the frozen `docs/tier2/codebook.yaml`; before, a run without `--codebook` read this draft |
 | `counterfactuals_dev*.csv`, `dev_sample_fallback.csv` | moved to `_local_archive/` | development outputs of `b_dev.sbatch`, superseded by `data/processed/tier2/validation_inputs/` and `dev_sample_v2/` |
 | all jobs | no `~/cs433`, no `~/cs433/ml4s-A` | the code used to live in two folders on Kuma (B's copy and A's branch); everything now runs from one clone |
-| Llama with prompt v1.0 (`results/tier2/llama_v1/`, `b_final.sbatch` part 2, `b_llama_a.sbatch` tune tries) | removed (12 Dec) | not used in the report: the final Llama is prompt try5 |
 | `collect_b.py`, `run_all_b.sh` | new | every committed result of part B now comes from a command: the jobs, then `collect_b.py` (same steps as the hand-made copies of 5-8 Dec, checked identical) |
 
 NLI settings: `tune_m2.py` (3 Dec) chose DeBERTa-v3-large, cue hypotheses (`nli_cues.yaml`), `entail3`, cue
