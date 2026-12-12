@@ -1,23 +1,22 @@
 #!/bin/bash
-# Rebuild provisions.csv (Tier 2 step 2A, person A's scripts) on a GPU. From the repository root:
-#     sbatch scripts/kuma/a_provisions.sbatch
+# Rebuild provisions.csv (Tier 2 step 2A, person A's scripts) on a GPU. From anywhere on Kuma:
+#     sbatch ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/a_provisions.sbatch
 # Steps (codebook changelog 2026-12-02, "provisions_v3"):
 #   units -> embeddings (mpnet, bge-m3) -> hybrid retrieval BM25 + mpnet (RRF, sub-queries), top 5.
 # Needs the raw law texts (python scripts/download_laws.py --dest data) and the models
 # (python scripts/kuma/download_models.py --provisions). Outputs in data/processed/tier2/ ; a step whose output
 # exists is skipped. units/ and provisions_v3/ are in git: to rebuild and compare, set T2_OUT to a new folder.
-#SBATCH --job-name=ml4s-a-provisions
+#SBATCH --job-name=cs433-a-provisions
 #SBATCH --partition=l40s
 #SBATCH --qos=academic
 #SBATCH --gpus=1
 #SBATCH --cpus-per-task=8
 #SBATCH --time=01:30:00
-#SBATCH --output=logs/%x-%j.out
+#SBATCH --output=/home/%u/cs433/logs/%x-%j.out
 #SBATCH --account=cs-433
 set -euo pipefail
-REPO="${SLURM_SUBMIT_DIR:-$PWD}"
-[ -f "$REPO/scripts/kuma/env.sh" ] || { echo "run from the repository root: sbatch scripts/kuma/a_provisions.sbatch"; exit 1; }
-source "$REPO/scripts/kuma/env.sh"      # venv, model caches, cd to the repository root
+PROJ="${PROJ:-$HOME/cs433/ml4s-ai-regulation-rsy}"   # the repository on Kuma
+source "$PROJ/scripts/kuma/env.sh"      # venv, model caches, logs, cd to the repository
 export HF_HUB_OFFLINE=1
 T="${T2_OUT:-$T2}"
 mkdir -p "$T"

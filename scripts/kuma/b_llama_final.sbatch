@@ -1,32 +1,32 @@
 #!/bin/bash
-# Llama 3.1 8B final run with the frozen shared prompt (try5, codebook 2026-12-05). From the repository root:
-#     sbatch scripts/kuma/b_llama_final.sbatch
+# Llama 3.1 8B final run with the frozen shared prompt (try5, codebook 2026-12-05). From anywhere on Kuma:
+#     sbatch ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/b_llama_final.sbatch
+#     sbatch --export=ALL,TIER2_VERSION=v3 ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/b_llama_final.sbatch   (v3 rules)
 #     sbatch --export=ALL,LLAMA_TRY=<new name> scripts/kuma/b_llama_final.sbatch   (another prompt version)
 # Same steps as part 2 of b_final.sbatch, under its own try name: src/tier2/llm_runs.py refuses to resume a try
 # whose prompt files changed, so every prompt version gets its own folder (nothing is overwritten).
 #   TEST side + full provisions.csv: all/scores_llama.csv, all/scores_llama_original.csv,
 #   validation inputs, V5 variants, V10 originals, src/tier2/validate.py.
 # Output: data/processed/tier2/llm_tries/llama/test/<try>/ ; committed copy: results/tier2/llama_try5/.
-#SBATCH --job-name=ml4s-b-llama-final
+#SBATCH --job-name=cs433-b-llama-final
 #SBATCH --partition=l40s
 #SBATCH --qos=academic
 #SBATCH --gpus=1
 #SBATCH --cpus-per-task=16
 #SBATCH --time=04:00:00
-#SBATCH --output=logs/%x-%j.out
+#SBATCH --output=/home/%u/cs433/logs/%x-%j.out
 #SBATCH --account=cs-433
 set -euo pipefail
-REPO="${SLURM_SUBMIT_DIR:-$PWD}"
-[ -f "$REPO/scripts/kuma/env.sh" ] || { echo "run from the repository root: sbatch scripts/kuma/b_llama_final.sbatch"; exit 1; }
-source "$REPO/scripts/kuma/env.sh"      # venv, model caches, cd to the repository root
+PROJ="${PROJ:-$HOME/cs433/ml4s-ai-regulation-rsy}"   # the repository on Kuma
+source "$PROJ/scripts/kuma/env.sh"      # venv, model caches, logs, cd to the repository
 export HF_HUB_OFFLINE=1
 P="$T2/provisions_v3/provisions.csv"
-TRY="${LLAMA_TRY:-llama_bf16_try5_final}"
+TRY="${LLAMA_TRY:-llama_bf16_try5_final$VSUF}"   # v3 runs: llama_bf16_try5_final_v3
 for f in "$P" "$T2/validation_inputs/counterfactuals.csv" "$T2/split_v1/split.csv"; do
   [ -e "$f" ] || { echo "missing $f"; exit 1; }
 done
 python -c "import torch, sys; ok = torch.cuda.is_available(); print('GPU visible:', ok); sys.exit(0 if ok else 'no GPU')"
-echo "commit: $(git rev-parse HEAD)"
+echo "commit: $(git rev-parse HEAD) | scoring version: $TIER2_VERSION"
 echo "provisions md5: $(md5sum "$P" | cut -c1-32)   (final file: cd890295f86e406894516eee6b259b58)"
 echo "prompt version (last codebook changelog lines):"
 grep -n "^# 2026-" docs/tier2/codebook.yaml | tail -3

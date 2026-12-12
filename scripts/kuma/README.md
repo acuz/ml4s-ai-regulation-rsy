@@ -8,27 +8,30 @@ compares it with git, so a rerun can never overwrite the committed results.
 ## 1. Setup (once, on the login node, which has internet)
 
 ```bash
+mkdir -p ~/cs433/logs && cd ~/cs433             # CS-433 in its own folder (logs: SLURM writes them here)
 git clone https://github.com/acuz/ml4s-ai-regulation-rsy.git && cd ml4s-ai-regulation-rsy
-mkdir -p logs                                   # SLURM writes the job logs there (gitignored)
-bash scripts/kuma/setup_kuma.sh                 # .venv with vLLM 0.8.5.post1, transformers 4.51.3, ... (~10 min)
-source scripts/kuma/env.sh
+bash ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/setup_kuma.sh        # ~/venvs/cs433-ml4s: vLLM 0.8.5.post1, transformers 4.51.3, ... (~10 min)
+source ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/env.sh              # activates the environment and goes to ~/cs433/ml4s-ai-regulation-rsy
 hf auth login                                   # READ token, after accepting the Llama 3.1 licence on huggingface.co
 python scripts/kuma/download_models.py --tier1 --provisions   # NLI, Llama, embedding models -> /scratch (~20 GB)
 python scripts/download_laws.py --dest data     # B2: raw law texts (b_tier1 and a_provisions read them)
 ```
 
-- `scripts/kuma/env.sh` sets everything from the clone's location: `.venv` in the repository (`VENV` to change it),
-  model caches in `/scratch/$USER/ml4s-ai-regulation-rsy` (`SCR` to change it), logs in `logs/`. It is sourced by
-  every job; never put it in `~/.bashrc` (it runs `module purge`).
-- `setup_kuma.sh` writes the exact package versions to `logs/pip_freeze_kuma.txt`: keep it with the results of a rerun.
+- Everything of CS-433 on Kuma lives in its own folders, apart from other courses (as for the runs of 4-11 Dec):
+  the clone in `~/cs433/ml4s-ai-regulation-rsy`, the virtual environment in `~/venvs/cs433-ml4s` (`VENV`), model
+  caches in `/scratch/$USER/cs433` (`SCR`, not backed up), job logs in `~/cs433/logs` (`LOGS`), jobs named `cs433-…`.
+  `~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/env.sh` sets these (a clone elsewhere: set `PROJ=<its path>` first).
+  It is sourced by every job; never put it in `~/.bashrc` (it runs `module purge`).
+- `setup_kuma.sh` writes the exact package versions to `~/cs433/logs/pip_freeze_kuma.txt`: keep it with the results of a rerun.
 - The jobs run offline (`HF_HUB_OFFLINE=1`): every model must be downloaded first.
 - SLURM account `cs-433`, QOS `academic`, partition `l40s` are in the `#SBATCH` lines; adapt them on another cluster.
 
 ## 2. Rerun everything of part B with one command
 
 ```bash
-bash scripts/kuma/run_all_b.sh            # login node: B2 download, models, then submits the 5 jobs below
+bash ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/run_all_b.sh            # login node: B2 download, models, then submits the 5 jobs below
 squeue -u $USER                           # wait until the list is empty (about 4 hours of GPU in parallel)
+source ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/env.sh              # environment, and cd ~/cs433/ml4s-ai-regulation-rsy
 python scripts/kuma/collect_b.py --tier1-rerun results/tier1_rerun   # Tier 1 rerun vs git, file by file
 python scripts/kuma/collect_b.py          # Tier 2: rebuilds nli/ and llama_try5/ in results/tier2_rerun/ and compares
 ```
@@ -40,7 +43,7 @@ Llama) can change a few rows on another GPU or library version: read the rows th
 
 ## 3. The jobs
 
-Submit from the repository root: `sbatch scripts/kuma/<job>.sbatch`, then `tail -f logs/<job name>-<jobid>.out`.
+Submit from anywhere: `sbatch ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/<job>.sbatch`, then `tail -f ~/cs433/logs/<job name>-<jobid>.out`.
 Each job checks its inputs and skips a step whose output already exists. Jobs never write into `results/` (except
 `b_tier1` with its `RES` folder); `collect_b.py` rebuilds the committed layout from their outputs.
 
@@ -57,11 +60,16 @@ B2 (raw law texts, `data/raw/SOURCES.csv`) needs internet, so it runs on the log
 or `python scripts/download_laws.py --dest data`. `validation_report_v2/` of every method is made by person A's
 `scripts/tier2/run_validation_all.py` (A1), which reads `results/tier2/`.
 
-**Enforcement.** The final version is v2 (team decision of 11 Dec): each provision gets its law's general
-enforcement level when its strength is 2 or more (codebook `enforcement.law_level_backstop`). Commit `3516612`
-(11 Dec) had moved this to aggregation (v3); the code and the codebook text were put back to v2 on 12 Dec
-(codebook changelog 2026-12-12). Checked: the Llama scores rebuilt from the raw answers with this code are
-byte-identical to `results/tier2/llama_try5/scores_llama.csv`, and NLI enforcement matches on 1,320 / 1,320 rows.
+**Scoring version: v2 (final) or v3.** One setting chooses the scoring rules: `TIER2_VERSION=v2|v3` (default
+`v2`, set in `env.sh`), or `--version` on `m2_nli.py`, `llm_vllm_a.py`, `run_m1.py`, `m1_try.py`
+(`src/tier2/scoring_version.py`). v2, the final version: each provision gets its law's general enforcement level
+when its strength is 2 or more (codebook `enforcement.law_level_backstop`). v3 (Sara, 11 Dec, after V13): each
+provision keeps its own level, the law level is applied at aggregation (same index), and M1 uses the rules v3
+switches. A v3 job: `sbatch --export=ALL,TIER2_VERSION=v3 ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/<job>.sbatch`;
+its outputs go to folders ending in `_v3`, never mixed with v2. `collect_b.py` compares the v2 runs with git.
+Checked on 12 Dec: v2 reproduces `results/tier2/llama_try5/`, `nli/` and `rules/`, v3 reproduces
+`results/tier2/provision_enforcement/llama/`, `nli/` and `rules_v3/` (byte-identical scores; NLI enforcement on
+1,320 / 1,320 rows). For Llama, only the assembly from the cached answers differs: same prompt, same raw answers.
 
 ## 4. Llama: where the final enforcement comes from
 
@@ -79,7 +87,7 @@ Llama's enforcement scores are almost entirely the law-level backstop.
 | `src/tier2/tune_m2.py` | kept, runs with `b_tune_m2.sbatch` | the only record of how the NLI settings were chosen (model, prob mode, cue threshold) |
 | `src/tier2/fake_models.py` | kept | `tune_m2.py` uses its rule-based levels for the agreement with M1 on the dev sample; its fake models are only for tests without a GPU, never for reported numbers |
 | `src/tier2/calibration_real.yaml` | kept | the 18 real calibration provisions (tune / test); `tune_m2.py` tunes on the 9 'tune' ones, `m2_nli.py --calib real_test` scores the others. Their labels were drafted by B and never validated by the team (`status: proposed`): a limit to state in the report, since the NLI settings were tuned on them |
-| `scripts/kuma/b_tune_m2.sbatch` | new, replaces step 1 of `b_dev.sbatch` | runs only the tuning, from the repository root, on the dev sample in git (`dev_sample_v2`) |
+| `scripts/kuma/b_tune_m2.sbatch` | new, replaces step 1 of `b_dev.sbatch` | runs only the tuning, from the repository, on the dev sample in git (`dev_sample_v2`) |
 | `b_dev.sbatch` (steps 2-3), `b_full.sbatch`, `b_llama_test.sbatch`, `src/tier2/llm_score.py`, `prompt_paraphrased.yaml`, `hypotheses_paraphrased.yaml`, `make_dev_sample.py`, `notebooks/tier2_B.ipynb`, the old `src/tier2/README.md` and `requirements.txt`, `README_KUMA.md` | moved to `_local_archive/` (gitignored, nothing deleted) | none produced a reported number: the final Llama runs use `llm_vllm_a.py` with the shared code (`src/tier2/llm_scoring.py`), and `b_full.sbatch` called an older interface of `validate.py`; keeping two LLM scorers would confuse readers |
 | `src/tier2/codebook.yaml` (old draft copy) | moved to `_local_archive/` | `src/tier2/common.py` now defaults to the frozen `docs/tier2/codebook.yaml`; before, a run without `--codebook` read this draft |
 | `counterfactuals_dev*.csv`, `dev_sample_fallback.csv` | moved to `_local_archive/` | development outputs of `b_dev.sbatch`, superseded by `data/processed/tier2/validation_inputs/` and `dev_sample_v2/` |

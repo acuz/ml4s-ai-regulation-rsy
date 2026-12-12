@@ -1,16 +1,15 @@
 #!/bin/bash
 # Rerun ALL of person B's results on a SLURM cluster from a fresh clone: Tier 1 B2-B7 and Tier 2 NLI + Llama.
-# On the login node (it has internet), from the repository root, after the one-time setup (scripts/kuma/README.md):
-#     bash scripts/kuma/run_all_b.sh                  # B2 download, models, then submits the jobs
-#     bash scripts/kuma/run_all_b.sh --no-download    # texts and models already there
-# When every job is done (squeue -u $USER is empty), still on the login node:
+# On the Kuma login node (it has internet), after the one-time setup (scripts/kuma/README.md):
+#     bash ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/run_all_b.sh                  # B2 download, models, then submits the jobs
+#     bash ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/run_all_b.sh --no-download    # texts and models already there
+# When every job is done (squeue -u $USER is empty), still on the login node, in ~/cs433/ml4s-ai-regulation-rsy:
 #     python scripts/kuma/collect_b.py --tier1-rerun results/tier1_rerun   # Tier 1 vs git
 #     python scripts/kuma/collect_b.py                                     # Tier 2 (NLI, Llama try5) vs git
 # Nothing in results/ is overwritten: Tier 1 goes to results/tier1_rerun/ (RES1), Tier 2 to data/processed/tier2/
 # and then results/tier2_rerun/.
 set -euo pipefail
-cd "$(dirname "${BASH_SOURCE[0]}")/../.."
-source scripts/kuma/env.sh
+source "${PROJ:-$HOME/cs433/ml4s-ai-regulation-rsy}/scripts/kuma/env.sh"   # cd to the repository
 RES1="${RES1:-results/tier1_rerun}"
 [ -e "$RES1" ] && { echo "$RES1 exists: set RES1=<new folder>"; exit 1; }
 for d in final_B_rel0.5 llm_tries/llama/test/llama_bf16_try5_final \
@@ -23,9 +22,9 @@ if [ "${1:-}" != "--no-download" ]; then
   echo "=== models (NLI, Llama 3.1 8B, Tier 1 embeddings) into the cache; already downloaded files are kept"
   python scripts/kuma/download_models.py --tier1
 fi
-mkdir -p logs
-sub() { sbatch --parsable "$@"; }
-echo "=== submitting (independent jobs; logs in logs/)"
+mkdir -p "$LOGS"
+sub() { sbatch --parsable "$@"; }   # submitted from $PROJ
+echo "=== submitting (independent jobs; logs in $LOGS)"
 echo "b_tier1         job $(sub --export=ALL,RES="$RES1" scripts/kuma/b_tier1.sbatch)  Tier 1 B3-B7 -> $RES1"
 echo "b_tune_m2       job $(sub scripts/kuma/b_tune_m2.sbatch)  NLI tuning -> data/processed/tier2/tuning_m2/"
 echo "b_final         job $(sub scripts/kuma/b_final.sbatch)  NLI -> data/processed/tier2/final_B_rel0.5/"

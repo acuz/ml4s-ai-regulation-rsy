@@ -1,11 +1,11 @@
 #!/bin/bash
 # Part B, Tier 1 results (plan of 10 Dec, B3-B7): corpus counts, clustering stability with std, choice of k,
 # baselines in the settings of M3 (+ the A9 grid rule), export of the saved LLM outputs. No LLM is run.
-# From the repository root:
-#     sbatch --export=ALL,RES=results/tier1_rerun scripts/kuma/b_tier1.sbatch   (rerun into a new folder, then
+# From anywhere on Kuma:
+#     sbatch --export=ALL,RES=results/tier1_rerun ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/b_tier1.sbatch   (rerun into a new folder, then
 #                                                     python scripts/kuma/collect_b.py --tier1-rerun results/tier1_rerun)
-#     sbatch scripts/kuma/b_tier1.sbatch              (RES=results/tier1: only the result files that are missing)
-#     DEVICE=cpu bash scripts/kuma/b_tier1.sbatch     (without SLURM)
+#     sbatch ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/b_tier1.sbatch              (RES=results/tier1: only the result files that are missing)
+#     DEVICE=cpu bash ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/b_tier1.sbatch     (without SLURM)
 #     FORCE=1 ...   also rebuild inputs that are in git;   ALL=1 ...   also the mixed corpus (needs data/scholarship/)
 # Inputs rebuilt by scripts/tier1/build_runs.py (gitignored; a file there that is not in git is rebuilt at every run):
 #   data/processed/tier1/rebuild/laws/            final corpus WITHOUT headings: from the raw law texts if all 24
@@ -15,19 +15,18 @@
 #   k = 23, seeds 0-2, with headings: the wide option of the report).
 # Result files in $RES (default results/tier1/): a step whose command.json exists is skipped (never overwritten).
 # Models: python scripts/kuma/download_models.py --tier1 (once, on the login node).
-#SBATCH --job-name=ml4s-b-tier1
+#SBATCH --job-name=cs433-b-tier1
 #SBATCH --partition=l40s
 #SBATCH --qos=academic
 #SBATCH --gpus=1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=48G
 #SBATCH --time=03:00:00
-#SBATCH --output=logs/%x-%j.out
+#SBATCH --output=/home/%u/cs433/logs/%x-%j.out
 #SBATCH --account=cs-433
 set -euo pipefail
-REPO="${SLURM_SUBMIT_DIR:-$PWD}"
-[ -f "$REPO/scripts/kuma/env.sh" ] || { echo "run from the repository root: sbatch scripts/kuma/b_tier1.sbatch"; exit 1; }
-source "$REPO/scripts/kuma/env.sh"      # venv, model caches, cd to the repository root
+PROJ="${PROJ:-$HOME/cs433/ml4s-ai-regulation-rsy}"   # the repository on Kuma
+source "$PROJ/scripts/kuma/env.sh"      # venv, model caches, logs, cd to the repository
 export HF_HUB_OFFLINE=1
 R="data/processed/tier1/rebuild"
 RH="data/processed/tier1/rebuild_headings"

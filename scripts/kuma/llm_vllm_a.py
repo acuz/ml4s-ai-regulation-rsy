@@ -34,6 +34,7 @@ import pandas as pd  # noqa: E402
 import tier2.llm_runs as R  # noqa: E402
 import tier2.llm_scoring as L  # noqa: E402
 from tier2.instruments import load_codebook  # noqa: E402
+from tier2.scoring_version import VERSIONS, set_version  # noqa: E402
 
 BF16 = {"llama": "meta-llama/Llama-3.1-8B-Instruct", "qwen": "Qwen/Qwen2.5-7B-Instruct",
         "mistral": "mistralai/Mistral-7B-Instruct-v0.3"}
@@ -185,7 +186,10 @@ def main():
     ap.add_argument("--text-col", default="text_en", help="column scored with --score-file")
     ap.add_argument("--max-model-len", type=int, default=8192)
     ap.add_argument("--gpu-mem", type=float, default=0.85)
+    ap.add_argument("--version", choices=VERSIONS, help="scoring rules (tier2/scoring_version.py); default: "
+                    "TIER2_VERSION, else v2 (final). Only the assembly from the cached answers differs, not the prompt")
     args = ap.parse_args()
+    print("scoring version:", set_version(args.version), flush=True)
     STATE["engine"] = Engine(args.model or BF16[args.method], args.max_model_len, args.gpu_mem)
     if args.score_file:  # one file, same prompt and checks, no try folder and no validation
         set_reasoning(False)

@@ -57,23 +57,24 @@ final corpus that is in git (`data/processed/m3/laws_nohead/corpus.csv`), which 
 
 ## 3. Run: corpus, embeddings, clusters, counts, stability, choice of k, baselines, LLM outputs
 
-One job makes every result of B3–B7. On a SLURM cluster (about 1 hour on one L40S GPU), from the repository root (setup of the cluster:
+One job makes every result of B3–B7. On Kuma (about 1 hour on one L40S GPU), from anywhere (setup of the cluster and of `~/cs433/ml4s-ai-regulation-rsy`:
 `scripts/kuma/README.md`):
 
 ```bash
-sbatch scripts/kuma/b_tier1.sbatch
+sbatch ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/b_tier1.sbatch
 squeue -u $USER
-tail -f logs/ml4s-b-tier1-<jobid>.out
+tail -f ~/cs433/logs/cs433-b-tier1-<jobid>.out
 ```
 
 The job script was written for the EPFL Kuma cluster: adapt `--partition`, `--qos` and `--account` to your cluster;
 `VENV` and `SCR` (virtual environment, model cache) can be set before submitting. A result step whose
 `command.json` already exists is skipped, so a failed job can be resubmitted after fixing the cause; to write the
-results into a new folder, `sbatch --export=ALL,RES=results/tier1_rerun scripts/kuma/b_tier1.sbatch`.
+results into a new folder, `sbatch --export=ALL,RES=results/tier1_rerun ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/b_tier1.sbatch`.
 
 Without SLURM, the same script runs with bash from the repository root (the `#SBATCH` lines are comments):
-`DEVICE=cpu bash scripts/kuma/b_tier1.sbatch` (or `DEVICE=mps` on a Mac), with the virtual environment in `.venv`
-(or `VENV=<path>`).
+`PROJ=$PWD VENV=.venv DEVICE=cpu bash scripts/kuma/b_tier1.sbatch` (or `DEVICE=mps` on a Mac), with the virtual
+environment of step 1 (by default `PROJ` and `VENV` are the Kuma ones, `~/cs433/ml4s-ai-regulation-rsy` and
+`~/venvs/cs433-ml4s`).
 
 The job rebuilds its inputs twice: without headings (`data/processed/tier1/rebuild/`, the final corpus) and with
 headings (`data/processed/tier1/rebuild_headings/`, a copy of the first-iteration corpus

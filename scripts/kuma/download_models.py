@@ -1,5 +1,5 @@
 """Download the models once, on the login node, into $HF_HOME (set by scripts/kuma/env.sh:
-/scratch/$USER/ml4s-ai-regulation-rsy/hf_cache). Jobs then run with HF_HUB_OFFLINE=1, so they never depend on
+/scratch/$USER/cs433/hf_cache). Jobs then run with HF_HUB_OFFLINE=1, so they never depend on
 internet access from the compute nodes.
   python scripts/kuma/download_models.py               # NLI models + Llama 3.1 8B (bf16)
   python scripts/kuma/download_models.py --tier1       # + the 3 Tier 1 embedding models (b_tier1.sbatch)
