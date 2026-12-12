@@ -12,11 +12,14 @@ pip install --upgrade pip
 # Kuma GPU driver = CUDA 12.6 (3 Dec 2026). The latest vllm/torch wheels need a newer driver -> PyTorch does not
 # see the GPU ("driver too old"). vllm 0.8.5.post1 pins torch 2.6.0 built for CUDA 12.4, which runs on a 12.6 driver.
 # transformers has no upper pin in vllm 0.8.5 -> pip would take transformers 5.x, which vllm 0.8.5 cannot load.
-pip install "vllm==0.8.5.post1" "transformers==4.51.3"
-# NLI (M2), validation, Tier 1 part B (corpus, embeddings, clustering, baselines)
-pip install pandas pyyaml scipy scikit-learn krippendorff sentencepiece protobuf huggingface_hub \
-    sentence-transformers umap-learn matplotlib pymupdf beautifulsoup4 rank-bm25
-python -c "import torch, transformers, vllm; print('torch', torch.__version__, 'cuda', torch.version.cuda, '| transformers', transformers.__version__, '| vllm', vllm.__version__)"
+# One pip call with every pin, so that pip cannot upgrade transformers afterwards: sentence-transformers >= 5
+# needs transformers 5 (12 Dec: an unpinned install pulled transformers 5.27.1, which vLLM 0.8.5 cannot load).
+# sentence-transformers 4.x and huggingface_hub < 1.0 work with transformers 4.51.3.
+pip install "vllm==0.8.5.post1" "transformers==4.51.3" "huggingface_hub>=0.30,<1.0" "sentence-transformers>=4,<5" \
+    pandas pyyaml scipy scikit-learn krippendorff sentencepiece protobuf umap-learn matplotlib pymupdf \
+    beautifulsoup4 rank-bm25
+python -c "import torch, transformers, vllm, sentence_transformers as st; print('torch', torch.__version__, 'cuda', torch.version.cuda, '| transformers', transformers.__version__, '| vllm', vllm.__version__, '| sentence-transformers', st.__version__)"
+python -c "import transformers, sys; v = transformers.__version__; sys.exit(0 if v == '4.51.3' else f'transformers {v} instead of 4.51.3: vLLM 0.8.5 cannot load the models; stop')"
 pip freeze > "$LOGS/pip_freeze_kuma.txt"   # exact versions of this environment: keep it with the results
 echo "setup done; versions in $LOGS/pip_freeze_kuma.txt. Next (models, once, still on the login node):"
 echo "  source ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/env.sh"
