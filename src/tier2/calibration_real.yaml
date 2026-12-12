@@ -9,7 +9,7 @@
 # Used by: src/tier2/tune_m2.py (the 9 'tune' examples, M2 tuning of 3 Dec) and m2_nli.py --calib real|real_tune|real_test
 #          (common.calibration_provisions). Not used by validate.py: the reported V3 is on the 8 codebook examples.
 #          The team never validated these labels (status below): the report should say that the NLI settings
-#          were tuned on them (scripts/kuma/README.md, section 4).
+#          were tuned on them (scripts/kuma/README.md, section 5).
 status: proposed - to validate by the team
 examples:
   - id: REAL_p0001

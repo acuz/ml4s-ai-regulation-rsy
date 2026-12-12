@@ -30,7 +30,7 @@ echo "commit: $(git rev-parse HEAD)"
 echo "provisions md5: $(md5sum "$P" | cut -c1-32)   (final file: cd890295f86e406894516eee6b259b58)"
 echo "prompt version (last codebook changelog lines):"
 grep -n "^# 2026-" docs/tier2/codebook.yaml | tail -3
-grep -q '"duty"' docs/tier2/codebook.yaml && echo "  -> prompt try4/try5 (topic, duty, who)" || echo "  -> WARNING: old prompt v1.0"
+grep -q '"duty"' docs/tier2/codebook.yaml && echo "  -> prompt try4/try5 (topic, duty, who)" || echo "  -> WARNING: not the frozen prompt try5"
 echo "=== Llama, try $TRY"
 python scripts/kuma/llm_vllm_a.py --method llama \
     --split "$T2/split_v1" --side test --root "$T2/llm_tries/llama" --try "$TRY" \

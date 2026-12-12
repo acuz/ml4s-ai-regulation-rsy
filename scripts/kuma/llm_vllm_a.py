@@ -14,8 +14,8 @@ rebuild(), format_check.py and validate.py read them unchanged.
 (max 60 words) before the scores; the few-shot answers show the codebook's own "why". The rows keep method
 "llama" (her format check), the try name says "reasoning", and the reasoning text is kept in `notes`.
 
-    python scripts/kuma/llm_vllm_a.py --split $T2/split_v1 --side tune --root $T2/llm_tries/llama \
-        --try llama_bf16_v1 --try-reasoning llama_bf16_reasoning_v1
+    python scripts/kuma/llm_vllm_a.py --split $T2/split_v1 --side test --root $T2/llm_tries/llama \
+        --try llama_bf16_try5_final --full-provisions $T2/provisions_v3/provisions.csv   (b_llama_final.sbatch)
 """
 from __future__ import annotations
 

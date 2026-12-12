@@ -1,8 +1,9 @@
 # GPU jobs on a SLURM cluster (EPFL Kuma): part B and the GPU steps of Tier 2
 
-Every job runs from a fresh clone of this repository: no other folder, no second checkout. The jobs read their inputs
-from `data/processed/` (in git) and write into new folders under `data/processed/`, never into `results/`. The
-committed results in `results/` were copied from those folders (table below), so a rerun can never overwrite them.
+Every result of person B (Tier 1 B2–B7, Tier 2 NLI and Llama) comes from a script in this folder, run from a
+fresh clone of the repository: no other folder, no second checkout. The jobs read their inputs from `data/processed/`
+(in git) and write into new folders, never over `results/`; `collect_b.py` then rebuilds the committed layout and
+compares it with git, so a rerun can never overwrite the committed results.
 
 ## 1. Setup (once, on the login node, which has internet)
 
@@ -13,7 +14,7 @@ bash scripts/kuma/setup_kuma.sh                 # .venv with vLLM 0.8.5.post1, t
 source scripts/kuma/env.sh
 hf auth login                                   # READ token, after accepting the Llama 3.1 licence on huggingface.co
 python scripts/kuma/download_models.py --tier1 --provisions   # NLI, Llama, embedding models -> /scratch (~20 GB)
-python scripts/download_laws.py --dest data     # raw law texts (only a_provisions.sbatch needs them; see below)
+python scripts/download_laws.py --dest data     # B2: raw law texts (b_tier1 and a_provisions read them)
 ```
 
 - `scripts/kuma/env.sh` sets everything from the clone's location: `.venv` in the repository (`VENV` to change it),
@@ -23,34 +24,46 @@ python scripts/download_laws.py --dest data     # raw law texts (only a_provisio
 - The jobs run offline (`HF_HUB_OFFLINE=1`): every model must be downloaded first.
 - SLURM account `cs-433`, QOS `academic`, partition `l40s` are in the `#SBATCH` lines; adapt them on another cluster.
 
-## 2. The jobs
+## 2. Rerun everything of part B with one command
 
-Submit from the repository root: `sbatch scripts/kuma/<job>.sbatch`, then `squeue -u $USER` and
-`tail -f logs/<job name>-<jobid>.out`. Each job checks its inputs and skips a step whose output already exists.
+```bash
+bash scripts/kuma/run_all_b.sh            # login node: B2 download, models, then submits the 5 jobs below
+squeue -u $USER                           # wait until the list is empty (about 4 hours of GPU in parallel)
+python scripts/kuma/collect_b.py --tier1-rerun results/tier1_rerun   # Tier 1 rerun vs git, file by file
+python scripts/kuma/collect_b.py          # Tier 2: rebuilds nli/ and llama_try5/ in results/tier2_rerun/ and compares
+```
 
-| Job | What | Output (new folder) | Committed copy |
-|---|---|---|---|
-| `b_tune_m2.sbatch` | how the NLI settings were chosen: `src/tier2/tune_m2.py` (section 4) | `data/processed/tier2/tuning_m2/` | not in `results/` (choice, not a result) |
-| `b_final.sbatch` part 1 (`ONLY_NLI=1` for this part only) | M2 NLI, frozen settings, all 1,320 rows, originals, validation inputs, V5 paraphrase, `validate.py` | `data/processed/tier2/final_B_rel0.5/` | `results/tier2/nli/` |
-| `b_final.sbatch` part 2 | Llama 3.1 8B, prompt v1.0 (comparison only) | `data/processed/tier2/llm_tries/llama/test/llama_bf16_final/` | `results/tier2/llama_v1/` |
-| `b_llama_a.sbatch` | Llama tries on the tune side (prompt v1.0, plain and reasoning) | `data/processed/tier2/llm_tries/llama/tune/` | not in `results/` (tuning) |
-| `b_llama_final.sbatch` | Llama 3.1 8B, frozen prompt try5: test side, all rows, originals, validation inputs, V5, `validate.py` | `data/processed/tier2/llm_tries/llama/test/llama_bf16_try5_final/` | `results/tier2/llama_try5/` (raw answers: `raw_answers/`) |
-| `b_v10_segments.sbatch` | V10 same content: NLI and Llama try5 on the English segments | `data/processed/tier2/v10_segments/scores_*_v10_segments.csv` | `results/tier2/nli/`, `results/tier2/llama_try5/` |
-| `b_tier1.sbatch` | Tier 1 part B: B3 corpus counts, B4 stability, B5 choice of k, B6 baselines (`README_TIER1_B.md`) | inputs: `data/processed/tier1/rebuild/` (gitignored); results: `$RES` | `results/tier1/` (`RES=results/tier1_rerun` to compare) |
-| `a_provisions.sbatch` | Tier 2 provisions (person A's scripts): units, embeddings, hybrid retrieval | `data/processed/tier2/` (`T2_OUT=<new folder>` to compare) | `data/processed/tier2/provisions_v3/` (in git) |
+`collect_b.py` prints `same` or `DIFF (n of N rows differ)` for every file, and the number of files that differ.
+Tested on 12 Dec with the outputs of the original Kuma runs: 38 / 38 Tier 2 files and the B7 files identical to git.
+Steps that only read files (B3–B7, the validation reports) are deterministic; the GPU steps (embeddings, NLI,
+Llama) can change a few rows on another GPU or library version: read the rows that differ.
 
-Order for a full rerun: (`a_provisions` only to check the provisions) → `b_tune_m2` → `b_final` → `b_llama_final`
-→ `b_v10_segments`; `b_tier1` is independent. To compare a rerun with the committed files, for example:
-`diff <(sort data/processed/tier2/final_B_rel0.5/scores_nli.csv) <(sort results/tier2/nli/scores_nli.csv)`.
-Even at temperature 0, another GPU or library version can change a few LLM answers: compare, do not expect identical files.
+## 3. The jobs
 
-**Enforcement, until the group restores v2 in the code.** Commit `3516612` (11 Dec) changed the scoring code
-(`src/tier2/common.py apply_backstop`, `src/tier2/llm_scoring.py to_row`, `src/tier2/m3_ws.py`): `enforcement` is now
-the provision's own level, and the law level is applied only at aggregation. The committed v2 scores (the final
-version) give each provision the law level. So a rerun from the current code gives a different `enforcement`
-column (and V5, V7, V11 on enforcement); `enforcement_text`, the index and V8 are the same.
+Submit from the repository root: `sbatch scripts/kuma/<job>.sbatch`, then `tail -f logs/<job name>-<jobid>.out`.
+Each job checks its inputs and skips a step whose output already exists. Jobs never write into `results/` (except
+`b_tier1` with its `RES` folder); `collect_b.py` rebuilds the committed layout from their outputs.
 
-## 3. Llama: where the final enforcement comes from
+| Job | Results it makes (committed copy) | Output of the job |
+|---|---|---|
+| `b_tier1.sbatch` (`RES=<folder>`) | B3 `corpus_stats*`, B4 `clustering_summary*` (with and without headings), B5 `k/`, B6 `baselines/`, `baselines_m3/`, `baselines_grid/`, B7 `m3/llm_outputs/` — all in `results/tier1/` | `$RES/`; rebuilt inputs in `data/processed/tier1/rebuild/` and `rebuild_headings/` (gitignored) |
+| `b_final.sbatch` | `results/tier2/nli/` (with `collect_b.py`) | `data/processed/tier2/final_B_rel0.5/` |
+| `b_llama_final.sbatch` | `results/tier2/llama_try5/` (with `collect_b.py`) | `data/processed/tier2/llm_tries/llama/test/llama_bf16_try5_final/` |
+| `b_v10_segments.sbatch` | `scores_nli_v10_segments.csv`, `scores_llama_v10_segments.csv` and the V10 files of the two validation reports | `data/processed/tier2/v10_segments/` |
+| `b_tune_m2.sbatch` | none: how the NLI settings were chosen (section 5) | `data/processed/tier2/tuning_m2/` |
+| `a_provisions.sbatch` | `data/processed/tier2/provisions_v3/` (person A's step 2A; `T2_OUT=<new folder>` to compare) | `data/processed/tier2/` |
+
+B2 (raw law texts, `data/raw/SOURCES.csv`) needs internet, so it runs on the login node: `run_all_b.sh` does it,
+or `python scripts/download_laws.py --dest data`. `validation_report_v2/` of every method is made by person A's
+`scripts/tier2/run_validation_all.py` (A1), which reads `results/tier2/`.
+
+**Enforcement.** The final version is v2 (team decision of 11 Dec): each provision gets its law's general
+enforcement level when its strength is 2 or more (codebook `enforcement.law_level_backstop`). Commit `3516612`
+(11 Dec) had moved this to aggregation (v3); the code and the codebook text were put back to v2 on 12 Dec
+(codebook changelog 2026-12-12). Checked: the Llama scores rebuilt from the raw answers with this code are
+byte-identical to `results/tier2/llama_try5/scores_llama.csv`, and NLI enforcement matches on 1,320 / 1,320 rows.
+
+## 4. Llama: where the final enforcement comes from
 
 `python scripts/tier2/llm_enforcement_check.py` (command in `docs/RESULTS.md`) compares the raw answers of the final
 Llama run (`results/tier2/llama_try5/raw_answers/scores_llama.cache.jsonl`, the cache of the vLLM run) with the
@@ -59,7 +72,7 @@ them. Of the 235 rows whose final `enforcement` is above 0, 223 get it from the 
 (`enforcement_source = law`, codebook `enforcement.law_level_backstop`) and 12 from the model. For the report:
 Llama's enforcement scores are almost entirely the law-level backstop.
 
-## 4. Decisions about person B's files (11 Dec 2026)
+## 5. Decisions about person B's files (11-12 Dec 2026)
 
 | File | Decision | Why |
 |---|---|---|
@@ -71,6 +84,8 @@ Llama's enforcement scores are almost entirely the law-level backstop.
 | `src/tier2/codebook.yaml` (old draft copy) | moved to `_local_archive/` | `src/tier2/common.py` now defaults to the frozen `docs/tier2/codebook.yaml`; before, a run without `--codebook` read this draft |
 | `counterfactuals_dev*.csv`, `dev_sample_fallback.csv` | moved to `_local_archive/` | development outputs of `b_dev.sbatch`, superseded by `data/processed/tier2/validation_inputs/` and `dev_sample_v2/` |
 | all jobs | no `~/cs433`, no `~/cs433/ml4s-A` | the code used to live in two folders on Kuma (B's copy and A's branch); everything now runs from one clone |
+| Llama with prompt v1.0 (`results/tier2/llama_v1/`, `b_final.sbatch` part 2, `b_llama_a.sbatch` tune tries) | removed (12 Dec) | not used in the report: the final Llama is prompt try5 |
+| `collect_b.py`, `run_all_b.sh` | new | every committed result of part B now comes from a command: the jobs, then `collect_b.py` (same steps as the hand-made copies of 5-8 Dec, checked identical) |
 
 NLI settings: `tune_m2.py` (3 Dec) chose DeBERTa-v3-large, cue hypotheses (`nli_cues.yaml`), `entail3`, cue
 threshold 0.9 and relevance threshold 0.0. The relevance threshold was not kept: with 0.0 NLI judged almost every
