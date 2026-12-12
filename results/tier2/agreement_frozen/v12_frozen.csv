@@ -1,0 +1,31 @@
+method,variant,spearman_rho,pass (>=0.8),moved_more_than_2
+rules,strength x2,0.976,True,
+rules,mean over provisions,0.905,True,
+rules,soft weight 0.25,0.952,True,
+rules,soft weight 1,0.833,True,Brazil
+rules,Italy with EU,0.976,True,
+nli,strength x2,1.0,True,
+nli,mean over provisions,0.952,True,
+nli,soft weight 0.25,0.929,True,
+nli,soft weight 1,0.429,False,"US, Brazil"
+nli,Italy with EU,0.994,True,
+qwen,strength x2,1.0,True,
+qwen,mean over provisions,1.0,True,
+qwen,soft weight 0.25,0.976,True,
+qwen,soft weight 1,0.857,True,Brazil
+qwen,Italy with EU,0.898,True,Italy
+llama,strength x2,1.0,True,
+llama,mean over provisions,0.952,True,
+llama,soft weight 0.25,0.976,True,
+llama,soft weight 1,0.833,True,Brazil
+llama,Italy with EU,0.976,True,
+mistral,strength x2,0.976,True,
+mistral,mean over provisions,0.905,True,
+mistral,soft weight 0.25,1.0,True,
+mistral,soft weight 1,0.595,False,Brazil
+mistral,Italy with EU,0.976,True,
+ws,strength x2,0.976,True,
+ws,mean over provisions,0.976,True,
+ws,soft weight 0.25,0.976,True,
+ws,soft weight 1,0.833,True,Brazil
+ws,Italy with EU,0.976,True,
