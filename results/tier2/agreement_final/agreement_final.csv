@@ -1,0 +1,103 @@
+rows,axis,group,n_methods,alpha,pass (>=0.67)
+test,strength,all methods,6,0.295,False
+test,strength,LLMs,3,0.403,False
+test,strength,rules vs nli,2,0.188,False
+test,strength,rules vs qwen,2,0.345,False
+test,strength,rules vs llama,2,0.279,False
+test,strength,rules vs mistral,2,0.16,False
+test,strength,rules vs ws,2,0.749,True
+test,strength,nli vs qwen,2,0.239,False
+test,strength,nli vs llama,2,0.1,False
+test,strength,nli vs mistral,2,0.059,False
+test,strength,nli vs ws,2,0.249,False
+test,strength,qwen vs llama,2,0.316,False
+test,strength,qwen vs mistral,2,0.247,False
+test,strength,qwen vs ws,2,0.388,False
+test,strength,llama vs mistral,2,0.591,False
+test,strength,llama vs ws,2,0.25,False
+test,strength,mistral vs ws,2,0.164,False
+test,breadth,all methods,6,0.236,False
+test,breadth,LLMs,3,0.211,False
+test,breadth,rules vs nli,2,0.229,False
+test,breadth,rules vs qwen,2,0.34,False
+test,breadth,rules vs llama,2,0.207,False
+test,breadth,rules vs mistral,2,0.087,False
+test,breadth,rules vs ws,2,0.71,True
+test,breadth,nli vs qwen,2,0.26,False
+test,breadth,nli vs llama,2,0.056,False
+test,breadth,nli vs mistral,2,-0.052,False
+test,breadth,nli vs ws,2,0.247,False
+test,breadth,qwen vs llama,2,0.113,False
+test,breadth,qwen vs mistral,2,-0.054,False
+test,breadth,qwen vs ws,2,0.389,False
+test,breadth,llama vs mistral,2,0.469,False
+test,breadth,llama vs ws,2,0.152,False
+test,breadth,mistral vs ws,2,0.002,False
+test,enforcement,all methods,6,0.261,False
+test,enforcement,LLMs,3,0.188,False
+test,enforcement,rules vs nli,2,0.322,False
+test,enforcement,rules vs qwen,2,0.26,False
+test,enforcement,rules vs llama,2,0.103,False
+test,enforcement,rules vs mistral,2,0.229,False
+test,enforcement,rules vs ws,2,0.554,False
+test,enforcement,nli vs qwen,2,0.229,False
+test,enforcement,nli vs llama,2,0.162,False
+test,enforcement,nli vs mistral,2,0.163,False
+test,enforcement,nli vs ws,2,0.31,False
+test,enforcement,qwen vs llama,2,0.11,False
+test,enforcement,qwen vs mistral,2,0.304,False
+test,enforcement,qwen vs ws,2,0.341,False
+test,enforcement,llama vs mistral,2,0.046,False
+test,enforcement,llama vs ws,2,0.115,False
+test,enforcement,mistral vs ws,2,0.318,False
+all,strength,all methods,6,0.316,False
+all,strength,LLMs,3,0.432,False
+all,strength,rules vs nli,2,0.195,False
+all,strength,rules vs qwen,2,0.358,False
+all,strength,rules vs llama,2,0.294,False
+all,strength,rules vs mistral,2,0.162,False
+all,strength,rules vs ws,2,0.742,True
+all,strength,nli vs qwen,2,0.242,False
+all,strength,nli vs llama,2,0.147,False
+all,strength,nli vs mistral,2,0.105,False
+all,strength,nli vs ws,2,0.248,False
+all,strength,qwen vs llama,2,0.372,False
+all,strength,qwen vs mistral,2,0.277,False
+all,strength,qwen vs ws,2,0.423,False
+all,strength,llama vs mistral,2,0.605,False
+all,strength,llama vs ws,2,0.29,False
+all,strength,mistral vs ws,2,0.188,False
+all,breadth,all methods,6,0.248,False
+all,breadth,LLMs,3,0.226,False
+all,breadth,rules vs nli,2,0.229,False
+all,breadth,rules vs qwen,2,0.36,False
+all,breadth,rules vs llama,2,0.216,False
+all,breadth,rules vs mistral,2,0.072,False
+all,breadth,rules vs ws,2,0.707,True
+all,breadth,nli vs qwen,2,0.256,False
+all,breadth,nli vs llama,2,0.077,False
+all,breadth,nli vs mistral,2,-0.001,False
+all,breadth,nli vs ws,2,0.243,False
+all,breadth,qwen vs llama,2,0.137,False
+all,breadth,qwen vs mistral,2,-0.022,False
+all,breadth,qwen vs ws,2,0.424,False
+all,breadth,llama vs mistral,2,0.468,False
+all,breadth,llama vs ws,2,0.184,False
+all,breadth,mistral vs ws,2,0.008,False
+all,enforcement,all methods,6,0.247,False
+all,enforcement,LLMs,3,0.178,False
+all,enforcement,rules vs nli,2,0.263,False
+all,enforcement,rules vs qwen,2,0.212,False
+all,enforcement,rules vs llama,2,0.076,False
+all,enforcement,rules vs mistral,2,0.199,False
+all,enforcement,rules vs ws,2,0.547,False
+all,enforcement,nli vs qwen,2,0.25,False
+all,enforcement,nli vs llama,2,0.096,False
+all,enforcement,nli vs mistral,2,0.168,False
+all,enforcement,nli vs ws,2,0.301,False
+all,enforcement,qwen vs llama,2,0.037,False
+all,enforcement,qwen vs mistral,2,0.32,False
+all,enforcement,qwen vs ws,2,0.344,False
+all,enforcement,llama vs mistral,2,0.045,False
+all,enforcement,llama vs ws,2,0.078,False
+all,enforcement,mistral vs ws,2,0.334,False

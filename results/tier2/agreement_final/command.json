@@ -1,0 +1,14 @@
+{
+ "command": "PYTHONPATH=src python scripts/tier2/run_m3_agreement.py --set final --steps agreement",
+ "set": "final",
+ "seed": 0,
+ "log": [
+  "agreement: written to /Users/rania/Projects/ml4s-ai-regulation-rsy/results/tier2/agreement_final",
+  "  index rules: max difference with results/tier2/provision_enforcement/rules/index/index.csv = 3.74e-04",
+  "  index nli: max difference with results/tier2/provision_enforcement/nli/index/index.csv = 4.44e-04",
+  "  index qwen: max difference with results/tier2/provision_enforcement/qwen/index/index.csv = 4.95e-04",
+  "  index llama: max difference with results/tier2/provision_enforcement/llama/index/index.csv = 5.15e-04",
+  "  index mistral: max difference with results/tier2/provision_enforcement/mistral/index/index.csv = 5.15e-04",
+  "  index ws: max difference with results/tier2/provision_enforcement/m3/index/index.csv = 3.94e-04"
+ ]
+}

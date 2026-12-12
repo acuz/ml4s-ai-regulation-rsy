@@ -1,0 +1,46 @@
+method,check,n,value,ci_low,ci_high,threshold,pass,ci_contains_threshold
+rules,V7 share right,289,0.91,0.8789,0.9446,0.8,True,False
+rules,V7 specificity,289,0.8512,0.8097,0.8927,0.8,True,False
+rules,V8 orderings respected (score),22,0.9545,0.8636,1.0,0.8,True,False
+rules,V9 AI Safety Reports strength <= 1,77,1.0,1.0,1.0,0.9,True,False
+rules,V9 off-topic judged not relevant,159,0.8994,0.8491,0.9434,0.9,False,True
+nli,V7 share right,181,0.1105,0.0718,0.1602,0.8,False,False
+nli,V7 specificity,181,0.9061,0.8619,0.9448,0.8,True,False
+nli,V8 orderings respected (score),22,0.9545,0.8182,1.0,0.8,True,False
+nli,V9 AI Safety Reports strength <= 1,77,0.6364,0.5325,0.7403,0.9,False,False
+nli,V9 off-topic judged not relevant,159,0.9182,0.8742,0.956,0.9,True,True
+qwen,V7 share right,145,0.269,0.2,0.3379,0.8,False,False
+qwen,V7 specificity,145,0.6483,0.5655,0.7241,0.8,False,False
+qwen,V8 orderings respected (score),22,1.0,1.0,1.0,0.8,True,False
+qwen,V9 AI Safety Reports strength <= 1,77,0.9481,0.8961,0.987,0.9,True,True
+qwen,V9 off-topic judged not relevant,159,0.8491,0.7925,0.8994,0.9,False,False
+llama,V7 share right,355,0.3408,0.2901,0.3915,0.8,False,False
+llama,V7 specificity,355,0.7775,0.738,0.8197,0.8,False,True
+llama,V8 orderings respected (score),22,0.4545,0.2273,0.6818,0.8,False,False
+llama,V9 AI Safety Reports strength <= 1,77,0.987,0.961,1.0,0.9,True,False
+llama,V9 off-topic judged not relevant,159,0.2013,0.1447,0.2642,0.9,False,False
+mistral,V7 share right,357,0.2577,0.2157,0.2997,0.8,False,False
+mistral,V7 specificity,357,0.7227,0.6723,0.7703,0.8,False,False
+mistral,V8 orderings respected (score),22,1.0,1.0,1.0,0.8,True,False
+mistral,V9 AI Safety Reports strength <= 1,77,0.961,0.9091,1.0,0.9,True,False
+mistral,V9 off-topic judged not relevant,159,0.0692,0.0314,0.1069,0.9,False,False
+m3,V7 share right,252,0.619,0.5675,0.6787,0.8,False,False
+m3,V7 specificity,252,0.8175,0.7698,0.8652,0.8,True,True
+m3,V8 orderings respected (score),22,0.8636,0.7273,1.0,0.8,True,True
+m3,V9 AI Safety Reports strength <= 1,77,0.974,0.9351,1.0,0.9,True,False
+m3,V9 off-topic judged not relevant,159,0.9434,0.9057,0.9748,0.9,True,False
+baseline_constant,V7 share right,384,0.0,0.0,0.0,0.8,False,False
+baseline_constant,V7 specificity,384,1.0,1.0,1.0,0.8,True,False
+baseline_constant,V8 orderings respected (score),22,1.0,1.0,1.0,0.8,True,False
+baseline_constant,V9 AI Safety Reports strength <= 1,77,1.0,1.0,1.0,0.9,True,False
+baseline_constant,V9 off-topic judged not relevant,159,0.0,0.0,0.0,0.9,False,False
+baseline_bm25_rank,V7 share right,168,0.0,0.0,0.0,0.8,False,False
+baseline_bm25_rank,V7 specificity,168,1.0,1.0,1.0,0.8,True,False
+baseline_bm25_rank,V8 orderings respected (score),22,0.2273,0.0898,0.4091,0.8,False,False
+baseline_bm25_rank,V9 AI Safety Reports strength <= 1,77,0.5714,0.4545,0.6753,0.9,False,False
+baseline_bm25_rank,V9 off-topic judged not relevant,159,1.0,1.0,1.0,0.9,True,False
+baseline_random,V7 share right,122,0.3525,0.2705,0.4426,0.8,False,False
+baseline_random,V7 specificity,122,0.0738,0.0328,0.123,0.8,False,False
+baseline_random,V8 orderings respected (score),22,0.4545,0.2727,0.6364,0.8,False,False
+baseline_random,V9 AI Safety Reports strength <= 1,77,0.8312,0.7532,0.9091,0.9,False,True
+baseline_random,V9 off-topic judged not relevant,159,0.6226,0.5472,0.692,0.9,False,False
