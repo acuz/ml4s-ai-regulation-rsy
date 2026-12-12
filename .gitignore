@@ -100,3 +100,13 @@ data/policy/un_ares_78_265_2024_en.pdf
 # Tier 1 final run: the r1 labels of each paragraph (seeds 0-2, 3 x 3,778 integers), read by
 # scripts/tier1/dimensions_table.py (A10). Small, and not recomputable without the LLM rounds: kept in git.
 !data/processed/m3/laws_nohead/rounds/mpnet_kmeans_k12/r1/seed*/labels.npy
+
+# Bulky parts of a run folder of run_all.sh (kept on the cluster, not in git): vLLM request logs, job logs
+# with progress bars, copies of the model runs with their answer caches. The evidence stays in git: SUMMARY.txt,
+# run_all.log, jobs.txt, recompute_compare.csv and the comparison tables.
+results/rerun_*_all*/logs/
+results/rerun_*_tier1*/logs/
+results/rerun_*_tier2*/logs/
+results/rerun_*/tier2/runs/
+results/rerun_*/tier2/collected/
+results/rerun_*/recompute_logs/

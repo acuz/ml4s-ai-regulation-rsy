@@ -31,7 +31,7 @@ pip install snorkel "tensorboard==2.19.0" "transformers==4.51.3" \
 pip check || echo "pip check reported a conflict: read it before running the jobs"
 python scripts/kuma/check_env.py --skip hf_token || { echo "setup_kuma: the environment check failed (lines above): fix it before any run"; exit 1; }
 pip freeze > "$LOGS/pip_freeze_kuma.txt"   # exact versions of this environment: keep it with the results
-echo "setup done; versions in $LOGS/pip_freeze_kuma.txt. Next (models, once, still on the login node):"
+echo "setup done; versions in $LOGS/pip_freeze_kuma.txt. Next, on the login node:"
 echo "  source ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/env.sh"
-echo "  hf auth login        # or: huggingface-cli login   (READ token, after accepting the Llama licence)"
-echo "  python scripts/kuma/download_models.py --tier1 --provisions"
+echo "  hf auth whoami || hf auth login    # READ token, after accepting the Llama licence (once)"
+echo "  nohup bash scripts/kuma/run_all.sh all > ~/cs433/logs/run_all.out 2>&1 &   # downloads the models, runs, checks"
