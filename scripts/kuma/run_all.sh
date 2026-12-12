@@ -16,6 +16,10 @@
 # Not rerun: the LLM rounds of Tier 1 Method 3 (Ollama qwen2.5:7b; saved with SHA-256 in results/tier1/m3/llm_outputs/,
 # rerun with notebooks/tier1_final.ipynb MODE="full") and the human review (data/reviewed/, applied by code in A8).
 # Run folder: results/rerun_<date>_<time>_<tier>[_v3]/ (SUMMARY.txt, logs/, comparisons). Set RUN=<folder> to choose it.
+# Raw law texts: copied first from LAW_TEXTS (default ~/cs433/law_texts, a copy of data/policy, data/national_laws,
+# data/eu_ai_act kept outside the clone), then the missing ones are downloaded; all 24 are checked by SHA-256.
+# Two official sites serve newer versions than ours since 12 Dec (Korea, Japan): keep our copies in LAW_TEXTS.
+# Before submitting anything, the environment is checked (setup_kuma.sh); on a problem nothing is submitted.
 set -euo pipefail
 TIER="${1:-all}"
 case "$TIER" in all|tier1|tier2) ;; *) echo "usage: run_all.sh all|tier1|tier2 [--no-download]"; exit 1 ;; esac
@@ -31,6 +35,16 @@ python -c "import snorkel" 2>/dev/null || echo "WARNING: snorkel is not installe
 python -c "import tier2.scoring_version" || { echo "src/ is not importable: source scripts/kuma/env.sh (PYTHONPATH) or pip install --no-deps -e ."; exit 1; }
 git diff --quiet HEAD -- src scripts docs || echo "WARNING: uncommitted changes in src/ scripts/ docs/: the jobs run them, the deterministic check runs the commit"
 
+echo "=== environment check (nothing is submitted if it fails)"
+python scripts/kuma/check_env.py || { echo "!! environment not ready: fix it (scripts/kuma/README.md, section 1) and run again"; exit 1; }
+
+LAW_TEXTS="${LAW_TEXTS:-$HOME/cs433/law_texts}"
+if [ -d "$LAW_TEXTS" ]; then         # our versions of the texts, kept outside the clone: never overwrite a file there
+  echo "=== raw law texts from $LAW_TEXTS"
+  for d in policy national_laws eu_ai_act; do
+    [ -d "$LAW_TEXTS/$d" ] && mkdir -p "data/$d" && cp -rn "$LAW_TEXTS/$d/." "data/$d/"
+  done
+fi
 TEXTS_OK=1                           # all 24 raw texts present with the SHA-256 of data/raw/SOURCES.csv
 if [ "${2:-}" != "--no-download" ]; then
   echo "=== B2: raw law texts, checked by SHA-256"

@@ -5,6 +5,33 @@ fresh clone of the repository: no other folder, no second checkout. The jobs rea
 (in git) and write into new folders, never over `results/`; `collect_b.py` then rebuilds the committed layout and
 compares it with git, so a rerun can never overwrite the committed results.
 
+## 0. Fresh start: everything from zero, one summary at the end
+
+On the Kuma login node. The first block is needed only when a clone already exists: it keeps our versions of the 24 law
+texts outside the clone (two official sites, Korea and Japan, now serve newer versions than ours) and deletes the rest.
+
+```bash
+# 1. keep the law texts, stop this project's jobs, delete the clone, the environment and the logs
+cd ~/cs433/ml4s-ai-regulation-rsy && mkdir -p ~/cs433/law_texts
+for d in policy national_laws eu_ai_act; do [ -d data/$d ] && cp -rn data/$d ~/cs433/law_texts/; done
+squeue -u $USER                       # cancel this project's jobs if any: scancel <job ids>
+cd ~ && rm -rf ~/cs433/ml4s-ai-regulation-rsy ~/venvs/cs433-ml4s ~/cs433/logs && mkdir -p ~/cs433/logs
+
+# 2. clone, set up (about 10 min; ends with the environment check), run everything
+cd ~/cs433 && git clone -b b-cleanup https://github.com/acuz/ml4s-ai-regulation-rsy.git && cd ml4s-ai-regulation-rsy
+bash scripts/kuma/setup_kuma.sh
+source scripts/kuma/env.sh && { hf auth whoami || hf auth login; }
+nohup bash scripts/kuma/run_all.sh all > ~/cs433/logs/run_all.out 2>&1 &
+
+# 3. when `squeue -u $USER` is empty (about 30 min of GPU jobs in parallel)
+cat results/rerun_*_all_v3/SUMMARY.txt
+```
+
+`run_all.sh` copies the texts from `~/cs433/law_texts` (checked by SHA-256, 24/24 expected), downloads the models,
+checks the environment (`check_env.py`) and submits nothing if a check fails. The summary separates the deterministic
+steps (must be identical: `0 unexpected problem(s)`, known differences listed with their reason) from the model steps
+(GPU: identical, float noise, or a few rows apart with the check verdicts compared).
+
 ## 1. Setup (once, on the login node, which has internet)
 
 ```bash
@@ -28,11 +55,13 @@ Until then `run_all.sh` uses the saved Tier 1 corpus and does not rebuild the pr
 pip check
 python -c "import torch, transformers, vllm, sentence_transformers as st, snorkel, tier2.validate, google.protobuf as pb; print('torch', torch.__version__, '| transformers', transformers.__version__, '| vllm', vllm.__version__, '| st', st.__version__, '| snorkel', snorkel.__version__, '| protobuf', pb.__version__)"
 python -c "from snorkel.labeling.model import LabelModel; LabelModel(cardinality=4, verbose=False); print('snorkel LabelModel ok')"
+python -c "import sentencepiece, sentencepiece.sentencepiece_model_pb2; print('sentencepiece', sentencepiece.__version__, 'ok')"
 ```
 
 Expected: `pip check` prints `No broken requirements found`, and the second command prints, with no error,
 `transformers 4.51.3`, `vllm 0.8.5.post1`, `sentence-transformers` 4.x, `snorkel` (0.10.0 on 12 Dec) and the protobuf
-version of the pinned install (4.25.9 on 12 Dec); the third prints `snorkel LabelModel ok` (M3). On the login node
+version of the pinned install (4.25.9 on 12 Dec); the third prints `snorkel LabelModel ok` (M3); the
+fourth prints `sentencepiece 0.2.0 ok` (the Mistral tokenizer; newer releases need protobuf >= 5 and fail). On the login node
 vLLM also prints "No platform detected" (no GPU there): normal. `tier2.validate` importing shows that `src/` is on the path
 (`pip install -e .` or `PYTHONPATH` from `env.sh`). If `pip check` reports protobuf (`opentelemetry-proto ...
 requires protobuf<5.0`, or `tensorboard ... requires protobuf>=6.31.1`): `pip install "tensorboard==2.19.0"
@@ -74,7 +103,13 @@ resumed from an earlier run and nothing is overwritten. The run folder `results/
 keeps `SUMMARY.txt`, the job states and logs, every comparison table and the small outputs of the model runs.
 Not rerun: the LLM rounds of Tier 1 Method 3 (saved with SHA-256 in `results/tier1/m3/llm_outputs/`; rerun with
 `notebooks/tier1_final.ipynb`, `MODE = "full"`) and the human review (applied by code, A8).
-On an environment set up before 12 Dec, once: `pip install --no-deps -e . && pip install snorkel "transformers==4.51.3"`.
+On an environment set up before 12 Dec, once: `pip install --no-deps -e . && pip install snorkel "tensorboard==2.19.0"
+"protobuf==4.25.9" "sentencepiece==0.2.0" "transformers==4.51.3"`.
+
+**After fixing a failed job**, resubmit it with the run's tag (`OUTTAG=_run<stamp>`, see `run_all.log`), then check
+again into a new folder of the same run; the first check is kept:
+`sbatch --export=ALL,RUN=<run folder>,TIER=all,OUTTAG=<tag>,CHECK_DIR=<run folder>/check2,CHECK_STEPS=models,recompute scripts/kuma/check_all.sbatch`
+(`CHECK_STEPS`: any of `tier1`, `tier2`, `models`, `recompute`).
 
 ## 2b. Rerun only part B (NLI, Llama, Tier 1 B3–B7)
 

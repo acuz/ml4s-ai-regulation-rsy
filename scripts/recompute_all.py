@@ -16,6 +16,7 @@ reason: the embedding model all-mpnet-base-v2 (A9, B6 grid, C1; needs Hugging Fa
 Angelo's V13 sheet results/tier2/v13_sample/ (kept local; copied into the work copy when this checkout has it).
 Without the sheet, R3 and PE still run: their V13 columns stay empty ("differs as expected").
 
+Known differences (KNOWN below: A4, A5, A10) are listed with their reason and not counted as problems.
 Comparison: text files after normalising line endings; a CSV that differs is compared again as a table, with
 numbers equal within 1e-9 counted as equal ("same (float noise)"). Images and *command.json files (they hold
 paths and dates) are listed, not compared. The table is written to <work>/compare.csv; exit code 1 if any differs.
@@ -44,8 +45,17 @@ INDEX_SCORES = {"rules": "rules/scores_rules.csv", "qwen": "qwen/scores_qwen.csv
 V2_FOLDERS = ["rules", "qwen", "nli", "llama_try5", "mistral", "ws_validation"]
 NOT_COMPARED = ("*.png", "*.pdf", "*command.json")
 NOT_COMPARED_DIRS = ("snapshot",)   # copies of the code and codebook of the day (m1_try.py, rules_v3_try.py)
-PATH_LINES = (b"STRI file: ",)          # index_and_stri.py writes the absolute path of the STRI file
+PATH_LINES = (b"STRI file: ",)
+PROBLEMS = ("DIFF", "FAILED", "MISSING in the rerun")          # index_and_stri.py writes the absolute path of the STRI file
 EMBEDDINGS = "embedding model all-mpnet-base-v2"
+# Steps whose committed outputs are known to differ from what the current code gives, for a documented reason.
+# They are run and compared as usual; their differences are reported as "known" and not counted as problems.
+KNOWN = {
+    "A4": "committed files predate the law level applied at aggregation (commit a14e894, 11 Dec); they reproduce "
+          "exactly at commit 80fff46; team decision pending",
+    "A5": "row 'no law-level enforcement': committed files predate the law level applied at aggregation (a14e894)",
+    "A10": "needs the r1 labels.npy of the final Tier 1 run (data/processed/m3/laws_nohead/rounds/...), not in git yet",
+}
 V13_SHEET = "V13 sheet results/tier2/v13_sample/"
 
 
@@ -174,6 +184,16 @@ def embeddings_available() -> bool:
         return False
 
 
+def check_imports(copy: Path) -> None:
+    """Stop if the steps would import the project's code from anywhere but the work copy (e.g. an installed clone)."""
+    env = {**os.environ, "PYTHONPATH": str(copy / "src")}
+    out = subprocess.run([sys.executable, "-c", "import tier1, tier2, data; print(tier1.__file__); "
+                          "print(tier2.__file__); print(data.__file__)"], cwd=copy, env=env, capture_output=True, text=True)
+    files = [Path(x).resolve() for x in out.stdout.split()]
+    if out.returncode or len(files) != 3 or not all(f.is_relative_to(copy.resolve()) for f in files):
+        sys.exit(f"the steps would not import the code of the work copy {copy}:\n{out.stdout}{out.stderr}")
+
+
 def missing_needs(step: Step, copy: Path, have_embeddings: bool) -> list[str]:
     missing = []
     for need in step.needs:
@@ -223,9 +243,9 @@ def csv_status(a: Path, b: Path) -> tuple[str, str]:
     n = rows_differing(x, y)
     if n == 0:
         return "same (float noise)", ""
-    cols = list(x.columns)
-    xs = x.astype(str).sort_values(cols).reset_index(drop=True)
-    ys = y.astype(str).sort_values(cols).reset_index(drop=True)
+    cols = list(x.columns)   # same rows in another order (ties)? reorder by text keys, compare the original values
+    xs = x.loc[x.astype(str).sort_values(cols).index].reset_index(drop=True)
+    ys = y.loc[y.astype(str).sort_values(cols).index].reset_index(drop=True)
     if rows_differing(xs, ys) == 0:
         return "same (row order)", f"same rows, {n} in another order (ties)"
     return "DIFF", f"{n} of {len(x)} rows differ"
@@ -271,6 +291,11 @@ def run_step(step: Step, copy: Path, ref: Path, log_dir: Path) -> list[dict]:
         rows.append({"step": step.name, "file": rel, "status": status, "detail": detail})
     if rc:
         rows.insert(0, {"step": step.name, "file": "", "status": "FAILED", "detail": f"exit {rc}, see logs/{step.name}.log"})
+    if step.name in KNOWN:
+        for r in rows:
+            if r["status"] in PROBLEMS:
+                r["detail"] = f"{r['status']} {r['detail']}".strip() + " | " + KNOWN[step.name]
+                r["status"] = "known difference"
     print(f"{step.name:4} {time.time() - t0:6.0f}s  " + summary(rows))
     return rows
 
@@ -302,6 +327,8 @@ def main() -> int:
         return 0
     if a.work is None:
         ap.error("--work is required")
+    a.work = a.work.resolve()   # absolute: PYTHONPATH must point to the copy from every step's working folder
+    # (12 Dec on Kuma: a relative --work gave a relative PYTHONPATH, so the steps imported the installed clone)
     if a.work.exists() and any(a.work.iterdir()):
         ap.error(f"{a.work} exists and is not empty: give a new folder")
     chosen = [s for s in all_steps if not a.only or s.name in a.only]
@@ -316,6 +343,7 @@ def main() -> int:
     commit = subprocess.run(["git", "-C", str(REPO), "rev-parse", a.commit], capture_output=True, text=True).stdout.strip()
     print(f"code: {'this checkout (uncommitted changes included)' if a.worktree else commit} | compared with {commit}"
           f" | work copy {copy}")
+    check_imports(copy)
 
     rows = []
     for s in chosen:
@@ -329,10 +357,13 @@ def main() -> int:
     with open(a.work / "compare.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["step", "file", "status", "detail"], lineterminator="\n")
         w.writeheader(); w.writerows(rows)
-    bad = [r for r in rows if r["status"] in ("DIFF", "FAILED", "MISSING in the rerun")]
+    bad = [r for r in rows if r["status"] in PROBLEMS]
     for r in bad:
         print(f"  {r['step']:4} {r['status']:22} {r['file']} {r['detail']}")
-    print(f"\n{len(bad)} problem(s); table: {a.work / 'compare.csv'}")
+    known = sorted({r["step"] for r in rows if r["status"] == "known difference"})
+    for s in known:
+        print(f"  {s:4} known difference: {KNOWN[s]}")
+    print(f"\n{len(bad)} unexpected problem(s), {len(known)} step(s) with a known difference; table: {a.work / 'compare.csv'}")
     return 1 if bad else 0
 
 

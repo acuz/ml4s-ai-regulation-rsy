@@ -70,7 +70,7 @@ echo "=== B5 choice of k (elbow, silhouette, k = 10 / 12 / 15)"
 done_ "$RES/k/command.json" || python scripts/tier1/choose_k.py --run "$R/laws" --models mpnet bge e5 --out "$RES/k"
 
 echo "=== B6 baselines in the settings of M3 (laws without headings, mpnet, k = 12, seeds 0 1 2), then the A9 grid rule"
-done_ "$RES/baselines/command.json" || python scripts/tier1/baselines.py --run "$R/laws" --seeds 0 1 2 --device "$DEVICE" --out "$RES/baselines"
+# (the first run without the M3 rows, results/tier1/baselines/, is superseded by baselines_m3/: history/results/tier1/)
 done_ "$RES/baselines_m3/command.json" || python scripts/tier1/baselines.py --run "$R/laws" --seeds 0 1 2 --device "$DEVICE" \
     --out "$RES/baselines_m3" --m3-run data/processed/m3/laws_nohead --m3-cfg mpnet_kmeans_k12
 done_ "$RES/baselines_grid/command.json" || PYTHONPATH=src python scripts/tier1/baselines_grid.py --baselines "$RES/baselines_m3" --out "$RES/baselines_grid"

@@ -20,7 +20,8 @@ import numpy as np
 import pandas as pd
 
 KEY = ["provision_id", "dimension"]
-SKIP = {"notes", "confidence"}   # free text and model self-report: listed in the per-column counts, not decisive
+SKIP = {"notes", "confidence"}
+NOISE = 1e-3   # numeric columns that differ by less than this everywhere (GPU float noise): "same except float noise"   # free text and model self-report: listed in the per-column counts, not decisive
 
 
 def differing(a: pd.Series, b: pd.Series) -> np.ndarray:
@@ -29,6 +30,14 @@ def differing(a: pd.Series, b: pd.Series) -> np.ndarray:
     if x.notna().all() and y.notna().all():
         return ~np.isclose(x.to_numpy(float), y.to_numpy(float), rtol=0, atol=1e-9)
     return (a.astype(str).str.strip() != b.astype(str).str.strip()).to_numpy()
+
+
+def max_gap(a: pd.Series, b: pd.Series) -> float | None:
+    """Largest absolute difference of two aligned numeric columns; None if a column is not numeric."""
+    x, y = pd.to_numeric(a, errors="coerce"), pd.to_numeric(b, errors="coerce")
+    if not (x.notna().all() and y.notna().all()):
+        return None
+    return float(np.abs(x.to_numpy(float) - y.to_numpy(float)).max()) if len(x) else 0.0
 
 
 def compare_table(name: str, rerun: Path, committed: Path) -> dict:
@@ -50,6 +59,10 @@ def compare_table(name: str, rerun: Path, committed: Path) -> dict:
     only = int((m["_merge"] != "both").sum())
     status = "same" if n == 0 and only == 0 else "DIFF"
     detail = "; ".join(f"{x} {v}" for x, v in per_col.items() if v)
+    gaps = {x: max_gap(both[f"{x}_c"], both[f"{x}_r"]) for x in decisive if per_col[x]}
+    if status == "DIFF" and only == 0 and gaps and all(g is not None and g < NOISE for g in gaps.values()):
+        status = "same except float noise"
+        detail = "; ".join(f"{x} {per_col[x]} rows, max |diff| {g:.1e}" for x, g in gaps.items())
     return {**row, "status": status, "rows": len(c), "rows_in_both": len(both), "rows_differing": n,
             "rows_in_one_only": only, "columns_differing": detail}
 
@@ -61,7 +74,10 @@ def compare_report(name: str, rerun: Path, committed: Path) -> dict:
     r = pd.read_csv(rerun, keep_default_na=False, dtype=str)
     c = pd.read_csv(committed, keep_default_na=False, dtype=str)
     count = lambda s: f"{(s['pass'] == 'True').sum()}/{s['pass'].isin(['True', 'False']).sum()}"  # noqa: E731
-    m = c.merge(r, on=["check", "metric"], how="outer", suffixes=("_c", "_r"))
+    for s in (r, c):   # "share right (all tested edits, n=140)" and "(..., n=145)" are the same check
+        s["key"] = s.metric.str.replace(r"n=\d+", "n=?", regex=True)
+    m = c.merge(r, on=["check", "key"], how="outer", suffixes=("_c", "_r"))
+    m["metric"] = m.metric_c.fillna(m.metric_r)
     changed = m[(m.pass_c != m.pass_r) & (m.pass_c.isin(["True", "False"]) | m.pass_r.isin(["True", "False"]))]
     verdicts = "; ".join(f"{x.check} {x.metric[:50]}: {x.pass_c} -> {x.pass_r}" for x in changed.itertuples())
     return {**row, "status": "same verdicts" if changed.empty else "VERDICTS DIFFER",
