@@ -10,6 +10,12 @@ agreement rate (share of rows with the same score): for Chinese, alpha is not in
 splitter does not split on 。 (facts.md section h), so the agreement rate is the number to read.
 Checks first that alpha on the 275 rows equals each method's validation_report/v10_summary.csv.
 Deterministic (no seed). Output: v10_summary.csv, v10_per_language.csv. Refuses an existing --out.
+
+Inputs:  results/tier2/method_runs/{qwen,nli,llama_try5,mistral}/scores_<m>_original.csv and
+         scores_<m>_v10_segments.csv, their validation_report/v10_summary.csv (consistency check),
+         data/processed/tier2/split_v1/test/provisions.csv, data/processed/tier2/provisions_v3/provisions.csv (language)
+Outputs: <out>/v10_summary.csv, <out>/v10_per_language.csv (default <out> = results/tier2/final/v10)
+Seed:    deterministic
 """
 from __future__ import annotations
 

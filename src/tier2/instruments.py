@@ -1,4 +1,8 @@
-"""Tier 2 instruments: codebook ids <-> Tier 1 sources (src/data.py)."""
+"""Tier 2 instruments: codebook ids <-> Tier 1 sources (src/data.py).
+
+TIER1_SOURCE maps each of the 24 codebook instrument ids to the Tier 1 source with the same text, so that
+Tier 2 reads exactly the files of Tier 1. instruments() joins the two and fails if a mapping is missing.
+"""
 from __future__ import annotations
 
 from pathlib import Path
@@ -41,6 +45,7 @@ TIER1_SOURCE = {
 
 
 def load_codebook(path: Path = CODEBOOK) -> dict:
+    """Load the codebook YAML (default: docs/tier2/codebook.yaml) and return it as a dict."""
     return yaml.safe_load(path.read_text())
 
 
@@ -61,5 +66,6 @@ def instruments(codebook: dict | None = None) -> list[dict]:
 
 
 def dimension_ids(codebook: dict | None = None) -> list[str]:
+    """Return the dimension ids of the codebook (D01 ... D11), in codebook order."""
     cb = codebook or load_codebook()
     return [d["id"] for d in cb["dimensions"]]

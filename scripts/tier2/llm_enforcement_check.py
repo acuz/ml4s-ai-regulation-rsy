@@ -12,6 +12,11 @@ Standard library only, no GPU. Never overwrites an existing --out folder.
         --cache results/tier2/method_runs/llama_try5/raw_answers/scores_llama.cache.jsonl \
         --scores results/tier2/method_runs/llama_try5/scores_llama.csv \
         --out results/tier2/method_runs/llama_try5/enforcement_check
+
+Inputs:  --cache (raw LLM answers, *.cache.jsonl), --scores (scores file in the shared format)
+Outputs: <out>/enforcement_check_summary.csv, <out>/enforcement_levels.csv, <out>/enforcement_source.csv,
+         <out>/command.json
+Seed:    not random
 """
 from __future__ import annotations
 
@@ -33,6 +38,7 @@ def raw_enforcement(rec: dict):
 
 
 def main():
+    """Compare the raw enforcement answers with the scores file and write the three tables and command.json."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cache", type=Path, required=True, help="raw answers of the run (*.cache.jsonl)")
     ap.add_argument("--scores", type=Path, required=True, help="scores file in the shared format")

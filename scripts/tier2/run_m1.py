@@ -1,8 +1,15 @@
 """M1 rules -> scores_rules.csv (one row per provision x dimension of the input file, English text only).
 
+The rules (src/tier2/m1_rules.py) use the switches of the chosen scoring version (v3 final or v2 frozen). The
+output is checked against the shared score format before it is written.
+
     .venv/bin/python scripts/tier2/run_m1.py --provisions data/processed/tier2/dev_sample_v2/dev_sample.csv \
         --out data/processed/tier2/m1_dev/scores_rules.csv --report
 --report: agreement with the codebook calibration examples, distribution of scores, most frequent cues.
+
+Inputs:  --provisions (columns of provisions.csv), docs/tier2/codebook.yaml (lexicons, calibration examples)
+Outputs: --out (scores in the shared format)
+Seed:    deterministic
 """
 import argparse
 import sys
@@ -17,6 +24,7 @@ from tier2.scoring_version import VERSIONS, m1_switches, set_version
 
 
 def main() -> None:
+    """Score every row of --provisions with M1, write the scores and optionally print the report."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--provisions", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)

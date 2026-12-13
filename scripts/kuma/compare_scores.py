@@ -9,6 +9,10 @@ each, and the checks whose pass / fail changed.
         --pair qwen <rerun scores.csv> results/tier2/final/scores/qwen/scores_qwen.csv \
         --report qwen <rerun validation_summary.csv> results/tier2/final/scores/qwen/validation_report/validation_summary.csv
 A missing rerun file is reported as NOT FOUND (its job failed or did not run), not as an error.
+
+Inputs:  the rerun and committed files given with --pair and --report
+Outputs: --out (one row per pair: status, rows differing, columns differing; one line each on stdout)
+Seed:    not random
 """
 from __future__ import annotations
 
@@ -20,8 +24,8 @@ import numpy as np
 import pandas as pd
 
 KEY = ["provision_id", "dimension"]
-SKIP = {"notes", "confidence"}
-NOISE = 1e-3   # numeric columns that differ by less than this everywhere (GPU float noise): "same except float noise"   # free text and model self-report: listed in the per-column counts, not decisive
+SKIP = {"notes", "confidence"}   # free text and model self-report: listed in the per-column counts, not decisive
+NOISE = 1e-3   # numeric columns that differ by less than this everywhere (GPU float noise): "same except float noise"
 
 
 def differing(a: pd.Series, b: pd.Series) -> np.ndarray:
@@ -41,6 +45,9 @@ def max_gap(a: pd.Series, b: pd.Series) -> float | None:
 
 
 def compare_table(name: str, rerun: Path, committed: Path) -> dict:
+    """Compare a rerun table with the committed one on provision_id x dimension; return one row of the --out file.
+
+    status: "same", "DIFF", "same except float noise" (every numeric gap < NOISE) or "NOT FOUND"."""
     row = {"name": name, "kind": "table", "rerun": str(rerun), "committed": str(committed)}
     if not rerun.exists():
         return {**row, "status": "NOT FOUND"}
@@ -68,6 +75,9 @@ def compare_table(name: str, rerun: Path, committed: Path) -> dict:
 
 
 def compare_report(name: str, rerun: Path, committed: Path) -> dict:
+    """Compare two validation summaries check by check; return one row of the --out file.
+
+    status: "same verdicts", "VERDICTS DIFFER" (a pass / fail changed) or "NOT FOUND"."""
     row = {"name": name, "kind": "validation summary", "rerun": str(rerun), "committed": str(committed)}
     if not rerun.exists():
         return {**row, "status": "NOT FOUND"}
@@ -85,6 +95,7 @@ def compare_report(name: str, rerun: Path, committed: Path) -> dict:
 
 
 def main() -> None:
+    """Compare every --pair and --report, write the --out CSV and print one line per comparison."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pair", nargs=3, action="append", default=[], metavar=("NAME", "RERUN", "COMMITTED"))
     ap.add_argument("--report", nargs=3, action="append", default=[], metavar=("NAME", "RERUN", "COMMITTED"))

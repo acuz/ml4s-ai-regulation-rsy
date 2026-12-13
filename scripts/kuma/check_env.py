@@ -5,6 +5,10 @@ submitted on a broken environment.
 
     python scripts/kuma/check_env.py
     python scripts/kuma/check_env.py --skip hf_token     # setup_kuma.sh: the token is added after the setup
+
+Inputs:  the installed Python packages, the project code in src/ and the Hugging Face token (no data file)
+Outputs: none (one line per check on stdout; exit code 0 if all pass, 1 otherwise)
+Seed:    not random
 """
 from __future__ import annotations
 
@@ -15,6 +19,7 @@ import sys
 
 
 def version(mod: str) -> str:
+    """Import module `mod` and return its __version__ ("?" if it has none)."""
     return getattr(importlib.import_module(mod), "__version__", "?")
 
 
@@ -66,6 +71,9 @@ CHECKS = [check_versions, check_project_code, check_snorkel, check_sentencepiece
 
 
 def main() -> int:
+    """Run every check not skipped, print one line each and return the exit code (1 if any check failed).
+
+    The docstring of each check_* function is printed when it fails, as the reason for the requirement."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--skip", nargs="*", default=[], help="checks to skip, e.g. hf_token")
     skip = set(ap.parse_args().skip)

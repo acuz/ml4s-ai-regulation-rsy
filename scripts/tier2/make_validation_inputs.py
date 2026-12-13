@@ -1,4 +1,6 @@
-"""Inputs shared by every method for the validation protocol. Each file has the columns of provisions.csv,
+"""Build the inputs shared by every method for the validation protocol.
+
+Each file has the columns of provisions.csv,
 so every method scores it exactly like provisions.csv (same script, same settings):
 
   calibration.csv         V3  the 8 worked examples of the codebook (provision_id CAL_p0001..)
@@ -10,6 +12,16 @@ so every method scores it exactly like provisions.csv (same script, same setting
 
     .venv/bin/python scripts/tier2/make_validation_inputs.py \
         --provisions data/processed/tier2/provisions_v3/provisions.csv --out data/processed/tier2/validation_inputs/
+
+Counterfactual edits (tier2.counterfactuals.TRANSFORMS) are applied to English rows only, at most 200 per edit type,
+spread over texts. Irrelevant controls are English provisions retrieved for one of two dimensions fixed in advance
+as unrelated (UNRELATED below) and not retrieved for the dimension itself.
+
+Inputs:  --provisions (provisions.csv), docs/tier2/codebook.yaml (calibration examples)
+Outputs: <out>/calibration.csv, <out>/counterfactuals.csv, <out>/counterfactuals_log.csv,
+         <out>/controls_irrelevant.csv, <out>/v5_sample.csv
+Seed:    --seed (default 0): one generator for the counterfactuals then the controls; V5 uses pandas
+         sample(random_state=seed)
 """
 import argparse
 import sys
@@ -33,6 +45,7 @@ UNRELATED = {"D01": ["D03", "D08"], "D02": ["D03", "D06"], "D03": ["D06", "D08"]
 
 
 def main() -> None:
+    """Write the calibration, counterfactual, irrelevant-control and V5 input files into a new --out folder."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--provisions", type=Path, required=True)
     ap.add_argument("--seed", type=int, default=0)
@@ -46,6 +59,7 @@ def main() -> None:
     cb = load_codebook()
 
     def as_provisions(df: pd.DataFrame) -> pd.DataFrame:
+        """Return df with exactly the provisions.csv columns, adding missing ones as empty strings."""
         for c in PROVISION_COLUMNS:
             if c not in df:
                 df[c] = ""

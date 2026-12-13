@@ -1,8 +1,9 @@
-"""LLM tries on the tune / test split (codebook changelog 2026-12-04). Same code on the Mac and on Colab.
+"""Run and compare the LLM tries on the tune / test split (codebook changelog 2026-12-04).
 
-One try = one version of the prompt (codebook.yaml + llm_prompt_paraphrase.yaml + llm_scoring.py), scored on one
-side of the split and validated with validate.py. Output: <root>/<side>/<try>/. A snapshot of the prompt files
-is kept in <try>/prompt_snapshot/; resuming a try whose prompt files have changed is refused (start a new try).
+Same code on the Mac and on Colab. One try = one version of the prompt (codebook.yaml + llm_prompt_paraphrase.yaml
++ llm_scoring.py), scored on one side of the split and validated with validate.py. Output: <root>/<side>/<try>/. A
+snapshot of the prompt files is kept in <try>/prompt_snapshot/; resuming a try whose prompt files have changed is
+refused (start a new try).
 
     TUNE: change the prompt as often as needed, one new try name each time, and compare the tries.
     TEST: run once, with the frozen prompt, on the held-out side (+ the full provisions.csv for the deliverable).

@@ -1,5 +1,7 @@
-"""C4. Rerun M3 (weak supervision), the index of every method, V6 (agreement) and V12 (index sensitivity) from the
-repository, and compare each output with the saved one.
+"""C4. Rerun M3 (weak supervision), the index of every method, V6 (agreement) and V12 (index sensitivity).
+
+All four are rerun from the repository. Each output is compared with the saved one, and the comparison log is
+printed and stored in command.json.
 
 Steps (each writes a new folder, nothing is overwritten):
   m3         src/tier2/m3_ws.run_m3 on the five methods' scores -> <out>/m3_<set>/ (scores_ws.csv, votes_*.csv,
@@ -15,11 +17,20 @@ Steps (each writes a new folder, nothing is overwritten):
              The index is compared with scripts/tier2/index_and_stri.py (results/tier2/method_runs/index/<method>/index.csv).
 
     PYTHONPATH=src python scripts/tier2/run_m3_agreement.py [--set final] [--steps m3 agreement] \
-        [--emb data/processed/tier2/emb_bge_m3.npy] [--out results/tier2]
+        [--emb data/processed/tier2/emb_bge_m3.npy] [--out results/tier2/final]
+(--out default: results/tier2/final/ for --set final, results/tier2/method_runs/ for --set frozen)
 Output folders: <out>/m3_<set>/ and <out>/agreement_<set>/, each with command.json (command, seed, comparison log).
 --set final  = results/tier2/final/scores/<method>/ (codebook changelog 2026-12-11, rules v3; default)
 --set frozen = the scores of 7 December (rules v2, ws/), as in results/tier2/method_runs/aggregation/*_v2_*.csv
 Seed 0 (Snorkel label model, held-out split, logistic regression). Refuses to overwrite.
+
+Inputs:  the six methods' scores of the set (final: results/tier2/final/scores/<method>/scores_<name>.csv;
+         frozen: results/tier2/method_runs/{rules,nli,qwen,llama_try5,mistral,ws}/scores_<name>.csv),
+         data/processed/tier2/provisions_v3/provisions.csv, data/processed/tier2/split_v1/test/provisions.csv,
+         docs/tier2/codebook.yaml, --emb (bge-m3 embeddings, computed and saved there if missing),
+         saved index.csv files and (frozen) results/tier2/method_runs/aggregation/*_v2_*.csv for the comparisons
+Outputs: <out>/m3_<set>/ and <out>/agreement_<set>/ (files listed above), each with command.json
+Seed:    0 (fixed inside src/tier2/m3_ws.py)
 """
 from __future__ import annotations
 
@@ -54,6 +65,7 @@ INDEX_FOLDER = {"rules": "rules", "nli": "nli", "qwen": "qwen", "llama": "llama"
 
 
 def embeddings(prov: pd.DataFrame, path: Path | None) -> np.ndarray:
+    """Return the bge-m3 embeddings of the provisions: load them from `path`, or compute them and save them there."""
     if path and path.exists():
         emb = np.load(path)
         assert len(emb) == len(prov), f"{path}: {len(emb)} rows, {len(prov)} provisions"
@@ -68,6 +80,7 @@ def embeddings(prov: pd.DataFrame, path: Path | None) -> np.ndarray:
 
 
 def step_m3(prov, S, cb, emb_path, out: Path, set_name: str) -> list[str]:
+    """Rerun M3 on the five methods' scores into `out`; return log lines comparing it with the saved M3 of the set."""
     general = {i["id"]: int(i["general_enforcement"]) for i in cb["instruments"]}
     inputs = {m: S[m] for m in ("rules", "nli", "qwen", "llama", "mistral")}
     ws = M3.run_m3(prov, inputs, embeddings(prov, emb_path), cb["lexicons"], general, out)
@@ -81,6 +94,7 @@ def step_m3(prov, S, cb, emb_path, out: Path, set_name: str) -> list[str]:
 
 
 def step_agreement(prov, S, cb, out: Path, set_name: str) -> list[str]:
+    """Write the index, V12, V6 and disagreement tables into `out`; return log lines comparing them with saved ones."""
     out.mkdir(parents=True)
     inst = {i["id"]: i for i in cb["instruments"]}
     dims = sorted(prov.dimension.unique())
@@ -128,6 +142,7 @@ def step_agreement(prov, S, cb, out: Path, set_name: str) -> list[str]:
 
 
 def main():
+    """Run the chosen steps on the chosen score set and write command.json in each output folder."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", choices=list(SETS), default="final")
     ap.add_argument("--steps", nargs="+", default=["m3", "agreement"], choices=["m3", "agreement"])

@@ -3,6 +3,10 @@
     python src/tier2/format_check.py provisions data/processed/tier2/provisions_v3/provisions.csv
     python src/tier2/format_check.py scores scores_rules.csv --provisions .../provisions.csv
 Exit code 1 and a list of problems if the file does not pass.
+
+This is a file-level check (exact column order, id formats, evidence substrings); common.check_scores is the
+row-level V1 check used inside the methods. SCORE_COLUMNS, METHODS and normalise() defined here are also imported
+by other modules (m3_ws.py, llm_scoring.py, validate.py).
 """
 from __future__ import annotations
 
@@ -31,6 +35,10 @@ def normalise(text: str) -> str:
 
 
 def check_provisions(df: pd.DataFrame, k: int = 5) -> list[str]:
+    """Return the list of problems of a provisions table (empty list = it passes).
+
+    Checks the columns, id formats, duplicates, empty texts, missing originals of translated rows, at most `k`
+    rows per instrument x dimension, and ranks 1..n inside each instrument x dimension."""
     p = []
     if list(df.columns) != PROVISION_COLUMNS:
         return [f"columns {list(df.columns)} != {PROVISION_COLUMNS}"]
@@ -58,6 +66,10 @@ def check_provisions(df: pd.DataFrame, k: int = 5) -> list[str]:
 
 
 def check_scores(df: pd.DataFrame, prov: pd.DataFrame | None = None) -> list[str]:
+    """Return the list of problems of a scores table (empty list = it passes).
+
+    With `prov`, also checks that the rows match the provisions and that every score > 0 has an evidence
+    substring of the provision text (for enforcement, the provision-level score enforcement_text is used)."""
     p = []
     if list(df.columns) != SCORE_COLUMNS:
         return [f"columns {list(df.columns)} != {SCORE_COLUMNS}"]

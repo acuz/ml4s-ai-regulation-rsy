@@ -1,22 +1,31 @@
-"""B6. Tier 1 baselines rerun in the settings of M3: laws WITHOUT headings, mpnet, k = 12, seeds 0 1 2.
+"""Rerun the Tier 1 baselines in the CRR setting and score them with the same metrics as CRR (task B6).
+
+B6. Tier 1 baselines rerun in the settings of CRR: laws WITHOUT headings, mpnet, k = 12, seeds 0 1 2.
 
 Baselines (the code of src/tier1/approaches.py and src/tier1/crr.py, unchanged):
-  kmeans_keywords  k-means clusters of M3 with no LLM: each cluster is named by its 8 top keywords
+  kmeans_keywords  k-means clusters of CRR with no LLM: each cluster is named by its 8 top keywords
   ward             approach A: Ward clustering of the paragraph embeddings
   normative_ward   approach B: A fitted on normative paragraphs only, the rest attached afterwards
   topics_hdbscan   approach C: UMAP + HDBSCAN topics merged into k groups by Ward
   topdown_hleg7    approach F: each paragraph goes to the closest of the HLEG's 7 requirements
   topdown_jobin11  approach F: same with Jobin et al.'s 11 principles
   random           each paragraph gets one of k groups at random (floor for stability and purity)
-and, if --m3-run is given, M3 itself (r0, rc, r1 of the saved run) with the same metrics.
+and, if --m3-run is given, CRR itself (r0, rc, r1 of the saved run; rows named M3_r0, M3_rc, M3_r1) with the
+same metrics.
 
 Metrics, per seed then mean / min / max over seeds: number of dimensions, source purity, largest dimension,
 recall and precision against the validation grid (levels 11 / 18 / 23, thresholds 0.4 / 0.5 / 0.6, matching rule
-of crr.validate: dimension description "label: definition" for M3, "top-3 keywords: 8 keywords" for the
+of crr.validate: dimension description "label: definition" for CRR, "top-3 keywords: 8 keywords" for the
 keyword baselines, the category name for top-down); stability = ARI between seeds.
 
-    python scripts/tier1/baselines.py --run data/processed/tier1/rebuild/laws --out results/tier1/baselines \
+    python scripts/tier1/baselines.py --run data/processed/tier1/rebuild/laws --out results/tier1/baselines \\
         [--m3-run data/processed/m3/laws_nohead --m3-cfg mpnet_kmeans_k12] --device cuda
+
+Inputs:  <run>/corpus.csv, <run>/emb_mpnet.npy; with --m3-run: its corpus.csv and
+         rounds/<cfg>/r0|rc|r1/seed*/dimensions.json (and labels.npy when present)
+Outputs: <out>/per_seed.csv, <out>/summary.csv, <out>/descriptions.json, <out>/labels/<approach>_seed<s>.csv,
+         <out>/command.json
+Seed:    --seeds (default 0 1 2); seed s > 0 fits on a random 80% of the units; top-down baselines are deterministic
 """
 from __future__ import annotations
 
@@ -38,11 +47,13 @@ PRIMARY = ("11", crr.MATCH)
 
 
 def keyword_dims(units, dims):
+    """Return one description per cluster ("kw1 / kw2 / kw3: all 8 keywords") and the keywords of each cluster."""
     kw = ap_.keywords(units.text, dims)
     return [f"{' / '.join(kw[d][:3])}: {', '.join(kw[d])}" for d in sorted(kw)], {int(d): kw[d] for d in kw}
 
 
 def run_baselines(units, emb, seeds, k, encode):
+    """Run every baseline for every seed; return {name: {seed: (labels, dimension descriptions)}}."""
     out = {}                                          # name -> {seed: (labels, descriptions)}
     for s in seeds:
         lab = crr.cluster(emb, "kmeans", k, s)
@@ -63,6 +74,7 @@ def run_baselines(units, emb, seeds, k, encode):
 
 
 def m3_rounds(run: Path, cfg: str):
+    """Load the dimensions (and labels, if saved) of rounds r0, rc, r1 of a saved CRR run, in the format of run_baselines."""
     out = {}
     for rnd in ["r0", "rc", "r1"]:
         for d in sorted((run / "rounds" / cfg / rnd).glob("seed*")):
@@ -75,6 +87,7 @@ def m3_rounds(run: Path, cfg: str):
 
 
 def main():
+    """Run the baselines, score them (and the CRR rounds) and write the per-seed and summary tables."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", type=Path, required=True, help="folder with corpus.csv and emb_mpnet.npy")
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
@@ -92,7 +105,7 @@ def main():
     if "normative" not in units:
         from data import NORMATIVE
         units["normative"] = units.text.str.contains(NORMATIVE)
-    ap_.K = a.k
+    ap_.K = a.k                                       # approaches A-C read the module constant K
     encode = lambda texts: crr.encode("mpnet", texts, "query", a.device)  # noqa: E731
 
     runs = run_baselines(units, emb, a.seeds, a.k, encode)
@@ -110,7 +123,7 @@ def main():
     for name, seeds in {**runs, **m3r}.items():
         u = m3_units if name.startswith("M3_") else units
         for s, (lab, texts) in seeds.items():
-            if lab is None:                           # M3 round without labels.npy: grid metrics only
+            if lab is None:                           # CRR round without labels.npy: grid metrics only
                 base = {"approach": name, "seed": s, "dims": len(texts), "source_purity": np.nan, "largest": np.nan}
             else:
                 base = {"approach": name, "seed": s, "dims": len(set(lab[lab >= 0].tolist())),

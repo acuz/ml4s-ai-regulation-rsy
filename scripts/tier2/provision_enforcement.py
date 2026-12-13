@@ -10,6 +10,14 @@ copied as it is.
 For each method: a NEW folder <out>/<method>/ (layout of src/tier2/check_runner.py), validation on the TEST side,
 index, a check that the index equals the index of the frozen scores (it must: max over provisions, then the law
 level), V13 against the expert. Writes <out>/summary.csv. Deterministic. Refuses to overwrite.
+
+Inputs:  results/tier2/method_runs/{nli,qwen,llama_try5,mistral,ws_validation}/ (main, validation/ and v5/ scores),
+         results/tier2/method_runs/rules_v3/ (score files and index/), the TEST split and validation inputs
+         (through tier2.check_runner), results/tier2/final/v13_sample/{v13_sheet_v2_codified.xlsx,v13_key.csv}
+         (V13 columns are left empty if absent)
+Outputs: <out>/<method>/ for rules, nli, qwen, llama, mistral, m3 (scores, validation_report/, index/),
+         <out>/summary.csv (default <out> = results/tier2/final/scores)
+Seed:    deterministic
 """
 from __future__ import annotations
 

@@ -1,4 +1,6 @@
-"""Validation of Method 3 against the law-heading grid (task A9). The grid is used ONLY here.
+"""Score the CRR dimensions against the law-heading grid: recall and precision per round and seed (task A9).
+
+Validation of CRR against the law-heading grid (task A9). The grid is used ONLY here.
 
     PYTHONPATH=src python scripts/tier1/validate_grid.py [--out results/tier1/m3]
 
@@ -10,6 +12,10 @@ seed with no dimension counts as recall 0), then the mean and min-max over the t
 Runs: laws corpus, rounds r0, rc, r1, without headings (mpnet) and with headings (mpnet; BGE and E5 with headings
 only, flagged in the `model` column). Deterministic (embeddings only, no seed).
 Output: <out>/validation_<round>_<headings>.csv (per seed) and <out>/validation_summary.csv. Refuses to overwrite.
+
+Inputs:  data/processed/m3/laws_nohead/ and data/processed/m3/laws/: rounds/<model>_kmeans_k12/r0|rc|r1/seed*/dimensions.json
+Outputs: <out>/validation_<round>_<headings>.csv, <out>/validation_summary.csv (default --out results/tier1/m3)
+Seed:    deterministic
 """
 from __future__ import annotations
 

@@ -1,14 +1,20 @@
-"""B6 on the scale of A9: the baselines and M3 scored against the grid with the matching rule of
+"""Score the saved baseline and CRR dimensions against the grid with the A9 matching rule (task B6 on the scale of A9).
+
+B6 on the scale of A9: the baselines and CRR scored against the grid with the matching rule of
 scripts/tier1/validate_grid.py (many-to-many, cosine >= 0.5, all-mpnet-base-v2), the rule of the report and of A9.
 
 Reads the dimension descriptions saved by scripts/tier1/baselines.py (<baselines>/descriptions.json), so nothing is
-clustered or asked to the LLM again. Deterministic (embeddings only). Check: the M3 rows must equal A9
+clustered or asked to the LLM again. Deterministic (embeddings only). Check: the CRR rows (M3_*) must equal A9
 (results/tier1/m3/validation_summary.csv, no headings, mpnet).
 
-    PYTHONPATH=src python scripts/tier1/baselines_grid.py --baselines results/tier1/baselines_m3 \
+    PYTHONPATH=src python scripts/tier1/baselines_grid.py --baselines results/tier1/baselines_m3 \\
         --out results/tier1/baselines_grid
 
 Output: <out>/per_seed.csv, <out>/summary.csv (level 11: groups found = recall x 11), <out>/command.json.
+
+Inputs:  <baselines>/descriptions.json (written by scripts/tier1/baselines.py)
+Outputs: <out>/per_seed.csv, <out>/summary.csv, <out>/command.json
+Seed:    deterministic
 """
 from __future__ import annotations
 
@@ -37,6 +43,7 @@ def score(texts: list[str], grid_emb: dict, encode) -> list[dict]:
 
 
 def main():
+    """Score every saved description list, write the tables (refuses a non-empty --out) and print level 11."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--baselines", type=Path, default=Path("results/tier1/baselines_m3"))
     ap.add_argument("--out", type=Path, default=Path("results/tier1/baselines_grid"))

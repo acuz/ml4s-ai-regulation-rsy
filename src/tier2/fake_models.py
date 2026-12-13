@@ -18,6 +18,7 @@ from tier2.common import AXES, level_hypotheses, load_codebook, split_sentences
 
 
 def _has(text, words):
+    """Return the words of the list that appear as whole words in the (lowercased) text."""
     return [w for w in words if re.search(r"(?<!\w)" + re.escape(w.lower()) + r"(?!\w)", text)]
 
 
@@ -58,6 +59,7 @@ class FakeNLI:
     """P(entail) = 0.9 for the hypothesis of the rule-based level, 0.1-0.3 otherwise."""
 
     def __init__(self, cb: dict | None = None, max_tokens: int = 512, seed: int = 0):
+        """Index the level and dimension hypotheses and map each M2 cue to the lexicon that fakes it."""
         self.cb = cb or load_codebook()
         self.max_tokens = max_tokens
         self.rng = np.random.default_rng(seed)
@@ -82,9 +84,11 @@ class FakeNLI:
         self.name = "fake-nli"
 
     def n_tokens(self, text: str) -> int:
+        """Rough token count (1.3 tokens per word), enough for the window logic."""
         return int(len(text.split()) * 1.3)
 
     def _one(self, prem: str, hyp: str) -> float:
+        """Fake P(entail) for one premise/hypothesis pair, from lexicon hits plus small noise."""
         noise = float(self.rng.uniform(0, 0.05))
         if hyp in self.cue_lex:
             kind, words = self.cue_lex[hyp]
@@ -102,6 +106,7 @@ class FakeNLI:
         return 0.2 + noise
 
     def entail(self, premises, hypotheses, mode="entail3"):
+        """Score each (premise, hypothesis) pair; same signature as m2_nli.NLIModel.entail."""
         return np.array([self._one(p, h) for p, h in zip(premises, hypotheses)])
 
 
@@ -110,11 +115,13 @@ class FakeLLM:
     With bad_every=k, every k-th answer has a wrong evidence span (to exercise the retries)."""
 
     def __init__(self, cb: dict | None = None, bad_every: int = 0):
+        """Keep the codebook and a call counter (used to inject a bad answer every k calls)."""
         self.cb = cb or load_codebook()
         self.bad_every, self.n = bad_every, 0
         self.name = "fake-llm"
 
     def generate(self, conversations: list[list[dict]]) -> list[str]:
+        """Answer each conversation with the JSON of the rule-based levels for its PROVISION text."""
         out = []
         for msgs in conversations:
             self.n += 1

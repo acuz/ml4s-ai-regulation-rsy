@@ -1,11 +1,21 @@
-"""M1 try on one side of the tune / test split (codebook changelog 2026-12-04): score the provisions and the
-validation inputs with the current src/tier2/m1_rules.py, then validate. Seconds, no GPU.
+"""M1 try on one side of the tune / test split: score the provisions and validation inputs, then validate.
+
+Codebook changelog 2026-12-04. The provisions and the validation inputs are scored with the current
+src/tier2/m1_rules.py (switches of the chosen scoring version), then src/tier2/validate.py is run on them and
+the validation metrics of all tries in <root>/<side>/ are printed side by side. Seconds, no GPU.
 Output <root>/<side>/<name>/ with a snapshot of m1_rules.py + codebook.yaml. Never overwrites.
 
     .venv/bin/python scripts/tier2/m1_try.py --split data/processed/tier2/split_v1 --side tune \
         --name try1 --root data/processed/tier2/scores_rules_v2
 Final run (frozen rules): --side test --full-provisions .../provisions_v3/provisions.csv
 (also writes all/scores_rules.csv, the deliverable).
+
+Inputs:  <split>/<side>/provisions.csv, <split>/<side>/validation_inputs/{calibration,controls_irrelevant,
+         counterfactuals,v5_sample}.csv, optionally --full-provisions; src/tier2/m1_rules.py, docs/tier2/codebook.yaml
+Outputs: <root>/<side>/<name>/: scores_rules.csv, validation/scores_<input>.csv, v5/rerun/scores_rules.csv,
+         validation_report/, snapshot/ (m1_rules.py, codebook.yaml, switches.json), and with --full-provisions
+         all/scores_rules.csv
+Seed:    deterministic (rules)
 """
 import argparse
 import shutil
@@ -25,6 +35,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def main() -> None:
+    """Score one side of the split with the current M1, validate it and print the comparison of all tries."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", type=Path, required=True)
     ap.add_argument("--side", choices=["tune", "test"], required=True)
@@ -45,6 +56,7 @@ def main() -> None:
     (out / "snapshot" / "switches.json").write_text(__import__("json").dumps(m1_switches(), indent=2) + "\n")
 
     def score(src: Path, dst: Path) -> pd.DataFrame:
+        """Score every row of the provisions file `src` with M1, write the scores to `dst` and return them."""
         prov = pd.read_csv(src, keep_default_na=False)
         df = pd.DataFrame([{"provision_id": r.provision_id, "dimension": r.dimension, "method": "rules",
                             **m1.score(r.text_en, r.dimension, r.instrument_id)} for r in prov.itertuples()])[SCORE_COLUMNS]

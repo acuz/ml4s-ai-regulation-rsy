@@ -29,6 +29,13 @@ The comparison is also written to a file next to the rerun, to keep with the res
   <out>/compare_with_git.csv            Tier 2: one row per file (method, file, status, rows differing, rows)
   <tier1-rerun>/compare_with_git.csv    Tier 1, same columns
   + compare_with_git.command.json       the command, the git commit and the scoring version of the comparison
+
+Inputs:  the job outputs in data/processed/tier2/ (final_B_rel0.5[_v3]/, v10_segments/,
+         llm_tries/llama/test/llama_bf16_try5_final[_v3]/), split_v1/test/,
+         the committed results/tier2/ (and results/tier1/)
+Outputs: --out/<method>/ (default results/tier2_rerun/), <out>/compare_with_git.csv and .command.json,
+         <tier1-rerun>/compare_with_git.csv and .command.json
+Seed:    not random (files are copied, filtered and validated; nothing is sampled)
 """
 from __future__ import annotations
 
@@ -57,6 +64,7 @@ SUF = ""   # "_v3" for a v3 run: set in main()
 
 
 def lf_bytes(path: Path) -> bytes:
+    """Return the bytes of a file with \r\n line endings replaced by \n."""
     return path.read_bytes().replace(b"\r\n", b"\n")
 
 
@@ -79,6 +87,7 @@ def test_side(src: Path, keys_file: Path, dst: Path) -> None:
 
 
 def run(cmd: list[str]) -> None:
+    """Run a Python script of the repository from the repository root; exit with its output if it fails."""
     print("  $", " ".join(str(c) for c in cmd), flush=True)
     r = subprocess.run([sys.executable, *map(str, cmd)], cwd=ROOT, capture_output=True, text=True)
     if r.returncode:
@@ -86,11 +95,13 @@ def run(cmd: list[str]) -> None:
 
 
 def v10(out: Path, method: str) -> None:
+    """Add the V10 check (same content on original and English text) to out/validation_report/."""
     run(["scripts/tier2/v10_originals.py", "--scores", out / f"scores_{method}_v10_segments.csv",
          "--original", out / f"scores_{method}_original.csv", "--out", out / "validation_report"])
 
 
 def collect_nli(src: Path, v10_dir: Path, out: Path) -> None:
+    """Rebuild the NLI folder: copy the scores, keep the test side of the validation inputs, run validate.py and V10."""
     for f in ("scores_nli.csv", "scores_nli_original.csv"):
         copy_lf(src / f, out / f)
     copy_lf(v10_dir / f"scores_nli_v10_segments{SUF}.csv", out / "scores_nli_v10_segments.csv")
@@ -109,6 +120,7 @@ def collect_nli(src: Path, v10_dir: Path, out: Path) -> None:
 
 
 def collect_llama(src: Path, v10_dir: Path, out: Path) -> None:
+    """Rebuild the Llama folder: copy the try outputs, add V10, the raw answers and the enforcement check."""
     for f in ("scores_llama.csv", "scores_llama_original.csv"):
         copy_lf(src / "all" / f, out / f)
     for p in sorted((src / "validation_report").glob("*.csv")):
@@ -191,6 +203,7 @@ def write_report(folder: Path, rows: list) -> None:
 
 
 def main():
+    """Collect the chosen methods into --out, compare them (and the Tier 1 rerun) with git, write the reports."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", choices=["v2", "v3"], help="scoring version of the run (default TIER2_VERSION, else v3)")
     ap.add_argument("--nli-run", type=Path, help="default data/processed/tier2/final_B_rel0.5[_v3]")

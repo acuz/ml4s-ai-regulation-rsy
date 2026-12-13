@@ -17,6 +17,15 @@ Rules only (M1 rerun with the off-by-default switches of src/tier2/m1_rules.py, 
 Also: V9 off-topic recomputed without control EU_GDPR_2016_p0659 x D03, judged relevant by the expert.
 Caveat: the fixes were chosen after reading the 35 V13 items, so V13 after the fixes is optimistic; V1-V11 on
 all TEST rows is the fairer measure. Deterministic (no random choice). Refuses to overwrite.
+
+Inputs:  results/tier2/method_runs/{rules,nli,qwen,llama_try5,mistral,ws_validation}/ (frozen scores, validation/
+         and v5/ files), data/processed/tier2/provisions_v3/provisions.csv and split_v1/test/validation_inputs/,
+         docs/tier2/codebook.yaml (binding of each instrument),
+         results/tier2/final/v13_sample/{v13_sheet_v2_codified.xlsx,v13_key.csv} (required here)
+Outputs: <out>/<method>/<variant>/ (scores, validation_report/, index/), <out>/rules/_<variant>_m1_raw/ (M1 scores
+         before post-processing, for m1_all), <out>/v13_variants.csv
+         (default <out> = results/supplementary/v13_variants)
+Seed:    deterministic
 """
 from __future__ import annotations
 
@@ -100,6 +109,7 @@ def write_m1(folder: Path, switches: dict) -> None:
     m1 = M1(**switches)
 
     def score_file(prov: pd.DataFrame) -> pd.DataFrame:
+        """Score every row of `prov` with this M1 and return the scores in the shared format."""
         rows = [{"provision_id": r.provision_id, "dimension": r.dimension, "method": "rules",
                  **m1.score(r.text_en, r.dimension, r.instrument_id)} for r in prov.itertuples()]
         return pd.DataFrame(rows)[SCORE_COLUMNS]

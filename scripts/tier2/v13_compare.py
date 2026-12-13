@@ -14,6 +14,11 @@ Conventions, fixed before looking at the method scores:
   "no" but scores given) and item 13 (expert "yes" but no scores);
 - LLM majority (stratum E) = the value given by at least 2 of qwen, llama, mistral; no majority -> not used.
 Outputs contain no law text (only ids, dimensions, strata and scores), so they can be committed. Deterministic.
+
+Inputs:  --sheet (expert's codified sheet), --key (item key, rebuilt by scripts/tier2/make_v13_key.py)
+Outputs: <out>/v13_items.csv, <out>/v13_agreement.csv, <out>/v13_by_stratum.csv, <out>/v13_disagreement_axis.csv
+         (default <out> = results/tier2/final/v13)
+Seed:    deterministic
 """
 from __future__ import annotations
 

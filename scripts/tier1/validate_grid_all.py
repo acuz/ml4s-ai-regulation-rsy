@@ -1,4 +1,6 @@
-"""C1. Method 3 on the "all" corpus without titles (laws + abstracts, mpnet + gc, k-means k = 12, seeds 0-2),
+"""Score CRR on the "all" corpus (laws + abstracts) against the law-heading grid with the A9 rule (task C1).
+
+C1. CRR on the "all" corpus without titles (laws + abstracts, mpnet + gc, k-means k = 12, seeds 0-2),
 validated against the law-heading grid with exactly the rule of A9 (scripts/tier1/validate_grid.py): each
 dimension ("label: definition") vs each grid item, all-mpnet-base-v2, match if cosine >= 0.5 (many-to-many);
 recall at 11 / 18 / 23 and precision; per seed, then mean and min-max over the three seeds.
@@ -9,6 +11,12 @@ which has one list for the three seeds (seed column = "reviewed"). Deterministic
 
     PYTHONPATH=src python scripts/tier1/validate_grid_all.py [--out results/tier1/m3/all_noheadings]
 Output: validation_per_seed.csv, validation_summary.csv, command.json. Refuses to overwrite.
+
+Inputs:  data/processed/m3/all_notitles/rounds/mpnet+gc_kmeans_k12/r0|rc|r1/seed*/dimensions.json,
+         data/processed/m3/all_notitles/reviewed_all_notitles.json
+Outputs: <out>/validation_per_seed.csv, <out>/validation_summary.csv, <out>/command.json
+         (default --out results/tier1/m3/all_noheadings)
+Seed:    deterministic
 """
 from __future__ import annotations
 
@@ -29,6 +37,7 @@ ROUNDS = ["r0", "rc", "r1"]
 
 
 def main():
+    """Score every round and the reviewed list, then write the per-seed and summary tables (refuses an existing --out)."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=REPO / "results/tier1/m3/all_noheadings")
     a = ap.parse_args()

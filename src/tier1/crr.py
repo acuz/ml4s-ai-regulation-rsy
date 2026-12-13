@@ -1,13 +1,21 @@
-"""Method 3: cluster first, then let the LLM read the most typical texts of each cluster.
+"""CRR (Cluster–Read–Review), the Tier 1 method: cluster first, then let the LLM read the typical texts of each cluster.
 
-    python src/tier1/crr.py corpus                                            # laws, abstracts, all
-    python src/tier1/crr.py embed    --corpus laws --models mpnet bge e5
-    python src/tier1/crr.py cluster  --corpus laws --models mpnet bge e5 --methods kmeans ward_km hdbscan
-    python src/tier1/crr.py evaluate --corpus laws                            # ARI, NMI between models, purity
-    python src/tier1/crr.py read     --corpus laws --models mpnet --methods kmeans --seeds 0 1 2   # LLM, round r0
-    python src/tier1/crr.py consensus --corpus laws --models mpnet --methods kmeans --seeds 0 1 2  # round rc
-    python src/tier1/crr.py validate --corpus laws --round r0                 # dimensions vs the law-heading grid
-    python src/tier1/crr.py refine   --corpus laws --models mpnet --methods kmeans --revised <reviewed.json>
+In the final setting the texts are embedded with mpnet and clustered with k-means (k = 12). For each cluster a
+local LLM reads the 30 texts closest to the centre plus 10 spread over the rest, and lists the rules they discuss.
+The rules found in at least 2 of 3 clustering seeds are merged into 10-15 dimensions (consensus round rc). A human
+then reviews the dimensions, and a last LLM pass (round r1) refines them. This method was called "Method 3" / "M3" before,
+which is why its output folder is still data/processed/m3/.
+Run from the repository root with the package importable (`pip install -e .` or `PYTHONPATH=src`):
+
+    python -m tier1.crr corpus                                            # laws, abstracts, all
+    python -m tier1.crr embed    --corpus laws --models mpnet bge e5
+    python -m tier1.crr elbow    --corpus laws --models mpnet             # inertia and silhouette for k = 4..30
+    python -m tier1.crr cluster  --corpus laws --models mpnet bge e5 --methods kmeans ward_km hdbscan
+    python -m tier1.crr evaluate --corpus laws                            # ARI, NMI between models, purity
+    python -m tier1.crr read     --corpus laws --models mpnet --methods kmeans --seeds 0 1 2   # LLM, round r0
+    python -m tier1.crr consensus --corpus laws --models mpnet --methods kmeans --seeds 0 1 2  # round rc
+    python -m tier1.crr validate --corpus laws --round r0                 # dimensions vs the law-heading grid
+    python -m tier1.crr refine   --corpus laws --models mpnet --methods kmeans --revised <reviewed.json>
 
 Corpora: "laws" = every legal or policy text in data/ (one English version per instrument, at most 30,000 words
 per document), "abstracts" = OpenAlex + conference abstracts, "all" = both,
@@ -34,7 +42,7 @@ from data import DATA, NORMATIVE, PROC, SOURCES, check_resources, english_blocks
 
 warnings.filterwarnings("ignore", module="umap")
 warnings.filterwarnings("ignore", module="sklearn")
-M3 = PROC / "m3"
+M3 = PROC / "m3"  # output root of CRR; the folder keeps its old name "m3"
 CORPORA = ["laws", "abstracts", "all", "all_bal"]
 CAP_WORDS_PER_DOC, ABSTRACT_WORDS = 30_000, 250
 MODELS = {  # name: (Hugging Face model, prefix for texts, prefix for dimension descriptions)
@@ -46,13 +54,18 @@ METHODS = ["kmeans", "ward_km", "hdbscan"]
 K = 12
 N_CENTRAL, N_SPREAD, READ_WORDS = 30, 10, 120
 MIN_SUPPORT = 5  # a final dimension must be backed by at least this many distinct texts
-# Wide merge (Yahya-style longer list): --wide → round r0w / rcw, 30–50 dims, softer support
+# Wide merge (Yahya-style longer list): --wide → round r0w / rcw, 25–40 dims (WIDE_DIMS), softer support
 WIDE_DIMS = (25, 40)  # upper bound kept modest so the JSON fits in num_predict
 WIDE_MIN_SUPPORT = 3
 
 
 # ---------------------------------------------------------------- corpus
 def law_units() -> pd.DataFrame:
+    """Return the units of every source with an English text, capped at CAP_WORDS_PER_DOC words per document.
+
+    Units are shuffled with seed 0 before the cap, so a long document keeps a random subset of its units
+    (in their original order).
+    """
     rows = []
     for src in SOURCES:
         blocks = english_blocks(src)
@@ -67,6 +80,10 @@ def law_units() -> pd.DataFrame:
 
 
 def abstract_units() -> pd.DataFrame:
+    """Return the OpenAlex and conference abstracts as units ("title. abstract", cut to ABSTRACT_WORDS words).
+
+    Abstracts under 30 words and duplicate titles are dropped.
+    """
     s = pd.read_json(DATA / "scholarship/scholarship_openalex.jsonl", lines=True)
     c = pd.read_json(DATA / "conferences/conferences.jsonl", lines=True)
     df = pd.concat([pd.DataFrame({"source": s.source_name.fillna("unknown"), "bloc": "OpenAlex",
@@ -80,6 +97,7 @@ def abstract_units() -> pd.DataFrame:
 
 
 def build_corpora():
+    """Build the four corpora (laws, abstracts, all, all_bal) and write each to <corpus>/corpus.csv."""
     laws, abstracts = law_units(), abstract_units()
     # 50/50 genres: keep every law unit, draw the same number of abstracts (seed 0)
     all_bal = pd.concat([laws, abstracts.sample(n=len(laws), random_state=0)])
@@ -97,6 +115,7 @@ def build_corpora():
 
 
 def units_of_corpus(corpus: str) -> pd.DataFrame:
+    """Return the saved unit table of a corpus."""
     return pd.read_csv(M3 / corpus / "corpus.csv")
 
 
@@ -105,6 +124,11 @@ _enc = {}
 
 
 def encode(model: str, texts: list[str], kind: str = "text", device: str = "cpu") -> np.ndarray:
+    """Return unit-norm embeddings of `texts` with one of MODELS; each model is loaded once.
+
+    `kind` is "text" for corpus units or "query" for dimension descriptions (E5 needs a different prefix
+    for each). A "+gc" suffix is ignored here: genre-centring is done in `embeddings`.
+    """
     model = model.removesuffix("+gc")
     name, p_text, p_query = MODELS[model]
     if model not in _enc:
@@ -137,6 +161,7 @@ def embeddings(corpus: str, model: str, device: str = "cpu") -> np.ndarray:
 
 # ---------------------------------------------------------------- clustering
 def ward(x, k):
+    """Cluster the rows of `x` into k groups (fewer if there are fewer rows) with Ward linkage; return the labels."""
     return AgglomerativeClustering(n_clusters=min(k, len(x)), linkage="ward").fit_predict(x)
 
 
@@ -162,10 +187,15 @@ def cluster(emb: np.ndarray, method: str, k: int, seed: int) -> np.ndarray:
 
 
 def config_dir(corpus, model, method, k=K):
+    """Return the folder of the cluster labels of one (corpus, model, method, k) configuration."""
     return M3 / corpus / "clusters" / f"{model}_{method}_k{k}"
 
 
 def run_clustering(corpus, models, methods, k, seeds, device):
+    """Cluster the corpus for every model, method and seed; save seed<s>.npy and the keywords of seed 0.
+
+    Seeds whose labels are already saved are skipped.
+    """
     units = units_of_corpus(corpus)
     for model in models:
         emb = embeddings(corpus, model, device)
@@ -191,6 +221,10 @@ def knee(ks, inertia) -> int:
 
 
 def elbow(corpus, models):
+    """Fit k-means for k in K_RANGE and save inertia and silhouette (elbow.csv, elbow.png) to help choose k.
+
+    The silhouette is computed on a random subset of 5,000 units (seed 0) to keep it fast.
+    """
     from sklearn.metrics import silhouette_score
     import matplotlib
     matplotlib.use("Agg")
@@ -223,11 +257,17 @@ def elbow(corpus, models):
 
 # ---------------------------------------------------------------- evaluation
 def purity(units, labels, col):
+    """Return the size-weighted share of the most frequent `col` value (e.g. source) in each cluster."""
     g = units.assign(dim=labels).groupby("dim")[col]
     return float((g.agg(lambda s: s.value_counts(normalize=True).iloc[0]) * g.size()).sum() / len(units))
 
 
 def evaluate(corpus):
+    """Summarise every saved clustering of a corpus and write clustering_summary.csv.
+
+    For each configuration: ARI between seeds, source / genre purity, share of the largest cluster, and NMI with
+    the same method on the other embedding models. Also prints the ARI between seeds of each LLM round.
+    """
     units = units_of_corpus(corpus)
     rows, seed0 = [], {}
     for d in sorted((M3 / corpus / "clusters").iterdir()):
@@ -305,6 +345,11 @@ def shown_texts(emb, members, centre):
 
 
 def read_clusters(llm, units, emb, labels, seed, cache_path) -> list[dict]:
+    """Ask the LLM to list the rules discussed in each cluster and return the grounded ones.
+
+    Answers are cached per cluster in `cache_path`. A rule is kept only if it cites at least 3 of the texts
+    shown; its "units" are the indices of those texts in the corpus.
+    """
     cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
     rules = []
     for c in np.unique(labels):
@@ -374,6 +419,11 @@ def finalise(model, units, emb, rules, tax, out, meta, min_support: int = MIN_SU
 
 
 def run_llm(corpus, model, method, k, seeds, ollama, revised=None, wide: bool = False):
+    """Run round r0 (or r0w with `wide`) for each clustering seed: read the clusters, merge the rules, finalise.
+
+    With `revised` (the reviewed dimensions JSON), run round r1 instead: the LLM keeps the reviewed dimensions
+    and adds only what the rules need. Each round retries the merge up to 3 times if the taxonomy is invalid.
+    """
     units = units_of_corpus(corpus)
     emb = embeddings(corpus, model)
     run = M3 / corpus / "rounds" / f"{model}_{method}_k{k}"
@@ -482,7 +532,7 @@ GRID_18 = ["Prohibited practices", "Risk classification", "Risk & impact assessm
            "Data governance & privacy", "Non-discrimination", "Transparency & labelling", "Explainability",
            "Human oversight", "AI literacy", "Documentation & conformity", "General-purpose models", "Copyright & IP",
            "Rights, redress & liability", "Supervisory authority & powers", "Innovation & sandboxes", "Sectoral use",
-           "Societal & environmental well-being"]  # = values of DIM23_TO_18 in gold_ari.py
+           "Societal & environmental well-being"]  # = values of DIM23_TO_18 in history/src/gold_ari.py
 THRESHOLDS = (0.4, 0.5, 0.6)  # 0.5 = primary (MATCH), 0.4 / 0.6 = pre-announced sensitivity
 
 
@@ -534,6 +584,7 @@ def validate(corpus, rnd="r0", root=None, tag=""):
 
 
 def main():
+    """Parse the command line and run one step of CRR (see the usage lines at the top of this file)."""
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=["corpus", "embed", "elbow", "cluster", "evaluate", "read", "consensus",
                                      "validate", "refine"])

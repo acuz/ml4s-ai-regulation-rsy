@@ -11,7 +11,13 @@ and checks its SHA-256, so you get byte-for-byte the files we used.
 
 Some sites block automatic downloads (EUR-Lex, law.go.kr, CAC, Senado...). For those the script prints the
 URL and the exact place where to save the file by hand; run --check afterwards.
-A file whose hash differs is never overwritten: the new download is kept next to it as <name>.mismatch.
+A file that is already there is never downloaded again nor overwritten: if its hash differs, the script only
+reports it (expected and actual SHA-256) and exits with code 1.
+
+Inputs:  data/raw/SOURCES.csv; with --write-sources: SOURCES of src/data.py, <from-dir>/policy/manifest.csv,
+         <from-dir>/national_laws/manifest.csv and the local copies of the texts
+Outputs: the raw texts under --dest (default data/raw/); with --write-sources: data/raw/SOURCES.csv
+Seed:    not random
 """
 from __future__ import annotations
 
@@ -46,6 +52,7 @@ UA = "Mozilla/5.0 (research reproduction; CS-433 EPFL)"
 
 
 def sha256(path: Path) -> str:
+    """Return the SHA-256 hex digest of a file, read in chunks of 1 MiB."""
     h = hashlib.sha256()
     with open(path, "rb") as f:
         for b in iter(lambda: f.read(1 << 20), b""):
@@ -90,12 +97,17 @@ def write_sources(data_dir: Path):
 
 
 def fetch(url: str, dest: Path, timeout: int = 60) -> None:
+    """Download `url` into `dest`, sending the User-Agent UA (some official sites refuse requests without one)."""
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/pdf,text/html,*/*"})
     with urllib.request.urlopen(req, timeout=timeout) as r, open(dest, "wb") as f:
         f.write(r.read())
 
 
 def main():
+    """Download the missing texts (unless --check), check every SHA-256, list what must be fetched by hand.
+
+    Exits with code 1 if a file is missing or has another hash. With --write-sources, rebuild SOURCES.csv instead.
+    """
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dest", type=Path, default=ROOT / "data/raw", help="where the raw texts go (default data/raw)")
     ap.add_argument("--check", action="store_true", help="only check the hashes of the files already there")

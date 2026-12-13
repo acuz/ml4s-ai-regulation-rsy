@@ -1,4 +1,6 @@
-"""V10 on the same content (codebook changelog 2026-12-07): for the non-English rows of provisions.csv,
+"""Build the V10 input where text_en and text_original cover the same content (codebook changelog 2026-12-07).
+
+For the non-English rows of provisions.csv,
 text_original is the whole original segment(s) the provision was translated from, so it holds more than
 text_en (2-5 times longer). This writes the same rows with text_en replaced by the English translation of the
 SAME segment(s) (Tier 1 translations, data/processed/translations/<source>.jsonl, field "english").
@@ -10,6 +12,11 @@ Scoring text_en of this file and text_original of provisions.csv compares the sa
 
 Output: same columns as provisions.csv (text_en = English segment), plus text_en_provision (the old text_en).
 Refuses to overwrite. Checks that the rebuilt text_en and text_original equal those of provisions.csv.
+
+Inputs:  --provisions (provisions.csv), the Tier 2 instrument texts (via docs/tier2/codebook.yaml and the Tier 1
+         sources), data/processed/translations/<source>.jsonl
+Outputs: --out (non-English rows only, e.g. data/processed/tier2/v10_segments/provisions_v10.csv)
+Seed:    not random
 """
 from __future__ import annotations
 
@@ -50,6 +57,7 @@ def english_segments() -> dict[str, tuple[str, str, str]]:
 
 
 if __name__ == "__main__":
+    # no main() function: the command-line part of the script runs here
     ap = argparse.ArgumentParser()
     ap.add_argument("--provisions", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)

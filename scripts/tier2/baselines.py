@@ -1,9 +1,8 @@
 """Trivial baselines (task A4): methods that do not read the text, to show which checks reject them.
 
-    PYTHONPATH=src python scripts/tier2/baselines.py [--out-root results/tier2/final]
-
-Writes results/tier2/final/baseline_<name>/ (scores in the shared format on all provisions and all validation inputs,
-validation_report/ on the TEST side, index/) and prints checks passed next to the six methods. CPU only, seed 0.
+Each baseline scores every provision and every validation input in the shared score format, then is validated
+on the TEST side and indexed with the same code as the six real methods (tier2.check_runner). The script prints
+the failed checks of each baseline and a table of checks passed next to the six methods. CPU only.
 
 1. constant: every row relevant; each axis = the most frequent level among the rules' relevant rows
    (results/tier2/method_runs/rules/scores_rules.csv, all 1,320 rows; the levels are printed). Evidence = first sentence.
@@ -17,6 +16,16 @@ validation_report/ on the TEST side, index/) and prints checks passed next to th
 3. random: relevant with probability 0.35 (the rules' relevant share); each axis uniform in {0, 1, 2, 3}.
    The draw of a row depends only on seed 0 and its (provision_id, dimension) (crc32), so a rerun gives the same
    scores and an edited provision (id__CF<n>) gets a new, independent draw.
+
+    PYTHONPATH=src python scripts/tier2/baselines.py [--out-root results/tier2/final]
+
+Inputs:  data/processed/tier2/provisions_v3/provisions.csv (all provisions, with score_bm25),
+         data/processed/tier2/split_v1/test/validation_inputs/{calibration,counterfactuals,controls_irrelevant,
+         v5_sample}.csv, results/tier2/method_runs/rules/scores_rules.csv,
+         results/tier2/method_runs/<method>/validation_report/validation_summary.csv (the six methods)
+Outputs: results/tier2/final/baseline_<name>/ (scores in the shared format on all provisions and all validation
+         inputs, validation_report/ on the TEST side, index/), for name in constant, bm25_rank, random
+Seed:    0 (random baseline: one generator per row, seeded by [0, crc32(provision_id|dimension)])
 """
 from __future__ import annotations
 

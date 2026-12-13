@@ -1,5 +1,8 @@
 """Tier 1 data: source texts, translation of non-English laws, paragraph corpus balanced by jurisdiction bloc.
 
+This module lists the 26 source documents (SOURCES), extracts their text blocks from PDF or HTML,
+translates the non-English laws with a local LLM, and cuts the texts into units of 40-250 words.
+
     python src/data.py translate      # once; Qwen 7B via Ollama, cached in data/processed/translations/
     python src/data.py corpus         # writes data/processed/t1/corpus_<variant>.csv
 
@@ -87,6 +90,7 @@ PAGE_NOISE = re.compile(r"^(법제처\s+\d+\s+국가법령정보센.*|터|—\s*
 
 
 def clean(text: str) -> str:
+    """Join words hyphenated across a line break, collapse all whitespace, and return the stripped text."""
     return re.sub(r"\s+", " ", re.sub(r"-\n(\w)", r"\1", text)).strip()
 
 
@@ -110,6 +114,7 @@ def extract(src: Source) -> list[str]:
 
 
 def english_blocks(src: Source) -> list[str] | None:
+    """Return the English text blocks of a source (extracted or from its cached translation), or None if missing."""
     if src.lang == "en":
         return extract(src) if (DATA / src.path).exists() else None
     path = TRANSLATIONS / f"{src.id}.txt"
@@ -137,6 +142,10 @@ Output only the English translation, nothing else.
 
 
 def segments(blocks: list[str], max_chars: int) -> list[str]:
+    """Group consecutive blocks into newline-joined segments of at most `max_chars` characters (one LLM call each).
+
+    A single block longer than `max_chars` is kept whole in its own segment.
+    """
     out, cur = [], []
     for b in blocks:
         if cur and sum(map(len, cur)) + len(b) > max_chars:
@@ -233,6 +242,11 @@ def units_of(blocks: list[str]) -> list[str]:
 
 
 def build_corpus(variant: str) -> pd.DataFrame:
+    """Build the unit table of one corpus variant (see VARIANTS) and return it with unit ids.
+
+    Units of general laws (GDPR, DSA, ...) are kept only if they mention AI. In capped variants, units are
+    shuffled with seed 0 and each bloc keeps units until it reaches CAP_WORDS_PER_BLOC words.
+    """
     tags, capped = VARIANTS[variant]
     rows = []
     for src in SOURCES:

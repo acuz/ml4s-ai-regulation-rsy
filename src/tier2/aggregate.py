@@ -1,7 +1,9 @@
-"""Tier 2, person C: aggregation of one method's scores into the index per jurisdiction, index sensitivity (V12),
-agreement between methods (V6, Krippendorff ordinal alpha) and the list of large disagreements.
-Follows the codebook (aggregation) and the validation protocol (V6, V12). Method-agnostic: reads score files in
-the shared format (format_check.SCORE_COLUMNS), so it works for rules, nli, qwen, llama, mistral and ws.
+"""Tier 2: aggregate a method's provision scores into the index per jurisdiction, and compare the methods.
+
+Written by person C. Covers the aggregation into the index per jurisdiction, index sensitivity (V12), agreement
+between methods (V6, Krippendorff ordinal alpha) and the list of large disagreements. Follows the codebook
+(aggregation) and the validation protocol (V6, V12). Method-agnostic: reads score files in the shared format
+(format_check.SCORE_COLUMNS), so it works for rules, nli, qwen, llama, mistral and ws.
 
 Aggregation (codebook):
   instrument x dimension   max per axis over the relevant provisions (0 if none)
@@ -22,10 +24,12 @@ LLMS = ["qwen", "llama", "mistral"]
 
 
 def read(path) -> pd.DataFrame:
+    """Read a CSV file with empty cells kept as "" (not NaN)."""
     return pd.read_csv(path, keep_default_na=False)
 
 
 def as_bool(s: pd.Series) -> pd.Series:
+    """Return True where the value is True or the text "true" (any case), False elsewhere."""
     return s.astype(str).str.lower().eq("true")
 
 
@@ -61,6 +65,10 @@ def instrument_scores(df: pd.DataFrame, prov: pd.DataFrame, dims: list[str], ove
 
 def jurisdiction_scores(inst: pd.DataFrame, instruments: dict, w_axes=(1, 1, 1), soft_weight: float = 0.5,
                         italy_with_eu: bool = False) -> pd.DataFrame:
+    """Return the jurisdiction x dimension table: the best weighted instrument score and that instrument's row.
+
+    w_axes: weights of (strength, breadth, enforcement) in the score. soft_weight: weight of soft and proposal
+    instruments. italy_with_eu: the EU instruments also count for Italy."""
     ws, wb, we = w_axes
     t = inst.copy()
     # codebook law_level_backstop, applied at aggregation (changelog 2026-12-11): a cell with a binding duty
@@ -69,7 +77,7 @@ def jurisdiction_scores(inst: pd.DataFrame, instruments: dict, w_axes=(1, 1, 1),
     law = t.instrument_id.map(lambda i: int(instruments[i]["general_enforcement"]))
     t["enforcement"] = np.where(t.strength >= 2, np.maximum(t.enforcement, law), t.enforcement)
     t["score"] = (ws * t.strength + wb * t.breadth + we * t.enforcement) / (3 * (ws + wb + we))
-    weight = {**BINDING_WEIGHT, "soft": soft_weight, "proposal": soft_weight}
+    weight = {**BINDING_WEIGHT, "soft": soft_weight, "proposal": soft_weight}  # proposals follow the soft weight
     t["jurisdiction"] = t.instrument_id.map(lambda i: instruments[i]["jurisdiction"])
     t["weight"] = t.instrument_id.map(lambda i: weight[instruments[i]["binding"]])
     t["weighted"] = t.score * t.weight
@@ -82,6 +90,9 @@ def jurisdiction_scores(inst: pd.DataFrame, instruments: dict, w_axes=(1, 1, 1),
 
 
 def results_table(df, prov, instruments, dims, method) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Return the jurisdiction x dimension results (Italy national-only and Italy+EU) and the index per jurisdiction.
+
+    The index is the mean score over the dimensions; only the 8 jurisdictions of RANKED get a rank."""
     inst = instrument_scores(df, prov, dims)
     j = jurisdiction_scores(inst, instruments)
     j_it = jurisdiction_scores(inst, instruments, italy_with_eu=True)
@@ -100,6 +111,7 @@ def v12_sensitivity(df, prov, instruments, dims, method) -> pd.DataFrame:
     from scipy.stats import spearmanr
 
     def ranking(inst, **kw):
+        """Return the mean weighted score of each RANKED jurisdiction under the choices `kw`."""
         j = jurisdiction_scores(inst, instruments, **kw)
         return j[j.jurisdiction.isin(RANKED)].groupby("jurisdiction").score_weighted.mean().reindex(RANKED)
 
@@ -120,6 +132,7 @@ def v12_sensitivity(df, prov, instruments, dims, method) -> pd.DataFrame:
 
 # ----------------------------------------------------------------------------------------- agreement (V6)
 def alpha_ordinal(M: np.ndarray) -> float:
+    """Return Krippendorff's ordinal alpha of a methods x rows matrix (NaN if every value is the same)."""
     import krippendorff
     M = M.astype(float)
     if np.nanstd(M) == 0:
@@ -145,6 +158,7 @@ def agreement(S: dict[str, pd.DataFrame], rows: np.ndarray, label: str) -> pd.Da
 
 
 def disagreements(S: dict[str, pd.DataFrame], prov: pd.DataFrame, gap: int = 2) -> pd.DataFrame:
+    """List the rows and axes where the highest and lowest method scores differ by at least `gap` levels."""
     rows = []
     for axis in ("strength", "breadth", "enforcement"):
         M = pd.DataFrame({m: S[m][axis].to_numpy() for m in S})

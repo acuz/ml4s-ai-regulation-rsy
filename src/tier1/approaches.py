@@ -1,7 +1,10 @@
-"""Tier 1 approaches. Each one assigns every paragraph of a corpus variant to a dimension, so all are comparable.
+"""Tier 1 approaches A-F: other ways than CRR (src/tier1/crr.py) to find the dimensions, kept for comparison.
 
-    python src/tier1/approaches.py A B C F --variant core --seeds 0 1 2 3 4     # embeddings only (minutes)
-    python src/tier1/approaches.py E D --variant core --seeds 0 1 2             # local LLM (hours, run alone)
+Each one assigns every paragraph of a corpus variant to a dimension, so all are comparable.
+Run from the repository root with the package importable (`pip install -e .` or `PYTHONPATH=src`):
+
+    python -m tier1.approaches A B C F --variant core --seeds 0 1 2 3 4     # embeddings only (minutes)
+    python -m tier1.approaches E D --variant core --seeds 0 1 2             # local LLM (hours, run alone)
 
   A  baseline   Ward clustering of paragraph embeddings
   B  normative  A built on normative paragraphs only (shall/must/should...), the rest attached afterwards
@@ -41,6 +44,7 @@ _enc = None
 
 
 def encode(texts: list[str], device: str = "cuda") -> np.ndarray:
+    """Return unit-norm all-mpnet-base-v2 embeddings of `texts`; the model is loaded once and kept in `_enc`."""
     global _enc
     if _enc is None:
         check_resources("load embedding model")
@@ -50,6 +54,10 @@ def encode(texts: list[str], device: str = "cuda") -> np.ndarray:
 
 
 def load(variant: str, device: str = "cuda") -> tuple[pd.DataFrame, np.ndarray]:
+    """Return the corpus table of a variant and its embeddings, cached in emb_<variant>.npy.
+
+    The cache is reused only if it has one row per unit; otherwise the embeddings are recomputed.
+    """
     units = pd.read_csv(T1 / f"corpus_{variant}.csv")
     cache = T1 / f"emb_{variant}.npy"
     if cache.exists() and len(np.load(cache)) == len(units):
@@ -60,10 +68,12 @@ def load(variant: str, device: str = "cuda") -> tuple[pd.DataFrame, np.ndarray]:
 
 
 def ward(x: np.ndarray, k: int) -> np.ndarray:
+    """Cluster the rows of `x` into k groups (fewer if there are fewer rows) with Ward linkage; return the labels."""
     return AgglomerativeClustering(n_clusters=min(k, len(x)), linkage="ward").fit_predict(x)
 
 
 def sample(n: int, seed: int) -> np.ndarray:
+    """Return the sorted indices to fit on: all n for seed 0, a random 80% (drawn with `seed`) otherwise."""
     return np.arange(n) if seed == 0 else np.sort(np.random.default_rng(seed).choice(n, int(0.8 * n), replace=False))
 
 
@@ -77,6 +87,11 @@ def extend(emb: np.ndarray, idx: np.ndarray, labels: np.ndarray) -> np.ndarray:
 
 
 def keywords(texts: pd.Series, labels: np.ndarray, n: int = 8) -> dict:
+    """Return the n top keywords of each cluster, as {label: [keywords]}.
+
+    Each cluster's texts are joined into one document; words and bigrams are ranked by a class-based TF-IDF
+    (term share in the cluster times log(1 + n_clusters / clusters containing the term)).
+    """
     docs = texts.groupby(labels).apply(" ".join)
     vec = CountVectorizer(stop_words="english", ngram_range=(1, 2), min_df=2)
     tf = vec.fit_transform(docs).toarray().astype(float)
@@ -86,11 +101,13 @@ def keywords(texts: pd.Series, labels: np.ndarray, n: int = 8) -> dict:
 
 
 def keyword_taxonomy(units, dims) -> list[dict]:
+    """Return a taxonomy for embedding-only approaches: each dimension is labelled by its 3 top keywords."""
     kw = keywords(units.text, dims)
     return [{"id": int(d), "label": " / ".join(kw[d][:3]), "keywords": kw[d]} for d in sorted(kw)]
 
 
 def save(variant, approach, seed, units, dims, taxonomy, meta):
+    """Write labels.csv, taxonomy.json and meta.json of one run and return its folder."""
     out = RUNS / variant / approach / f"seed{seed}"
     out.mkdir(parents=True, exist_ok=True)
     pd.DataFrame({"unit_id": units.unit_id, "dim": dims}).to_csv(out / "labels.csv", index=False)
@@ -101,17 +118,26 @@ def save(variant, approach, seed, units, dims, taxonomy, meta):
 
 # ---------------------------------------------------------------- A, B, C, F (embeddings only)
 def approach_A(units, emb, seed):
+    """Approach A: Ward clustering of the paragraph embeddings into K dimensions; return (labels, meta)."""
     idx = sample(len(units), seed)
     return extend(emb, idx, ward(emb[idx], K)), {}
 
 
 def approach_B(units, emb, seed):
+    """Approach B: Ward clustering of the normative paragraphs only; the others get the nearest centroid.
+
+    Return (labels, meta), where meta gives the number of paragraphs the clustering was fitted on.
+    """
     idx = sample(len(units), seed)
     idx = idx[units.normative.values[idx]]
     return extend(emb, idx, ward(emb[idx], K)), {"fitted_on": int(len(idx))}
 
 
 def approach_C(units, emb, seed):
+    """Approach C: UMAP + HDBSCAN topics, whose centroids are merged into K dimensions by Ward; return (labels, meta).
+
+    Noise paragraphs (HDBSCAN label -1) get the topic of the nearest centroid before the merge.
+    """
     idx = sample(len(units), seed)
     import umap  # PCA does not keep the density structure HDBSCAN needs (tested: 1 topic with 90% of paragraphs)
     low = umap.UMAP(n_components=5, n_neighbors=15, min_dist=0.0, metric="cosine", random_state=seed).fit_transform(emb[idx])
@@ -132,6 +158,10 @@ FRAMEWORKS = {
 
 
 def approach_F(units, emb, framework):
+    """Approach F: give each paragraph the closest category of an existing framework; return (labels, taxonomy).
+
+    Deterministic, so it takes a framework name ("hleg7" or "jobin11") instead of a seed.
+    """
     cats = FRAMEWORKS[framework]
     dims = (emb @ encode([f"AI regulation: {c}" for c in cats]).T).argmax(1)
     return dims, [{"id": i, "label": c} for i, c in enumerate(cats)]
@@ -139,15 +169,22 @@ def approach_F(units, emb, framework):
 
 # ---------------------------------------------------------------- LLM (Ollama)
 class LLM:
+    """Client for a local Ollama model that returns JSON and logs token counts of every call."""
+
     def __init__(self, model: str, log):
+        """Store the Ollama model name and the path of the jsonl token log."""
         self.model, self.log = model, log
 
     def __call__(self, prompt, step, seed=0, max_tokens=1024, num_ctx=8192) -> dict:
+        """Send `prompt` at temperature 0 and return the parsed JSON answer, or {} if it is not a JSON object.
+
+        `step` is a tag written to the token log next to the counts of this call.
+        """
         body = {"model": self.model, "prompt": prompt, "format": "json", "stream": False,
                 "options": {"temperature": 0, "seed": seed, "num_ctx": num_ctx, "num_predict": max_tokens}}
         req = urllib.request.Request("http://localhost:11434/api/generate", json.dumps(body).encode())
         r = json.loads(urllib.request.urlopen(req, timeout=1800).read())
-        with self.log.open("a") as f:  # token counts -> cost estimate of a paid API (evaluate.py)
+        with self.log.open("a") as f:  # token counts -> cost estimate of a paid API (history/src/evaluate.py)
             f.write(json.dumps({"step": step, "in": r.get("prompt_eval_count", 0), "out": r.get("eval_count", 0),
                                 "s": round(r.get("total_duration", 0) / 1e9, 1)}) + "\n")
         try:
@@ -181,11 +218,16 @@ CONTROL_PROMPT = "From your general knowledge only (no documents), propose 10-15
 
 
 def provisions(raw: dict) -> list[dict]:
+    """Return the well-formed provisions of an LLM answer (object, type, addressee, quote as strings).
+
+    Items that are not dicts or have an empty "object" are dropped.
+    """
     return [{k: str(p.get(k, "")).strip() for k in ("object", "type", "addressee", "quote")}
             for p in raw.get("provisions") or [] if isinstance(p, dict) and str(p.get("object", "")).strip()]
 
 
 def norm(s: str) -> str:
+    """Lowercase, collapse whitespace and keep only letters, digits and spaces (to check quotes verbatim)."""
     return re.sub(r"[^a-z0-9 ]", "", re.sub(r"\s+", " ", s.lower())).strip()
 
 
@@ -205,6 +247,10 @@ def cached_map(path, items, fn) -> list[dict]:
 
 
 def name_clusters(llm, texts, labels, emb, step, seed) -> list[dict]:
+    """Ask the LLM to name and define each cluster from its 15 texts closest to the centroid; return one dict per cluster.
+
+    If the LLM gives no label, the most central text is used as the label.
+    """
     out = []
     for c in np.unique(labels):
         idx = np.where(labels == c)[0]
@@ -216,7 +262,10 @@ def name_clusters(llm, texts, labels, emb, step, seed) -> list[dict]:
 
 
 def problems(tax: dict, n_dims: tuple[int, int] = (10, 15), n_subs: tuple[int, int] = (2, 6)) -> list[str]:
-    """n_dims / n_subs = accepted (min, max) counts (defaults match the short Method 3 list)."""
+    """Return the list of problems of an LLM taxonomy (wrong number of dimensions, bad dimensions); empty if valid.
+
+    n_dims / n_subs = accepted (min, max) counts (defaults match the short CRR list).
+    """
     lo, hi = n_dims
     slo, shi = n_subs
     dims = tax.get("dimensions") or []
@@ -238,6 +287,13 @@ def assign(emb, tax: dict, device="cpu") -> np.ndarray:
 
 
 def approach_E(units, emb, seed, llm, cache):
+    """Approach E: LLM map-reduce over chunks of ~1500 words; return (labels, dimensions, meta).
+
+    Map: the LLM extracts provisions per chunk; only provisions whose quote appears verbatim in the chunk are kept.
+    Reduce: provisions are clustered into 40 themes, named by the LLM, and the LLM groups the themes into
+    10-15 dimensions (up to 3 attempts). Paragraphs go to the nearest sub-dimension. A no-document control
+    taxonomy is stored in meta.
+    """
     chunks, cur = [], []
     for _, u in units.iterrows():  # consecutive paragraphs of the same source, ~1500 words
         if cur and (u.source != cur[0].source or sum(c.n_words for c in cur) + u.n_words > 1500):
@@ -247,6 +303,7 @@ def approach_E(units, emb, seed, llm, cache):
     chunks.append(cur)
 
     def extract(ch):
+        """Return the grounded provisions the LLM finds in one chunk."""
         text = " ".join(u.text for u in ch)
         provs = provisions(llm(MAP_PROMPT.format(source=ch[0].source, text=text, fields=FIELDS, quote=QUOTE, n=6),
                                "E_map"))
@@ -270,9 +327,15 @@ def approach_E(units, emb, seed, llm, cache):
 
 
 def approach_D(units, emb, seed, llm, cache):
+    """Approach D: the LLM extracts provisions of each normative paragraph; provisions are clustered into K dimensions.
+
+    A paragraph takes the most frequent dimension of its provisions; paragraphs without provisions get the
+    nearest centroid. Return (labels, named clusters, meta).
+    """
     norm_units = units[units.normative].to_dict("records")
 
     def extract(u):
+        """Return the provisions the LLM finds in one paragraph (no quote asked)."""
         prompt = MAP_PROMPT.format(source=u["source"], text=u["text"], fields=FIELDS, quote="", n=3)
         return {"unit_id": u["unit_id"], "provisions": provisions(llm(prompt, "D_map", max_tokens=400, num_ctx=4096))}
     provs = [(r["unit_id"], p) for r in cached_map(cache / "map_D.jsonl", norm_units, extract) for p in r["provisions"]]
@@ -290,6 +353,7 @@ def approach_D(units, emb, seed, llm, cache):
 
 
 def main():
+    """Parse the command line and run the chosen approaches for every seed (F once per framework)."""
     ap = argparse.ArgumentParser()
     ap.add_argument("approaches", nargs="+", choices=list("ABCDEF"))
     ap.add_argument("--variant", default="core")

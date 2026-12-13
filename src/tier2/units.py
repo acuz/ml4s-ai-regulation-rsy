@@ -1,5 +1,8 @@
 """Split each Tier 2 instrument into provisions, exactly as Tier 1 cut its units (data.units_of),
 but on the full text (no 30,000-word cap) and keeping, for translated texts, the original segment(s).
+
+build_units() returns one row per provision; units_with_blocks() reproduces data.units_of while tracking which
+text blocks each unit comes from, and block_segments() maps those blocks back to the original-language segments.
 """
 from __future__ import annotations
 
@@ -26,6 +29,7 @@ def units_with_blocks(blocks: list[str]) -> list[tuple[str, list[int]]]:
             units.append((" ".join(cur), idx))
             cur, idx = [], []
     out = [(" ".join(w[k:k + MAX_WORDS]), ix) for u, ix in units for w in [u.split()] for k in range(0, len(w), MAX_WORDS)]
+    # safety net: Tier 2 must cut provisions exactly like Tier 1, so fail loudly if the two codes ever differ
     assert [u for u, _ in out] == units_of(blocks), "drifted from data.units_of"
     return out
 

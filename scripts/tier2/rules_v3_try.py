@@ -1,5 +1,9 @@
 """Rules v3: one try of M1 with a set of switches (src/tier2/m1_rules.py) on one side of split_v1.
 
+Each try scores the side's provisions and validation inputs with M1(**switches), runs src/tier2/validate.py on
+them and appends one summary line (checks passed, failed checks, V13 on the side's expert items, agreement with
+Qwen on relevance) to tries.csv, so the tries can be compared.
+
     PYTHONPATH=src python scripts/tier2/rules_v3_try.py --name try1 --switches '{"law_level_enforcement": false}'
     PYTHONPATH=src python scripts/tier2/rules_v3_try.py --name final --side test --switches '<frozen v3 switches>'
 
@@ -9,6 +13,13 @@ once, with the frozen switches (--side test also scores all 1,320 provisions int
 Output: <root>/<side>/<name>/ (scores, validation inputs, V5 rerun, validation_report/, snapshot of m1_rules.py,
 codebook.yaml and the switches) and one line appended to <root>/<side>/tries.csv. Never overwrites a try.
 Deterministic (no seed).
+
+Inputs:  data/processed/tier2/split_v1/<side>/ (provisions.csv, validation_inputs/), split_v1/split.csv,
+         data/processed/tier2/provisions_v3/provisions.csv (--side test),
+         results/tier2/method_runs/qwen/scores_qwen.csv,
+         results/tier2/final/v13_sample/ (expert sheet and key; V13 columns empty if absent)
+Outputs: <root>/<side>/<name>/ and <root>/<side>/tries.csv (default <root> = data/processed/tier2/scores_rules_v3)
+Seed:    deterministic
 """
 from __future__ import annotations
 
@@ -60,7 +71,7 @@ def validate(side: Path, out: Path) -> pd.DataFrame:
            "--provisions", str(side / "provisions.csv"), "--scores", str(out / "scores_rules.csv"),
            "--inputs", str(side / "validation_inputs"), "--input-scores", str(out / "validation"),
            "--rerun-scores", str(out / "v5/rerun/scores_rules.csv"), "--out", str(out / "validation_report")]
-    subprocess.run(cmd, check=True, capture_output=True, text=True)
+    subprocess.run(cmd, check=True, capture_output=True, text=True)  # output not shown; raises if validate.py fails
     return pd.read_csv(out / "validation_report/validation_summary.csv", keep_default_na=False)
 
 

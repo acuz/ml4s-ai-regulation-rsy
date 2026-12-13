@@ -1,8 +1,16 @@
 """Embed every provision (text_en) with one dense model, in chunks so an interrupted run resumes.
 
+The texts are encoded in chunks of --chunk provisions; each chunk is saved in <out>/_parts_<model>/ and skipped
+on a rerun, so a run stopped halfway (e.g. on a GPU node) continues where it stopped. When all chunks exist they
+are joined into one matrix. Models: bge-m3 (BAAI/bge-m3) or mpnet (sentence-transformers/all-mpnet-base-v2).
+
     .venv/bin/python scripts/tier2/embed.py --units data/processed/tier2/units/units.csv \
         --model bge-m3 --out data/processed/tier2/emb/
 Output: <out>/emb_<model>.npy (rows in units.csv order, L2-normalised) + emb_<model>_ids.txt
+
+Inputs:  --units (units.csv, column text_en)
+Outputs: <out>/emb_<model>.npy, <out>/emb_<model>_ids.txt, <out>/_parts_<model>/NNNN.npy (chunk files)
+Seed:    deterministic (no sampling; the model is only run forward)
 """
 import argparse
 import sys
@@ -15,6 +23,7 @@ MODELS = {"bge-m3": "BAAI/bge-m3", "mpnet": "sentence-transformers/all-mpnet-bas
 
 
 def main() -> None:
+    """Encode all provision texts with the chosen model, chunk by chunk, and save the joined embeddings."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--units", type=Path, required=True)
     ap.add_argument("--model", choices=MODELS, required=True)

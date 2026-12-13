@@ -1,7 +1,8 @@
-"""M4: score provisions with an LLM served by Ollama (local Mac or Colab) or vLLM (Colab GPU, OpenAI-compatible
-server, requests sent in parallel), following codebook.yaml llm_prompt.
-Same code for qwen, llama and mistral. Temperature 0, seed 0, JSON output, up to 3 retries when the JSON is
-invalid or an evidence span is not a substring of the provision. Resumable: every answer is appended to a
+"""M4: score provisions with an LLM, following the `llm_prompt` section of codebook.yaml.
+
+The model is served by Ollama (local Mac or Colab) or by vLLM (Colab GPU, OpenAI-compatible server, requests sent
+in parallel). Same code for qwen, llama and mistral. Temperature 0, seed 0, JSON output, up to 3 retries when the
+JSON is invalid or an evidence span is not a substring of the provision. Resumable: every answer is appended to a
 cache (.jsonl) next to the output, and items already in the cache are skipped.
 """
 from __future__ import annotations
@@ -40,6 +41,7 @@ def sentences(text: str) -> list[str]:
 
 
 def numbered(text: str) -> str:
+    """Return the provision with each sentence prefixed by its number, as "[1] ... [2] ..."."""
     return " ".join(f"[{i}] {x}" for i, x in enumerate(sentences(text), 1))
 
 
@@ -71,6 +73,10 @@ def answer(e: dict) -> dict:
 
 def build_prompt(cb: dict, dim_id: str, instrument: str, jurisdiction: str, text: str,
                  variant: str = "base") -> tuple[str, str]:
+    """Return the (system, user) prompt pair for one provision and one dimension.
+
+    variant: "base", "paraphrase" (V5: the reworded prompt of llm_prompt_paraphrase.yaml) or "reverse_fewshot"
+    (V5: the few-shot examples in reverse order)."""
     p = cb["llm_prompt"]
     if variant == "paraphrase":
         p = yaml.safe_load(PARAPHRASE.read_text())
@@ -138,6 +144,9 @@ def check_answer(raw: str, text: str) -> tuple[dict | None, list[str]]:
 
 
 def ollama(host: str, model: str, system: str, prompt: str) -> tuple[str, dict]:
+    """Send one prompt to the Ollama /api/generate endpoint; return the raw answer and the token counts.
+
+    Server errors are retried up to SERVER_RETRIES times with a growing wait."""
     body = {"model": model, "system": system, "prompt": prompt, "stream": False, "format": "json", "options": OPTIONS}
     req = urllib.request.Request(f"{host}/api/generate", json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"})
@@ -187,10 +196,14 @@ BACKENDS = {"ollama": ollama, "vllm": vllm}
 
 
 def model_name(method: str, backend: str) -> str:
+    """Return the model id of `method` (qwen, llama, mistral) for the given backend."""
     return (VLLM_MODELS if backend == "vllm" else MODELS)[method]
 
 
 def score_one(cb, host, model, row, text, variant, backend: str = "ollama") -> dict:
+    """Score one provision x dimension row; return the cache record (raw answer, parsed answer, problems, tries).
+
+    When the answer is invalid, the model is asked again with the list of problems, up to MAX_RETRIES times."""
     system, prompt = build_prompt(cb, row.dimension, row.instrument_id, row.jurisdiction, text, variant)
     p0, t0, tries = prompt, time.time(), 0
     call = BACKENDS[backend]
@@ -208,6 +221,10 @@ def score_one(cb, host, model, row, text, variant, backend: str = "ollama") -> d
 
 # ---------------------------------------------------------------- file
 def to_row(rec: dict, method: str, general: int) -> dict:
+    """Turn one cache record into one row of the shared scores format.
+
+    general: the law-level enforcement of the instrument (codebook `general_enforcement`). An answer that is still
+    not valid JSON after the retries is scored as not relevant (all zeros)."""
     a, problems = rec["answer"], rec["problems"]
     notes = f"tries={rec['tries']}"
     if a is None or any("integer" in p or "JSON" in p for p in problems):

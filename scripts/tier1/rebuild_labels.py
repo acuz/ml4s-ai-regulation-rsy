@@ -13,10 +13,16 @@ Two checks, written to results/tier1/m3/labels_rebuild.csv:
 Labels are written as the index of the dimension in dimensions.json (0-10), as read by scripts/tier1/dimensions_table.py
 (A10) and make_dev_sample.py. An existing labels.npy is never overwritten.
 
-    python scripts/tier1/rebuild_labels.py [--run data/processed/m3/laws_nohead] [--cfg mpnet_kmeans_k12] \
+    python scripts/tier1/rebuild_labels.py [--run data/processed/m3/laws_nohead] [--cfg mpnet_kmeans_k12] \\
         [--emb <emb_mpnet.npy>] [--device cuda] [--check-only]
 Embeddings: --emb, else <run>/emb_mpnet.npy, else data/processed/tier1/rebuild/laws/emb_mpnet.npy (scripts/kuma/
 b_tier1.sbatch; same corpus, checked), else computed with all-mpnet-base-v2 (src/tier1/crr.py encode).
+
+Inputs:  <run>/corpus.csv, <run>/rounds/<cfg>/r1/seed{0,1,2}/dimensions.json, the unit embeddings (see above),
+         docs/tier2/codebook.yaml, data/processed/tier2/dev_sample_v2/tier1_silver_labels.csv
+Outputs: <run>/rounds/<cfg>/r1/seed<s>/labels.npy (only if missing and the checks of that seed pass),
+         results/tier1/m3/labels_rebuild.csv (--report); nothing with --check-only
+Seed:    deterministic
 """
 from __future__ import annotations
 
@@ -45,6 +51,7 @@ def sub_texts(dims: list[dict]) -> tuple[list[int], list[str]]:
 
 
 def unit_embeddings(run: Path, emb_path: Path | None, device: str) -> tuple[np.ndarray, str]:
+    """Return the mpnet embeddings of the run's units and where they came from (first file found, else computed)."""
     corpus = pd.read_csv(run / "corpus.csv")
     for p in (emb_path, run / "emb_mpnet.npy", REBUILT_EMB):
         if p is not None and p.exists():
@@ -69,6 +76,7 @@ def silver_seed0(run: Path, dims: list[dict], labels: np.ndarray) -> tuple[int, 
 
 
 def main() -> int:
+    """Rebuild and check the labels of each seed, write them and the report; return 0 if every check is equal."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", type=Path, default=REPO / "data/processed/m3/laws_nohead")
     ap.add_argument("--cfg", default="mpnet_kmeans_k12")

@@ -1,4 +1,5 @@
-"""Validation protocol (docs/tier2/validation_protocol.tex) for ONE method: V1, V2, V3, V5, V7, V8, V9, V11.
+"""Run the validation protocol (docs/tier2/validation_protocol.tex) on ONE method: V1, V2, V3, V5, V7, V8, V9, V11.
+
 Method-agnostic: it only reads score files in the shared format. V6, V10, V12 compare methods or the index and
 are computed elsewhere. Thresholds are the ones fixed in the protocol.
 
@@ -38,6 +39,7 @@ CONTROL_TEXTS = ["INT_AISR_2025", "INT_AISR_2026"]
 
 
 def read(path: Path) -> pd.DataFrame:
+    """Read a scores file: `relevant` as bool, axis scores as numbers (NaN if not a number, so V1 flags them)."""
     df = pd.read_csv(path, keep_default_na=False)
     df["relevant"] = df.relevant.astype(str).str.lower() == "true"
     for a in AXIS_SCORES:
@@ -47,6 +49,8 @@ def read(path: Path) -> pd.DataFrame:
 
 # ---------------------------------------------------------------- V1, V2
 def v1_valid(df: pd.DataFrame, keys: set | None) -> pd.Series:
+    """Return True for each row in the valid format: levels 0-3, known method, source and confidence, all axes 0
+    when not relevant, and (if `keys` is given) a provision x dimension pair that exists in the provisions."""
     ok = pd.Series(True, index=df.index)
     for a in AXIS_SCORES:
         ok &= df[a].isin([0, 1, 2, 3])
@@ -85,6 +89,10 @@ def zero_invalid(df: pd.DataFrame, ev: pd.DataFrame) -> pd.DataFrame:
 
 # ---------------------------------------------------------------- V3
 def v3_calibration(cal_scores: pd.DataFrame, cb: dict) -> tuple[int, pd.DataFrame]:
+    """Compare the scores of the codebook calibration examples with their gold levels.
+
+    Returns the number of axis scores that agree and one row per example x axis. The gold enforcement is
+    compared with enforcement_text (the text level, before the law-level backstop)."""
     rows = []
     for i, ex in enumerate(cb["examples_calibration"]):
         got = cal_scores[cal_scores.provision_id == f"CAL_p{i + 1:04d}"].iloc[0]
@@ -97,6 +105,7 @@ def v3_calibration(cal_scores: pd.DataFrame, cb: dict) -> tuple[int, pd.DataFram
 
 # ---------------------------------------------------------------- V5
 def alpha(a: np.ndarray, b: np.ndarray) -> float:
+    """Return Krippendorff's ordinal alpha between two runs (1.0 if identical: alpha is undefined then)."""
     if np.array_equal(a, b):
         return 1.0
     import krippendorff
@@ -105,6 +114,10 @@ def alpha(a: np.ndarray, b: np.ndarray) -> float:
 
 # ---------------------------------------------------------------- V7
 def v7_counterfactuals(log: pd.DataFrame, before: pd.DataFrame, after: pd.DataFrame) -> pd.DataFrame:
+    """Return one row per counterfactual edit: score before and after, and whether the change is as expected.
+
+    status "floor/ceiling": the original level leaves no room for the expected change. "wrong": the score
+    moved in the opposite direction. "specific": the other axes did not change."""
     b = before.set_index(["provision_id", "dimension"])
     a = after.assign(provision_id=after.provision_id.str.replace(r"__CF\d+$", "", regex=True),
                      cf_id=after.provision_id.str.extract(r"__(CF\d+)$")[0]).set_index(["cf_id", "provision_id", "dimension"])
@@ -116,6 +129,7 @@ def v7_counterfactuals(log: pd.DataFrame, before: pd.DataFrame, after: pd.DataFr
         others = [o for o in AXES if o != axis]
         status = ("not relevant before" if not x0.relevant else "floor/ceiling" if apart(v0) else "tested")
         right = expect(v0, v1)
+        # edits that should raise the level (CF9 sets enforcement to 1, so it raises it only from 0)
         target_up = r.cf_id in ("CF3", "CF7") or (r.cf_id == "CF9" and v0 < 1)
         wrong = (v1 < v0) if target_up else (v1 > v0)
         rows.append({"cf_id": r.cf_id, "axis": axis, "provision_id": r.provision_id, "dimension": r.dimension,
@@ -141,6 +155,9 @@ def aggregate(df: pd.DataFrame, instrument_of: dict, general: dict | None = None
 
 
 def v8_orderings(agg: pd.DataFrame, dims: list[str]) -> pd.DataFrame:
+    """Return one row per expected ordering and level (score or axis): is first >= second?
+
+    Adds Korea >= Japan on enforcement for each dimension where both laws have relevant provisions."""
     get = lambda i, d, c: float(agg[c].get((i, d), 0.0))  # noqa: E731  no relevant provision -> 0
     rows = []
     for first, second, dim in ORDERINGS:
@@ -161,9 +178,11 @@ class Report:
     """Rows of validation_summary.csv, in the order the checks add them."""
 
     def __init__(self, method: str):
+        """Start an empty report for `method`."""
         self.method, self.rows = method, []
 
     def add(self, check, metric, value, threshold, passed):
+        """Append one result row; passed is None for an information row without a threshold."""
         self.rows.append({"method": self.method, "check": check, "metric": metric, "value": value,
                           "threshold": threshold, "pass": passed})
 
@@ -263,6 +282,7 @@ def check_v11(S: pd.DataFrame, rep: Report) -> None:
 
 
 def main():
+    """Parse the arguments, run the checks in protocol order and write validation_summary.csv (never overwritten)."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--method", required=True)
     ap.add_argument("--provisions", type=Path, required=True)

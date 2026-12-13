@@ -1,6 +1,8 @@
-"""B7. Save the Tier 1 LLM outputs of a run in results/, with the exact Ollama model tag.
+"""Copy the Tier 1 LLM outputs of a saved CRR run into results/, with the model tag and a SHA-256 manifest (task B7).
 
-Copies, from a saved M3 run (e.g. data/processed/m3/laws_nohead/):
+B7. Save the Tier 1 LLM outputs of a run in results/, with the exact Ollama model tag.
+
+Copies, from a saved CRR run (e.g. data/processed/m3/laws_nohead/):
   rounds/<cfg>/_cache/read_seed*.json   the rules read by the LLM in each cluster (raw answers)
   rounds/<cfg>/r0|rc|r1/seed*/          dimensions.json (merged dimensions) and meta.json
   rounds/<cfg>/rc/consensus_rules.json  the consensus rules
@@ -10,9 +12,14 @@ example paragraphs of the laws: they are copied only with --with-review-md.
 MANIFEST.csv lists every file with its size and SHA-256; model.json records the model tag.
 
     ollama show qwen2.5:7b > ollama_show.txt; ollama list > ollama_list.txt   # on the machine that ran it
-    python scripts/tier1/export_llm_outputs.py --run data/processed/m3/laws_nohead --cfg mpnet_kmeans_k12 \
-        --ollama-tag "qwen2.5:7b" --ollama-info ollama_list.txt ollama_show.txt \
+    python scripts/tier1/export_llm_outputs.py --run data/processed/m3/laws_nohead --cfg mpnet_kmeans_k12 \\
+        --ollama-tag "qwen2.5:7b" --ollama-info ollama_list.txt ollama_show.txt \\
         --out results/tier1/m3/llm_outputs/laws_nohead
+
+Inputs:  <run>/corpus.csv, every file under <run>/rounds/<cfg>/, <run>/tokens.jsonl, the --ollama-info files
+Outputs: <out>/rounds/... (copies, labels.csv), <out>/tokens.jsonl, <out>/model.json, <out>/MANIFEST.csv,
+         <out>/command.json
+Seed:    not random
 """
 from __future__ import annotations
 
@@ -29,6 +36,7 @@ from common import sha256, write_run_info
 
 
 def main():
+    """Copy the run's LLM outputs to an empty --out, convert labels.npy to CSV, and write model.json and the manifest."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", type=Path, required=True)
     ap.add_argument("--cfg", default="mpnet_kmeans_k12")

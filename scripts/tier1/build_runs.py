@@ -1,5 +1,6 @@
 """Rebuild the Tier 1 inputs that need no LLM: corpora (without headings), embeddings and clusters.
 
+
 It calls the unchanged functions of src/tier1/crr.py, but writes into a NEW folder (--out), never into
 data/processed/m3/ where the saved runs live. The current code removes headings (strip_heading in src/data.py),
 so `laws` here is the final corpus of the report (3,778 units).
@@ -26,8 +27,15 @@ Laws corpus (--corpus-source):
 --saved-corpus: the corpus copied by "saved" (default the final corpus). The first iteration, WITH headings, is
   data/processed/m3/laws/corpus.csv (3,996 units, in git); the current code cannot rebuild it from the raw texts
   (it removes headings), so its embeddings and clusters (B4 "laws_headings") are rebuilt from that saved copy:
-    python scripts/tier1/build_runs.py corpus --out data/processed/tier1/rebuild_headings --laws-only \
+    python scripts/tier1/build_runs.py corpus --out data/processed/tier1/rebuild_headings --laws-only \\
            --corpus-source saved --saved-corpus data/processed/m3/laws/corpus.csv
+
+Inputs:  the raw law texts read by src/data.py (data/policy/, data/national_laws/, data/processed/translations/)
+         or the saved corpus (--saved-corpus); abstracts need data/scholarship/ and data/conferences/;
+         embed reads <out>/<corpus>/corpus.csv, cluster reads <out>/<corpus>/emb_<model>.npy
+Outputs: <out>/<corpus>/corpus.csv, <out>/<corpus>/emb_<model>.npy,
+         <out>/<corpus>/clusters/<model>_<method>_k<k>/seed<s>.npy and keywords_seed0.json
+Seed:    corpus shuffle seed 0 (cap per document); clustering --seeds (default 0 1 2), seed s > 0 fits on 80%
 """
 from __future__ import annotations
 
@@ -53,6 +61,10 @@ def laws_from_raw() -> pd.DataFrame:
 
 
 def write_laws(target: Path, source: str, saved: Path = SAVED_LAWS):
+    """Write the laws corpus to `target`, from the raw texts or as a copy of `saved` (see --corpus-source).
+
+    In "auto" mode the raw texts are used only if every source of the saved final corpus is present.
+    """
     target.parent.mkdir(parents=True, exist_ok=True)
     if source in ("auto", "raw"):
         df = laws_from_raw()
@@ -70,6 +82,7 @@ def write_laws(target: Path, source: str, saved: Path = SAVED_LAWS):
 
 
 def main():
+    """Run one step (corpus, embed or cluster) of the rebuild into --out."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=["corpus", "embed", "cluster"])
     ap.add_argument("--out", type=Path, required=True)

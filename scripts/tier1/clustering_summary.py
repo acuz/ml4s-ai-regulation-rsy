@@ -1,15 +1,21 @@
-"""B4. Stability of the clustering, with the spread over seeds (mean, std, min, max).
+"""Summarise the stability of the saved clusterings over seeds (task B4).
 
-Same metrics as `crr.py evaluate` (stability ARI between seeds, source purity, largest cluster, NMI with the
+B4. Stability of the clustering, with the spread over seeds (mean, std, min, max).
+
+Same metrics as `python -m tier1.crr evaluate` (stability ARI between seeds, source purity, largest cluster, NMI with the
 other embedding models), plus their standard deviation: ARI over all pairs of seeds, purity and largest cluster
 over the seeds. Reads saved cluster labels only (no clustering, no LLM).
 
-    python scripts/tier1/clustering_summary.py --out results/tier1/clustering_summary.csv \
-        --run laws_noheadings=data/processed/tier1/rebuild/laws \
+    python scripts/tier1/clustering_summary.py --out results/tier1/clustering_summary.csv \\
+        --run laws_noheadings=data/processed/tier1/rebuild/laws \\
         --run laws_headings=data/processed/m3/laws
 
 Each --run is NAME=<folder with corpus.csv and clusters/<model>_<method>_k<k>/seed*.npy>.
 Also writes <out>_pairs.csv (one row per pair of seeds) and a figure <out>.png.
+
+Inputs:  for each --run: <folder>/corpus.csv and <folder>/clusters/*/seed*.npy
+Outputs: <out> (default results/tier1/clustering_summary.csv), <out>_pairs.csv, <out>.png, <out>.command.json
+Seed:    not random
 """
 from __future__ import annotations
 
@@ -26,6 +32,7 @@ from common import mean_std, out_file, purity, write_run_info
 
 
 def summarise(name: str, run: Path) -> tuple[list[dict], list[dict]]:
+    """Return one summary row per clustering configuration of a run, and one row per pair of seeds."""
     units = pd.read_csv(run / "corpus.csv")
     rows, pairs, seed0 = [], [], {}
     for d in sorted((run / "clusters").iterdir()):
@@ -59,6 +66,7 @@ def summarise(name: str, run: Path) -> tuple[list[dict], list[dict]]:
 
 
 def figure(t: pd.DataFrame, path: Path):
+    """Draw the ARI between seeds (mean and std) per method and model, one panel per run, and save it to `path`."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -83,6 +91,7 @@ def figure(t: pd.DataFrame, path: Path):
 
 
 def main():
+    """Summarise every --run and write the table, the pairs table and the figure."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", action="append", required=True, help="NAME=folder (repeat)")
     ap.add_argument("--out", type=Path, default=Path("results/tier1/clustering_summary.csv"))

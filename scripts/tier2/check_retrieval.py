@@ -1,11 +1,21 @@
-"""Check V4 (validation protocol): precision@5 and recall@5 of BM25, dense (bge-m3, mpnet) and hybrid,
-with the Tier 1 r1 paragraph labels as silver labels. Retrieval is re-run inside the Tier 1 units only
+"""Check V4 (validation protocol): precision@5 and recall@5 of BM25, dense (bge-m3, mpnet) and hybrid retrieval.
+
+The Tier 1 r1 paragraph labels are used as silver labels. Retrieval is re-run inside the Tier 1 units only
 (the paragraphs that have a silver label), for each text x dimension that has at least one silver paragraph.
+A paragraph is a hit for a dimension if its silver label is that dimension. Hybrid = reciprocal rank fusion
+(RRF) of the BM25 and dense ranks; --rerank also re-orders the hybrid top N with a cross-encoder.
 
     .venv/bin/python scripts/tier2/check_retrieval.py \
         --scores data/processed/tier2/provisions/all_scores.csv \
         --silver data/processed/tier2/dev_sample_v2/tier1_silver_labels.csv \
         --out data/processed/tier2/retrieval_check/retrieval_check.csv
+
+Inputs:  --scores (retrieval scores of every provision x dimension), --silver (Tier 1 silver labels;
+         --core-share needs its sim_rank_in_dim column), and with --rerank: --units (texts),
+         docs/tier2/codebook.yaml (dense queries), --rerank-cache (read and extended)
+Outputs: --out (precision and recall at k per method x dimension, plus dimension "ALL"),
+         retrieval_check_detail.csv next to it (one row per method x text x dimension)
+Seed:    deterministic (ties broken by provision_id)
 """
 import argparse
 import sys
@@ -19,6 +29,7 @@ from tier2.retrieval import rerank_scores, rrf
 
 
 def main() -> None:
+    """Compute precision@k and recall@k of each retrieval method against the silver labels and write them."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--scores", type=Path, required=True)
     ap.add_argument("--silver", type=Path, required=True)

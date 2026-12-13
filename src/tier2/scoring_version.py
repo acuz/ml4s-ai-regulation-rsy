@@ -1,5 +1,8 @@
 """Version of the Tier 2 scoring rules: v3 (final; 11 Dec, after the V13 expert check) or v2 (frozen scores of
-7-8 Dec, deck of 9 Dec, kept as an option). Codebook changelog 2026-12-11 and 2026-12-12.
+7-8 Dec, deck of 9 Dec, kept as an option).
+
+The two versions differ in where the law-level enforcement backstop is applied and in the M1 rule switches.
+Codebook changelog 2026-12-11 and 2026-12-12.
 
   v2  Enforcement: a provision with strength >= 2 gets at least its instrument's general enforcement level
       (codebook enforcement.law_level_backstop, enforcement_source = "law"); enforcement_text keeps its own level.

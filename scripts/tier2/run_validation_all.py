@@ -8,6 +8,12 @@ hold all 1,320 rows; the protocol validates on the 908 test rows), its scores on
 Output: results/tier2/method_runs/<folder>/<out-name>/. An existing output folder is never touched: the script stops.
 At the end, each new validation_summary.csv is compared with the existing validation_report/ one.
 No model is run and no random choice is made (no seed needed).
+
+Inputs:  results/tier2/method_runs/<folder>/ (scores_<name>.csv, validation/, v5/<variant>/scores_<name>.csv,
+         validation_report/validation_summary.csv for the comparison), data/processed/tier2/split_v1/test/
+         (provisions.csv, validation_inputs/)
+Outputs: results/tier2/method_runs/<folder>/<out-name>/ (default <out-name> = validation_report_v2)
+Seed:    not random
 """
 from __future__ import annotations
 

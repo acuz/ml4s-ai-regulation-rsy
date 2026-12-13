@@ -1,4 +1,4 @@
-"""Llama (or any of the 3 LLMs) with Sara's shared LLM code, on Kuma, with an offline vLLM engine.
+"""Score provisions with Llama (or any of the 3 LLMs) on Kuma, using Sara's shared LLM code and an offline vLLM engine.
 
 Everything that defines the method is person A's shared code, imported from src/tier2 of this repository, not copied:
   prompt        tier2.llm_scoring.build_prompt (codebook v1.0 frozen, numbered sentences, few-shot + negatives)
@@ -16,6 +16,14 @@ rebuild(), format_check.py and validate.py read them unchanged.
 
     python scripts/kuma/llm_vllm_a.py --split $T2/split_v1 --side test --root $T2/llm_tries/llama \
         --try llama_bf16_try5_final --full-provisions $T2/provisions_v3/provisions.csv   (b_llama_final.sbatch)
+
+Other modes: --try-reasoning <name> (the reasoning variant), --score-file <provisions.csv> --out <scores.csv>
+(one file, no try folder and no validation).
+
+Inputs:  --split (split_v1), --full-provisions or --score-file, docs/tier2/codebook.yaml, the bf16 weights in $HF_HOME
+Outputs: <root>/<side>/<try>/ as written by src/tier2/llm_runs.run_try (scores, cache .jsonl, validation_report/,
+         prompt_snapshot/ which also holds this file), or the --out file; the try comparison table on stdout
+Seed:    0 (vLLM engine and sampling seed 0, temperature 0)
 """
 from __future__ import annotations
 
@@ -55,7 +63,10 @@ def set_reasoning(on: bool) -> None:
 
 
 class Engine:
+    """Offline vLLM engine that answers a whole list of chat conversations in one call."""
+
     def __init__(self, repo: str, max_model_len: int = 8192, gpu_mem: float = 0.85):
+        """Load the bf16 weights of `repo` and prepare the sampling parameters (JSON-object decoding if available)."""
         os.environ.setdefault("VLLM_ENABLE_V1_MULTIPROCESSING", "0")
         from vllm import LLM, SamplingParams
         self.repo, self.SP = repo, SamplingParams
@@ -71,6 +82,7 @@ class Engine:
         self.plain = SamplingParams(**kw)
 
     def __call__(self, convs: list[list[dict]]):
+        """Answer every conversation; return a list of (raw text, token counts), in the order of `convs`."""
         try:
             outs = self.llm.chat(convs, self.params, use_tqdm=False)
         except Exception as e:  # noqa: BLE001  (guided decoding not supported by this build)
@@ -82,6 +94,7 @@ class Engine:
 
 
 def _reasoning_of(raw: str) -> str:
+    """Return the "reasoning" field of a raw JSON answer, on one line and cut to 400 characters ("" if none)."""
     try:
         r = json.loads(raw).get("reasoning", "")
     except Exception:  # noqa: BLE001
@@ -92,7 +105,10 @@ def _reasoning_of(raw: str) -> str:
 def score_file(provisions: Path, out: Path, method: str = "llama", host: str = "", text_col: str = "text_en",
                variant: str = "base", limit: int | None = None, only_languages: list[str] | None = None,
                log_every: int = 25, backend: str = "vllm-offline", workers: int = 1, chunk: int = 256):
-    """Same contract as L.score_file (resumable cache next to the output, never overwrites), batched."""
+    """Same contract as L.score_file (resumable cache next to the output, never overwrites), batched.
+
+    Rows are sent to the engine in chunks of `chunk`; only the rows still invalid are sent again on a retry.
+    host and workers are not used: they are kept so that run_try can call this function like L.score_file."""
     eng: Engine = STATE["engine"]
     if out.exists():
         print(f"{out} exists: already done")
@@ -169,6 +185,7 @@ R.PROMPT_FILES.append(Path(__file__).resolve())  # this file is part of each try
 
 
 def main():
+    """Parse the arguments, load the engine, then score one file or run every requested try and compare them."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--method", default="llama", choices=sorted(BF16))
     ap.add_argument("--model", default=None, help="HF repo (default: bf16 weights of --method)")

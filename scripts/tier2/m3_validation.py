@@ -20,6 +20,14 @@ Then: python src/tier2/validate.py --method ws --provisions <test provisions> --
         --inputs <inputs> --input-scores <out>/validation --rerun-scores <out>/v5/*/scores_ws.csv \
         --out <out>/validation_report
 Refuses to overwrite an existing output folder.
+
+Inputs:  --provisions (all 1,320 provisions), --test-provisions (TEST side keys), --inputs (validation inputs:
+         calibration, controls_irrelevant, counterfactuals, v5_sample), the method runs in results/tier2/method_runs/
+         (main scores, validation/ and v5/<variant>/ scores of rules, nli, qwen, llama_try5, mistral),
+         docs/tier2/codebook.yaml (lexicons, general enforcement)
+Outputs: <out>/scores_ws.csv (TEST rows), <out>/scores_ws_all.csv (all provisions),
+         <out>/validation/scores_<set>.csv, <out>/v5/<variant>/scores_ws.csv, <out>/m3_validation_info.csv
+Seed:    0 (Snorkel label model fit)
 """
 from __future__ import annotations
 
@@ -51,15 +59,21 @@ class MajorityVote:
     """Codebook fallback when Snorkel cannot be fitted (it needs >= 3 labeling functions): share of the votes
     for each level; a tie goes to the lower level (argmax takes the first)."""
     def __init__(self, cardinality: int):
+        """Store the number of levels (2 for relevance, 4 for an axis)."""
         self.k = cardinality
 
     def predict_proba(self, L: np.ndarray) -> np.ndarray:
+        """Return the share of votes for each level per row (uniform when every LF abstains)."""
         P = np.stack([(L == j).sum(1) for j in range(self.k)], 1).astype(float)
         tot = P.sum(1, keepdims=True)
         return np.divide(P, tot, out=np.full_like(P, 1 / self.k), where=tot > 0)
 
 
 def fit_label_models(L_by_target: dict[str, np.ndarray], seed: int = 0) -> tuple[dict, dict]:
+    """Fit one label model per target (relevant, each axis); return the models and which kind was used.
+
+    Snorkel needs at least 3 labeling functions; with fewer the target falls back to a majority vote.
+    """
     from snorkel.labeling.model import LabelModel
     models, used = {}, {}
     for target, L in L_by_target.items():
@@ -74,12 +88,14 @@ def fit_label_models(L_by_target: dict[str, np.ndarray], seed: int = 0) -> tuple
 
 
 def votes_matrix(prov: pd.DataFrame, S: dict, lexicons: dict, columns: dict[str, list[str]]) -> dict[str, pd.DataFrame]:
+    """Return the LF vote matrices of new rows, with exactly the LF columns used to fit the label models."""
     votes, R = lf_votes(prov, S, lexicons)
     out = {"relevant": R, **votes}
     return {t: out[t].reindex(columns=columns[t], fill_value=ABSTAIN) for t in out}   # same LF columns as the fit
 
 
 def predict(models: dict, V: dict[str, pd.DataFrame]) -> tuple[dict, dict, dict]:
+    """Apply the fitted label models; return predicted levels, their probability and the count of all-abstain rows."""
     pred, conf, abstained = {}, {}, {}
     for t, lm in models.items():
         L = V[t].to_numpy()
@@ -123,6 +139,7 @@ def ws_rows(prov: pd.DataFrame, S: dict, pred: dict, conf: dict, general: dict) 
 
 
 def main():
+    """Fit the label models on all provisions, then write M3 scores for the provisions, validation inputs and V5."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--provisions", type=Path, required=True)
     ap.add_argument("--test-provisions", type=Path, required=True)
@@ -173,7 +190,7 @@ def main():
             if not f.exists() and m in DETERMINISTIC:
                 f = RESULTS / MAIN[m]                       # no prompt: a variant without a file = same scores
             if not f.exists():
-                break
+                break   # a method lacks this variant: skip it (the for-else below then does not run)
             src[m] = read(f)
         else:
             Sv = aligned(sample, src)

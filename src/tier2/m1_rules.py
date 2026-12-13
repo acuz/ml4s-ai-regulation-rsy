@@ -1,5 +1,7 @@
-"""M1: rule-based scoring with the codebook lexicons (codebook.yaml: lexicons, m1_rules,
-enforcement.law_level_backstop). English text only. Starting point: history/docs/tier2/m1_reference.py.
+"""M1: score provisions with hand-written rules built on the codebook lexicons.
+
+Codebook sections used: lexicons, m1_rules, enforcement.law_level_backstop. English text only. Starting point:
+history/docs/tier2/m1_reference.py.
 
 Per provision x dimension:
   relevant     dimension keyword (retrieval.bm25_keywords) in the text; otherwise all axes 0
@@ -59,10 +61,15 @@ D07_NARROW = ["register", "registration", "registered", "database", "filing", "n
 
 
 def _word_re(w: str, prefix: bool = False) -> re.Pattern:
+    """Return a regex for the lowercased word or phrase `w`, not inside a longer word.
+
+    prefix=True also matches longer forms that start with `w` (used for sector words: health -> healthcare)."""
     return re.compile(r"(?<!\w)" + re.escape(w.lower()) + (r"" if prefix else r"(?!\w)"))
 
 
 class M1:
+    """Rule-based scorer (M1): one instance holds the compiled lexicons and the ablation switches."""
+
     def __init__(self, codebook: dict | None = None, *, relevance_gate: bool = True, false_cues: bool = True,
                  breadth_on_duty_sentence: bool = True, law_level_enforcement: bool = True,
                  aggregation: str = "max", clean_text: bool = False, extra_keywords: bool = False,
@@ -110,10 +117,16 @@ class M1:
         return sorted(out, key=lambda x: x[1])
 
     def rx_has(self, text: str, lexicon: str) -> list[tuple[str, int]]:
+        """Matches of a regex lexicon (`*_regex` key of the codebook) in the text: (pattern, position)."""
         return sorted(((p, m.start()) for p, r in self.rx[lexicon] for m in r.finditer(text)), key=lambda x: x[1])
 
     # ---------------------------------------------------------------- axes
     def sentence_strength(self, s: str) -> tuple[int, str]:
+        """Return the strength level of one sentence (0-3) and the name of the rule that gave it.
+
+        Rule order: no modal -> 0; prohibition -> 3; a duty of the authority only (no operator as subject) -> 0,
+        or 1 with a soft modal; strong modal + precision marker and no vagueness marker -> 3; strong modal -> 2;
+        soft modal -> 1."""
         t = s.lower()
         strong, proh, soft = self.has(t, "modal_strong"), self.has(t, "modal_prohibition"), self.has(t, "modal_soft")
         if not (strong or proh or soft):
@@ -131,6 +144,9 @@ class M1:
         return 1, "soft modal"
 
     def strength(self, sents: list[str]) -> tuple[int, str, set]:
+        """Return the provision strength, the sentence used as evidence and the set of rules that gave that level.
+
+        The level is the highest sentence level (or the rounded mean with aggregation="mean")."""
         scored = [(self.sentence_strength(s), s) for s in sents]
         (level, rule), sent = max(scored, key=lambda x: x[0][0])
         if self.aggregation == "mean":  # ablation: the evidence stays the strongest sentence
@@ -139,6 +155,8 @@ class M1:
         return level, (sent if level else ""), fired
 
     def enforcement_text(self, sents: list[str]) -> tuple[int, str, int]:
+        """Return the text-level enforcement (fine 3, order 2, supervision 1, none 0), its evidence sentence and
+        the number of different levels found (used for the confidence)."""
         hits = {}
         for level, lex in ((3, "enforcement_fine"), (2, "enforcement_order"), (1, "enforcement_supervision")):
             for s in sents:
@@ -166,6 +184,10 @@ class M1:
         return False
 
     def breadth(self, sents: list[str], strength: int, enf: int, fallback: str) -> tuple[int, str, str]:
+        """Return the breadth level, its evidence sentence and how it was found ("rule" or "default").
+
+        In each sentence the checks run in this order: all AI systems -> 3, a sector -> 1, a category -> 2.
+        fallback: the sentence of the duty, read first and used as evidence of the default level 2."""
         if strength == 0 and enf == 0:
             return 0, "", "rule"
         order = sents
@@ -186,6 +208,9 @@ class M1:
                                              "enforcement_order", "enforcement_supervision"))
 
     def relevant(self, text: str, dim: str, instrument_id: str = "") -> bool:
+        """True if the provision is relevant to dimension `dim`: a dimension keyword and normative content.
+
+        A sanction-only provision is also relevant to D09. The rules v3 switches change this test (see __init__)."""
         if instrument_id in self.not_normative:  # rules v3 binding gate (empty set when off)
             return False
         # the artefact is removed for the relevance test only, so evidence spans stay substrings of the text (V2)
@@ -205,6 +230,10 @@ class M1:
         return any(any(r.search(x) for _, r in self.dim_kw[dim]) and self.normative(x) for x in sents)
 
     def score(self, text: str, dim: str, instrument_id: str) -> dict:
+        """Score one provision on one dimension; return the score fields of one row (without ids and method).
+
+        Confidence: low when breadth is the default; high when at most one strength rule and one enforcement
+        level fired; medium otherwise."""
         sents = [s for s in SENT.split(" ".join(text.split())) if s.strip()] or [text]
         if self.relevance_gate and not self.relevant(text, dim, instrument_id):
             return self._row(False, 0, 0, 0, 0, "text", "", "", "", "medium", "no dimension keyword or no rule")
@@ -230,6 +259,7 @@ class M1:
 
     @staticmethod
     def _row(relevant, s, b, e, e_text, source, ev_s, ev_b, ev_e, conf, notes) -> dict:
+        """Return the score fields as a dict with the column names of the shared scores format."""
         return {"relevant": relevant, "strength": s, "breadth": b, "enforcement": e, "enforcement_text": e_text,
                 "enforcement_source": source, "evidence_strength": ev_s, "evidence_breadth": ev_b,
                 "evidence_enforcement": ev_e, "confidence": conf, "notes": notes}

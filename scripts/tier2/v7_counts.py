@@ -1,5 +1,9 @@
-"""V7 counts per edit (task A2; facts.md section j, Angelo's request): for each method and each counterfactual
-edit CF1-CF9, how many rows and words were edited, how many rows were tested, and how the scores moved.
+"""V7 counts per edit (task A2; facts.md section j, Angelo's request): rows and words edited, and how scores moved.
+
+For each method and each counterfactual edit CF1-CF9: how many rows and words were edited, how many rows were
+tested, and how the scores moved (on the target axis, on the other axes, and as before -> after transitions).
+The words replaced are recounted on the text before the edit with the patterns of src/tier2/counterfactuals.py
+and checked against n_replaced of the log.
 
     PYTHONPATH=src python scripts/tier2/v7_counts.py [--out results/tier2/supplementary/v7_counts] [--methods ...]
 
@@ -10,6 +14,10 @@ Inputs (TEST side of split_v1):
 - results/tier2/method_runs/<folder>/validation/scores_counterfactuals.csv vs the method's scores file (other axes).
 Output: <out>/v7_counts_<method>.csv. Refuses an existing --out. No model, no random choice (no seed).
 Every row is checked against v7_per_transform.csv (column matches_v7_per_transform).
+
+Inputs:  the files listed above (methods: rules, qwen, nli, llama_try5, mistral, m3 = ws_validation)
+Outputs: <out>/v7_counts_<method>.csv (default <out> = results/tier2/supplementary/v7_counts)
+Seed:    not random
 """
 from __future__ import annotations
 

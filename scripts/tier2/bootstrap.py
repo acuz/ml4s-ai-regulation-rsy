@@ -22,6 +22,15 @@ rules v3); --set frozen = the frozen scores of 7 December (rules v2, validation_
     PYTHONPATH=src python scripts/tier2/bootstrap.py [--set final] [--draws 1000] [--seed 0] \
         [--out results/tier2/final/bootstrap]
 Output: checks_ci.csv, index_ci.csv, index_bootstrap.png, command.json. Refuses to overwrite.
+
+Inputs:  per method, scores_<name>.csv, validation/scores_controls_irrelevant.csv and the validation report
+         (validation_summary.csv, v7_counterfactuals.csv, v8_orderings.csv) of the chosen set; the same files of
+         results/tier2/final/baseline_<name>/ for the three baselines (in both sets);
+         data/processed/tier2/split_v1/test/provisions.csv, data/processed/tier2/provisions_v3/provisions.csv,
+         docs/tier2/codebook.yaml, scripts/tier2/index_and_stri.py (loaded as a module)
+Outputs: <out>/checks_ci.csv, <out>/index_ci.csv, <out>/index_bootstrap.png, <out>/command.json
+         (default <out> = results/tier2/final/bootstrap)
+Seed:    --seed (default 0); one generator is used first for the checks, then for the index
 """
 from __future__ import annotations
 
@@ -60,6 +69,7 @@ BASELINES = {"constant": "constant", "bm25_rank": "bm25_rank", "random": "random
 
 
 def ci(values: np.ndarray) -> tuple[float, float]:
+    """Return the 2.5 % and 97.5 % percentiles of the bootstrap values (95 % percentile interval)."""
     lo, hi = np.percentile(values, [2.5, 97.5])
     return float(lo), float(hi)
 
@@ -72,6 +82,7 @@ def boot_share(x: np.ndarray, rng: np.random.Generator, draws: int) -> np.ndarra
 
 
 def summary_value(report: Path, check: str, starts: str) -> float:
+    """Return the value of `check` in validation_summary.csv whose metric starts with `starts` (NaN if absent)."""
     s = pd.read_csv(report / "validation_summary.csv", keep_default_na=False)
     row = s[(s.check == check) & s.metric.str.startswith(starts)]
     return float(row.value.iloc[0]) if len(row) else np.nan
@@ -103,6 +114,10 @@ THRESHOLD = {"V7": 0.8, "V8": 0.8, "V9": 0.9}
 
 
 def checks_table(set_name: str, rng: np.random.Generator, draws: int) -> pd.DataFrame:
+    """Bootstrap the V7, V8 and V9 shares of every method and baseline; return one row per method x check.
+
+    Each point value is first asserted equal to the one in validation_summary.csv, so the units are the right ones.
+    """
     rows = []
     sources = {}
     for m, (folder, rep) in SETS[set_name].items():
@@ -130,6 +145,7 @@ def checks_table(set_name: str, rng: np.random.Generator, draws: int) -> pd.Data
 
 # ---------------------------------------------------------------- index
 def index_module():
+    """Load scripts/tier2/index_and_stri.py as a module (it is a script, not part of the tier2 package)."""
     spec = importlib.util.spec_from_file_location("index_and_stri", REPO / "scripts/tier2/index_and_stri.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -140,6 +156,7 @@ class IndexArrays:
     """The scores of one method as arrays (cell x 5 provisions), and the index computed from resampled cells."""
 
     def __init__(self, scores: pd.DataFrame, prov: pd.DataFrame, cb: dict):
+        """Store relevance and axis levels as (cell, provision) arrays, and each cell's law level, weight and place."""
         inst = {i["id"]: i for i in cb["instruments"]}
         bw = cb["aggregation"]["binding_weight"]
         s = scores.merge(prov[["provision_id", "instrument_id"]].drop_duplicates(), on="provision_id")
@@ -163,7 +180,7 @@ class IndexArrays:
         self.jur = np.array([inst[i]["jurisdiction"] for i, _ in cells])
         self.dim = np.array([d for _, d in cells])
         self.groups = {j: np.array(sorted(set(self.jur[self.jur == j]))) for j in sorted(set(self.jur))}
-        self.groups = {j: self.jur == j for j in sorted(set(self.jur))}
+        self.groups = {j: self.jur == j for j in sorted(set(self.jur))}  # overrides the line above: boolean cell masks
         self.groups["Italy+EU"] = np.isin(self.jur, ["Italy", "EU"])
 
     def index(self, pick: np.ndarray) -> dict[str, np.ndarray]:
@@ -182,6 +199,10 @@ class IndexArrays:
 
 
 def index_table(set_name: str, rng: np.random.Generator, draws: int, cb: dict) -> pd.DataFrame:
+    """Bootstrap the index of every method by resampling the provisions of each cell; return one row per jurisdiction.
+
+    Also gives each jurisdiction's rank and a 95 % interval of its rank ("International" and "Italy+EU" are not ranked).
+    """
     prov = pd.read_csv(PROV, keep_default_na=False)
     mod = index_module()
     rows = []
@@ -210,6 +231,7 @@ def index_table(set_name: str, rng: np.random.Generator, draws: int, cb: dict) -
 
 
 def plot(idx: pd.DataFrame, out: Path) -> None:
+    """Draw the M1 index with its bootstrap interval and the other methods as points; save index_bootstrap.png."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -238,6 +260,7 @@ def plot(idx: pd.DataFrame, out: Path) -> None:
 
 
 def main():
+    """Parse the arguments, compute both bootstrap tables and write them with the figure and command.json."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", choices=list(SETS), default="final")
     ap.add_argument("--draws", type=int, default=1000)

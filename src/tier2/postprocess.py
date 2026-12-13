@@ -1,4 +1,5 @@
 """Post-processing of a method's scores, tested after the V13 expert check (experiment, branch a-v13-variants).
+
 Each function takes a scores frame in the shared format (format_check.SCORE_COLUMNS) and returns a new frame;
 the input is never modified. Rows set to "not relevant" get 0 on every axis and no evidence, as V1 requires.
 

@@ -1,4 +1,6 @@
-"""Table of the 11 final dimensions (task A10), from the r1 round of the final run (laws, no headings, mpnet,
+"""Write the table of the 11 final Tier 1 dimensions with their paragraph and text counts (task A10).
+
+Table of the 11 final dimensions (task A10), from the r1 round of the final run (laws, no headings, mpnet,
 k-means k = 12, seeds 0-2), as in notebooks/tier1_final.ipynb section 6.
 
     python scripts/tier1/dimensions_table.py [--out results/tier1/dimensions_final.csv]
@@ -7,6 +9,11 @@ Columns: label, definition, sub-dimensions (reviewed list), paragraphs assigned 
 texts that give the dimension at least 3 paragraphs (per seed, then min-max: checks that a dimension is not the
 voice of a single law), number of seeds in which r1 kept the dimension. A dimension that r1 added and that is
 not in the reviewed list is listed too (in_reviewed_list = False). Deterministic (no seed).
+
+Inputs:  data/processed/m3/laws_nohead/corpus.csv, its rounds/mpnet_kmeans_k12/r1/seed{0,1,2}/dimensions.json
+         and labels.npy, data/reviewed/reviewed_noheadings.json
+Outputs: results/tier1/dimensions_final.csv (or --out)
+Seed:    deterministic
 """
 from __future__ import annotations
 

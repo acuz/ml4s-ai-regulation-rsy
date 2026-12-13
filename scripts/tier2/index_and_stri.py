@@ -4,6 +4,7 @@ Step 1 (always): from a scores file in the shared format, compute
     instrument x dimension  ->  jurisdiction x dimension  ->  index per jurisdiction
 exactly as written in docs/tier2/codebook.yaml (`aggregation`):
     * per instrument x dimension and axis: max over RELEVANT provisions (none relevant -> 0)
+    * law-level backstop: a cell with strength >= 2 gets at least the law's general_enforcement
     * score = (S + B + E) / 9
     * binding weight: binding 1, proposal 0.5, soft 0.5, not normative 0
     * jurisdiction x dimension = max over the jurisdiction's instruments of score x weight
@@ -25,6 +26,13 @@ Usage
     python scripts/tier2/index_and_stri.py --inspect-stri data/external/oecd_stri    # look at the STRI files
 
 Never overwrites: --out must not exist. No random choice (no seed).
+
+Inputs:  --scores (shared score format), --provisions (provision_id -> instrument_id),
+         --codebook (default docs/tier2/codebook.yaml), optionally --stri (OECD Digital STRI table)
+Outputs: <out>/instrument_dimension.csv, <out>/results.csv (jurisdiction x dimension), <out>/index.csv,
+         <out>/index_heatmap.png, <out>/index_bar.png; with --stri also <out>/stri_comparison.csv,
+         <out>/stri_summary.txt and <out>/stri_scatter.png (if at least 3 jurisdictions have a STRI value)
+Seed:    not random
 """
 import argparse
 import sys

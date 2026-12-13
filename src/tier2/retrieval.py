@@ -1,5 +1,9 @@
 """Hybrid retrieval per instrument x dimension: BM25 (codebook bm25_keywords) + dense (codebook dense_query),
 fused by reciprocal rank fusion RRF(p) = sum_r 1 / (K + rank_r(p)).
+
+The module provides the score functions (BM25, dense, multi-query dense, cross-encoder rerank), the ranking
+within each instrument x dimension, the RRF fusion, and the long table / top-k selection used to build the
+provisions file. K_RRF = 60 is the usual constant of the RRF paper.
 """
 from __future__ import annotations
 
@@ -15,6 +19,7 @@ TOKEN = re.compile(r"\w+")
 
 
 def tokens(text: str) -> list[str]:
+    """Return the lower-cased word tokens of `text` (for BM25)."""
     return TOKEN.findall(text.lower())
 
 
@@ -71,6 +76,7 @@ def ranks_within(groups: pd.Series, scores: np.ndarray) -> np.ndarray:
 
 
 def rrf(*ranks: np.ndarray, k: int = K_RRF) -> np.ndarray:
+    """Return the reciprocal rank fusion score sum_r 1 / (k + rank_r) of one or more rank arrays."""
     return sum(1.0 / (k + r) for r in ranks)
 
 

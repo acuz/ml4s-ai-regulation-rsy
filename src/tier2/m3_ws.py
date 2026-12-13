@@ -1,5 +1,6 @@
-"""Tier 2, M3: weak supervision (codebook: labeling_functions). Combines the other methods' scores and the
-codebook lexicons into labels, without human labels.
+"""Tier 2, M3: weak supervision, which turns the other methods' scores and the codebook lexicons into labels.
+
+Codebook section: labeling_functions. No human label is used.
 
   labeling functions  LF_rules, LF_nli (abstain when their confidence is low), LF_llm_majority (>= 2 LLMs agree),
                       lexicon LFs: LF_prohibition -> strength 3, LF_soft -> 1, LF_definition -> 0,
@@ -11,7 +12,8 @@ codebook lexicons into labels, without human labels.
                       where every LF abstains and is reported on the 20 % held out (end_vs_label.csv)
   enforcement         law-level backstop of the codebook after the text level
   evidence            borrowed from the first method (llama, qwen, mistral, rules, nli) whose evidence is a
-                      substring of the provision and that gave the same level
+                      substring of the provision and that gave the same level (if none, from the first method
+                      with a valid evidence and any level > 0, marked "~" in the notes)
 
 Outputs (in the folder given to run_m3): scores_ws.csv, votes_<target>.csv, lf_summary.csv, end_vs_label.csv.
 """
@@ -35,6 +37,9 @@ ABSTAIN = -1
 
 # ----------------------------------------------------------------------------------------- M3: votes
 def term_regex(terms: list[str]) -> re.Pattern:
+    """Return a whole-word regex that matches any of `terms`, lowercased (to use on lowercased text).
+
+    Longer terms come first, so that a multi-word term wins over a shorter term it contains."""
     return re.compile(r"\b(?:" + "|".join(re.escape(t.lower()) for t in sorted(terms, key=len, reverse=True)) + r")\b")
 
 
@@ -49,10 +54,12 @@ def lf_votes(prov: pd.DataFrame, S: dict[str, pd.DataFrame], lexicons: dict) -> 
     llms = [m for m in LLMS if m in S]
 
     def method_vote(m: str, col: str) -> pd.Series:
+        """Return the votes of method `m` on column `col`, or ABSTAIN where its confidence is low."""
         v = S[m][col].astype(int) if col != "relevant" else S[m][col].astype(int)
         return v.where(S[m].confidence.ne("low"), ABSTAIN)      # rules and NLI abstain when unsure
 
     def majority(col: str) -> pd.Series:                         # at least 2 LLMs give the same value
+        """Return the value given by at least 2 of the LLMs on column `col`, or ABSTAIN if they all differ."""
         vals = pd.concat([S[m][col].astype(int) for m in llms], axis=1).to_numpy()
         out = []
         for row in vals:
@@ -148,6 +155,7 @@ def features(emb: np.ndarray, prov: pd.DataFrame) -> np.ndarray:
 
 
 def fit_end_model(X, y, train, seed=0):
+    """Fit the end model (balanced logistic regression) on the training rows that have a label; return it."""
     from sklearn.linear_model import LogisticRegression
     ok = train & (y != ABSTAIN)
     clf = LogisticRegression(max_iter=3000, C=1.0, class_weight="balanced", random_state=seed)
@@ -156,6 +164,9 @@ def fit_end_model(X, y, train, seed=0):
 
 
 def end_vs_label(name, clf, X, y, held) -> dict:
+    """Compare the end model with the label-model labels on the held-out rows; return one row of end_vs_label.csv.
+
+    Rows where every LF abstains have no label and are left out. Kappa is NaN if only one class is present."""
     from sklearn.metrics import accuracy_score, cohen_kappa_score
     ok = held & (y != ABSTAIN)
     p = clf.predict(X[ok])
@@ -172,7 +183,9 @@ def valid(evidence: str, text: str) -> bool:
 
 def run_m3(prov: pd.DataFrame, S: dict[str, pd.DataFrame], emb: np.ndarray, lexicons: dict,
            general: dict, out: Path, source: str = "label") -> pd.DataFrame:
-    """source="label": ws = Snorkel label-model output; the end model only fills rows where every LF
+    """Run M3 end to end, write its output files to `out` and return scores_ws.csv as a DataFrame.
+
+    source="label": ws = Snorkel label-model output; the end model only fills rows where every LF
     abstains and is reported as a diagnostic (end_vs_label.csv). source="end": ws = end-model prediction (v1)."""
     out.mkdir(parents=True, exist_ok=True)
     votes, R = lf_votes(prov, S, lexicons)

@@ -1,5 +1,8 @@
 """provisions.csv: top 5 provisions per instrument x dimension by hybrid retrieval (BM25 + bge-m3, RRF).
+
 Also writes all_scores.csv (every provision x dimension, raw scores of BM25, bge-m3, mpnet) for the V4 check.
+Ranks are computed within each instrument, and RRF (reciprocal rank fusion) combines the BM25 rank and the
+dense rank. The provision embeddings come from embed.py; only the queries are encoded here (on CPU).
 
 v1 (default):   dense query = codebook dense_query; top 5 by RRF.
 v2 (--sub-queries --rerank 20): dense score = max over dense_query and one query per sub-dimension;
@@ -11,6 +14,12 @@ v3 (--sub-queries --dense-model mpnet): fusion of BM25 + mpnet (best in V4), no 
         --emb data/processed/tier2/emb/ --out data/processed/tier2/provisions/
     .venv/bin/python scripts/tier2/retrieve.py --units data/processed/tier2/units/units.csv \
         --emb data/processed/tier2/emb/ --sub-queries --rerank 20 --out data/processed/tier2/provisions_v2/
+
+Inputs:  --units (units.csv), <emb>/emb_{bge-m3,mpnet}.npy and emb_{bge-m3,mpnet}_ids.txt,
+         docs/tier2/codebook.yaml (dense queries, sub-dimensions, BM25 keywords)
+Outputs: <out>/provisions.csv, <out>/all_scores.csv; with --rerank also <out>/reranked.csv and
+         <out>/rerank_cache.csv
+Seed:    deterministic
 """
 import argparse
 import sys
@@ -30,6 +39,7 @@ MODEL_NAMES = {"bge-m3": "BAAI/bge-m3", "mpnet": "sentence-transformers/all-mpne
 
 
 def main() -> None:
+    """Score every provision x dimension with BM25 and dense retrieval, fuse them, and keep the top k per cell."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--units", type=Path, required=True)
     ap.add_argument("--emb", type=Path, required=True, help="folder with emb_bge-m3.npy and emb_mpnet.npy")

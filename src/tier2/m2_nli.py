@@ -1,4 +1,9 @@
-"""M2 - zero-shot NLI scoring (owner: B).
+"""M2 - zero-shot NLI scoring (owner: B): the NLI model wrapper, two scorers and the command-line entry point.
+
+Two scorers exist. M2Scorer (v1, --hypothesis-set codebook) uses the codebook level hypotheses described in
+steps 1-4 below. CueScorer (v2, --hypothesis-set cues, the DEFAULT) tests short concrete cues ("must",
+"fine", "sector", ... in nli_cues.yaml) and turns them into levels with the codebook decision rules
+(see cue_levels). Both write the same output format.
 
 Idea. An NLI model reads a PREMISE (the provision) and a HYPOTHESIS (a sentence from the codebook)
 and says whether the hypothesis follows from the premise: entailment / neutral / contradiction.
@@ -16,6 +21,8 @@ For each provision x dimension:
   3. evidence   : sentence of the provision with the highest P(entail) for the chosen level's
                   hypothesis, clipped to <= 40 words (stays an exact substring, V2).
   4. enforcement_text = provision-level enforcement; enforcement = law-level backstop (common.py, D8).
+                  With the scoring version v3 (default, scoring_version.py) enforcement = enforcement_text
+                  and the law level is applied only at aggregation.
 
 Long provisions (D4): if the premise is longer than --max-tokens, it is split into windows of
 whole sentences and the maximum P(entail) over windows is kept (so a fine in the last sentence is
@@ -115,6 +122,7 @@ class NLIModel:
         return df
 
     def n_tokens(self, text: str) -> int:
+        """Return the number of tokens of `text` (without special tokens)."""
         return len(self.tok(text, add_special_tokens=False)["input_ids"])
 
     def entail(self, premises: list[str], hypotheses: list[str], mode: str = "entail3") -> np.ndarray:
@@ -139,7 +147,10 @@ class NLIModel:
 
 # --------------------------------------------------------------------------- scoring logic
 def windows(text: str, model, max_tokens: int, hyp_budget: int = 64) -> list[str]:
-    """Split a long premise into windows of whole sentences that fit in the model."""
+    """Split a long premise into windows of whole sentences that fit in the model.
+
+    `hyp_budget` tokens are kept free for the hypothesis. A single sentence longer than the budget stays one
+    window (the tokenizer then truncates it)."""
     budget = max_tokens - hyp_budget
     if model.n_tokens(text) <= budget:
         return [text]
@@ -157,7 +168,9 @@ def windows(text: str, model, max_tokens: int, hyp_budget: int = 64) -> list[str
 
 
 def decide(p: np.ndarray, rule: str, tau: float) -> int:
-    """p = P(entail) for levels 0..3."""
+    """Return the level (0-3) chosen by `rule` ("argmax", "cascade" or "expected") from p = P(entail) for levels 0..3.
+
+    `tau` is used only by "cascade": the minimum P(entail) for a level 1-3 to be chosen."""
     if rule == "argmax":
         return int(np.argmax(p))
     if rule == "cascade":
@@ -171,6 +184,10 @@ def decide(p: np.ndarray, rule: str, tau: float) -> int:
 
 
 def confidence(p: np.ndarray, level: int, rule: str, tau: float) -> str:
+    """Return "high" / "medium" / "low" from the margin between the two best levels (>= 0.3 / >= 0.1).
+
+    Low if the ordinal check fails (P(3) and P(1) both above P(2)). For cascade with level 0 the margin is
+    the distance between tau and the best level 1-3."""
     srt = np.sort(p)[::-1]
     margin = srt[0] - srt[1]
     if p[3] > p[2] and p[1] > p[2]:          # ordinal check of the codebook
@@ -191,9 +208,14 @@ def levels_from_probs(pr: dict, rule: str = "argmax", tau: float = 0.5, rel_thre
 
 
 class M2Scorer:
+    """M2 v1: score a provision x dimension with the codebook relevance and level hypotheses."""
+
     def __init__(self, cb: dict, model, rule: str = "argmax", tau: float = 0.5,
                  rel_threshold: float | None = None, hypotheses: dict | None = None,
                  prob_mode: str = "entail3"):
+        """Store the settings; `hypotheses` (optional dict) replaces the codebook relevance / level hypotheses.
+
+        rel_threshold=None takes the codebook relevance.nli_threshold."""
         self.cb, self.model, self.rule, self.tau, self.prob_mode = cb, model, rule, tau, prob_mode
         self.hypotheses_name = "custom" if hypotheses else "codebook"
         self.rel_threshold = cb["relevance"]["nli_threshold"] if rel_threshold is None else rel_threshold
@@ -202,14 +224,17 @@ class M2Scorer:
         self.level_hyp = {a: hyp.get(a, h) for a, h in level_hypotheses(cb).items()}
 
     def prob_keys(self) -> list[str]:
+        """Return the column names of the probabilities file (p_relevant, then p_<axis>_<level>)."""
         return ["p_relevant"] + [f"p_{a}_{l}" for a in AXES for l in range(4)]
 
     def settings(self) -> dict:
+        """Return the settings that define a run (saved next to the output and checked when resuming)."""
         return {"model": getattr(self.model, "name", "?"), "decision": self.rule, "tau": self.tau,
                 "rel_threshold": self.rel_threshold, "prob_mode": self.prob_mode,
                 "hypotheses": self.hypotheses_name, **_version_key()}
 
     def relevance_hypothesis(self, dim: str) -> str:
+        """Return the relevance hypothesis filled in with the label of dimension `dim`."""
         label = dimension_info(self.cb, dim)["label"]
         return self.rel_template.format(dimension_label_lower=label.lower(), dimension_label=label)
 
@@ -229,6 +254,7 @@ class M2Scorer:
         return out
 
     def evidence(self, text: str, hypothesis: str) -> str:
+        """Return the sentence of `text` with the highest P(entail) for `hypothesis`, clipped to <= 40 words."""
         sents = split_sentences(text)
         if len(sents) == 1:
             return clip_words(sents[0])
@@ -236,6 +262,9 @@ class M2Scorer:
         return clip_words(sents[int(np.argmax(p))])
 
     def score(self, text: str, dim: str, pid: str = "", instrument_id=None, method: str = "nli"):
+        """Score one provision x dimension; return (score row in SCORE_COLUMNS format, probabilities dict).
+
+        Confidence is the lowest over the three axes, and low when P(relevant) is within 0.1 of the threshold."""
         probs = self.probabilities(text, dim)
         row = {"provision_id": pid, "dimension": dim, "method": method,
                "relevant": probs["p_relevant"] >= self.rel_threshold,
@@ -313,6 +342,7 @@ class CueScorer:
 
     def __init__(self, cb: dict, model, threshold: float = 0.5, rel_threshold: float = 0.5,
                  prob_mode: str = "entail3", cues_file=None):
+        """Load the cues and the relevance hypothesis from `cues_file` (default nli_cues.yaml); fail if a cue is missing."""
         self.cb, self.model, self.t, self.rel_threshold, self.prob_mode = cb, model, threshold, rel_threshold, prob_mode
         self.cues_file = str(cues_file or DEFAULT_CUES)
         conf = yaml.safe_load(open(self.cues_file, encoding="utf-8"))
@@ -322,19 +352,23 @@ class CueScorer:
         self._cache = {}
 
     def prob_keys(self) -> list[str]:
+        """Return the column names of the probabilities file (p_relevant, then p_<cue>)."""
         return ["p_relevant"] + [f"p_{c}" for c in CUE_NAMES]
 
     def settings(self) -> dict:
+        """Return the settings that define a run, including the cue texts (checked when resuming)."""
         return {"model": getattr(self.model, "name", "?"), "hypotheses": "cues", "cue_threshold": self.t,
                 "rel_threshold": self.rel_threshold, "prob_mode": self.prob_mode,
                 "cues": {k: self.cues[k] for k in CUE_NAMES}, "relevance": self.rel_template, **_version_key()}
 
     def _premises(self, text: str) -> list[str]:
+        """Return the premises to test: the windows of the whole text, then each sentence (duplicates removed)."""
         sents = split_sentences(text)
         wins = windows(text, self.model, self.model.max_tokens)
         return list(dict.fromkeys(wins + sents))      # whole text (windows) + each sentence
 
     def _forms(self, cue: str) -> list[str]:
+        """Return the list of formulations of a cue (the YAML gives either one string or a list)."""
         v = self.cues[cue]
         return [v] if isinstance(v, str) else list(v)
 
@@ -350,12 +384,13 @@ class CueScorer:
             m = np.zeros((len(prem), len(CUE_NAMES)))
             for k, (j, _) in enumerate(flat):
                 m[:, j] = np.maximum(m[:, j], raw[:, k])
-            if len(self._cache) > 5000:
+            if len(self._cache) > 5000:  # simple memory bound: drop the whole cache rather than track usage
                 self._cache.clear()
             self._cache[text] = (prem, m)
         return self._cache[text]
 
     def probabilities(self, text: str, dim: str) -> dict:
+        """Return P(relevant) for dimension `dim` and P(cue) for each cue, each the max over the premises."""
         prem, m = self._cue_matrix(text)
         label = dimension_info(self.cb, dim)["label"]
         rh = self.rel_template.format(dimension_label_lower=label.lower(), dimension_label=label)
@@ -365,6 +400,10 @@ class CueScorer:
         return out
 
     def _evidence(self, text: str, cue: str) -> str:
+        """Return the evidence span for `cue`: the best sentence for it, or its best part if over 40 words.
+
+        Only sentences are accepted when possible (a window may not be a short span); the parts of a long
+        sentence are its clauses and 40-word windows with a step of 20 words, each an exact substring."""
         prem, m = self._cue_matrix(text)
         sents = set(split_sentences(text))
         j = CUE_NAMES.index(cue)
@@ -385,6 +424,10 @@ class CueScorer:
         return cands[int(np.argmax(sc))]
 
     def score(self, text: str, dim: str, pid: str = "", instrument_id=None, method: str = "nli"):
+        """Score one provision x dimension with the cues; return (score row in SCORE_COLUMNS format, probabilities).
+
+        Confidence per axis comes from the distance between the deciding cue's probability and the cue threshold
+        (or, at level 0, between the threshold and the best cue of the axis); the row takes the lowest."""
         probs = self.probabilities(text, dim)
         lv = cue_levels(probs, self.t, self.rel_threshold)
         row = {"provision_id": pid, "dimension": dim, "method": method, "relevant": lv["relevant"],
@@ -395,6 +438,7 @@ class CueScorer:
             row[a] = lv[a]
             why = lv[f"why_{a}"]
             if lv[a] > 0:
+                # breadth 2 can be reached without any cue (the default): use the "category" cue for evidence
                 cue = why or {"breadth": "category"}.get(a, "must")
                 row[f"evidence_{a}"] = self._evidence(text, cue)
             margin = abs(probs[f"p_{why}"] - self.t) if why else (self.t - max(
@@ -423,6 +467,11 @@ def make_scorer(cb: dict, nli_model, hypotheses: str = "cues", decision: str = "
 # --------------------------------------------------------------------------- CLI
 def run(df: pd.DataFrame, scorer: M2Scorer, out: Path, probs_out: Path, text_col: str,
         method: str = "nli", limit: int | None = None, log_every: int = 25):
+    """Score every row of `df` not yet in `out` and append scores to `out` and probabilities to `probs_out`.
+
+    Refuses to resume a file scored with other settings (the _settings.json guard). With text_col="text_original"
+    only non-English rows that have an original text are scored. `scorer` can be an M2Scorer or a CueScorer.
+    Returns the number of new rows."""
     if text_col != "text_en":
         df = df[(df["language"].fillna("en") != "en") & df[text_col].fillna("").str.strip().ne("")]
     if limit:
@@ -454,6 +503,7 @@ def run(df: pd.DataFrame, scorer: M2Scorer, out: Path, probs_out: Path, text_col
 
 
 def main():
+    """Parse the command line, load the model (with its sanity check), score the input and write the meta file."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--input", help="provisions.csv / dev_sample.csv / counterfactuals.csv")
     ap.add_argument("--output", required=True)

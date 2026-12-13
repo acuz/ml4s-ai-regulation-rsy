@@ -1,10 +1,19 @@
-"""Dev sample: about 100 Tier 1 paragraphs (no headings), 9 per dimension from the r1 seed-0 labels,
-with the columns of provisions.csv and the Tier 2 provision ids.
+"""Dev sample: about 100 Tier 1 paragraphs (no headings), 9 per dimension from the r1 seed-0 labels.
+
+The sample has the columns of provisions.csv and the Tier 2 provision ids. Each Tier 1 paragraph gets the
+codebook dimension of its Tier 1 r1 cluster label (silver label) and is matched to its Tier 2 provision by text.
+Per dimension, paragraphs are drawn at random with at most --max-per-instrument per text (for variety); the
+non-normative control texts are left out of the draw and get one random provision each.
 
     .venv/bin/python scripts/tier2/make_dev_sample.py \
         --units data/processed/tier2/units/units.csv \
         --tier1 data/processed/m3/laws_nohead \
         --out data/processed/tier2/dev_sample/dev_sample.csv
+
+Inputs:  --units (units.csv), <tier1>/corpus.csv, <tier1>/rounds/<cfg>/r1/seed<seed>/{labels.npy,dimensions.json},
+         docs/tier2/codebook.yaml
+Outputs: --out (dev sample), tier1_silver_labels.csv next to it (silver dimension of every Tier 1 paragraph)
+Seed:    --seed (default 0); it also selects the Tier 1 run folder seed<seed>
 """
 import argparse
 import json
@@ -22,6 +31,7 @@ COLUMNS = ["provision_id", "instrument_id", "jurisdiction", "dimension", "rank",
 
 
 def main() -> None:
+    """Map Tier 1 labels to codebook dimensions, draw the dev sample and write it with the silver labels."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--units", type=Path, required=True)
     ap.add_argument("--tier1", type=Path, required=True, help="Tier 1 saved run (corpus.csv + rounds/)")
@@ -38,7 +48,7 @@ def main() -> None:
 
     cb = load_codebook()
     dims = dimension_ids(cb)
-    run = args.tier1 / "rounds" / args.cfg / "r1" / f"seed{args.seed}"
+    run = args.tier1 / "rounds" / args.cfg / "r1" / f"seed{args.seed}"  # the same --seed also seeds the draw below
     corpus = pd.read_csv(args.tier1 / "corpus.csv")
     labels = np.load(run / "labels.npy")
     tier1_dims = json.loads((run / "dimensions.json").read_text())

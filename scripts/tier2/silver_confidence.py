@@ -1,4 +1,5 @@
 """Add to each Tier 1 silver label its closeness to the dimension it was assigned to.
+
 Recomputes the Tier 1 r1 assignment (crr.finalise: mpnet cosine between the paragraph and every
 sub-dimension "label: sub-label: definition", argmax) and checks it reproduces labels.npy exactly.
 
@@ -7,6 +8,12 @@ sub-dimension "label: sub-label: definition", argmax) and checks it reproduces l
         --tier1 data/processed/m3/laws_nohead \
         --out data/processed/tier2/silver_core/tier1_silver_labels_sim.csv
 Columns added: sim (cosine to the assigned sub-dimension), sim_rank_in_dim (0 = closest .. 1 = farthest).
+check_retrieval.py --core-share uses sim_rank_in_dim to keep only the paragraphs closest to their dimension.
+
+Inputs:  --silver (tier1_silver_labels.csv of make_dev_sample.py), <tier1>/corpus.csv, <tier1>/emb_mpnet.npy,
+         <tier1>/rounds/<cfg>/r1/seed<seed>/{labels.npy,dimensions.json}
+Outputs: --out (the silver labels with the two added columns)
+Seed:    not random (--seed, default 0, only selects the Tier 1 run folder seed<seed>)
 """
 import argparse
 import json
@@ -18,6 +25,7 @@ import pandas as pd
 
 
 def main() -> None:
+    """Recompute the Tier 1 assignment, check it, and write the silver labels with their similarity columns."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--silver", type=Path, required=True)
     ap.add_argument("--tier1", type=Path, required=True)

@@ -1,15 +1,21 @@
-"""B5. Choice of k: elbow of the k-means inertia, silhouette, and sensitivity at k = 10 / 12 / 15.
+"""Compute the elbow, the silhouette and the sensitivity at k = 10 / 12 / 15 that justify k = 12 (task B5).
 
-Same computation as `crr.py elbow` (k = 4..30 step 2, k-means with n_init=3 and random_state=0, silhouette
+B5. Choice of k: elbow of the k-means inertia, silhouette, and sensitivity at k = 10 / 12 / 15.
+
+Same computation as `python -m tier1.crr elbow` (k = 4..30 step 2, k-means with n_init=3 and random_state=0, silhouette
 in cosine on 5,000 units drawn with seed 0), run on the corpus WITHOUT headings and for every embedding model
-given. The sensitivity part clusters at k = 10, 12, 15 with the M3 procedure (k-means, seeds 0 1 2, seed s > 0
+given. The sensitivity part clusters at k = 10, 12, 15 with the CRR procedure (k-means, seeds 0 1 2, seed s > 0
 fitted on 80 % of the units) and reports cluster stability and sizes; no LLM.
 
 The LLM part of the sensitivity (grid groups found at r0 for k = 10 / 12 / 15, Colab runs) is not recomputed:
 give the validation summaries of those runs with --r0 k=path (validation_r0_summary.csv) to add them.
 
-    python scripts/tier1/choose_k.py --run data/processed/tier1/rebuild/laws --models mpnet bge e5 \
+    python scripts/tier1/choose_k.py --run data/processed/tier1/rebuild/laws --models mpnet bge e5 \\
         --out results/tier1/k/
+
+Inputs:  <run>/emb_<model>.npy for each --models; optional --r0 validation_r0_summary.csv files
+Outputs: <out>/elbow_silhouette.csv, <out>/k_sensitivity.csv, <out>/choose_k.png, <out>/command.json
+Seed:    elbow k-means random_state 0, silhouette sample seed 0; sensitivity --seeds (default 0 1 2)
 """
 from __future__ import annotations
 
@@ -27,6 +33,7 @@ from tier1 import crr
 
 
 def main():
+    """Compute the elbow / silhouette curves and the k sensitivity table, write them and the figure."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", type=Path, required=True, help="folder with emb_<model>.npy (and corpus.csv)")
     ap.add_argument("--models", nargs="+", default=["mpnet"])

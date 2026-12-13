@@ -1,4 +1,4 @@
-"""Final run of Qwen or Mistral on Kuma, the same way as on Colab, against a running vLLM server.
+"""Run the final Qwen or Mistral scoring on Kuma against a running vLLM server, the same way as on Colab.
 
 The Colab notebooks (notebooks/tier2/m4_final_colab.ipynb for Qwen, m4_mistral_colab.ipynb for Mistral) start
 `vllm serve <AWQ weights> --dtype half --max-model-len 8192 --seed 0 ...` and call src/tier2/llm_runs.run_try with
@@ -12,6 +12,11 @@ is then put at the top of the user message (same words, nothing else changes).
     python scripts/kuma/llm_server_run.py --method qwen --host http://localhost:8000 \
         --split data/processed/tier2/split_v1 --root data/processed/tier2/llm_server/qwen --try qwen_awq_try5_final \
         --full-provisions data/processed/tier2/provisions_v3/provisions.csv
+
+Inputs:  --split (split_v1: test provisions and validation inputs), --full-provisions, docs/tier2/codebook.yaml
+Outputs: <root>/test/<try>/ (scores_<method>.csv, all/, validation/, v5/, validation_report/, cache .jsonl files,
+         prompt_snapshot/), as written by src/tier2/llm_runs.run_try
+Seed:    0 (temperature 0, seed 0 in every vLLM request; the server is started with --seed 0)
 """
 from __future__ import annotations
 
@@ -53,6 +58,7 @@ def use_merged_prompt_if_needed(host: str, model: str) -> bool:
 
 
 def main() -> None:
+    """Parse the arguments, set the scoring version and run every step of the try on the test side."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--method", required=True, choices=["qwen", "mistral"])
     ap.add_argument("--host", default="http://localhost:8000")

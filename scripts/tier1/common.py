@@ -1,5 +1,8 @@
 """Shared helpers for the Tier 1 result scripts of part B (corpus, clustering, choice of k, baselines).
 
+Imported by the scripts of scripts/tier1/; not run on its own. It holds the "never overwrite" rules, the run
+sidecar (command, seed, git commit), small statistics helpers and the grid matching rule of crr.validate.
+
 The scripts only READ the Tier 1 code in src/ (crr.py, approaches.py, data.py): no method is changed.
 Every script writes into a folder given on the command line and never overwrites a file that exists
 (use --force to allow it explicitly).
@@ -91,6 +94,7 @@ def write_run_info(target: Path, argv: list[str], extra: dict | None = None):
 
 
 def sha256(path: Path, chunk: int = 1 << 20) -> str:
+    """Return the SHA-256 hex digest of a file, read in chunks of `chunk` bytes."""
     h = hashlib.sha256()
     with open(path, "rb") as f:
         for b in iter(lambda: f.read(chunk), b""):
@@ -99,11 +103,13 @@ def sha256(path: Path, chunk: int = 1 << 20) -> str:
 
 
 def pairwise_ari(labels: list[np.ndarray]) -> list[float]:
+    """Return the adjusted Rand index of every pair of label vectors."""
     from sklearn.metrics import adjusted_rand_score
     return [float(adjusted_rand_score(a, b)) for a, b in itertools.combinations(labels, 2)]
 
 
 def mean_std(xs) -> tuple[float, float, float, float]:
+    """Return (mean, sample std, min, max) of `xs`; std is 0 for one value and all are NaN for none."""
     xs = np.asarray(list(xs), dtype=float)
     if xs.size == 0:
         return (np.nan,) * 4

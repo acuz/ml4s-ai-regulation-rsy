@@ -16,10 +16,17 @@ reason: the embedding model all-mpnet-base-v2 (A9, B6 grid, C1; needs Hugging Fa
 Angelo's V13 sheet results/tier2/final/v13_sample/ (in git since 12 Dec, with the key rebuilt by make_v13_key.py).
 Without the sheet, R3 and PE still run: their V13 columns stay empty ("differs as expected").
 
-Known differences (KNOWN below: A4, A5) are listed with their reason and not counted as problems.
+Known differences (KNOWN below; empty since 13 Dec, when A4, A5 and V13v were rerun) are listed with their reason
+and not counted as problems.
 Comparison: text files after normalising line endings; a CSV that differs is compared again as a table, with
 numbers equal within 1e-9 counted as equal ("same (float noise)"). Images and *command.json files (they hold
 paths and dates) are listed, not compared. The table is written to <work>/compare.csv; exit code 1 if any differs.
+
+Inputs:  the files of --commit (default HEAD; with --worktree the code of this checkout as it is now),
+         results/tier2/final/v13_sample/ of this checkout when present
+Outputs: <work>/repo/ (work copy where the steps run), <work>/committed/ (reference copy of the commit),
+         <work>/logs/<step>.log, <work>/compare.csv
+Seed:    not random itself; each step uses the seed of its own script, and steps run with PYTHONHASHSEED=0
 """
 from __future__ import annotations
 
@@ -46,8 +53,10 @@ INDEX_SCORES = {"rules": "rules/scores_rules.csv", "qwen": "qwen/scores_qwen.csv
 V2_FOLDERS = ["rules", "qwen", "nli", "llama_try5", "mistral", "ws_validation"]
 NOT_COMPARED = ("*.png", "*.pdf", "*command.json")
 NOT_COMPARED_DIRS = ("snapshot",)   # copies of the code and codebook of the day (m1_try.py, rules_v3_try.py)
+# lines dropped before a text comparison: index_and_stri.py writes the path of the STRI file there (an absolute
+# path in older outputs; now relative to the repository when inside it)
 PATH_LINES = (b"STRI file: ",)
-PROBLEMS = ("DIFF", "FAILED", "MISSING in the rerun")          # index_and_stri.py writes the absolute path of the STRI file
+PROBLEMS = ("DIFF", "FAILED", "MISSING in the rerun")          # statuses counted as problems (exit code 1)
 EMBEDDINGS = "embedding model all-mpnet-base-v2"
 # Steps whose committed outputs are known to differ from what the current code gives, for a documented reason.
 # They are run and compared as usual; their differences are reported as "known" and not counted as problems.
@@ -57,6 +66,7 @@ V13_SHEET = "V13 sheet results/tier2/final/v13_sample/"
 
 @dataclass
 class Step:
+    """One step of docs/RESULTS.md: its commands, the outputs they write, and what it needs to run."""
     name: str
     what: str
     commands: list[list[str]]
@@ -67,6 +77,7 @@ class Step:
 
 
 def steps() -> list[Step]:
+    """Return every step, in the order they must run (later steps may read earlier outputs)."""
     py = sys.executable
     index = [[py, "scripts/tier2/index_and_stri.py", "--scores", f"{RUNS}/{f}", "--provisions",
               "data/processed/tier2/provisions_v3/provisions.csv", "--codebook", "docs/tier2/codebook.yaml",
@@ -152,11 +163,13 @@ def copy_local_inputs(copy: Path) -> None:
 
 
 def expand(root: Path, pattern: str) -> list[Path]:
+    """Return the existing paths under `root` that match `pattern` (a glob or a plain relative path)."""
     hits = sorted(root.glob(pattern)) if any(c in pattern for c in "*?[") else [root / pattern]
     return [p for p in hits if p.exists()]
 
 
 def files_under(paths: list[Path], root: Path) -> list[str]:
+    """Return every file in `paths` (files themselves, or all files inside folders), relative to `root`."""
     out = []
     for p in paths:
         items = [p] if p.is_file() else sorted(q for q in p.rglob("*") if q.is_file())
@@ -165,6 +178,7 @@ def files_under(paths: list[Path], root: Path) -> list[str]:
 
 
 def remove(paths: list[Path]) -> None:
+    """Delete the given files and folders."""
     for p in paths:
         shutil.rmtree(p) if p.is_dir() else p.unlink()
 
@@ -172,6 +186,7 @@ def remove(paths: list[Path]) -> None:
 # ---------------------------------------------------------------- availability
 
 def embeddings_available() -> bool:
+    """Return True if all-mpnet-base-v2 can be loaded here (from Hugging Face or the local cache)."""
     try:
         from sentence_transformers import SentenceTransformer
         SentenceTransformer("sentence-transformers/all-mpnet-base-v2", device="cpu")
@@ -191,6 +206,7 @@ def check_imports(copy: Path) -> None:
 
 
 def missing_needs(step: Step, copy: Path, have_embeddings: bool) -> list[str]:
+    """Return the needs of `step` that are not met (embedding model, V13 sheet); empty if it can run."""
     missing = []
     for need in step.needs:
         if need == EMBEDDINGS and not have_embeddings:
@@ -209,6 +225,7 @@ def text_of(p: Path) -> bytes:
 
 
 def same_text(a: Path, b: Path) -> bool:
+    """Return True if both files have the same text after normalising line endings and dropping path lines."""
     return text_of(a) == text_of(b)
 
 
@@ -229,6 +246,10 @@ def rows_differing(x, y) -> int:
 
 
 def csv_status(a: Path, b: Path) -> tuple[str, str]:
+    """Compare two CSV files that differ as text, as tables; return (status, detail).
+
+    Numbers within 1e-9 count as equal, and the rows are also compared after sorting, to accept ties in another order.
+    """
     import pandas as pd
     try:
         x, y = pd.read_csv(a, low_memory=False), pd.read_csv(b, low_memory=False)
@@ -248,6 +269,7 @@ def csv_status(a: Path, b: Path) -> tuple[str, str]:
 
 
 def compare(rel: str, new_root: Path, ref_root: Path) -> tuple[str, str]:
+    """Compare one output file of the rerun with the committed one; return (status, detail)."""
     new, ref = new_root / rel, ref_root / rel
     if not new.exists():
         return "MISSING in the rerun", ""
@@ -265,6 +287,7 @@ def compare(rel: str, new_root: Path, ref_root: Path) -> tuple[str, str]:
 # ---------------------------------------------------------------- run
 
 def run_step(step: Step, copy: Path, ref: Path, log_dir: Path) -> list[dict]:
+    """Remove the step's outputs from the work copy, run its commands, and return one comparison row per file."""
     targets = [p for pat in step.outputs for p in expand(ref, pat)]
     committed = files_under(targets, ref)
     remove([p for pat in step.outputs for p in expand(copy, pat)])
@@ -297,6 +320,7 @@ def run_step(step: Step, copy: Path, ref: Path, log_dir: Path) -> list[dict]:
 
 
 def summary(rows: list[dict]) -> str:
+    """Return a one-line count of the statuses in `rows` (all "same ..." statuses counted together)."""
     counts: dict[str, int] = {}
     for r in rows:
         key = r["status"].split(" (")[0] if r["status"].startswith("same") else r["status"]
@@ -305,6 +329,7 @@ def summary(rows: list[dict]) -> str:
 
 
 def main() -> int:
+    """Build the work and reference copies, run the chosen steps, write compare.csv; return 1 if a problem was found."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--work", type=Path, help="new folder: work copy, logs and compare.csv")
     ap.add_argument("--commit", default="HEAD", help="commit to check (default HEAD)")

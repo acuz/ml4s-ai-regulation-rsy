@@ -1,13 +1,19 @@
-"""B3. Corpus counts: units and words per corpus, per origin (genre, bloc) and per text.
+"""Count units and words of each Tier 1 corpus, per genre, bloc and text (task B3).
 
-    python scripts/tier1/corpus_stats.py --out results/tier1/corpus_stats.csv \
-        --corpus laws=data/processed/tier1/rebuild/laws/corpus.csv \
-        --corpus laws_with_headings=data/processed/m3/laws/corpus.csv \
-        --corpus abstracts=data/processed/tier1/rebuild/abstracts/corpus.csv \
+B3. Corpus counts: units and words per corpus, per origin (genre, bloc) and per text.
+
+    python scripts/tier1/corpus_stats.py --out results/tier1/corpus_stats.csv \\
+        --corpus laws=data/processed/tier1/rebuild/laws/corpus.csv \\
+        --corpus laws_with_headings=data/processed/m3/laws/corpus.csv \\
+        --corpus abstracts=data/processed/tier1/rebuild/abstracts/corpus.csv \\
         --corpus all=data/processed/tier1/rebuild/all/corpus.csv
 
 One row per (corpus, level, group): level = corpus | genre | bloc | source. A second file
 <out>_by_text.csv keeps only the law texts (level = source) with their bloc, for the report table.
+
+Inputs:  the corpus.csv files given with --corpus
+Outputs: <out> (default results/tier1/corpus_stats.csv), <out>_by_text.csv, <out>.command.json
+Seed:    not random
 """
 from __future__ import annotations
 
@@ -21,6 +27,7 @@ from common import out_file, write_run_info
 
 
 def counts(df: pd.DataFrame, corpus: str) -> pd.DataFrame:
+    """Return one row per (level, group) of a corpus with its units, words and texts."""
     if "n_words" not in df:
         df = df.assign(n_words=df.text.str.split().str.len())
     rows = []
@@ -36,6 +43,7 @@ def counts(df: pd.DataFrame, corpus: str) -> pd.DataFrame:
 
 
 def main():
+    """Count every --corpus and write the full table and the per-text table of the law texts."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--corpus", action="append", required=True, help="NAME=path/to/corpus.csv (repeat)")
     ap.add_argument("--out", type=Path, default=Path("results/tier1/corpus_stats.csv"))

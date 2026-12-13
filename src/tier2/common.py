@@ -1,5 +1,6 @@
-"""Shared helpers for Tier 2 (all methods and validate.py use these).
+"""Shared helpers for Tier 2: codebook access, file formats, evidence rules and resumable CSV writing.
 
+All methods and validate.py use these helpers, so that every method follows the same rules.
 What lives here, and why it is shared:
   * load_codebook / dimension_info  -> every method reads the same frozen codebook.
   * SCORE_COLUMNS / PROVISION_COLUMNS -> the common file formats (00_common_base).
@@ -9,6 +10,7 @@ What lives here, and why it is shared:
   * check_scores                      -> the V1 format check, run before sharing any scores file.
   * ResumableCSV                      -> append row by row, skip pairs already done (Colab disconnections).
   * calibration_provisions            -> the 8 codebook examples as a provisions file (V3, D14).
+    (The `check_scores` here is the V1 check on a scores frame; format_check.py has a separate file-level check.)
 
 Random seed 0 everywhere.
 """
@@ -51,11 +53,13 @@ SCORE_COLUMNS = [
 
 # --------------------------------------------------------------------------- codebook
 def load_codebook(path: str | os.PathLike | None = None) -> dict:
+    """Load the codebook YAML (default: docs/tier2/codebook.yaml) and return it as a dict."""
     with open(path or DEFAULT_CODEBOOK, encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 
 def dimension_info(cb: dict, dim_id: str) -> dict:
+    """Return the codebook entry of dimension `dim_id` (e.g. "D08"); raise KeyError if it does not exist."""
     for d in cb["dimensions"]:
         if d["id"] == dim_id:
             return d
@@ -63,6 +67,7 @@ def dimension_info(cb: dict, dim_id: str) -> dict:
 
 
 def instruments(cb: dict) -> pd.DataFrame:
+    """Return the codebook instruments as a DataFrame indexed by instrument id."""
     return pd.DataFrame(cb["instruments"]).set_index("id")
 
 
@@ -94,6 +99,7 @@ def normalize(text) -> str:
 
 
 def n_words(text) -> int:
+    """Return the number of whitespace-separated words of `text` after normalize()."""
     return len(normalize(text).split())
 
 
@@ -142,6 +148,7 @@ def clip_words(span: str, max_words: int = MAX_EVIDENCE_WORDS) -> str:
 
 
 def safe_int(x, default: int = 0) -> int:
+    """Convert `x` to an int (via float, so "2.0" works); return `default` if it cannot be converted."""
     try:
         v = int(float(x))
     except (TypeError, ValueError):
@@ -151,6 +158,10 @@ def safe_int(x, default: int = 0) -> int:
 
 # --------------------------------------------------------------------------- files
 def read_provisions(path) -> pd.DataFrame:
+    """Read a provisions CSV and return it with every PROVISION_COLUMNS column present.
+
+    provision_id, dimension and text_en are required; other missing columns are added as NA, and empty
+    text_original / language are filled with "" / "en"."""
     df = pd.read_csv(path, dtype={"provision_id": str, "dimension": str})
     missing = [c for c in ("provision_id", "dimension", "text_en") if c not in df.columns]
     if missing:
@@ -164,6 +175,7 @@ def read_provisions(path) -> pd.DataFrame:
 
 
 def read_scores(path) -> pd.DataFrame:
+    """Read a scores CSV: text columns as strings ("" when empty) and `relevant` as True / False / NA."""
     df = pd.read_csv(path, dtype={"provision_id": str, "dimension": str}, keep_default_na=False,
                      na_values=[""])
     for c in ("evidence_strength", "evidence_breadth", "evidence_enforcement", "notes",
@@ -176,6 +188,7 @@ def read_scores(path) -> pd.DataFrame:
 
 
 def _to_bool(x):
+    """Convert a cell to True / False (accepts true/false, 1/0, yes/no, any case); return pd.NA otherwise."""
     if isinstance(x, bool):
         return x
     s = str(x).strip().lower()
@@ -196,6 +209,7 @@ class ResumableCSV:
     """
 
     def __init__(self, path, columns, key=("provision_id", "dimension")):
+        """Read the keys already written in `path` (if it exists) and create its folder if needed."""
         self.path, self.columns, self.key = Path(path), list(columns), key
         self._done = set()
         if self.path.exists() and self.path.stat().st_size > 0:
@@ -204,6 +218,7 @@ class ResumableCSV:
         self.path.parent.mkdir(parents=True, exist_ok=True)
 
     def __enter__(self):
+        """Open the file in append mode and write the header only if the file is new or empty."""
         new = not self.path.exists() or self.path.stat().st_size == 0
         self._f = open(self.path, "a", newline="", encoding="utf-8")
         self._w = csv.DictWriter(self._f, fieldnames=self.columns, extrasaction="ignore")
@@ -212,17 +227,22 @@ class ResumableCSV:
         return self
 
     def __exit__(self, *exc):
+        """Close the file (exceptions are not suppressed)."""
         self._f.close()
 
     def done(self, *key) -> bool:
+        """Return True if the row with this key (compared as strings) is already in the file."""
         return tuple(str(k) for k in key) in self._done
 
     @property
     def n_done(self) -> int:
+        """Number of keys already written (from the previous runs and this one)."""
         return len(self._done)
 
     def write(self, row: dict):
+        """Append one row, flush it to disk at once, and mark its key as done."""
         self._w.writerow(row)
+        # flush after every row so that a crash or a Colab disconnection loses at most one row
         self._f.flush()
         self._done.add(tuple(str(row[k]) for k in self.key))
 
@@ -232,9 +252,11 @@ def apply_backstop(row: dict, instrument_id, cb: dict) -> dict:
     """Codebook enforcement.law_level_backstop, version of tier2/scoring_version.py (TIER2_VERSION).
 
     row["enforcement_text"] must hold the provision-level score.
-    v2 (default): if strength >= 2 and the instrument's general_enforcement is higher,
+    v2: if strength >= 2 and the instrument's general_enforcement is higher,
     enforcement := general_enforcement, source = "law". Unknown instrument -> no backstop.
-    v3: enforcement = the provision level (source "text"); the law level is applied at aggregation.
+    v3 (default, see scoring_version.DEFAULT): enforcement = the provision level (source "text");
+    the law level is applied at aggregation. Non-relevant rows never get the backstop.
+    Returns the same dict, modified in place.
     """
     e_text = safe_int(row.get("enforcement_text", row.get("enforcement", 0)))
     row["enforcement_text"] = e_text
@@ -265,6 +287,7 @@ def check_scores(scores: pd.DataFrame, provisions: pd.DataFrame | None = None,
     reasons = {}
 
     def flag(mask, name):
+        """Count the rows of `mask` under `name` in the report and mark them invalid (NA counts as invalid)."""
         nonlocal ok
         mask = mask.fillna(True) if hasattr(mask, "fillna") else mask
         reasons[name] = int(mask.sum())
@@ -326,11 +349,13 @@ def calibration_provisions(cb: dict, which: str = "codebook") -> pd.DataFrame:
 
 
 def calibration_gold(cb: dict, which: str = "codebook") -> pd.DataFrame:
+    """Return the gold levels of the calibration examples: one row per example (provision_id, dimension, axes)."""
     return pd.DataFrame([{"provision_id": e["id"], "dimension": e["dimension"], **e["gold"]}
                          for e in _calib_examples(cb, which)])
 
 
 def empty_score_row(pid, dim, method, notes="") -> dict:
+    """Return a "not relevant" score row (all levels 0, no evidence, confidence high) in the SCORE_COLUMNS format."""
     return {"provision_id": pid, "dimension": dim, "method": method, "relevant": False,
             "strength": 0, "breadth": 0, "enforcement": 0, "enforcement_text": 0,
             "enforcement_source": "text", "evidence_strength": "", "evidence_breadth": "",

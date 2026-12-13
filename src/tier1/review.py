@@ -1,4 +1,6 @@
-"""Human review of the rc round as code (task A8): apply the decisions of docs/tier1/crr_review_decisions.yaml to the rc
+"""The Review step of CRR, as code: turn the reviewers' decisions on the consensus (rc) dimensions into the reviewed list.
+
+Human review of the rc round as code (task A8): apply the decisions of docs/tier1/crr_review_decisions.yaml to the rc
 dimensions and write the reviewed list. Same logic as notebooks/tier1/m3_review.ipynb.
 
     PYTHONPATH=src python -m tier1.review [--out results/tier1/m3/review/reviewed.json]
@@ -35,11 +37,12 @@ def no_grid_read(opened: list):
     real_open = builtins.open
 
     def watched(file, *args, **kwargs):
+        """Log the path, refuse grid files, then call the real `open`."""
         opened.append(str(file))
         assert not any(m in str(file) for m in GRID_MARKERS), f"grid file opened during the review: {file}"
         return real_open(file, *args, **kwargs)
 
-    builtins.open = watched
+    builtins.open = watched  # only catches builtins.open (pathlib's read_text goes through io.open)
     try:
         yield opened
     finally:

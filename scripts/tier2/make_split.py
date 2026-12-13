@@ -1,5 +1,7 @@
-"""Split provisions and validation inputs into a TUNE part (methods may be changed after looking at it) and a
-held-out TEST part (run once, with the frozen method; reported). Codebook changelog 2026-12-04.
+"""Split provisions and validation inputs into a TUNE part and a held-out TEST part.
+
+Methods may be changed after looking at TUNE; TEST is run once, with the frozen method, and reported.
+Codebook changelog 2026-12-04.
 
 The split is by provision: a provision, its counterfactual edits, its V5 rows and its irrelevant controls all
 fall on the same side. Stratified by instrument (share `--tune` of each instrument's provisions), so V8 can still
@@ -7,6 +9,11 @@ be computed on both sides. Seed 0. The 8 calibration examples (V3) are copied to
 
     python scripts/tier2/make_split.py --provisions data/processed/tier2/provisions_v3/provisions.csv \
         --inputs data/processed/tier2/validation_inputs --tune 0.3 --out data/processed/tier2/split_v1
+
+Inputs:  --provisions, <inputs>/{calibration,controls_irrelevant,counterfactuals,counterfactuals_log,v5_sample}.csv
+Outputs: <out>/{tune,test}/provisions.csv, <out>/{tune,test}/validation_inputs/*.csv, <out>/split.csv,
+         <out>/split_summary.csv
+Seed:    --seed (default 0)
 """
 import argparse
 import shutil
@@ -17,6 +24,7 @@ import pandas as pd
 
 
 def main() -> None:
+    """Draw the TUNE provisions per instrument and write every file split into tune/ and test/."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--provisions", type=Path, required=True)
     ap.add_argument("--inputs", type=Path, required=True)

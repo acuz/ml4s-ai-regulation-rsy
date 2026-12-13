@@ -28,6 +28,9 @@ CUE_TS = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95]
 
 
 def load_model(name: str, out: Path, tag: str):
+    """Load NLI model `name`, trying the slow tokenizer first, then the fast one; return the first that passes sanity().
+
+    Each sanity table is written to `out` (sanity_<tag>[_fast].csv). Raises RuntimeError if both fail."""
     for fast in (False, True):
         m = m2_nli.NLIModel(name, batch_size=64, use_fast=fast)
         s = m.sanity()
@@ -41,10 +44,12 @@ def load_model(name: str, out: Path, tag: str):
 
 
 def score(levels: dict, gold: pd.DataFrame, pid: str) -> int:
+    """Return how many of the three axes (0-3) of `levels` equal the gold levels of example `pid`."""
     return sum(int(levels[a]) == int(gold.at[pid, a]) for a in AXES)
 
 
 def main():
+    """Run the v1 and v2 grids on the calibration examples, apply the best v2 setting to the dev sample, write the tables."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dev", required=True)
     ap.add_argument("--out-dir", required=True)
