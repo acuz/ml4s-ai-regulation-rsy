@@ -4,7 +4,7 @@ All methods and validate.py use these helpers, so that every method follows the 
 What lives here, and why it is shared:
   * load_codebook / dimension_info  -> every method reads the same frozen codebook.
   * SCORE_COLUMNS / PROVISION_COLUMNS -> the common file formats (00_common_base).
-  * normalize / evidence_ok          -> ONE definition of "the evidence is in the text" (V2).
+  * normalize                        -> ONE text normalisation for evidence checks (V2).
   * split_sentences / clip_words      -> evidence spans that are exact substrings, <= 40 words.
   * apply_backstop                    -> ONE implementation of the "penalties in another article" rule (D8).
   * check_scores                      -> the V1 format check, run before sharing any scores file.
@@ -103,18 +103,6 @@ def n_words(text) -> int:
     return len(normalize(text).split())
 
 
-def evidence_ok(evidence, text, max_words: int = MAX_EVIDENCE_WORDS) -> tuple[bool, str]:
-    """(ok, reason). ok when the evidence is a non-empty substring of the text and <= max_words."""
-    ev = normalize(evidence)
-    if not ev:
-        return False, "missing"
-    if n_words(ev) > max_words:
-        return False, "too_long"
-    if ev not in normalize(text):
-        return False, "not_in_text"
-    return True, "ok"
-
-
 _SENT_END = re.compile(r"(?<=[.!?;])\s+(?=[\"'(\[A-Z0-9“])|\n+")
 
 
@@ -174,19 +162,6 @@ def read_provisions(path) -> pd.DataFrame:
     return df
 
 
-def read_scores(path) -> pd.DataFrame:
-    """Read a scores CSV: text columns as strings ("" when empty) and `relevant` as True / False / NA."""
-    df = pd.read_csv(path, dtype={"provision_id": str, "dimension": str}, keep_default_na=False,
-                     na_values=[""])
-    for c in ("evidence_strength", "evidence_breadth", "evidence_enforcement", "notes",
-              "enforcement_source", "confidence"):
-        if c in df.columns:
-            df[c] = df[c].fillna("").astype(str)
-    if "relevant" in df.columns:
-        df["relevant"] = df["relevant"].map(_to_bool)
-    return df
-
-
 def _to_bool(x):
     """Convert a cell to True / False (accepts true/false, 1/0, yes/no, any case); return pd.NA otherwise."""
     if isinstance(x, bool):
@@ -233,11 +208,6 @@ class ResumableCSV:
     def done(self, *key) -> bool:
         """Return True if the row with this key (compared as strings) is already in the file."""
         return tuple(str(k) for k in key) in self._done
-
-    @property
-    def n_done(self) -> int:
-        """Number of keys already written (from the previous runs and this one)."""
-        return len(self._done)
 
     def write(self, row: dict):
         """Append one row, flush it to disk at once, and mark its key as done."""
@@ -354,9 +324,3 @@ def calibration_gold(cb: dict, which: str = "codebook") -> pd.DataFrame:
                          for e in _calib_examples(cb, which)])
 
 
-def empty_score_row(pid, dim, method, notes="") -> dict:
-    """Return a "not relevant" score row (all levels 0, no evidence, confidence high) in the SCORE_COLUMNS format."""
-    return {"provision_id": pid, "dimension": dim, "method": method, "relevant": False,
-            "strength": 0, "breadth": 0, "enforcement": 0, "enforcement_text": 0,
-            "enforcement_source": "text", "evidence_strength": "", "evidence_breadth": "",
-            "evidence_enforcement": "", "confidence": "high", "notes": notes}

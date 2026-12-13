@@ -58,7 +58,7 @@ def v1_valid(df: pd.DataFrame, keys: set | None) -> pd.Series:
     ok &= df.confidence.isin(["high", "medium", "low"])
     ok &= df.relevant | ((df.strength == 0) & (df.breadth == 0) & (df.enforcement == 0))
     if keys is not None:
-        ok &= np.array([k in keys for k in zip(df.provision_id, df.dimension)])
+        ok &= pd.MultiIndex.from_arrays([df.provision_id, df.dimension]).isin(list(keys))
     return ok
 
 

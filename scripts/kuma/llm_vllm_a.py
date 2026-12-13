@@ -8,7 +8,7 @@ Everything that defines the method is person A's shared code, imported from src/
 Only the transport changes: her vLLM path calls an OpenAI-compatible server one request at a time; here one
 vLLM engine (bf16 weights on the L40S) scores a whole chunk at once, temperature 0, seed 0, 512 new tokens,
 JSON object output (= her response_format json_object). Cache and output files have her format, so her
-rebuild(), format_check.py and validate.py read them unchanged.
+format_check.py and validate.py read them unchanged.
 
 --reasoning: variant for the comparison of methods. Same prompt + one instruction: write a short "reasoning"
 (max 60 words) before the scores; the few-shot answers show the codebook's own "why". The rows keep method
@@ -69,7 +69,7 @@ class Engine:
         """Load the bf16 weights of `repo` and prepare the sampling parameters (JSON-object decoding if available)."""
         os.environ.setdefault("VLLM_ENABLE_V1_MULTIPROCESSING", "0")
         from vllm import LLM, SamplingParams
-        self.repo, self.SP = repo, SamplingParams
+        self.repo = repo
         self.llm = LLM(model=repo, dtype="bfloat16", max_model_len=max_model_len, gpu_memory_utilization=gpu_mem,
                        seed=0, enforce_eager=True)
         kw = dict(temperature=0.0, seed=0, max_tokens=L.OPTIONS["num_predict"])

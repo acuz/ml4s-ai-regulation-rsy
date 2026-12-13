@@ -36,7 +36,7 @@ from data import T1, check_resources
 
 RUNS = T1 / "runs"
 EMB_MODEL = "all-mpnet-base-v2"
-K, K_SUB = 12, 40
+K = 12
 
 
 # ---------------------------------------------------------------- shared

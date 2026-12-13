@@ -23,8 +23,8 @@ import numpy as np
 import pandas as pd
 
 
-def main() -> None:
-    """Draw the TUNE provisions per instrument and write every file split into tune/ and test/."""
+def parse_args() -> argparse.Namespace:
+    """Read the command line; stop if --out already exists (results are never overwritten)."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--provisions", type=Path, required=True)
     ap.add_argument("--inputs", type=Path, required=True)
@@ -34,35 +34,58 @@ def main() -> None:
     a = ap.parse_args()
     if a.out.exists():
         raise SystemExit(f"{a.out} exists: not overwritten (choose a new folder)")
+    return a
 
-    read = lambda p: pd.read_csv(p, keep_default_na=False)  # noqa: E731
-    prov = read(a.provisions)
-    rng = np.random.default_rng(a.seed)
+
+def read(path: Path) -> pd.DataFrame:
+    """Read a CSV with empty cells kept as "" (not NaN)."""
+    return pd.read_csv(path, keep_default_na=False)
+
+
+def draw_tune_ids(prov: pd.DataFrame, share: float, seed: int) -> set:
+    """Per instrument (sorted), draw round(share x n) provision ids for TUNE; the rest is TEST."""
+    rng = np.random.default_rng(seed)
     tune_ids = set()
-    for inst, g in prov.groupby("instrument_id", sort=True):
+    for _, g in prov.groupby("instrument_id", sort=True):
         ids = np.array(sorted(g.provision_id.unique()))
-        n = int(round(a.tune * len(ids)))
+        n = int(round(share * len(ids)))
         tune_ids |= set(rng.permutation(ids)[:n])
+    return tune_ids
 
-    base = lambda s: s.str.split("__").str[0]  # noqa: E731  counterfactual ids are <provision_id>__CFn
+
+def files_to_split(prov: pd.DataFrame, inputs: Path) -> dict:
+    """Map each output file to (table, provision id of each row) used to put the row in tune or test."""
     files = {"provisions.csv": (prov, prov.provision_id)}
     for name in ("controls_irrelevant", "counterfactuals", "v5_sample"):
-        df = read(a.inputs / f"{name}.csv")
-        files[f"validation_inputs/{name}.csv"] = (df, base(df.provision_id))
-    log = read(a.inputs / "counterfactuals_log.csv")
+        df = read(inputs / f"{name}.csv")
+        # counterfactual ids are <provision_id>__CFn: the row follows its original provision
+        files[f"validation_inputs/{name}.csv"] = (df, df.provision_id.str.split("__").str[0])
+    log = read(inputs / "counterfactuals_log.csv")
     files["validation_inputs/counterfactuals_log.csv"] = (log, log.provision_id)
+    return files
 
+
+def write_sides(files: dict, tune_ids: set, inputs: Path, out: Path) -> pd.DataFrame:
+    """Write the tune/ and test/ copies of every file; return the row counts per side and file."""
     rows = []
     for side in ("tune", "test"):
-        (a.out / side / "validation_inputs").mkdir(parents=True)
-        shutil.copy(a.inputs / "calibration.csv", a.out / side / "validation_inputs/calibration.csv")
+        (out / side / "validation_inputs").mkdir(parents=True)
+        shutil.copy(inputs / "calibration.csv", out / side / "validation_inputs/calibration.csv")
         for rel, (df, pid) in files.items():
             keep = pid.isin(tune_ids) if side == "tune" else ~pid.isin(tune_ids)
-            df[keep].to_csv(a.out / side / rel, index=False)
+            df[keep].to_csv(out / side / rel, index=False)
             rows.append({"side": side, "file": rel, "rows": int(keep.sum()), "of": len(df)})
+    return pd.DataFrame(rows)
+
+
+def main() -> None:
+    """Draw the TUNE provisions per instrument and write every file split into tune/ and test/."""
+    a = parse_args()
+    prov = read(a.provisions)
+    tune_ids = draw_tune_ids(prov, a.tune, a.seed)
+    summary = write_sides(files_to_split(prov, a.inputs), tune_ids, a.inputs, a.out)
     pd.DataFrame({"provision_id": sorted(prov.provision_id.unique())}).assign(
         side=lambda d: np.where(d.provision_id.isin(tune_ids), "tune", "test")).to_csv(a.out / "split.csv", index=False)
-    summary = pd.DataFrame(rows)
     summary.to_csv(a.out / "split_summary.csv", index=False)
     print(summary.to_string(index=False))
     print(f"-> {a.out}")

@@ -257,29 +257,6 @@ def assemble(prov: pd.DataFrame, done: dict, method: str, general: dict, text_co
     return pd.DataFrame(rows)[SCORE_COLUMNS]
 
 
-def rebuild(provisions: Path, cache: Path, out: Path, method: str = "qwen", text_col: str = "text_en",
-            limit: int | None = None, only_languages: list[str] | None = None) -> pd.DataFrame:
-    """Write `out` from an existing cache only (no LLM call). Refuses to overwrite."""
-    if out.exists():
-        raise FileExistsError(out)
-    cb = load_codebook()
-    general = {i["id"]: int(i["general_enforcement"]) for i in cb["instruments"]}
-    prov = pd.read_csv(provisions, keep_default_na=False)
-    if only_languages:
-        prov = prov[prov.language.isin(only_languages)]
-    if limit:
-        prov = prov.head(limit)
-    done = {(r["provision_id"], r["dimension"]): r for r in map(json.loads, cache.open())}
-    missing = [k for k in zip(prov.provision_id, prov.dimension) if k not in done]
-    if missing:
-        raise ValueError(f"{len(missing)} rows not in {cache}: run score_file first")
-    df = assemble(prov, done, method, general, text_col)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(out, index=False)
-    print(f"-> {out} ({len(df)} rows, {df.notes.str.contains('invalid').mean():.1%} still invalid)")
-    return df
-
-
 def score_file(provisions: Path, out: Path, method: str = "qwen", host: str = "http://localhost:11434",
                text_col: str = "text_en", variant: str = "base", limit: int | None = None,
                only_languages: list[str] | None = None, log_every: int = 25, backend: str = "ollama",

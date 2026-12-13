@@ -175,7 +175,7 @@ Llama's enforcement scores are almost entirely the law-level backstop.
 | File | Decision | Why |
 |---|---|---|
 | `src/tier2/tune_m2.py` | kept, runs with `b_tune_m2.sbatch` | the only record of how the NLI settings were chosen (model, prob mode, cue threshold) |
-| `src/tier2/fake_models.py` | kept | `tune_m2.py` uses its rule-based levels for the agreement with M1 on the dev sample; its fake models are only for tests without a GPU, never for reported numbers |
+| `src/tier2/fake_models.py` | kept | `tune_m2.py` uses its rule-based levels for the agreement with M1 on the dev sample; its levels are a quick M1 stand-in, never reported numbers |
 | `src/tier2/calibration_real.yaml` | kept | the 18 real calibration provisions (tune / test); `tune_m2.py` tunes on the 9 'tune' ones, `m2_nli.py --calib real_test` scores the others. Their labels were drafted by B and never validated by the team (`status: proposed`): a limit to state in the report, since the NLI settings were tuned on them |
 | `scripts/kuma/b_tune_m2.sbatch` | new, replaces step 1 of `b_dev.sbatch` | runs only the tuning, from the repository, on the dev sample in git (`dev_sample_v2`) |
 | `b_dev.sbatch` (steps 2-3), `b_full.sbatch`, `b_llama_test.sbatch`, `src/tier2/llm_score.py`, `prompt_paraphrased.yaml`, `hypotheses_paraphrased.yaml`, `make_dev_sample.py`, `notebooks/tier2_B.ipynb`, the old `src/tier2/README.md` and `requirements.txt`, `README_KUMA.md` | moved to `_local_archive/` (gitignored, nothing deleted) | none produced a reported number: the final Llama runs use `llm_vllm_a.py` with the shared code (`src/tier2/llm_scoring.py`), and `b_full.sbatch` called an older interface of `validate.py`; keeping two LLM scorers would confuse readers |

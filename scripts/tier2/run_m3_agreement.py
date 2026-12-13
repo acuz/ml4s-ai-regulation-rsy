@@ -93,12 +93,18 @@ def step_m3(prov, S, cb, emb_path, out: Path, set_name: str) -> list[str]:
     return lines
 
 
-def step_agreement(prov, S, cb, out: Path, set_name: str) -> list[str]:
-    """Write the index, V12, V6 and disagreement tables into `out`; return log lines comparing them with saved ones."""
+def test_rows(prov: pd.DataFrame) -> np.ndarray:
+    """Boolean mask of the provision x dimension rows that are in the TEST side of the split."""
+    test = A.read(TEST)[["provision_id", "dimension"]].drop_duplicates()
+    keys = prov[["provision_id", "dimension"]].merge(test, how="left", indicator=True)  # left merge keeps prov order
+    return keys["_merge"].eq("both").to_numpy()
+
+
+def write_tables(prov, S, cb, out: Path, tag: str) -> pd.DataFrame:
+    """Write results, index, V12, V6 agreement and disagreement tables into `out`; return the index table."""
     out.mkdir(parents=True)
     inst = {i["id"]: i for i in cb["instruments"]}
     dims = sorted(prov.dimension.unique())
-    tag = "_" + set_name
     res, idx, v12 = [], [], []
     for m, df in S.items():
         r, i = A.results_table(df, prov, inst, dims, m)
@@ -107,37 +113,52 @@ def step_agreement(prov, S, cb, out: Path, set_name: str) -> list[str]:
     idx = pd.concat(idx)
     idx.to_csv(out / f"index{tag}.csv", index=False)
     pd.concat(v12).to_csv(out / f"v12{tag}.csv", index=False)
-    test = set(zip(*A.read(TEST)[["provision_id", "dimension"]].to_numpy().T))
-    rows = np.array([k in test for k in zip(prov.provision_id, prov.dimension)])
-    pd.concat([A.agreement(S, rows, "test"), A.agreement(S, np.ones(len(prov), bool), "all")]) \
+    pd.concat([A.agreement(S, test_rows(prov), "test"), A.agreement(S, np.ones(len(prov), bool), "all")]) \
         .to_csv(out / f"agreement{tag}.csv", index=False)
     A.disagreements(S, prov).to_csv(out / f"disagreements{tag}.csv", index=False)
+    return idx
 
-    lines = [f"agreement: written to {out}"]
-    for m in S:   # same index as scripts/tier2/index_and_stri.py
+
+def compare_index(idx: pd.DataFrame, methods, set_name: str) -> list[str]:
+    """Log lines: max difference between each method's index and its saved index.csv."""
+    lines = []
+    for m in methods:   # same index as scripts/tier2/index_and_stri.py
         ref_file = (PE / INDEX_FOLDER[m] / "index/index.csv" if set_name == "final"
                     else RESULTS / "index" / INDEX_FOLDER[m] / "index.csv")
         ref = pd.read_csv(ref_file).set_index("jurisdiction")["index"]
         ours = idx[idx.method == m].set_index("jurisdiction")["index"]
         diff = (ours - ref.reindex(ours.index)).abs().max()
         lines.append(f"  index {m}: max difference with {ref_file.relative_to(REPO)} = {diff:.2e}")
-    if set_name == "frozen":   # same V6 / V12 / index as the saved aggregation files (notebook of 7 December)
-        tagv2 = "_v2_llama_mistral_nli_qwen_rules"
-        rd = lambda f: pd.read_csv(RESULTS / f"aggregation/{f}{tagv2}.csv")
-        new = lambda f: pd.read_csv(out / f"{f}{tag}.csv")
-        ag = rd("agreement").merge(new("agreement"), on=["rows", "axis", "group"], suffixes=("_s", "_n"))
-        lines.append(f"  V6: max alpha difference with aggregation/agreement{tagv2}.csv = "
-                     f"{(ag.alpha_s - ag.alpha_n).abs().max():.4f}")
-        ix = rd("index").merge(new("index"), on=["method", "jurisdiction"], suffixes=("_s", "_n"))
-        lines.append(f"  index: max difference = {(ix.index_s - ix.index_n).abs().max():.4f}, "
-                     f"same ranks: {bool((ix.rank_s.fillna(0) == ix.rank_n.fillna(0)).all())}")
-        v = rd("v12").merge(new("v12"), on=["method", "variant"], suffixes=("_s", "_n"))
-        changed = v[(v.spearman_rho_s - v.spearman_rho_n).abs() > 1e-9]
-        lines.append(f"  V12: {len(v) - len(changed)}/{len(v)} rho identical; same pass/fail for all: "
-                     f"{bool((v['pass (>=0.8)_s'] == v['pass (>=0.8)_n']).all())}")
-        for r in changed.itertuples():
-            lines.append(f"    {r.method} / {r.variant}: rho {r.spearman_rho_s} -> {r.spearman_rho_n} "
-                         "(law level applied at aggregation, codebook changelog 2026-12-11)")
+    return lines
+
+
+def compare_frozen(out: Path, tag: str) -> list[str]:
+    """Log lines: V6, index and V12 compared with the saved aggregation files (notebook of 7 December)."""
+    tagv2 = "_v2_llama_mistral_nli_qwen_rules"
+    rd = lambda f: pd.read_csv(RESULTS / f"aggregation/{f}{tagv2}.csv")  # noqa: E731
+    new = lambda f: pd.read_csv(out / f"{f}{tag}.csv")  # noqa: E731
+    ag = rd("agreement").merge(new("agreement"), on=["rows", "axis", "group"], suffixes=("_s", "_n"))
+    lines = [f"  V6: max alpha difference with aggregation/agreement{tagv2}.csv = "
+             f"{(ag.alpha_s - ag.alpha_n).abs().max():.4f}"]
+    ix = rd("index").merge(new("index"), on=["method", "jurisdiction"], suffixes=("_s", "_n"))
+    lines.append(f"  index: max difference = {(ix.index_s - ix.index_n).abs().max():.4f}, "
+                 f"same ranks: {bool((ix.rank_s.fillna(0) == ix.rank_n.fillna(0)).all())}")
+    v = rd("v12").merge(new("v12"), on=["method", "variant"], suffixes=("_s", "_n"))
+    changed = v[(v.spearman_rho_s - v.spearman_rho_n).abs() > 1e-9]
+    lines.append(f"  V12: {len(v) - len(changed)}/{len(v)} rho identical; same pass/fail for all: "
+                 f"{bool((v['pass (>=0.8)_s'] == v['pass (>=0.8)_n']).all())}")
+    lines += [f"    {r.method} / {r.variant}: rho {r.spearman_rho_s} -> {r.spearman_rho_n} "
+              "(law level applied at aggregation, codebook changelog 2026-12-11)" for r in changed.itertuples()]
+    return lines
+
+
+def step_agreement(prov, S, cb, out: Path, set_name: str) -> list[str]:
+    """Write the index, V12, V6 and disagreement tables into `out`; return log lines comparing them with saved ones."""
+    tag = "_" + set_name
+    idx = write_tables(prov, S, cb, out, tag)
+    lines = [f"agreement: written to {out}"] + compare_index(idx, S, set_name)
+    if set_name == "frozen":
+        lines += compare_frozen(out, tag)
     return lines
 
 

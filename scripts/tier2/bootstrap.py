@@ -179,8 +179,7 @@ class IndexArrays:
         self.w = np.array([bw[inst[i]["binding"]] for i, _ in cells])
         self.jur = np.array([inst[i]["jurisdiction"] for i, _ in cells])
         self.dim = np.array([d for _, d in cells])
-        self.groups = {j: np.array(sorted(set(self.jur[self.jur == j]))) for j in sorted(set(self.jur))}
-        self.groups = {j: self.jur == j for j in sorted(set(self.jur))}  # overrides the line above: boolean cell masks
+        self.groups = {j: self.jur == j for j in sorted(set(self.jur))}  # boolean cell masks per jurisdiction
         self.groups["Italy+EU"] = np.isin(self.jur, ["Italy", "EU"])
 
     def index(self, pick: np.ndarray) -> dict[str, np.ndarray]:

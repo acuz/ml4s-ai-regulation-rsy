@@ -37,6 +37,49 @@ def raw_enforcement(rec: dict):
         return None
 
 
+def load(cache: Path, scores_path: Path) -> tuple[dict, dict]:
+    """Return (raw enforcement per (provision, dimension) from the cache, score row per key from the scores file)."""
+    raw = {}
+    with open(cache, encoding="utf-8") as f:
+        for line in f:
+            rec = json.loads(line)
+            raw[(rec["provision_id"], rec["dimension"])] = raw_enforcement(rec)
+    with open(scores_path, encoding="utf-8", newline="") as f:
+        scores = {(r["provision_id"], r["dimension"]): r for r in csv.DictReader(f)}
+    return raw, scores
+
+
+def tables(raw: dict, scores: dict) -> dict[str, list[dict]]:
+    """Build the three tables: summary counts, level counts per column, and enforcement sources of levels > 0."""
+    keys = sorted(set(raw) & set(scores))
+    differs = [k for k in keys if raw[k] is not None and raw[k] != int(scores[k]["enforcement_text"])]
+    unparsed = [k for k in keys if raw[k] is None]
+    summary = [{"rows_cache": len(raw), "rows_scores": len(scores), "rows_matched": len(keys),
+                "rows_raw_not_parseable": len(unparsed),
+                "rows_enforcement_text_differs_from_raw": len(differs)}]
+    levels = []
+    for name, get in [("raw_answer", lambda k: raw[k]),
+                      ("enforcement_text", lambda k: int(scores[k]["enforcement_text"])),
+                      ("enforcement_final", lambda k: int(scores[k]["enforcement"]))]:
+        counts = collections.Counter(get(k) for k in keys)
+        levels.append({"column": name, **{f"level_{lv}": counts.get(lv, 0) for lv in range(4)},
+                       "not_parseable": counts.get(None, 0)})
+    source = collections.Counter(scores[k]["enforcement_source"] for k in keys if int(scores[k]["enforcement"]) > 0)
+    sources = [{"enforcement_source": s, "rows_enforcement_above_0": n} for s, n in sorted(source.items())]
+    return {"enforcement_check_summary": summary, "enforcement_levels": levels, "enforcement_source": sources}
+
+
+def write(out: Path, tabs: dict[str, list[dict]]) -> None:
+    """Write each table as <out>/<name>.csv, plus command.json with the command line."""
+    out.mkdir(parents=True)
+    for name, rows in tabs.items():
+        with open(out / f"{name}.csv", "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")   # same bytes on every OS
+            w.writeheader()
+            w.writerows(rows)
+    (out / "command.json").write_text(json.dumps({"command": "python " + " ".join(sys.argv)}, indent=1))
+
+
 def main():
     """Compare the raw enforcement answers with the scores file and write the three tables and command.json."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -46,42 +89,10 @@ def main():
     a = ap.parse_args()
     if a.out.exists():
         sys.exit(f"{a.out} exists: not overwritten (choose a new --out)")
-
-    raw = {}
-    with open(a.cache, encoding="utf-8") as f:
-        for line in f:
-            rec = json.loads(line)
-            raw[(rec["provision_id"], rec["dimension"])] = raw_enforcement(rec)
-    with open(a.scores, encoding="utf-8", newline="") as f:
-        scores = {(r["provision_id"], r["dimension"]): r for r in csv.DictReader(f)}
-
-    keys = sorted(set(raw) & set(scores))
-    differs = [k for k in keys if raw[k] is not None and raw[k] != int(scores[k]["enforcement_text"])]
-    unparsed = [k for k in keys if raw[k] is None]
-    summary = [{"rows_cache": len(raw), "rows_scores": len(scores), "rows_matched": len(keys),
-                "rows_raw_not_parseable": len(unparsed),
-                "rows_enforcement_text_differs_from_raw": len(differs)}]
-
-    levels = []
-    for name, get in [("raw_answer", lambda k: raw[k]),
-                      ("enforcement_text", lambda k: int(scores[k]["enforcement_text"])),
-                      ("enforcement_final", lambda k: int(scores[k]["enforcement"]))]:
-        counts = collections.Counter(get(k) for k in keys)
-        levels.append({"column": name, **{f"level_{lv}": counts.get(lv, 0) for lv in range(4)},
-                       "not_parseable": counts.get(None, 0)})
-
-    source = collections.Counter(scores[k]["enforcement_source"] for k in keys if int(scores[k]["enforcement"]) > 0)
-    sources = [{"enforcement_source": s, "rows_enforcement_above_0": n} for s, n in sorted(source.items())]
-
-    a.out.mkdir(parents=True)
-    for name, rows in [("enforcement_check_summary", summary), ("enforcement_levels", levels),
-                       ("enforcement_source", sources)]:
-        with open(a.out / f"{name}.csv", "w", encoding="utf-8", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")   # same bytes on every OS
-            w.writeheader()
-            w.writerows(rows)
-    (a.out / "command.json").write_text(json.dumps({"command": "python " + " ".join(sys.argv)}, indent=1))
-    print(json.dumps(summary[0]), "\n", levels, "\n", sources)
+    tabs = tables(*load(a.cache, a.scores))
+    write(a.out, tabs)
+    print(json.dumps(tabs["enforcement_check_summary"][0]), "\n", tabs["enforcement_levels"], "\n",
+          tabs["enforcement_source"])
 
 
 if __name__ == "__main__":

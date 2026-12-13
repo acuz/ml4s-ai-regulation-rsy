@@ -98,11 +98,13 @@ def other_axes_deltas(folder: Path, scores_name: str, v7: pd.DataFrame) -> dict 
     after["cf_id"] = after.provision_id.str.extract(r"__(CF\d+)$")[0]
     after["provision_id"] = after.provision_id.str.replace(r"__CF\d+$", "", regex=True)
     after = after.set_index(["cf_id", "provision_id", "dimension"])
+    # look up all v7 rows at once: the scores before and after the edit, in v7's row order
+    x0 = before.loc[pd.MultiIndex.from_frame(v7[["provision_id", "dimension"]])]
+    x1 = after.loc[pd.MultiIndex.from_frame(v7[["cf_id", "provision_id", "dimension"]])]
     deltas = {}
-    for i, r in v7.iterrows():
-        x0, x1 = before.loc[(r.provision_id, r.dimension)], after.loc[(r.cf_id, r.provision_id, r.dimension)]
-        for ax in AXES:
-            deltas[(i, ax)] = int(x1[ax]) - int(x0[ax])
+    for ax in AXES:
+        d = x1[ax].astype(int).to_numpy() - x0[ax].astype(int).to_numpy()
+        deltas.update({(i, ax): int(x) for i, x in zip(v7.index, d)})
     return deltas
 
 

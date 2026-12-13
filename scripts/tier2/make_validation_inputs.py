@@ -44,8 +44,8 @@ UNRELATED = {"D01": ["D03", "D08"], "D02": ["D03", "D06"], "D03": ["D06", "D08"]
              "D09": ["D05", "D06"], "D10": ["D03", "D08"], "D11": ["D06", "D10"]}
 
 
-def main() -> None:
-    """Write the calibration, counterfactual, irrelevant-control and V5 input files into a new --out folder."""
+def parse_args() -> argparse.Namespace:
+    """Read the command line; stop if --out already exists (results are never overwritten)."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--provisions", type=Path, required=True)
     ap.add_argument("--seed", type=int, default=0)
@@ -53,32 +53,36 @@ def main() -> None:
     args = ap.parse_args()
     if args.out.exists():
         sys.exit(f"{args.out} exists: not overwritten (choose a new folder)")
-    args.out.mkdir(parents=True)
+    return args
 
-    prov = pd.read_csv(args.provisions, keep_default_na=False)
-    cb = load_codebook()
 
-    def as_provisions(df: pd.DataFrame) -> pd.DataFrame:
-        """Return df with exactly the provisions.csv columns, adding missing ones as empty strings."""
-        for c in PROVISION_COLUMNS:
-            if c not in df:
-                df[c] = ""
-        return df[PROVISION_COLUMNS]
+def as_provisions(df: pd.DataFrame) -> pd.DataFrame:
+    """Return df with exactly the provisions.csv columns, adding missing ones as empty strings."""
+    for c in PROVISION_COLUMNS:
+        if c not in df:
+            df[c] = ""
+    return df[PROVISION_COLUMNS]
 
-    # V3 calibration examples
+
+def stratified(df: pd.DataFrame, n: int, rng) -> pd.DataFrame:
+    """At most n rows, random (seed) and spread over texts (round robin over instruments)."""
+    df = df.iloc[rng.permutation(len(df))]
+    df = df.assign(_k=df.groupby("instrument_id").cumcount()).sort_values(["_k", "instrument_id"], kind="stable")
+    return df.head(n).drop(columns="_k")
+
+
+def calibration(cb: dict) -> pd.DataFrame:
+    """V3: the codebook calibration examples as provision rows (ids CAL_p0001...)."""
     cal = pd.DataFrame([{"provision_id": f"CAL_p{i + 1:04d}", "instrument_id": "CALIBRATION", "jurisdiction": "none",
                          "dimension": ex["dimension"], "text_en": ex["text"], "language": "en"}
                         for i, ex in enumerate(cb["examples_calibration"])])
-    as_provisions(cal).to_csv(args.out / "calibration.csv", index=False)
+    return as_provisions(cal)
 
-    def stratified(df: pd.DataFrame, n: int, rng) -> pd.DataFrame:
-        """At most n rows, random (seed) and spread over texts (round robin over instruments)."""
-        df = df.iloc[rng.permutation(len(df))]
-        df = df.assign(_k=df.groupby("instrument_id").cumcount()).sort_values(["_k", "instrument_id"], kind="stable")
-        return df.head(n).drop(columns="_k")
 
-    # V7 counterfactuals: on English provision x dimension rows of provisions.csv
-    rng = np.random.default_rng(args.seed)
+def counterfactuals(prov: pd.DataFrame, rng) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """V7: apply every edit type to the English rows; keep at most MAX_PER_CF edited rows per type.
+
+    Returns (edited provisions, log with the text before and after each edit)."""
     eng = prov[prov.language == "en"]
     cf_rows, log = [], []
     for cf, (edit, axis, _, _) in TRANSFORMS.items():
@@ -89,30 +93,42 @@ def main() -> None:
             print(f"  {cf}: no eligible provision")
             continue
         ok = stratified(ok.drop(columns="Index"), MAX_PER_CF, rng)
-        for r in ok.itertuples():
-            cf_rows.append({**{c: getattr(r, c) for c in PROVISION_COLUMNS}, "provision_id": f"{r.provision_id}__{cf}",
-                            "text_en": r.text_after})
-            log.append({"cf_id": cf, "axis": axis, "provision_id": r.provision_id, "dimension": r.dimension,
-                        "instrument_id": r.instrument_id, "n_replaced": r.n_replaced,
-                        "text_before": r.text_en, "text_after": r.text_after})
+        # one row per edited provision, with the edit type in the id (<provision_id>__<cf>)
+        cf_rows.append(ok[PROVISION_COLUMNS].assign(provision_id=ok.provision_id + f"__{cf}", text_en=ok.text_after))
+        log.append(ok.assign(cf_id=cf, axis=axis, text_before=ok.text_en)[
+            ["cf_id", "axis", "provision_id", "dimension", "instrument_id", "n_replaced", "text_before", "text_after"]])
         print(f"  {cf}: {len(ok)} edited rows (eligible {sum(1 for _, t, n in edited if n > 0 and t.strip())})")
-    as_provisions(pd.DataFrame(cf_rows)).to_csv(args.out / "counterfactuals.csv", index=False)
-    pd.DataFrame(log).to_csv(args.out / "counterfactuals_log.csv", index=False)
+    return as_provisions(pd.concat(cf_rows, ignore_index=True)), pd.concat(log, ignore_index=True)
 
-    # V9 irrelevant provisions: retrieved for an unrelated dimension, not retrieved for the dimension itself
+
+def irrelevant_controls(prov: pd.DataFrame, rng) -> pd.DataFrame:
+    """V9: per dimension, English provisions retrieved for an unrelated dimension and not for this one."""
     ctrl = []
     for d, others in UNRELATED.items():
         own = set(prov[prov.dimension == d].provision_id)
         pool = prov[prov.dimension.isin(others) & ~prov.provision_id.isin(own) & (prov.language == "en")]
         pool = pool.drop_duplicates("provision_id")
-        pick = stratified(pool, N_IRRELEVANT, rng).assign(dimension=d, rank="", score_bm25="", score_dense="",
-                                                          score_hybrid="")
-        ctrl.append(pick)
-    as_provisions(pd.concat(ctrl)).to_csv(args.out / "controls_irrelevant.csv", index=False)
+        ctrl.append(stratified(pool, N_IRRELEVANT, rng).assign(dimension=d, rank="", score_bm25="", score_dense="",
+                                                               score_hybrid=""))
+    return as_provisions(pd.concat(ctrl))
 
+
+def main() -> None:
+    """Write the calibration, counterfactual, irrelevant-control and V5 input files into a new --out folder."""
+    args = parse_args()
+    args.out.mkdir(parents=True)
+    prov = pd.read_csv(args.provisions, keep_default_na=False)
+    calibration(load_codebook()).to_csv(args.out / "calibration.csv", index=False)
+    # one generator, used first by the counterfactuals and then by the controls (this order fixes the files)
+    rng = np.random.default_rng(args.seed)
+    cf, log = counterfactuals(prov, rng)
+    cf.to_csv(args.out / "counterfactuals.csv", index=False)
+    log.to_csv(args.out / "counterfactuals_log.csv", index=False)
+    ctrl = irrelevant_controls(prov, rng)
+    ctrl.to_csv(args.out / "controls_irrelevant.csv", index=False)
     # V5 stability sample: the same 100 provisions are rescored by every method (rerun, prompt or cue variants)
     prov.sample(V5_N, random_state=args.seed).to_csv(args.out / "v5_sample.csv", index=False)
-    print(f"calibration 8, counterfactuals {len(cf_rows)}, irrelevant controls {sum(map(len, ctrl))}, V5 sample {V5_N}"
+    print(f"calibration 8, counterfactuals {len(cf)}, irrelevant controls {len(ctrl)}, V5 sample {V5_N}"
           f" -> {args.out}")
 
 

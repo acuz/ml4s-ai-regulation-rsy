@@ -153,7 +153,7 @@ The 24 texts, their sources and their licences: [`data/README.md`](data/README.m
 | `tier2/validate.py`, `counterfactuals.py`, `format_check.py` | the validation protocol for one method (V1–V11, one function per check), the V7 edits, the format check |
 | `tier2/aggregate.py` | index per jurisdiction, V6 agreement, V12 index sensitivity |
 | `tier2/v13.py` | V13: comparison with the expert's 35 items |
-| `tier2/check_runner.py`, `fake_models.py`, `postprocess.py`, `calibration_real.yaml` | shared steps of the CPU methods (baselines, ablation); fake models for tests without GPU; post-processing tried after V13 (not adopted); calibration examples |
+| `tier2/check_runner.py`, `fake_models.py`, `postprocess.py`, `calibration_real.yaml` | shared steps of the CPU methods (baselines, ablation); quick rule levels used by tune_m2; post-processing tried after V13 (not adopted); calibration examples |
 
 ### `scripts/`
 
