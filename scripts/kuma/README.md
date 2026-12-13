@@ -102,7 +102,7 @@ Every job writes into a folder tagged with the run (`data/processed/tier2/*_run<
 resumed from an earlier run and nothing is overwritten. The run folder `results/rerun_<date>_<time>_<tier>_v3/`
 keeps `SUMMARY.txt`, the job states and logs, every comparison table and the small outputs of the model runs.
 Not rerun: the LLM rounds of Tier 1 Method 3 (saved with SHA-256 in `results/tier1/m3/llm_outputs/`; rerun with
-`notebooks/tier1_final.ipynb`, `MODE = "full"`) and the human review (applied by code, A8).
+`notebooks/gpu/tier1_pipeline.ipynb`, `MODE = "full"`) and the human review (applied by code, A8).
 On an environment set up before 12 Dec, once: `pip install --no-deps -e . && pip install snorkel "tensorboard==2.19.0"
 "protobuf==4.25.9" "sentencepiece==0.2.0" "transformers==4.51.3"`.
 

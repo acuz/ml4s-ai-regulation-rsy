@@ -1,0 +1,19 @@
+# GPU runs (Colab T4 or the Kuma cluster): LLM scoring with vLLM (notebooks/gpu/tier2_*.ipynb).
+# Same pins as scripts/kuma/setup_kuma.sh, used for the Llama run: vLLM 0.8.5 cannot load the models with
+# transformers 5.x. The Colab Qwen run of 7 Dec installed the vLLM of that day (version not recorded).
+vllm==0.8.5.post1
+transformers==4.51.3
+huggingface_hub>=0.30,<1.0
+sentence-transformers>=4,<5
+pandas
+numpy
+PyYAML
+scipy
+scikit-learn
+krippendorff
+matplotlib
+openpyxl
+tabulate
+rank-bm25
+pymupdf
+beautifulsoup4

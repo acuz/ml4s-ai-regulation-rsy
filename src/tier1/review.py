@@ -1,7 +1,7 @@
 """The Review step of CRR, as code: turn the reviewers' decisions on the consensus (rc) dimensions into the reviewed list.
 
 Human review of the rc round as code (task A8): apply the decisions of docs/tier1/crr_review_decisions.yaml to the rc
-dimensions and write the reviewed list. Same logic as notebooks/tier1/m3_review.ipynb.
+dimensions and write the reviewed list. Same logic as notebooks/tier1.ipynb (Section 5).
 
     PYTHONPATH=src python -m tier1.review [--out results/tier1/m3/review/reviewed.json]
 

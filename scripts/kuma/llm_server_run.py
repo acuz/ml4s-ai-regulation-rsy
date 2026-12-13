@@ -1,12 +1,12 @@
 """Run the final Qwen or Mistral scoring on Kuma against a running vLLM server, the same way as on Colab.
 
-The Colab notebooks (notebooks/tier2/m4_final_colab.ipynb for Qwen, m4_mistral_colab.ipynb for Mistral) start
+The Colab notebooks (notebooks/gpu/tier2_qwen_final.ipynb for Qwen, notebooks/gpu/tier2_mistral_final.ipynb for Mistral) start
 `vllm serve <AWQ weights> --dtype half --max-model-len 8192 --seed 0 ...` and call src/tier2/llm_runs.run_try with
 the vLLM backend. This script does the same calls; scripts/kuma/llm_server.sbatch starts the server first.
 Same prompt (codebook try5), same weights (src/tier2/llm_scoring.py VLLM_MODELS), temperature 0, seed 0; only the
 GPU (L40S instead of T4) and the vLLM version differ, so a few rows can differ.
 
-Mistral: its chat template may refuse a "system" message. As in m4_mistral_colab.ipynb (cell 2b), the system text
+Mistral: its chat template may refuse a "system" message. As in notebooks/gpu/tier2_mistral_final.ipynb (cell 2b), the system text
 is then put at the top of the user message (same words, nothing else changes).
 
     python scripts/kuma/llm_server_run.py --method qwen --host http://localhost:8000 \
@@ -32,7 +32,7 @@ from tier2.scoring_version import VERSIONS, set_version
 
 
 def merged(host: str, model: str, system: str, prompt: str) -> tuple[str, dict]:
-    """The vLLM call with the system text at the top of the user message (m4_mistral_colab.ipynb, cell 2b)."""
+    """The vLLM call with the system text at the top of the user message (notebooks/gpu/tier2_mistral_final.ipynb, cell 2b)."""
     body = {"model": model, "messages": [{"role": "user", "content": system + "\n\n" + prompt}],
             "temperature": 0, "seed": 0, "max_tokens": L.OPTIONS["num_predict"],
             "response_format": {"type": "json_object"}}

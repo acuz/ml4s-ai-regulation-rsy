@@ -1,7 +1,7 @@
 """Write the table of the 11 final Tier 1 dimensions with their paragraph and text counts (task A10).
 
 Table of the 11 final dimensions (task A10), from the r1 round of the final run (laws, no headings, mpnet,
-k-means k = 12, seeds 0-2), as in notebooks/tier1_final.ipynb section 6.
+k-means k = 12, seeds 0-2), as in notebooks/gpu/tier1_pipeline.ipynb section 6.
 
     python scripts/tier1/dimensions_table.py [--out results/tier1/dimensions_final.csv]
 

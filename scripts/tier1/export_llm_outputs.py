@@ -63,7 +63,7 @@ def main():
             dims_file = p.parent / "dimensions.json"
             names = [d.get("label") for d in json.loads(dims_file.read_text())] if dims_file.exists() else []
             ids = sorted(set(lab.tolist()) - {-1})
-            # labels index the merged list before low-support dimensions were dropped (see tier1_final.ipynb)
+            # labels index the merged list before low-support dimensions were dropped (see notebooks/gpu/tier1_pipeline.ipynb)
             name_of = dict(zip(ids, names)) if len(ids) == len(names) else {}
             dest = dest.with_suffix(".csv")
             dest.parent.mkdir(parents=True, exist_ok=True)

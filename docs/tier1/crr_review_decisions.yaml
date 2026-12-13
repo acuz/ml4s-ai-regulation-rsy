@@ -1,6 +1,6 @@
 # Human review of the rc round, no-headings run (laws, mpnet, k-means k = 12, seeds 0-2): every decision of
 # notes/m3_review_decisions_noheadings.md, one entry per rc dimension (33 = 10 + 12 + 11 over the three seeds).
-# Applied mechanically by src/tier1/review.py (notebook notebooks/tier1/m3_review.ipynb).
+# Applied mechanically by src/tier1/review.py (notebook notebooks/tier1.ipynb (Section 5)).
 #
 # Fields of a decision:
 #   seed, rc_label        the rc dimension (data/processed/m3/laws_nohead/rounds/mpnet_kmeans_k12/rc/seed<n>/dimensions.json)

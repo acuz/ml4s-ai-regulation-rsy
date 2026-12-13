@@ -7,7 +7,7 @@ scores of 7 December (rules v2), kept for comparison. All commands refuse to ove
 
 ## C1 · Tier 1, Method 3 on "all" without titles (`results/tier1/m3/all_noheadings/`)
 Saved run `data/processed/m3/all_notitles/` (laws + abstracts, mpnet + gc, k-means k = 12, seeds 0-2, Qwen 2.5 7B,
-30 November, `notebooks/tier1_final.ipynb`); review `docs/tier1/crr_review_decisions_all_notitles.md` → 10 dimensions.
+30 November, `notebooks/gpu/tier1_pipeline.ipynb`); review `docs/tier1/crr_review_decisions_all_notitles.md` → 10 dimensions.
 Validated with the A9 rule (cosine ≥ 0.5, many-to-many, recall at 11 / 18 / 23, precision; mean and min-max over seeds).
 Command: `PYTHONPATH=src python scripts/tier1/validate_grid_all.py` (deterministic).
 
@@ -66,7 +66,7 @@ Commands: `PYTHONPATH=src python scripts/tier2/run_m3_agreement.py --set final -
 | Index (frozen) vs `aggregation/index_v2_*.csv` | identical |
 | V12 (frozen) vs `aggregation/v12_v2_*.csv` | 29/30 ρ identical, same pass/fail; llama "mean over provisions" 0.905 → 0.952 (law level at aggregation) |
 | M3 (frozen inputs) vs `results/tier2/method_runs/ws/scores_ws.csv` | relevant and enforcement_text identical; strength / breadth differ only on rows where every LF abstains (filled by the bge-m3 classifier) — to confirm with the real embeddings; enforcement now per provision (changelog 2026-12-11) |
-| Mistral | validation reproduced by `run_validation_all.py` (A1); scores need a GPU: `notebooks/tier2/m4_mistral_colab.ipynb` |
+| Mistral | validation reproduced by `run_validation_all.py` (A1); scores need a GPU: `notebooks/gpu/tier2_mistral_final.ipynb` |
 
 V6, final set, TEST rows (α strength · breadth · enforcement, pass ≥ 0.67): all six methods 0.30 · 0.24 · 0.26;
 three LLMs 0.40 · 0.21 · 0.19; Llama–Mistral 0.59 · 0.47 · 0.05; rules–M3 0.75 · 0.71 · 0.55 (not independent).
@@ -78,7 +78,7 @@ Brazil (a proposal) moves most.
 `results/tier2/method_runs/mistral/` (frozen) and `results/tier2/final/scores/mistral/` (final). Model
 `solidrust/Mistral-7B-Instruct-v0.3-AWQ`, vLLM on Colab T4, prompt try5, temperature 0, seed 0, JSON, ≤ 3 retries.
 Mistral rejects the system role ("Conversation roles must alternate"): system and user prompts are merged into one
-user message (`notebooks/tier2/m4_mistral_colab.ipynb`, cell 2b). Checks: 14/24 frozen, 11/24 final (V5 rerun
+user message (`notebooks/gpu/tier2_mistral_final.ipynb`, cell 2b). Checks: 14/24 frozen, 11/24 final (V5 rerun
 enforcement 0.79 and V11 enforcement fail once enforcement is per provision). V10 same content
 `results/tier2/method_runs/mistral/validation_report/v10_summary.csv`: α 0.56 / 0.29 / 0.52, same relevance 100 % (n = 275).
 
@@ -111,5 +111,5 @@ provisions, applied to the validation inputs): 21/24.
 
 ## Scripts added to the repository
 `scripts/tier2/bootstrap.py` (C2), `scripts/tier2/run_m3_agreement.py` (C4), `scripts/tier1/validate_grid_all.py`
-(C1), `notebooks/tier2/m4_mistral_colab.ipynb` (Mistral run, Colab), change in `src/tier2/aggregate.py`
+(C1), `notebooks/gpu/tier2_mistral_final.ipynb` (Mistral run, Colab), change in `src/tier2/aggregate.py`
 (law level at aggregation, deterministic ties).

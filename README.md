@@ -12,8 +12,8 @@ pipeline in two tiers:
   enforcement, 0–3), with six methods (rules, zero-shot NLI, three LLMs, weak supervision); validates them without
   hand labels (13 checks fixed in advance); and aggregates them into a stringency index per jurisdiction.
 
-**Results:** [`notebooks/tier1_results.ipynb`](notebooks/tier1_results.ipynb) and
-[`notebooks/tier2_results.ipynb`](notebooks/tier2_results.ipynb) show every result with explanations; they are
+**Results:** [`notebooks/tier1.ipynb`](notebooks/tier1.ipynb) and
+[`notebooks/tier2.ipynb`](notebooks/tier2.ipynb) show every result with explanations; they are
 saved with their outputs, so they can be read on GitHub without running anything. Every result file, the command
 that made it and its seed: [`docs/RESULTS.md`](docs/RESULTS.md).
 
@@ -21,12 +21,12 @@ that made it and its seed: [`docs/RESULTS.md`](docs/RESULTS.md).
 
 | You want to… | Read | Then run |
 |---|---|---|
-| see the results, without running anything | [`notebooks/tier1_results.ipynb`](notebooks/tier1_results.ipynb), [`notebooks/tier2_results.ipynb`](notebooks/tier2_results.ipynb) | nothing (saved with their outputs) |
+| see the results, without running anything | [`notebooks/tier1.ipynb`](notebooks/tier1.ipynb), [`notebooks/tier2.ipynb`](notebooks/tier2.ipynb) | nothing (saved with their outputs) |
 | check that the results come from the code, on a laptop (CPU) | "Mode 2" below | `python scripts/recompute_all.py --work /tmp/rc` |
 | rerun everything with the models (GPU cluster) | [`scripts/kuma/README.md`](scripts/kuma/README.md), sections 1 and 2 | `bash scripts/kuma/run_all.sh all` (or `tier1`, `tier2`), then `SUMMARY.txt` |
 | rerun one result | [`docs/RESULTS.md`](docs/RESULTS.md): one row per result file, with its command and seed | the command of that row |
-| rerun Qwen or Mistral as they were made | "Mode 3" below | `notebooks/tier2/m4_final_colab.ipynb`, `m4_mistral_colab.ipynb` (Colab) |
-| rerun the Tier 1 LLM rounds (Method 3) | [`README_tier1.md`](README_tier1.md) | `notebooks/tier1_final.ipynb`, `MODE = "full"` |
+| rerun Qwen or Mistral as they were made | "Mode 3" below | `notebooks/gpu/tier2_qwen_final.ipynb`, `tier2_mistral_final.ipynb` (Colab) |
+| rerun the Tier 1 LLM rounds (Method 3) | [`README_tier1.md`](README_tier1.md) | `notebooks/gpu/tier1_pipeline.ipynb`, `MODE = "full"` |
 | understand or change how a provision is scored | [`docs/tier2/codebook.yaml`](docs/tier2/codebook.yaml) (with its changelog), `docs/tier2/validation_protocol.tex` | then `scripts/recompute_all.py` to see what changed |
 
 Labels used in the docs: **A, B, C** are the three work packages (A: Sara El Harti, B: Yahya Skalli, C: Rania El
@@ -88,12 +88,12 @@ same check verdicts. The table below lists how each part can also be run on its 
 
 | Part | How | Where it is documented |
 |---|---|---|
-| Tier 1 (corpus, embeddings, clustering, Qwen rounds r0 / rc / r1) | `notebooks/tier1_final.ipynb`, `MODE = "full"` (GPU and Ollama `qwen2.5:7b`; `MODE = "reproduce"` recomputes the tables from the saved runs on CPU in about 10 minutes) | [`README_tier1.md`](README_tier1.md) |
+| Tier 1 (corpus, embeddings, clustering, Qwen rounds r0 / rc / r1) | `notebooks/gpu/tier1_pipeline.ipynb`, `MODE = "full"` (GPU and Ollama `qwen2.5:7b`; `MODE = "reproduce"` recomputes the tables from the saved runs on CPU in about 10 minutes) | [`README_tier1.md`](README_tier1.md) |
 | Tier 1 part B (corpus counts, stability, choice of k, baselines, saved LLM outputs) | `sbatch scripts/kuma/b_tier1.sbatch` | [`scripts/kuma/README_TIER1_B.md`](scripts/kuma/README_TIER1_B.md) |
 | Tier 2 provisions (units, embeddings, hybrid retrieval) | `sbatch scripts/kuma/a_provisions.sbatch` | [`scripts/kuma/README.md`](scripts/kuma/README.md) |
 | NLI and Llama (Tier 2), then the comparison with git | `bash scripts/kuma/run_all_b.sh` (all jobs, then `collect_b.py`) | [`scripts/kuma/README.md`](scripts/kuma/README.md) |
-| Qwen (final run) | `notebooks/tier2/m4_final_colab.ipynb` on a Colab T4 (as run), or `sbatch --export=ALL,METHOD=qwen scripts/kuma/llm_server.sbatch` | settings below |
-| Mistral | `notebooks/tier2/m4_mistral_colab.ipynb` on a Colab T4 (as run), or `sbatch --export=ALL,METHOD=mistral scripts/kuma/llm_server.sbatch` | [`results/tier2/FACTS_C.md`](results/tier2/FACTS_C.md) |
+| Qwen (final run) | `notebooks/gpu/tier2_qwen_final.ipynb` on a Colab T4 (as run), or `sbatch --export=ALL,METHOD=qwen scripts/kuma/llm_server.sbatch` | settings below |
+| Mistral | `notebooks/gpu/tier2_mistral_final.ipynb` on a Colab T4 (as run), or `sbatch --export=ALL,METHOD=mistral scripts/kuma/llm_server.sbatch` | [`results/tier2/FACTS_C.md`](results/tier2/FACTS_C.md) |
 | M3 weak supervision | `python scripts/tier2/run_m3_agreement.py --set final --steps m3` (Kuma: `m3.sbatch`; needs `snorkel`) | `docs/RESULTS.md` (C4) |
 
 LLM settings (all three models): temperature 0, seed 0, JSON output with the evidence quoted, up to 3 retries if
@@ -112,7 +112,7 @@ One setting, `TIER2_VERSION` (default `v3`; also `--version` on the scoring scri
 - **v2**: a provision with strength ≥ 2 gets its law's general enforcement level when it is scored (scores of
   7–8 Dec, `results/tier2/method_runs/<method>/`).
 
-The index is identical in both versions; the checks that read single provisions differ (`notebooks/tier2_results.ipynb`,
+The index is identical in both versions; the checks that read single provisions differ (`notebooks/tier2.ipynb`,
 Section 9). Codebook changelog: top of `docs/tier2/codebook.yaml`.
 
 ## Data
@@ -187,10 +187,12 @@ The 24 texts, their sources and their licences: [`data/README.md`](data/README.m
 
 | File | What it is |
 |---|---|
-| `tier1_results.ipynb`, `tier2_results.ipynb` | **the results, with explanations** (read only) |
-| `tier1_final.ipynb` | the full Tier 1 pipeline (reproduce or full mode) |
-| `tier1/m3_review.ipynb` | the review of rc applied (A8) |
-| `tier2/m4_final_colab.ipynb`, `m4_mistral_colab.ipynb`, `m4_v10_segments_colab.ipynb` | Qwen final run, Mistral, V10 segments (Colab GPU) |
+| `tier1.ipynb`, `tier2.ipynb` | **one notebook per tier**: the pipeline (step, command, output), then every result with explanations; CPU, *Run all* in about a minute (Tier 1 also reruns the human review) |
+| `gpu/tier1_pipeline.ipynb` | the full Tier 1 pipeline: `reproduce` (saved runs, CPU) or `full` (GPU + Ollama) mode |
+| `gpu/tier2_qwen_final.ipynb`, `gpu/tier2_mistral_final.ipynb`, `gpu/tier2_qwen_v10_segments.ipynb` | Qwen and Mistral final runs, V10 segments (Colab T4, vLLM); each ends by comparing its output with git |
+
+The `gpu/` notebooks start with the same setup cell: it unzips the repository (`python scripts/make_zip.py`,
+uploaded to Google Drive) or clones it, installs `requirements-gpu.txt` (Tier 1: `requirements.txt`) and checks the GPU.
 
 ### `results/`
 

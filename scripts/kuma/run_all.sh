@@ -14,7 +14,7 @@
 #   last   check_all.sbatch    waits for the jobs, compares their outputs with git, reruns every deterministic step of
 #                              docs/RESULTS.md from the committed code (scripts/recompute_all.py), writes SUMMARY.txt
 # Not rerun: the LLM rounds of Tier 1 Method 3 (Ollama qwen2.5:7b; saved with SHA-256 in results/tier1/m3/llm_outputs/,
-# rerun with notebooks/tier1_final.ipynb MODE="full") and the human review (data/reviewed/, applied by code in A8).
+# rerun with notebooks/gpu/tier1_pipeline.ipynb MODE="full") and the human review (data/reviewed/, applied by code in A8).
 # Run folder: results/rerun_<date>_<time>_<tier>[_v3]/ (SUMMARY.txt, logs/, comparisons). Set RUN=<folder> to choose it.
 # Raw law texts: copied first from LAW_TEXTS (default ~/cs433/law_texts, a copy of data/policy, data/national_laws,
 # data/eu_ai_act kept outside the clone), then the missing ones are downloaded; all 24 are checked by SHA-256.

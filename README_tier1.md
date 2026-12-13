@@ -1,6 +1,6 @@
 # Tier 1 — how to run
 
-The whole Tier 1 is in one notebook: `notebooks/tier1_final.ipynb`.
+The whole Tier 1 is in one notebook: `notebooks/gpu/tier1_pipeline.ipynb`.
 
 ## Files it needs
 
@@ -27,4 +27,4 @@ Runtime → Change runtime type → T4 GPU (only for `full` mode). In the first 
 
 ## Locally
 
-Open the repository in VS Code / Jupyter, `pip install -r requirements.txt sentence-transformers`, open `notebooks/tier1_final.ipynb`, Run all. Outputs go to `outputs/tier1/`.
+Open the repository in VS Code / Jupyter, `pip install -r requirements.txt sentence-transformers`, open `notebooks/gpu/tier1_pipeline.ipynb`, Run all. Outputs go to `outputs/tier1/`.

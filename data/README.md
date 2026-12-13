@@ -30,7 +30,7 @@ with nothing reading the copy, and the Tier 1 code must not change (decision of 
 | `conferences/`, `scholarship/` | research abstracts (sections 1–2) | download of 2 Nov | `src/method3.py` (corpora `abstracts`, `all`, `all_bal`) | `conferences/`: yes; `scholarship/`: no (shared folder) |
 | `external/oecd_stri/` | OECD Digital STRI (section 6) | download of 10 Nov | `scripts/tier2/index_and_stri.py` | yes |
 | `processed/translations/` | Qwen 2.5 7B translations of the 5 non-English texts | `python src/data.py translate` | `src/data.py` | yes |
-| `processed/m3/laws_nohead/` | **Tier 1 final run**: corpus (3,778 units), rounds r0 / rc / r1 (`dimensions.json`, LLM cache), validation | `src/method3.py` | Tier 2 (`dimensions`), A8–A10, B6, `notebooks/tier1_final.ipynb` | yes, except `*.npy` |
+| `processed/m3/laws_nohead/` | **Tier 1 final run**: corpus (3,778 units), rounds r0 / rc / r1 (`dimensions.json`, LLM cache), validation | `src/method3.py` | Tier 2 (`dimensions`), A8–A10, B6, `notebooks/gpu/tier1_pipeline.ipynb` | yes, except `*.npy` |
 | `processed/m3/all_notitles/` | Tier 1, laws + abstracts without headings | `src/method3.py` | Tier 1 report section 12.4, B7 | yes, except `*.npy` |
 | `processed/m3/laws/`, `abstracts/`, `all/`, `all_bal/` | Tier 1 first iteration, with headings (robustness) | `src/method3.py` | A9 (`with_headings` rows), B3, B4 | yes, except `*.npy` |
 | `processed/m3/eu_ai_act_gold/` | earlier check: ARI on labelled AI Act paragraphs | `src/gold_ari.py` | not used by the reported numbers | yes |
@@ -42,16 +42,16 @@ with nothing reading the copy, and the Tier 1 code must not change (decision of 
 | `processed/tier2/provisions_v3/` | **the 1,320 provisions scored by every method** | `scripts/tier2/retrieve.py` | every method, `validate.py`, the index | yes |
 | `processed/tier2/split_v1/`, `validation_inputs/`, `v10_segments/` | tune / test split, inputs of the checks (calibration, counterfactuals, controls, V5 sample), V10 segments | `make_split.py`, `make_validation_inputs.py`, `make_v10_segments.py` | `validate.py`, the LLM and NLI runs | yes |
 | `processed/tier2/dev_sample_v2/`, `silver_core/` | dev sample and Tier 1 silver labels (V4) | `scripts/tier2/make_dev_sample.py`, `silver_confidence.py` | M1 development, `check_retrieval.py` (V4), `tune_m2.py` | yes |
-| `processed/tier2/scores_rules_v2/`, `scores_qwen_vllm_v1/` | the runs that produced the final M1 and Qwen scores (tries on tune, final on test) | `m1_try.py`, `notebooks/tier2/m4_final_colab.ipynb` | copied to `results/tier2/rules/`, `qwen/` | yes |
+| `processed/tier2/scores_rules_v2/`, `scores_qwen_vllm_v1/` | the runs that produced the final M1 and Qwen scores (tries on tune, final on test) | `m1_try.py`, `notebooks/gpu/tier2_qwen_final.ipynb` | copied to `results/tier2/rules/`, `qwen/` | yes |
 | `processed/tier2/scores_rules_v3/` | rules v3 (not the final version) | `rules_v3_try.py` | `results/tier2/rules_v3/` | yes |
 | `processed/tier2/final_B_rel0.5/`, `llm_tries/`, `tuning_m2/` | NLI and Llama runs on the cluster | `scripts/kuma/*.sbatch` | rebuilt into `results/tier2/nli/`, `llama_try5/` by `scripts/kuma/collect_b.py` | no (outputs of a rerun) |
 
-Not in git, and not in this folder on every machine: the `*.npy` files (`.gitignore`), so the embeddings, the
-k-means labels (`clusters/<cfg>/seed<s>.npy`) and the Tier 1 paragraph → dimension labels
-(`rounds/<cfg>/<round>/seed<s>/labels.npy`). Embeddings and clusters are rebuilt by `scripts/tier1/build_runs.py`.
-The `labels.npy` of the saved runs are not in git (the Tier 1 report, section 18, lists the shared Drive folder of the
-runs): until they are added, the numbers that need them (dimension ARI between seeds, the M3 rows of B6 other than
-the grid metrics) cannot be recomputed from git alone.
+The `*.npy` files are not in git (`.gitignore`), with exceptions for the two final CRR runs: their k-means labels
+(`m3/laws_nohead/clusters/mpnet_kmeans_k12/seed<s>.npy`, `m3/all_notitles/clusters/mpnet+gc_kmeans_k12/seed<s>.npy`)
+and their r1 paragraph → dimension labels (`rounds/<cfg>/r1/seed<s>/labels.npy`), so that
+`notebooks/gpu/tier1_pipeline.ipynb` (reproduce mode) and `scripts/tier1/dimensions_table.py` run from git. The
+embeddings (12 and 68 MB) and the labels of the other runs and rounds are not in git; embeddings and clusters are
+rebuilt by `scripts/tier1/build_runs.py`.
 ---
 
 ## 1. Conference papers

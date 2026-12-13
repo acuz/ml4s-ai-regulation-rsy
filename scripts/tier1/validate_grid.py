@@ -4,7 +4,7 @@ Validation of CRR against the law-heading grid (task A9). The grid is used ONLY 
 
     PYTHONPATH=src python scripts/tier1/validate_grid.py [--out results/tier1/m3]
 
-Matching rule, fixed before the run (notebooks/tier1_final.ipynb, section 7): each dimension ("label: definition")
+Matching rule, fixed before the run (notebooks/gpu/tier1_pipeline.ipynb, section 7): each dimension ("label: definition")
 is compared with each grid item using all-mpnet-base-v2 embeddings; a match is a cosine >= 0.5 (many-to-many).
 Recall at 11 / 18 / 23 = share of grid items matched by at least one dimension; precision = share of dimensions
 matching at least one item (reported at every level; the report uses level 11). Every seed is scored (a failed
