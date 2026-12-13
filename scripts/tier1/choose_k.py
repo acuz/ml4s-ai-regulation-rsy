@@ -1,6 +1,6 @@
 """B5. Choice of k: elbow of the k-means inertia, silhouette, and sensitivity at k = 10 / 12 / 15.
 
-Same computation as `method3.py elbow` (k = 4..30 step 2, k-means with n_init=3 and random_state=0, silhouette
+Same computation as `crr.py elbow` (k = 4..30 step 2, k-means with n_init=3 and random_state=0, silhouette
 in cosine on 5,000 units drawn with seed 0), run on the corpus WITHOUT headings and for every embedding model
 given. The sensitivity part clusters at k = 10, 12, 15 with the M3 procedure (k-means, seeds 0 1 2, seed s > 0
 fitted on 80 % of the units) and reports cluster stability and sizes; no LLM.
@@ -23,7 +23,7 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 
 from common import mean_std, out_file, pairwise_ari, write_run_info
-import method3 as m3
+from tier1 import crr
 
 
 def main():
@@ -48,7 +48,7 @@ def main():
             rows.append({"model": model, "k": k, "inertia": km.inertia_,
                          "silhouette": silhouette_score(emb[sub], km.labels_[sub], metric="cosine")})
         for k in a.k_sens:
-            labs = [m3.cluster(emb, "kmeans", k, s) for s in a.seeds]
+            labs = [crr.cluster(emb, "kmeans", k, s) for s in a.seeds]
             m, sd, lo, hi = mean_std(pairwise_ari(labs))
             big = mean_std([np.bincount(l).max() / len(l) for l in labs])
             small = mean_std([np.bincount(l).min() / len(l) for l in labs])
@@ -57,7 +57,7 @@ def main():
                          "smallest_share_mean": small[0]})
         print(f"{model}: done", flush=True)
     elb = pd.DataFrame(rows)
-    knees = {mo: m3.knee(g.k.tolist(), g.inertia.tolist()) for mo, g in elb.groupby("model")}
+    knees = {mo: crr.knee(g.k.tolist(), g.inertia.tolist()) for mo, g in elb.groupby("model")}
     best_sil = {mo: int(g.k[g.silhouette.idxmax()]) for mo, g in elb.groupby("model")}
     elb["elbow_k"] = elb.model.map(knees)
     elb["best_silhouette_k"] = elb.model.map(best_sil)
@@ -65,7 +65,7 @@ def main():
     for spec in a.r0:                                 # optional: r0 groups found, from the Colab LLM runs
         k, path = spec.split("=", 1)
         v = pd.read_csv(path)
-        v = v[(v.level.astype(str) == "11") & (v.threshold == m3.MATCH)]
+        v = v[(v.level.astype(str) == "11") & (v.threshold == crr.MATCH)]
         sens.loc[sens.k == int(k), "r0_groups_found_of_11"] = round(float(v.recall_mean.mean()) * 11, 1)
 
     a.out.mkdir(parents=True, exist_ok=True)
@@ -82,7 +82,7 @@ def main():
     axes[0].set(title="k-means inertia (relative to the smallest k), laws without headings", xlabel="k")
     axes[1].set(title="silhouette (cosine, 5,000 units)", xlabel="k")
     for ax in axes:
-        ax.axvline(m3.K, color="grey", ls=":", lw=1)
+        ax.axvline(crr.K, color="grey", ls=":", lw=1)
         ax.legend(fontsize=8)
     fig.tight_layout()
     fig.savefig(out_file(a.out / "choose_k.png", a.force), dpi=150)

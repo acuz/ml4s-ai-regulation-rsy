@@ -1,15 +1,15 @@
-"""Rebuild the V13 key (results/tier2/v13_sample/v13_key.csv) from the committed item table, so that V13 can be
+"""Rebuild the V13 key (results/tier2/final/v13_sample/v13_key.csv) from the committed item table, so that V13 can be
 recomputed from the repository with the expert's sheet.
 
 The key holds, per item of the expert's sheet: the ids (provision, text, jurisdiction, dimension), the stratum the
 item was drawn from, and the frozen scores of the six methods at drawing time. src/tier2/v13.py joins it with the
-sheet on `item`. The original key was kept out of git; every column it needs is in results/tier2/v13/v13_items.csv
+sheet on `item`. The original key was kept out of git; every column it needs is in results/tier2/final/v13/v13_items.csv
 (written by scripts/tier2/v13_compare.py from that key), apart from two law-text columns that v13.load() drops.
 The columns computed from the sheet (expert answers, items left out of the axes, LLM majority) are not copied.
 
-    PYTHONPATH=src python scripts/tier2/make_v13_key.py [--items results/tier2/v13/v13_items.csv] \
-        [--out results/tier2/v13_sample/v13_key.csv]
-Check: scripts/tier2/v13_compare.py with the sheet and this key gives results/tier2/v13/ again (identical files).
+    PYTHONPATH=src python scripts/tier2/make_v13_key.py [--items results/tier2/final/v13/v13_items.csv] \
+        [--out results/tier2/final/v13_sample/v13_key.csv]
+Check: scripts/tier2/v13_compare.py with the sheet and this key gives results/tier2/final/v13/ again (identical files).
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ def key_columns(items: pd.DataFrame) -> list[str]:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--items", type=Path, default=REPO / "results/tier2/v13/v13_items.csv")
+    ap.add_argument("--items", type=Path, default=REPO / "results/tier2/final/v13/v13_items.csv")
     ap.add_argument("--out", type=Path, default=SAMPLE / "v13_key.csv")
     a = ap.parse_args()
     if a.out.exists():

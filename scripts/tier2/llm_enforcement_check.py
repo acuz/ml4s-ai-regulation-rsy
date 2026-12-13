@@ -9,9 +9,9 @@ file built from them, and writes three small tables:
 Standard library only, no GPU. Never overwrites an existing --out folder.
 
     python scripts/tier2/llm_enforcement_check.py \
-        --cache results/tier2/llama_try5/raw_answers/scores_llama.cache.jsonl \
-        --scores results/tier2/llama_try5/scores_llama.csv \
-        --out results/tier2/llama_try5/enforcement_check
+        --cache results/tier2/method_runs/llama_try5/raw_answers/scores_llama.cache.jsonl \
+        --scores results/tier2/method_runs/llama_try5/scores_llama.csv \
+        --out results/tier2/method_runs/llama_try5/enforcement_check
 """
 from __future__ import annotations
 

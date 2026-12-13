@@ -1,12 +1,12 @@
 """Trivial baselines (task A4): methods that do not read the text, to show which checks reject them.
 
-    PYTHONPATH=src python scripts/tier2/baselines.py [--out-root results/tier2]
+    PYTHONPATH=src python scripts/tier2/baselines.py [--out-root results/tier2/final]
 
-Writes results/tier2/baseline_<name>/ (scores in the shared format on all provisions and all validation inputs,
+Writes results/tier2/final/baseline_<name>/ (scores in the shared format on all provisions and all validation inputs,
 validation_report/ on the TEST side, index/) and prints checks passed next to the six methods. CPU only, seed 0.
 
 1. constant: every row relevant; each axis = the most frequent level among the rules' relevant rows
-   (results/tier2/rules/scores_rules.csv, all 1,320 rows; the levels are printed). Evidence = first sentence.
+   (results/tier2/method_runs/rules/scores_rules.csv, all 1,320 rows; the levels are printed). Evidence = first sentence.
 2. bm25_rank: relevant if the provision is in the top 2 of its text x dimension by the retrieval BM25 score
    (score_bm25 of provisions.csv); S = B = E = 3 for BM25 rank 1, 2 for rank 2. Why this rule: it is the
    cheapest "method" the pipeline already contains - it assumes that the provision that matches the dimension's
@@ -34,7 +34,7 @@ from tier2.m1_rules import SENT, MAX_EVIDENCE_WORDS
 SEED = 0
 P_RELEVANT = 0.35
 AXES = ["strength", "breadth", "enforcement"]
-RULES = C.REPO / "results/tier2/rules/scores_rules.csv"
+RULES = C.REPO / "results/tier2/method_runs/rules/scores_rules.csv"
 SIX = {"rules": "rules", "qwen": "qwen", "nli": "nli", "llama": "llama_try5", "mistral": "mistral", "m3": "ws_validation"}
 
 
@@ -100,14 +100,14 @@ def random_scores(prov: pd.DataFrame) -> pd.DataFrame:
 
 def six_methods() -> dict:
     """Checks passed by the six methods (their existing validation_report/)."""
-    return {m: C.passed(pd.read_csv(C.REPO / f"results/tier2/{f}/validation_report/validation_summary.csv",
+    return {m: C.passed(pd.read_csv(C.REPO / f"results/tier2/method_runs/{f}/validation_report/validation_summary.csv",
                                     keep_default_na=False)) for m, f in SIX.items()}
 
 
 def main():
     """Build, validate and index the three baselines; print the checks-passed table."""
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out-root", type=Path, default=C.REPO / "results/tier2")
+    ap.add_argument("--out-root", type=Path, default=C.REPO / "results/tier2/final")
     a = ap.parse_args()
     lv, ranks = constant_levels(), bm25_ranks()
     print("constant levels (most frequent among the rules' relevant rows):", lv)

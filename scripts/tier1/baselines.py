@@ -1,6 +1,6 @@
 """B6. Tier 1 baselines rerun in the settings of M3: laws WITHOUT headings, mpnet, k = 12, seeds 0 1 2.
 
-Baselines (the code of src/approaches.py and src/method3.py, unchanged):
+Baselines (the code of src/tier1/approaches.py and src/tier1/crr.py, unchanged):
   kmeans_keywords  k-means clusters of M3 with no LLM: each cluster is named by its 8 top keywords
   ward             approach A: Ward clustering of the paragraph embeddings
   normative_ward   approach B: A fitted on normative paragraphs only, the rest attached afterwards
@@ -12,7 +12,7 @@ and, if --m3-run is given, M3 itself (r0, rc, r1 of the saved run) with the same
 
 Metrics, per seed then mean / min / max over seeds: number of dimensions, source purity, largest dimension,
 recall and precision against the validation grid (levels 11 / 18 / 23, thresholds 0.4 / 0.5 / 0.6, matching rule
-of method3.validate: dimension description "label: definition" for M3, "top-3 keywords: 8 keywords" for the
+of crr.validate: dimension description "label: definition" for M3, "top-3 keywords: 8 keywords" for the
 keyword baselines, the category name for top-down); stability = ARI between seeds.
 
     python scripts/tier1/baselines.py --run data/processed/tier1/rebuild/laws --out results/tier1/baselines \
@@ -30,11 +30,11 @@ import pandas as pd
 
 from common import (grid_scores, mean_std, out_file, pairwise_ari, provide_memory_pressure, purity,
                     write_run_info)
-import approaches as ap_
-import method3 as m3
+import tier1.approaches as ap_
+from tier1 import crr
 
 
-PRIMARY = ("11", m3.MATCH)
+PRIMARY = ("11", crr.MATCH)
 
 
 def keyword_dims(units, dims):
@@ -45,7 +45,7 @@ def keyword_dims(units, dims):
 def run_baselines(units, emb, seeds, k, encode):
     out = {}                                          # name -> {seed: (labels, descriptions)}
     for s in seeds:
-        lab = m3.cluster(emb, "kmeans", k, s)
+        lab = crr.cluster(emb, "kmeans", k, s)
         out.setdefault("kmeans_keywords", {})[s] = (lab, keyword_dims(units, lab)[0])
         lab, _ = ap_.approach_A(units, emb, s)
         out.setdefault("ward", {})[s] = (lab, keyword_dims(units, lab)[0])
@@ -78,7 +78,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", type=Path, required=True, help="folder with corpus.csv and emb_mpnet.npy")
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
-    ap.add_argument("--k", type=int, default=m3.K)
+    ap.add_argument("--k", type=int, default=crr.K)
     ap.add_argument("--m3-run", type=Path, help="saved M3 run (laws_nohead) to add r0/rc/r1 rows")
     ap.add_argument("--m3-cfg", default="mpnet_kmeans_k12")
     ap.add_argument("--device", default="cpu")
@@ -93,7 +93,7 @@ def main():
         from data import NORMATIVE
         units["normative"] = units.text.str.contains(NORMATIVE)
     ap_.K = a.k
-    encode = lambda texts: m3.encode("mpnet", texts, "query", a.device)  # noqa: E731
+    encode = lambda texts: crr.encode("mpnet", texts, "query", a.device)  # noqa: E731
 
     runs = run_baselines(units, emb, a.seeds, a.k, encode)
     if a.m3_run:

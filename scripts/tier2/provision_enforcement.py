@@ -1,11 +1,11 @@
 """Scores with enforcement = the provision level (codebook changelog 2026-12-11), for every method.
 
-    PYTHONPATH=src python scripts/tier2/provision_enforcement.py [--out results/tier2/provision_enforcement]
+    PYTHONPATH=src python scripts/tier2/provision_enforcement.py [--out results/tier2/final/scores]
 
 Every scoring method computes enforcement_text (what the provision itself says) BEFORE the law-level backstop,
 and nothing else depends on the backstop, so `enforcement := enforcement_text` gives the same file as a rerun with
 the changed code (src/tier2/common.py, llm_scoring.py, m3_ws.py): no model is rerun. The law level is applied at
-aggregation (index_and_stri.py, validate.py V8). Rules: results/tier2/rules_v3/ is already provision-level and is
+aggregation (index_and_stri.py, validate.py V8). Rules: results/tier2/method_runs/rules_v3/ is already provision-level and is
 copied as it is.
 For each method: a NEW folder <out>/<method>/ (layout of src/tier2/check_runner.py), validation on the TEST side,
 index, a check that the index equals the index of the frozen scores (it must: max over provisions, then the law
@@ -27,7 +27,7 @@ from tier2 import postprocess as P
 from tier2 import v13
 from tier2.format_check import SCORE_COLUMNS
 
-RES = C.REPO / "results/tier2"
+RES = C.REPO / "results/tier2/method_runs"  # the method runs (scores as produced, inputs here)
 # method -> (frozen folder, file name, main scores file with all 1,320 rows)
 SOURCES = {"nli": ("nli", "nli", "scores_nli.csv"), "qwen": ("qwen", "qwen", "scores_qwen.csv"),
            "llama": ("llama_try5", "llama", "scores_llama.csv"), "mistral": ("mistral", "mistral", "scores_mistral.csv"),
@@ -95,7 +95,7 @@ def expert(folder: Path, method: str, name: str, d: pd.DataFrame | None) -> dict
 def main():
     """Write, validate, index and compare every method; print and save the summary."""
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=RES / "provision_enforcement")
+    ap.add_argument("--out", type=Path, default=C.REPO / "results/tier2/final/scores")
     a = ap.parse_args()
     if a.out.exists():
         sys.exit(f"{a.out} exists: not overwritten")

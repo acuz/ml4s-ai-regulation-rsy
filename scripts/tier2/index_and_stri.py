@@ -16,10 +16,10 @@ Step 2 (optional, --stri): Spearman correlation between our index and the OECD D
 
 Usage
     python scripts/tier2/index_and_stri.py \
-        --scores results/tier2/rules/scores_rules.csv \
+        --scores results/tier2/method_runs/rules/scores_rules.csv \
         --provisions data/processed/tier2/provisions_v3/provisions.csv \
         --codebook docs/tier2/codebook.yaml \
-        --out results/tier2/index/rules --method rules \
+        --out results/tier2/method_runs/index/rules --method rules \
         [--stri data/external/oecd_stri/oecd_digital_stri_2014_2025.csv --stri-country-col REF_AREA
          --stri-value-col OBS_VALUE --stri-year-col TIME_PERIOD --stri-filter "MEASURE=STRI"]
     python scripts/tier2/index_and_stri.py --inspect-stri data/external/oecd_stri    # look at the STRI files

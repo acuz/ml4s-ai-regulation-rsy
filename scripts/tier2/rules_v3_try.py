@@ -30,7 +30,7 @@ from tier2.m1_rules import M1
 REPO = Path(__file__).resolve().parents[2]
 SPLIT = REPO / "data/processed/tier2/split_v1"
 PROVISIONS = REPO / "data/processed/tier2/provisions_v3/provisions.csv"
-QWEN = REPO / "results/tier2/qwen/scores_qwen.csv"
+QWEN = REPO / "results/tier2/method_runs/qwen/scores_qwen.csv"
 INPUTS = ("calibration", "controls_irrelevant", "counterfactuals")
 
 

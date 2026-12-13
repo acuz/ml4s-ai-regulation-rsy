@@ -6,8 +6,8 @@ the number of rows that differ (numbers within 1e-9 are equal). For a validation
 each, and the checks whose pass / fail changed.
 
     python scripts/kuma/compare_scores.py --out <file.csv> \
-        --pair qwen <rerun scores.csv> results/tier2/provision_enforcement/qwen/scores_qwen.csv \
-        --report qwen <rerun validation_summary.csv> results/tier2/provision_enforcement/qwen/validation_report/validation_summary.csv
+        --pair qwen <rerun scores.csv> results/tier2/final/scores/qwen/scores_qwen.csv \
+        --report qwen <rerun validation_summary.csv> results/tier2/final/scores/qwen/validation_report/validation_summary.csv
 A missing rerun file is reported as NOT FOUND (its job failed or did not run), not as an error.
 """
 from __future__ import annotations

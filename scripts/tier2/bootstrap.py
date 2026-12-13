@@ -16,11 +16,11 @@ were retrieved. The point value is checked equal to index_and_stri.compute_index
 maximum is biased downwards (a draw can leave out the strongest provision), so the interval can lie below the index:
 read it as the spread of the index when part of the retrieved provisions is missing, not as an unbiased CI.
 
-Score sets: --set final (default) = results/tier2/provision_enforcement/<method>/ (codebook changelog 2026-12-11,
+Score sets: --set final (default) = results/tier2/final/scores/<method>/ (codebook changelog 2026-12-11,
 rules v3); --set frozen = the frozen scores of 7 December (rules v2, validation_report_v2).
 
     PYTHONPATH=src python scripts/tier2/bootstrap.py [--set final] [--draws 1000] [--seed 0] \
-        [--out results/tier2/bootstrap]
+        [--out results/tier2/final/bootstrap]
 Output: checks_ci.csv, index_ci.csv, index_bootstrap.png, command.json. Refuses to overwrite.
 """
 from __future__ import annotations
@@ -40,6 +40,7 @@ from tier2.validate import CONTROL_TEXTS, read, v2_evidence, zero_invalid
 REPO = Path(__file__).resolve().parents[2]
 
 RESULTS = REPO / "results/tier2"
+FINAL, RUNS = RESULTS / "final", RESULTS / "method_runs"   # final v3 results; method runs (frozen scores)
 TEST = REPO / "data/processed/tier2/split_v1/test"
 PROV = REPO / "data/processed/tier2/provisions_v3/provisions.csv"
 CODEBOOK = REPO / "docs/tier2/codebook.yaml"
@@ -48,12 +49,12 @@ DIMS = [f"D{i:02d}" for i in range(1, 12)]
 AXES = ["strength", "breadth", "enforcement"]
 NAME = {"rules": "rules", "nli": "nli", "qwen": "qwen", "llama": "llama", "mistral": "mistral", "m3": "ws"}
 SETS = {  # method -> (folder with scores_<name>.csv and validation/, validation report folder)
-    "final": {m: (RESULTS / "provision_enforcement" / m, "validation_report") for m in NAME},
-    "frozen": {"rules": (RESULTS / "rules", "validation_report_v2"), "nli": (RESULTS / "nli", "validation_report_v2"),
-               "qwen": (RESULTS / "qwen", "validation_report_v2"),
-               "llama": (RESULTS / "llama_try5", "validation_report_v2"),
-               "mistral": (RESULTS / "mistral", "validation_report_v2"),
-               "m3": (RESULTS / "ws", None)},   # m3: index from ws/, checks from ws_validation/ (below)
+    "final": {m: (FINAL / "scores" / m, "validation_report") for m in NAME},
+    "frozen": {"rules": (RUNS / "rules", "validation_report_v2"), "nli": (RUNS / "nli", "validation_report_v2"),
+               "qwen": (RUNS / "qwen", "validation_report_v2"),
+               "llama": (RUNS / "llama_try5", "validation_report_v2"),
+               "mistral": (RUNS / "mistral", "validation_report_v2"),
+               "m3": (RUNS / "ws", None)},   # m3: index from ws/, checks from ws_validation/ (below)
 }
 BASELINES = {"constant": "constant", "bm25_rank": "bm25_rank", "random": "random"}
 
@@ -106,11 +107,11 @@ def checks_table(set_name: str, rng: np.random.Generator, draws: int) -> pd.Data
     sources = {}
     for m, (folder, rep) in SETS[set_name].items():
         if m == "m3" and set_name == "frozen":
-            sources[m] = (RESULTS / "ws_validation", "ws", RESULTS / "ws_validation/validation_report_v2")
+            sources[m] = (RUNS / "ws_validation", "ws", RUNS / "ws_validation/validation_report_v2")
         else:
             sources[m] = (folder, NAME[m], folder / rep)
     for b, n in BASELINES.items():
-        sources[f"baseline_{b}"] = (RESULTS / f"baseline_{b}", n, RESULTS / f"baseline_{b}/validation_report")
+        sources[f"baseline_{b}"] = (FINAL / f"baseline_{b}", n, FINAL / f"baseline_{b}/validation_report")
     for m, (folder, name, report) in sources.items():
         units = check_units(folder, name, report, folder / "validation")
         for check, x in units.items():
@@ -241,7 +242,7 @@ def main():
     ap.add_argument("--set", choices=list(SETS), default="final")
     ap.add_argument("--draws", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--out", type=Path, default=RESULTS / "bootstrap")
+    ap.add_argument("--out", type=Path, default=FINAL / "bootstrap")
     a = ap.parse_args()
     if a.out.exists():
         sys.exit(f"{a.out} exists: not overwritten (choose another --out)")

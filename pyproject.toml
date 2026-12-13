@@ -15,8 +15,8 @@ requires-python = ">=3.10"
 [tool.setuptools]
 package-dir = { "" = "src" }
 packages = ["tier1", "tier2"]
-# Tier 1 code (Method 3 and the approaches compared with it), read only
-py-modules = ["approaches", "data", "evaluate", "gold_ari", "method3", "titles"]
+# step 0, shared by both tiers: law texts -> units (Tier 1 code is in the tier1 package)
+py-modules = ["data"]
 
 [tool.setuptools.package-data]
 tier2 = ["*.yaml"]

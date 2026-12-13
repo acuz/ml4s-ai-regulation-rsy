@@ -1,10 +1,10 @@
 """V13 expert spot-check: compare Angelo's scores on the 35-item sample with the six methods.
 
     PYTHONPATH=src python scripts/tier2/v13_compare.py \
-        [--sheet results/tier2/v13_sample/v13_sheet_v2_codified.xlsx] \
-        [--key results/tier2/v13_sample/v13_key.csv] [--out results/tier2/v13]
+        [--sheet results/tier2/final/v13_sample/v13_sheet_v2_codified.xlsx] \
+        [--key results/tier2/final/v13_sample/v13_key.csv] [--out results/tier2/final/v13]
 
-The sample is stratified on the risky cases (see results/tier2/v13_sample/v13_README.md), so the numbers describe
+The sample is stratified on the risky cases (see results/tier2/final/v13_sample/v13_README.md), so the numbers describe
 those cases, not the accuracy of a method on all provisions; the protocol reports V13 with no threshold.
 Conventions, fixed before looking at the method scores:
 - relevance: expert "yes" / "no" against each method's `relevant`;
@@ -32,7 +32,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sheet", type=Path, default=SAMPLE / "v13_sheet_v2_codified.xlsx")
     ap.add_argument("--key", type=Path, default=SAMPLE / "v13_key.csv")
-    ap.add_argument("--out", type=Path, default=REPO / "results/tier2/v13")
+    ap.add_argument("--out", type=Path, default=REPO / "results/tier2/final/v13")
     a = ap.parse_args()
     if a.out.exists():
         sys.exit(f"{a.out} exists: not overwritten")

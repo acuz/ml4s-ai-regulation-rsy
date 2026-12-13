@@ -1,6 +1,6 @@
 """Experiment after the V13 expert check: try every fix at once, on a branch, and measure each one.
 
-    PYTHONPATH=src python scripts/tier2/v13_variants.py [--out results/tier2/v13_variants]
+    PYTHONPATH=src python scripts/tier2/v13_variants.py [--out results/supplementary/v13_variants]
 
 For each of the six methods (frozen scores, no LLM rerun), new method folders are written under
 <out>/<method>/<variant>/ (layout of src/tier2/check_runner.py), then validated on the TEST side (V1-V11),
@@ -35,7 +35,7 @@ from tier2.format_check import SCORE_COLUMNS
 from tier2.instruments import load_codebook
 from tier2.m1_rules import M1
 
-RES = C.REPO / "results/tier2"
+RES = C.REPO / "results/tier2/method_runs"  # the method runs (scores as produced); final v3 scores: results/tier2/final/
 # method -> (frozen folder, file name, main scores file in that folder)
 SOURCES = {"rules": ("rules", "rules", "scores_rules.csv"), "nli": ("nli", "nli", "scores_nli.csv"),
            "qwen": ("qwen", "qwen", "scores_qwen.csv"), "llama": ("llama_try5", "llama", "scores_llama.csv"),
@@ -176,7 +176,7 @@ def build(out: Path, method: str, variant: str, source: str, steps: list[str], b
 def main():
     """Build, validate and compare every variant; write v13_variants.csv and print the main columns."""
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=RES / "v13_variants")
+    ap.add_argument("--out", type=Path, default=C.REPO / "results/supplementary/v13_variants")
     a = ap.parse_args()
     if a.out.exists():
         sys.exit(f"{a.out} exists: not overwritten (choose another --out)")

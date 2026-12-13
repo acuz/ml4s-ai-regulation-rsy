@@ -28,7 +28,7 @@ Every file of this folder was compared with the committed one (`tier1/compare_wi
 - `clustering_summary.png`, `k/choose_k.png`: images redrawn from the same or nearly the same numbers.
 
 ## Tier 2: NLI identical; Llama 16 of 1,320 rows, same verdict on every check
-- NLI (`tier2/nli/`): every file identical to `results/tier2/nli/` (scores, originals, V10 segments, validation
+- NLI (`tier2/nli/`): every file identical to `results/tier2/method_runs/nli/` (scores, originals, V10 segments, validation
   inputs, V5, validation report). The v2 enforcement code reproduces the committed scores.
 - Llama try5 (`tier2/llama_try5/`): `scores_llama.csv` 16 of 1,320 rows differ; V5 reverse examples 1 of 68;
   counterfactuals 1 of 554; `v2_evidence.csv` 945 rows instead of 940; V10 segment scores identical. vLLM on a GPU

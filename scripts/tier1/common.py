@@ -1,6 +1,6 @@
 """Shared helpers for the Tier 1 result scripts of part B (corpus, clustering, choice of k, baselines).
 
-The scripts only READ the Tier 1 code in src/ (method3.py, approaches.py, data.py): no method is changed.
+The scripts only READ the Tier 1 code in src/ (crr.py, approaches.py, data.py): no method is changed.
 Every script writes into a folder given on the command line and never overwrites a file that exists
 (use --force to allow it explicitly).
 """
@@ -111,25 +111,25 @@ def mean_std(xs) -> tuple[float, float, float, float]:
 
 
 def purity(units: pd.DataFrame, labels: np.ndarray, col: str = "source") -> float:
-    """Same definition as src/method3.py: size-weighted share of the dominant `col` value in each group."""
+    """Same definition as src/tier1/crr.py: size-weighted share of the dominant `col` value in each group."""
     keep = labels >= 0
     g = units[keep].assign(dim=labels[keep]).groupby("dim")[col]
     return float((g.agg(lambda s: s.value_counts(normalize=True).iloc[0]) * g.size()).sum() / keep.sum())
 
 
-# ---------------------------------------------------------------- grid matching (same rule as method3.validate)
+# ---------------------------------------------------------------- grid matching (same rule as crr.validate)
 def grid_scores(texts: list[str], encode_fn) -> list[dict]:
     """Recall / precision of a list of dimension descriptions against the validation grid, at levels 11 / 18 / 23
-    and thresholds 0.4 / 0.5 / 0.6, with the matching rule of src/method3.py (each dimension -> its single best
+    and thresholds 0.4 / 0.5 / 0.6, with the matching rule of src/tier1/crr.py (each dimension -> its single best
     grid item, kept if cosine >= threshold)."""
-    import method3 as m3
-    leaves = [x for l in m3.GRID.values() for x in l]
-    grid = {"11": [f"{g}: {', '.join(l)}" for g, l in m3.GRID.items()], "18": m3.GRID_18, "23": leaves}
+    from tier1 import crr
+    leaves = [x for l in crr.GRID.values() for x in l]
+    grid = {"11": [f"{g}: {', '.join(l)}" for g, l in crr.GRID.items()], "18": crr.GRID_18, "23": leaves}
     rows = []
     e = encode_fn(texts) if texts else None
     for level, items in grid.items():
         ge = encode_fn(items)
-        for t in m3.THRESHOLDS:
+        for t in crr.THRESHOLDS:
             if e is None:
                 rows.append({"level": level, "threshold": t, "dims": 0, "recall": 0.0, "precision": np.nan})
                 continue

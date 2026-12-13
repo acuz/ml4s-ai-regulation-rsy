@@ -1,13 +1,13 @@
 # Facts sheet — part C (Rania): Mistral, M3, index robustness, bootstrap, Tier 1 "all" run
 
 Every number: its file, its command, its seed. Run from the repository root. Seed 0 everywhere (Mistral run,
-Snorkel label model, held-out split, bootstrap). Score sets: **final** = `results/tier2/provision_enforcement/<method>/`
+Snorkel label model, held-out split, bootstrap). Score sets: **final** = `results/tier2/final/scores/<method>/`
 (codebook changelog 2026-12-11: enforcement per provision, law level at aggregation, rules v3); **frozen** = the
 scores of 7 December (rules v2), kept for comparison. All commands refuse to overwrite an existing output.
 
 ## C1 · Tier 1, Method 3 on "all" without titles (`results/tier1/m3/all_noheadings/`)
 Saved run `data/processed/m3/all_notitles/` (laws + abstracts, mpnet + gc, k-means k = 12, seeds 0-2, Qwen 2.5 7B,
-30 November, `notebooks/tier1_final.ipynb`); review `notes/m3_review_decisions_all_notitles.md` → 10 dimensions.
+30 November, `notebooks/tier1_final.ipynb`); review `docs/tier1/crr_review_decisions_all_notitles.md` → 10 dimensions.
 Validated with the A9 rule (cosine ≥ 0.5, many-to-many, recall at 11 / 18 / 23, precision; mean and min-max over seeds).
 Command: `PYTHONPATH=src python scripts/tier1/validate_grid_all.py` (deterministic).
 
@@ -23,7 +23,7 @@ r0 0.39 / 0.20 / 0.22 / 0.97, rc 0.36 / 0.15 / 0.20 / 0.82, r1 0.48 / 0.33 / 0.3
 about the same recall at level 11 (0.43 vs 0.48 at r1) and a higher recall at 18 and 23 (0.37 / 0.38 vs 0.33 / 0.35):
 same picture, so the laws corpus stays the main run. Same order in both corpora: rc below r0, r1 highest.
 
-## C2 · Bootstrap 95 % intervals (`results/tier2/bootstrap/`)
+## C2 · Bootstrap 95 % intervals (`results/tier2/final/bootstrap/`)
 Command: `PYTHONPATH=src python scripts/tier2/bootstrap.py` (final set, 1,000 draws, seed 0). Checks on the TEST side;
 units resampled with replacement (edits for V7, known pairs for V8, rows for V9). Every point value equals
 `validation_summary.csv` (asserted in the script). File `checks_ci.csv`.
@@ -54,7 +54,7 @@ EU first and US / Japan last in every draw; the middle (Italy, China, Korea, Tex
 
 ## C4 · M3, Mistral, V6 and V12 rerun from the repository
 Commands: `PYTHONPATH=src python scripts/tier2/run_m3_agreement.py --set final --steps agreement` →
-`results/tier2/agreement_final/`; same with `--set frozen` → `results/tier2/agreement_frozen/`;
+`results/tier2/final/agreement_final/`; same with `--set frozen` → `results/tier2/method_runs/agreement_frozen/`;
 `PYTHONPATH=src python scripts/tier2/run_m3_agreement.py --set frozen --steps m3` → `results/tier2/m3_frozen/`
 (needs bge-m3, computed and saved to `data/processed/tier2/emb_bge_m3.npy` if missing). Each folder has
 `command.json` with the comparison log.
@@ -65,7 +65,7 @@ Commands: `PYTHONPATH=src python scripts/tier2/run_m3_agreement.py --set final -
 | V6 (frozen) vs `aggregation/agreement_v2_*.csv` | identical (max difference 0.0000) |
 | Index (frozen) vs `aggregation/index_v2_*.csv` | identical |
 | V12 (frozen) vs `aggregation/v12_v2_*.csv` | 29/30 ρ identical, same pass/fail; llama "mean over provisions" 0.905 → 0.952 (law level at aggregation) |
-| M3 (frozen inputs) vs `results/tier2/ws/scores_ws.csv` | relevant and enforcement_text identical; strength / breadth differ only on rows where every LF abstains (filled by the bge-m3 classifier) — to confirm with the real embeddings; enforcement now per provision (changelog 2026-12-11) |
+| M3 (frozen inputs) vs `results/tier2/method_runs/ws/scores_ws.csv` | relevant and enforcement_text identical; strength / breadth differ only on rows where every LF abstains (filled by the bge-m3 classifier) — to confirm with the real embeddings; enforcement now per provision (changelog 2026-12-11) |
 | Mistral | validation reproduced by `run_validation_all.py` (A1); scores need a GPU: `notebooks/tier2/m4_mistral_colab.ipynb` |
 
 V6, final set, TEST rows (α strength · breadth · enforcement, pass ≥ 0.67): all six methods 0.30 · 0.24 · 0.26;
@@ -75,21 +75,21 @@ V12, final set: 5/5 for qwen, llama, M3; 4/5 for rules v3 (soft weight 1, ρ 0.7
 Brazil (a proposal) moves most.
 
 ## Mistral 7B (M4, person C)
-`results/tier2/mistral/` (frozen) and `results/tier2/provision_enforcement/mistral/` (final). Model
+`results/tier2/method_runs/mistral/` (frozen) and `results/tier2/final/scores/mistral/` (final). Model
 `solidrust/Mistral-7B-Instruct-v0.3-AWQ`, vLLM on Colab T4, prompt try5, temperature 0, seed 0, JSON, ≤ 3 retries.
 Mistral rejects the system role ("Conversation roles must alternate"): system and user prompts are merged into one
 user message (`notebooks/tier2/m4_mistral_colab.ipynb`, cell 2b). Checks: 14/24 frozen, 11/24 final (V5 rerun
 enforcement 0.79 and V11 enforcement fail once enforcement is per provision). V10 same content
-`results/tier2/mistral/validation_report/v10_summary.csv`: α 0.56 / 0.29 / 0.52, same relevance 100 % (n = 275).
+`results/tier2/method_runs/mistral/validation_report/v10_summary.csv`: α 0.56 / 0.29 / 0.52, same relevance 100 % (n = 275).
 
 ## M3 weak supervision (person C)
-Code `src/tier2/m3_ws.py`, `src/tier2/aggregate.py`; scores `results/tier2/ws/` (frozen) and
-`results/tier2/provision_enforcement/m3/` (final, converted, not rerun). 7 labeling functions (rules, NLI, LLM majority
+Code `src/tier2/m3_ws.py`, `src/tier2/aggregate.py`; scores `results/tier2/method_runs/ws/` (frozen) and
+`results/tier2/final/scores/m3/` (final, converted, not rerun). 7 labeling functions (rules, NLI, LLM majority
 ≥ 2 of 3, prohibition → S 3, soft → S 1, high-risk → B 2, fine → E 3), Snorkel LabelModel per target (500 epochs,
 seed 0); M3 scores = label-model output; logistic regression on bge-m3 + dimension one-hot (80 % of each text's
 provisions) fills rows where every LF abstains and is reported on the 20 % held out (κ 0.35–0.50, `ws/end_vs_label.csv`).
 LLM majority votes relevant on 81 % of rows; relevance = rules on 99 % of rows where the rules vote (`ws/lf_summary.csv`).
-Validation: `results/tier2/ws_validation/` (`scripts/tier2/m3_validation.py`, label model fitted once on the 1,320
+Validation: `results/tier2/method_runs/ws_validation/` (`scripts/tier2/m3_validation.py`, label model fitted once on the 1,320
 provisions, applied to the validation inputs): 21/24.
 
 ## Choices and their reasons

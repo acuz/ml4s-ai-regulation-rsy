@@ -5,7 +5,7 @@
 #     sbatch ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/b_v10_segments.sbatch
 # Input (in git): data/processed/tier2/v10_segments/provisions_v10.csv (scripts/tier2/make_v10_segments.py).
 # Output: data/processed/tier2/v10_segments/scores_{nli,llama}_v10_segments.csv ;
-#   committed copies: results/tier2/nli/ and results/tier2/llama_try5/scores_*_v10_segments.csv.
+#   committed copies: results/tier2/method_runs/nli/ and results/tier2/method_runs/llama_try5/scores_*_v10_segments.csv.
 #SBATCH --job-name=cs433-b-v10seg
 #SBATCH --partition=l40s
 #SBATCH --qos=academic

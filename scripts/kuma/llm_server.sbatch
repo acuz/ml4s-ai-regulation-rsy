@@ -6,7 +6,7 @@
 #     sbatch --export=ALL,METHOD=qwen    ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/llm_server.sbatch
 #     sbatch --export=ALL,METHOD=mistral ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/llm_server.sbatch
 # Output: data/processed/tier2/llm_server${OUTTAG}/<method>/test/<method>_awq_try5_final${VSUF}/ (all/, validation/,
-# v5/, validation_report/). Committed final scores: results/tier2/provision_enforcement/<method>/.
+# v5/, validation_report/). Committed final scores: results/tier2/final/scores/<method>/.
 # Differs from the Colab runs only by the GPU (L40S, not T4) and the vLLM version: a few rows can differ.
 #SBATCH --job-name=cs433-llm-server
 #SBATCH --partition=l40s

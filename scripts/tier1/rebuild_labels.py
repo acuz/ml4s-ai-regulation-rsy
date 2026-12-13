@@ -1,6 +1,6 @@
 """Rebuild the r1 labels of the final Tier 1 run (labels.npy, one per seed) from the repository, without any LLM call.
 
-In round r1 (src/method3.py), once the LLM has written the dimensions, every unit gets the dimension of its nearest
+In round r1 (src/tier1/crr.py), once the LLM has written the dimensions, every unit gets the dimension of its nearest
 sub-dimension: labels = argmax(emb @ sub_emb.T), with emb the mpnet embeddings of the units and sub_emb those of
 "<dimension label>: <sub-dimension label>: <sub-dimension definition>" for the dimensions that were kept. Both inputs
 are in the repository (corpus.csv, rounds/<cfg>/r1/seed*/dimensions.json) or recomputable (the embeddings), so the
@@ -16,7 +16,7 @@ Labels are written as the index of the dimension in dimensions.json (0-10), as r
     python scripts/tier1/rebuild_labels.py [--run data/processed/m3/laws_nohead] [--cfg mpnet_kmeans_k12] \
         [--emb <emb_mpnet.npy>] [--device cuda] [--check-only]
 Embeddings: --emb, else <run>/emb_mpnet.npy, else data/processed/tier1/rebuild/laws/emb_mpnet.npy (scripts/kuma/
-b_tier1.sbatch; same corpus, checked), else computed with all-mpnet-base-v2 (src/method3.py encode).
+b_tier1.sbatch; same corpus, checked), else computed with all-mpnet-base-v2 (src/tier1/crr.py encode).
 """
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ SEEDS = (0, 1, 2)
 
 
 def sub_texts(dims: list[dict]) -> tuple[list[int], list[str]]:
-    """(dimension index, text) of every sub-dimension, as in src/method3.py round r1 (a dimension without
+    """(dimension index, text) of every sub-dimension, as in src/tier1/crr.py round r1 (a dimension without
     sub-dimensions stands for itself)."""
     pairs = [(i, f"{d.get('label')}: {s.get('label', '')}: {s.get('definition', '')}")
              for i, d in enumerate(dims) for s in (d.get("subdimensions") or [d]) if isinstance(s, dict)]
@@ -51,8 +51,8 @@ def unit_embeddings(run: Path, emb_path: Path | None, device: str) -> tuple[np.n
             emb = np.load(p)
             assert len(emb) == len(corpus), f"{p}: {len(emb)} rows, corpus {len(corpus)} units"
             return emb, str(p)
-    import method3
-    return method3.encode("mpnet", corpus.text.tolist(), device=device), "computed (all-mpnet-base-v2)"
+    from tier1 import crr
+    return crr.encode("mpnet", corpus.text.tolist(), device=device), "computed (all-mpnet-base-v2)"
 
 
 def silver_seed0(run: Path, dims: list[dict], labels: np.ndarray) -> tuple[int, int]:
@@ -80,13 +80,13 @@ def main() -> int:
     provide_memory_pressure()
 
     emb, emb_source = unit_embeddings(a.run, a.emb, a.device)
-    import method3
+    from tier1 import crr
     rows, ok = [], True
     for seed in SEEDS:
         folder = a.run / "rounds" / a.cfg / "r1" / f"seed{seed}"
         dims = json.loads((folder / "dimensions.json").read_text(encoding="utf-8"))
         owner, texts = sub_texts(dims)
-        sub_emb = method3.encode("mpnet", texts, "query", device=a.device)
+        sub_emb = crr.encode("mpnet", texts, "query", device=a.device)
         labels = np.array(owner)[(emb @ sub_emb.T).argmax(1)]
         for i, d in enumerate(dims):
             n = int((labels == i).sum())

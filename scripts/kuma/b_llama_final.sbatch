@@ -7,7 +7,7 @@
 # whose prompt files changed, so every prompt version gets its own folder (nothing is overwritten).
 #   TEST side + full provisions.csv: all/scores_llama.csv, all/scores_llama_original.csv,
 #   validation inputs, V5 variants, V10 originals, src/tier2/validate.py.
-# Output: data/processed/tier2/llm_tries/llama/test/<try>/ ; committed copy: results/tier2/llama_try5/.
+# Output: data/processed/tier2/llm_tries/llama/test/<try>/ ; committed copy: results/tier2/method_runs/llama_try5/.
 #SBATCH --job-name=cs433-b-llama-final
 #SBATCH --partition=l40s
 #SBATCH --qos=academic

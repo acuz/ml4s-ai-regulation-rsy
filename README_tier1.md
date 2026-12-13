@@ -6,11 +6,11 @@ The whole Tier 1 is in one notebook: `notebooks/tier1_final.ipynb`.
 
 | Path in the repository | What | Where it comes from |
 |---|---|---|
-| `src/data.py`, `src/method3.py`, `src/approaches.py` | Code (headings removed by `strip_heading` in `data.py`) | Drive `ml4s-ai-regulation-rsy/src/` |
+| `src/data.py`, `src/tier1/crr.py`, `src/tier1/approaches.py` | Code (headings removed by `strip_heading` in `data.py`) | Drive `ml4s-ai-regulation-rsy/src/` |
 | `requirements.txt` | Libraries | Drive |
 | `data/reviewed/reviewed_noheadings.json` | Reviewed list, laws (11 dimensions) | Human review of rc |
 | `data/reviewed/reviewed_all_notitles.json` | Reviewed list, all (10 dimensions) | Human review of rc |
-| `notes/m3_review_decisions_noheadings.md`, `notes/m3_review_decisions_all_notitles.md` | Every review decision (Q1–Q6) | Review |
+| `docs/tier1/crr_review_decisions_noheadings.md`, `docs/tier1/crr_review_decisions_all_notitles.md` | Every review decision (Q1–Q6) | Review |
 | `data/processed/m3/laws_nohead/` | Saved final run, laws: `corpus.csv`, `emb_mpnet.npy`, `clusters/`, `rounds/mpnet_kmeans_k12/` (`_cache`, `r0`, `rc`, `r1`) | Drive |
 | `data/processed/m3/all_notitles/` | Saved final run, all: `corpus.csv`, `clusters/`, `rounds/mpnet+gc_kmeans_k12/` (the large `emb_mpnet.npy` is not needed) | Drive |
 | `data/processed/m3/laws/` (optional) | First iteration, with headings, for the comparison | Drive |

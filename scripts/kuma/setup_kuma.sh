@@ -22,7 +22,7 @@ pip install "vllm==0.8.5.post1" "transformers==4.51.3" "huggingface_hub>=0.30,<1
     beautifulsoup4 rank-bm25
 python -c "import torch, transformers, vllm, sentence_transformers as st; print('torch', torch.__version__, 'cuda', torch.version.cuda, '| transformers', transformers.__version__, '| vllm', vllm.__version__, '| sentence-transformers', st.__version__)"
 python -c "import transformers, sys; v = transformers.__version__; sys.exit(0 if v == '4.51.3' else f'transformers {v} instead of 4.51.3: vLLM 0.8.5 cannot load the models; stop')"
-pip install --no-deps -e "$PROJ"   # src/ importable as tier1, tier2, data, method3 (pyproject.toml)
+pip install --no-deps -e "$PROJ"   # src/ importable as tier1, tier2, data (pyproject.toml)
 # M3 label model (src/tier2/m3_ws.py). Its dependency tensorboard >= 2.20 needs protobuf >= 6, which breaks
 # opentelemetry-proto of vLLM (12 Dec: protobuf 4.25.9 -> 7.37.0): tensorboard 2.19.0 is the last release that accepts
 # the protobuf version chosen by the pinned call above, which is kept.

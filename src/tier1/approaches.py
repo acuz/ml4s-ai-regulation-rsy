@@ -1,7 +1,7 @@
 """Tier 1 approaches. Each one assigns every paragraph of a corpus variant to a dimension, so all are comparable.
 
-    python src/approaches.py A B C F --variant core --seeds 0 1 2 3 4     # embeddings only (minutes)
-    python src/approaches.py E D --variant core --seeds 0 1 2             # local LLM (hours, run alone)
+    python src/tier1/approaches.py A B C F --variant core --seeds 0 1 2 3 4     # embeddings only (minutes)
+    python src/tier1/approaches.py E D --variant core --seeds 0 1 2             # local LLM (hours, run alone)
 
   A  baseline   Ward clustering of paragraph embeddings
   B  normative  A built on normative paragraphs only (shall/must/should...), the rest attached afterwards

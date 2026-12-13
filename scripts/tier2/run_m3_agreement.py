@@ -5,20 +5,20 @@ Steps (each writes a new folder, nothing is overwritten):
   m3         src/tier2/m3_ws.run_m3 on the five methods' scores -> <out>/m3_<set>/ (scores_ws.csv, votes_*.csv,
              lf_summary.csv, end_vs_label.csv). Needs bge-m3 embeddings of the 1,320 provisions (text_en): computed
              with sentence-transformers BAAI/bge-m3 (normalised) unless --emb points to a saved .npy.
-             Compared with the saved M3 of the set. --set frozen reproduces results/tier2/ws/ (inputs of 7 December,
+             Compared with the saved M3 of the set. --set frozen reproduces results/tier2/method_runs/ws/ (inputs of 7 December,
              rules v2): identical except `enforcement`, now per provision (codebook changelog 2026-12-11). --set
-             final reruns M3 with rules v3 as a labeling function, which results/tier2/provision_enforcement/m3/
+             final reruns M3 with rules v3 as a labeling function, which results/tier2/final/scores/m3/
              (converted from ws/, not rerun) did not do.
   agreement  src/tier2/aggregate on the six methods -> <out>/agreement_<set>/: index per jurisdiction (results_*.csv,
              index_*.csv), V12 (v12_*.csv), V6 Krippendorff alpha on the TEST rows and on all rows
              (agreement_*.csv), disagreements of >= 2 levels (disagreements_*.csv).
-             The index is compared with scripts/tier2/index_and_stri.py (results/tier2/index/<method>/index.csv).
+             The index is compared with scripts/tier2/index_and_stri.py (results/tier2/method_runs/index/<method>/index.csv).
 
     PYTHONPATH=src python scripts/tier2/run_m3_agreement.py [--set final] [--steps m3 agreement] \
         [--emb data/processed/tier2/emb_bge_m3.npy] [--out results/tier2]
 Output folders: <out>/m3_<set>/ and <out>/agreement_<set>/, each with command.json (command, seed, comparison log).
---set final  = results/tier2/provision_enforcement/<method>/ (codebook changelog 2026-12-11, rules v3; default)
---set frozen = the scores of 7 December (rules v2, ws/), as in results/tier2/aggregation/*_v2_*.csv
+--set final  = results/tier2/final/scores/<method>/ (codebook changelog 2026-12-11, rules v3; default)
+--set frozen = the scores of 7 December (rules v2, ws/), as in results/tier2/method_runs/aggregation/*_v2_*.csv
 Seed 0 (Snorkel label model, held-out split, logistic regression). Refuses to overwrite.
 """
 from __future__ import annotations
@@ -37,11 +37,11 @@ from tier2 import m3_ws as M3
 
 REPO = Path(__file__).resolve().parents[2]
 
-RESULTS = REPO / "results/tier2"
+RESULTS = REPO / "results/tier2/method_runs"  # the method runs (scores as produced); final v3 scores: results/tier2/final/
 PROV = REPO / "data/processed/tier2/provisions_v3/provisions.csv"
 TEST = REPO / "data/processed/tier2/split_v1/test/provisions.csv"
 CODEBOOK = REPO / "docs/tier2/codebook.yaml"
-PE = RESULTS / "provision_enforcement"
+PE = REPO / "results/tier2/final/scores"
 SETS = {
     "final": {"rules": PE / "rules/scores_rules.csv", "nli": PE / "nli/scores_nli.csv",
               "qwen": PE / "qwen/scores_qwen.csv", "llama": PE / "llama/scores_llama.csv",
@@ -133,8 +133,11 @@ def main():
     ap.add_argument("--steps", nargs="+", default=["m3", "agreement"], choices=["m3", "agreement"])
     ap.add_argument("--emb", type=Path, default=REPO / "data/processed/tier2/emb_bge_m3.npy",
                     help="bge-m3 embeddings of provisions_v3 (recomputed and saved here if missing)")
-    ap.add_argument("--out", type=Path, default=RESULTS, help="parent folder of m3_<set>/ and agreement_<set>/")
+    ap.add_argument("--out", type=Path, default=None,
+                    help="parent folder of m3_<set>/ and agreement_<set>/ (default: results/tier2/final/ for --set final, "
+                         "results/tier2/method_runs/ for --set frozen)")
     a = ap.parse_args()
+    a.out = a.out or (PE.parent if a.set == "final" else RESULTS)
     targets = {s: a.out / f"{s}_{a.set}" for s in a.steps}
     if any(t.exists() for t in targets.values()):
         sys.exit(f"{[str(t) for t in targets.values() if t.exists()]} exist: not overwritten")

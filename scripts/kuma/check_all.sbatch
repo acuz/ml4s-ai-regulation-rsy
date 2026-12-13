@@ -4,7 +4,7 @@
 #   SUMMARY.txt                     state of every job, every comparison, what to look at
 #   jobs_state.txt, logs/           sacct and the log of every job
 #   tier1/compare_with_git.csv      Tier 1 model steps (b_tier1: corpus, embeddings, clusters, B3-B7) vs git
-#   tier2/compare_with_git.csv      NLI and Llama rebuilt from the job outputs (collect_b.py) vs git (v3: provision_enforcement)
+#   tier2/compare_with_git.csv      NLI and Llama rebuilt from the job outputs (collect_b.py) vs git (v3: results/tier2/final/scores)
 #   tier2/compare_models.csv        Qwen, Mistral, M3 and the rebuilt provisions vs git (compare_scores.py)
 #   recompute/compare.csv           every deterministic step of docs/RESULTS.md rerun from the committed code (recompute_all.py)
 # Submitted by run_all.sh with RUN, JOBS (job ids), TIER (all, tier1, tier2) and OUTTAG.
@@ -32,7 +32,7 @@ STEPS=",${CHECK_STEPS:-tier1,tier2,models,recompute},"
 has() { [[ "$STEPS" == *",$1,"* ]]; }
 OUTTAG="${OUTTAG:-}"
 JOBS="$(echo "${JOBS:-}" | tr ':' ' ')"
-PE="results/tier2/provision_enforcement"
+PE="results/tier2/final/scores"
 mkdir -p "$CHECK_DIR/logs" "$CHECK_DIR/tier2"
 S="$CHECK_DIR/SUMMARY.txt"
 {

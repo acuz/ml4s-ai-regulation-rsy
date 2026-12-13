@@ -2,8 +2,8 @@
 text_original with the scores on text_en. Krippendorff's alpha (ordinal) per axis, as V5 in validate.py,
 threshold 0.67; plus the list of provisions whose strength differs.
 
-    python scripts/tier2/v10_originals.py --scores results/tier2/qwen/scores_qwen.csv \
-        --original results/tier2/qwen/scores_qwen_original.csv --out results/tier2/qwen/validation_report
+    python scripts/tier2/v10_originals.py --scores results/tier2/method_runs/qwen/scores_qwen.csv \
+        --original results/tier2/method_runs/qwen/scores_qwen_original.csv --out results/tier2/method_runs/qwen/validation_report
 
 Writes v10_summary.csv and v10_strength_differs.csv in --out (refuses to overwrite).
 --rows (optional): a provisions.csv whose (provision_id, dimension) rows are kept, e.g. the test side of the split.

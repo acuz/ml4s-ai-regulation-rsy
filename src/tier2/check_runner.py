@@ -1,7 +1,7 @@
 """Shared steps for methods scored on CPU inside the repo (baselines A4, M1 ablation A5): write a method folder in
-the layout of results/tier2/<method>/, validate it on the TEST side of split_v1 and compute its index.
+the layout of results/tier2/method_runs/<method>/, validate it on the TEST side of split_v1 and compute its index.
 
-Layout of a method folder (same as results/tier2/rules/):
+Layout of a method folder (same as results/tier2/method_runs/rules/):
     scores_<name>.csv                      all 1,320 provisions
     validation/scores_calibration.csv      calibration examples
     validation/scores_counterfactuals.csv  V7 edits

@@ -6,7 +6,7 @@
 #   inputs, V5 paraphrase, then src/tier2/validate.py. Frozen codebook docs/tier2/codebook.yaml.
 # Inputs (in git): data/processed/tier2/provisions_v3/provisions.csv, validation_inputs/, split_v1/.
 # Output: data/processed/tier2/final_B_rel<NLI_REL>/ ; never results/: scripts/kuma/collect_b.py rebuilds
-#   results/tier2/nli/ from it (TEST side, validation report, V10) and compares with git.
+#   results/tier2/method_runs/nli/ from it (TEST side, validation report, V10) and compares with git.
 # Frozen NLI settings: DeBERTa-v3-large (English) / mDeBERTa-v3-base (originals), cue hypotheses (nli_cues.yaml),
 #   prob mode entail3, cue threshold 0.9 (from src/tier2/tune_m2.py, b_tune_m2.sbatch), relevance threshold
 #   NLI_REL = 0.5 (codebook relevance.nli_threshold; the tuned 0.0 made NLI call everything relevant, V9 = 0 %).

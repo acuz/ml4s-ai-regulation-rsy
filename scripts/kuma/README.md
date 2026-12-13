@@ -92,10 +92,10 @@ cat ~/cs433/ml4s-ai-regulation-rsy/results/rerun_<date>_<time>_all_v3/SUMMARY.tx
 |---|---|---|---|
 | 1 | `b_tier1.sbatch` | corpus from the raw texts, embeddings (mpnet, BGE, E5), clusters, B3–B7 | `results/tier1/` (`collect_b.py --tier1-rerun`) |
 | 2 | `a_provisions.sbatch` | units, embeddings, hybrid retrieval → `provisions.csv` | `data/processed/tier2/provisions_v3/` |
-| 2 | `b_tune_m2.sbatch`, `b_final.sbatch` | NLI tuning, NLI (M2) | `results/tier2/provision_enforcement/nli/` (`collect_b.py`) |
-| 2 | `b_llama_final.sbatch`, `b_v10_segments.sbatch` | Llama (M4), V10 segments | `results/tier2/provision_enforcement/llama/` (`collect_b.py`) |
-| 2 | `llm_server.sbatch` (×2) | Qwen and Mistral (M4): vLLM server with the AWQ weights, as on Colab (`llm_server_run.py`) | `results/tier2/provision_enforcement/{qwen,mistral}/` (`compare_scores.py`) |
-| 2 | `m3.sbatch` | weak supervision (M3): bge-m3 embeddings, Snorkel label model | `results/tier2/provision_enforcement/m3/` |
+| 2 | `b_tune_m2.sbatch`, `b_final.sbatch` | NLI tuning, NLI (M2) | `results/tier2/final/scores/nli/` (`collect_b.py`) |
+| 2 | `b_llama_final.sbatch`, `b_v10_segments.sbatch` | Llama (M4), V10 segments | `results/tier2/final/scores/llama/` (`collect_b.py`) |
+| 2 | `llm_server.sbatch` (×2) | Qwen and Mistral (M4): vLLM server with the AWQ weights, as on Colab (`llm_server_run.py`) | `results/tier2/final/scores/{qwen,mistral}/` (`compare_scores.py`) |
+| 2 | `m3.sbatch` | weak supervision (M3): bge-m3 embeddings, Snorkel label model | `results/tier2/final/scores/m3/` |
 | last | `check_all.sbatch` | waits for the jobs, compares, then reruns every deterministic step of `docs/RESULTS.md` from the committed code (`scripts/recompute_all.py`) | git |
 
 Every job writes into a folder tagged with the run (`data/processed/tier2/*_run<date>_<time>`), so nothing is
@@ -135,8 +135,8 @@ Each job checks its inputs and skips a step whose output already exists. Jobs ne
 | Job | Results it makes (committed copy) | Output of the job |
 |---|---|---|
 | `b_tier1.sbatch` (`RES=<folder>`) | B3 `corpus_stats*`, B4 `clustering_summary*` (with and without headings), B5 `k/`, B6 `baselines/`, `baselines_m3/`, `baselines_grid/`, B7 `m3/llm_outputs/` — all in `results/tier1/` | `$RES/`; rebuilt inputs in `data/processed/tier1/rebuild/` and `rebuild_headings/` (gitignored) |
-| `b_final.sbatch` | `results/tier2/nli/` (with `collect_b.py`) | `data/processed/tier2/final_B_rel0.5/` |
-| `b_llama_final.sbatch` | `results/tier2/llama_try5/` (with `collect_b.py`) | `data/processed/tier2/llm_tries/llama/test/llama_bf16_try5_final/` |
+| `b_final.sbatch` | `results/tier2/method_runs/nli/` (with `collect_b.py`) | `data/processed/tier2/final_B_rel0.5/` |
+| `b_llama_final.sbatch` | `results/tier2/method_runs/llama_try5/` (with `collect_b.py`) | `data/processed/tier2/llm_tries/llama/test/llama_bf16_try5_final/` |
 | `b_v10_segments.sbatch` | `scores_nli_v10_segments.csv`, `scores_llama_v10_segments.csv` and the V10 files of the two validation reports | `data/processed/tier2/v10_segments/` |
 | `b_tune_m2.sbatch` | none: how the NLI settings were chosen (section 5) | `data/processed/tier2/tuning_m2/` |
 | `a_provisions.sbatch` | `data/processed/tier2/provisions_v3/` (person A's step 2A; `T2_OUT=<new folder>` to compare) | `data/processed/tier2/` |
@@ -153,18 +153,18 @@ uses the rules v3 switches. v2 (scores of 7-8 Dec, deck of 9 Dec), kept as an op
 general enforcement level when its strength is 2 or more (codebook `enforcement.law_level_backstop`). Job outputs
 of v3 go to folders ending in `_v3`, those of v2 to the folders without suffix (the names of the 7-8 Dec runs), so
 the two are never mixed. A v2 job: `sbatch --export=ALL,TIER2_VERSION=v2 ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/<job>.sbatch`.
-`collect_b.py` compares a v3 run with `results/tier2/provision_enforcement/{nli,llama}/` and a v2 run with
-`results/tier2/{nli,llama_try5}/`.
-Checked on 12 Dec: v3 reproduces `results/tier2/provision_enforcement/llama/`, `nli/` and `rules_v3/`, v2 reproduces
-`results/tier2/llama_try5/`, `nli/` and `rules/` (byte-identical scores; NLI enforcement on 1,320 / 1,320 rows).
-Kuma reruns of 12 Dec: v3 in `results/rerun_20261212_v3/` (NLI identical, Llama 2 of 1,320 rows differ, 11/24
-checks as Sara), v2 in `results/rerun_20261212_0705/`. For Llama, only the assembly from the cached answers
+`collect_b.py` compares a v3 run with `results/tier2/final/scores/{nli,llama}/` and a v2 run with
+`results/tier2/method_runs/{nli,llama_try5}/`.
+Checked on 12 Dec: v3 reproduces `results/tier2/final/scores/llama/`, `nli/` and `rules_v3/`, v2 reproduces
+`results/tier2/method_runs/llama_try5/`, `nli/` and `rules/` (byte-identical scores; NLI enforcement on 1,320 / 1,320 rows).
+Kuma reruns of 12 Dec: v3 in `results/supplementary/reruns/rerun_20261212_v3/` (NLI identical, Llama 2 of 1,320 rows differ, 11/24
+checks as Sara), v2 in `results/supplementary/reruns/rerun_20261212_0705/`. For Llama, only the assembly from the cached answers
 differs between versions: same prompt, same raw answers.
 
 ## 4. Llama: where the final enforcement comes from
 
 `python scripts/tier2/llm_enforcement_check.py` (command in `docs/RESULTS.md`) compares the raw answers of the final
-Llama run (`results/tier2/llama_try5/raw_answers/scores_llama.cache.jsonl`, the cache of the vLLM run) with the
+Llama run (`results/tier2/method_runs/llama_try5/raw_answers/scores_llama.cache.jsonl`, the cache of the vLLM run) with the
 committed scores. `enforcement_text` is exactly the model's answer on all 1,320 rows, and the model gives 0 on 1,306 of
 them. Of the 235 rows whose final `enforcement` is above 0, 223 get it from the instrument's general enforcement level
 (`enforcement_source = law`, codebook `enforcement.law_level_backstop`) and 12 from the model. For the report:
@@ -175,7 +175,7 @@ Llama's enforcement scores are almost entirely the law-level backstop.
 | File | Decision | Why |
 |---|---|---|
 | `src/tier2/tune_m2.py` | kept, runs with `b_tune_m2.sbatch` | the only record of how the NLI settings were chosen (model, prob mode, cue threshold) |
-| `src/tier2/fake_models.py` | kept | `tune_m2.py` uses its rule-based levels for the agreement with M1 on the dev sample; its fake models are only for tests without a GPU, never for reported numbers |
+| `history/src/tier2/fake_models.py` | kept | `tune_m2.py` uses its rule-based levels for the agreement with M1 on the dev sample; its fake models are only for tests without a GPU, never for reported numbers |
 | `src/tier2/calibration_real.yaml` | kept | the 18 real calibration provisions (tune / test); `tune_m2.py` tunes on the 9 'tune' ones, `m2_nli.py --calib real_test` scores the others. Their labels were drafted by B and never validated by the team (`status: proposed`): a limit to state in the report, since the NLI settings were tuned on them |
 | `scripts/kuma/b_tune_m2.sbatch` | new, replaces step 1 of `b_dev.sbatch` | runs only the tuning, from the repository, on the dev sample in git (`dev_sample_v2`) |
 | `b_dev.sbatch` (steps 2-3), `b_full.sbatch`, `b_llama_test.sbatch`, `src/tier2/llm_score.py`, `prompt_paraphrased.yaml`, `hypotheses_paraphrased.yaml`, `make_dev_sample.py`, `notebooks/tier2_B.ipynb`, the old `src/tier2/README.md` and `requirements.txt`, `README_KUMA.md` | moved to `_local_archive/` (gitignored, nothing deleted) | none produced a reported number: the final Llama runs use `llm_vllm_a.py` with the shared code (`src/tier2/llm_scoring.py`), and `b_full.sbatch` called an older interface of `validate.py`; keeping two LLM scorers would confuse readers |

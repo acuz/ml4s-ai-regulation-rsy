@@ -4,7 +4,7 @@ dimension ("label: definition") vs each grid item, all-mpnet-base-v2, match if c
 recall at 11 / 18 / 23 and precision; per seed, then mean and min-max over the three seeds.
 The grid is used ONLY here. Rounds r0, rc, r1 (saved run data/processed/m3/all_notitles/, config
 mpnet+gc_kmeans_k12, run on 30 November with notebooks/tier1_final.ipynb), plus the reviewed list
-(data/processed/m3/all_notitles/reviewed_all_notitles.json, review notes/m3_review_decisions_all_notitles.md),
+(data/processed/m3/all_notitles/reviewed_all_notitles.json, review docs/tier1/crr_review_decisions_all_notitles.md),
 which has one list for the three seeds (seed column = "reviewed"). Deterministic (embeddings only).
 
     PYTHONPATH=src python scripts/tier1/validate_grid_all.py [--out results/tier1/m3/all_noheadings]

@@ -1,4 +1,4 @@
-"""Human review of the rc round as code (task A8): apply the decisions of notes/m3_review_decisions.yaml to the rc
+"""Human review of the rc round as code (task A8): apply the decisions of docs/tier1/crr_review_decisions.yaml to the rc
 dimensions and write the reviewed list. Same logic as notebooks/tier1/m3_review.ipynb.
 
     PYTHONPATH=src python -m tier1.review [--out results/tier1/m3/review/reviewed.json]
@@ -21,12 +21,12 @@ import yaml
 
 REPO = Path(__file__).resolve().parents[2]
 RC = REPO / "data/processed/m3/laws_nohead/rounds/mpnet_kmeans_k12/rc"
-DECISIONS = REPO / "notes/m3_review_decisions.yaml"
+DECISIONS = REPO / "docs/tier1/crr_review_decisions.yaml"
 REFERENCE = REPO / "data/reviewed/reviewed_noheadings.json"
 OUT = REPO / "results/tier1/m3/review/reviewed.json"
 ACTIONS = {"KEEP", "RENAME", "MERGE", "SPLIT", "DELETE", "ADD"}
-# The grid lives in src/method3.py (GRID) and in the validation outputs; reading either would leak it.
-GRID_MARKERS = ("method3.py", "validation_", "dimensions_tree", "matching_rule", "validate_grid")
+# The grid lives in src/tier1/crr.py (GRID) and in the validation outputs; reading either would leak it.
+GRID_MARKERS = ("crr.py", "validation_", "dimensions_tree", "matching_rule", "validate_grid")
 
 
 @contextmanager
@@ -44,7 +44,7 @@ def no_grid_read(opened: list):
         yield opened
     finally:
         builtins.open = real_open
-    assert "method3" not in sys.modules, "src/method3.py (which holds the grid) was imported during the review"
+    assert "tier1.crr" not in sys.modules, "src/tier1/crr.py (which holds the grid) was imported during the review"
 
 
 def rc_dimensions(rc: Path = RC) -> list[dict]:

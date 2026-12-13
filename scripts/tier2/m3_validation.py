@@ -5,7 +5,7 @@ methods' scores on the validation inputs (calibration, irrelevant controls, coun
 variants. Only methods that have scores on the validation inputs can be labeling functions, so the M3 checked
 here uses those methods (listed in the output folder name and in m3_validation_info.csv).
 
-Differences with results/tier2/ws/ (documented in m3_validation_info.csv):
+Differences with results/tier2/method_runs/ws/ (documented in m3_validation_info.csv):
   * labeling functions: only the methods with validation-input scores (plus the lexicon LFs);
   * rows where every LF abstains get level 0 / not relevant (no embeddings for the validation inputs,
     so the bge-m3 classifier that fills them in run_m3 is not used).
@@ -15,7 +15,7 @@ V10 is not computed (the rules score English only).
 
     python scripts/tier2/m3_validation.py \
         --provisions .../provisions_v3/provisions.csv --test-provisions .../split_v1/test/provisions.csv \
-        --inputs .../split_v1/test/validation_inputs --out results/tier2/ws_validation
+        --inputs .../split_v1/test/validation_inputs --out results/tier2/method_runs/ws_validation
 Then: python src/tier2/validate.py --method ws --provisions <test provisions> --scores <out>/scores_ws.csv \
         --inputs <inputs> --input-scores <out>/validation --rerun-scores <out>/v5/*/scores_ws.csv \
         --out <out>/validation_report
@@ -38,7 +38,7 @@ from tier2.scoring_version import law_level_per_provision
 
 ROOT = Path(__file__).resolve().parents[2]
 
-RESULTS = ROOT / "results/tier2"
+RESULTS = ROOT / "results/tier2/method_runs"  # the method runs (scores as produced); final v3 scores: results/tier2/final/
 MAIN = {"rules": "rules/scores_rules.csv", "nli": "nli/scores_nli.csv", "qwen": "qwen/scores_qwen.csv",
         "llama": "llama_try5/scores_llama.csv", "mistral": "mistral/scores_mistral.csv"}
 FOLDER = {"rules": "rules", "nli": "nli", "qwen": "qwen", "llama": "llama_try5", "mistral": "mistral"}

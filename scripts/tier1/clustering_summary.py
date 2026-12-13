@@ -1,6 +1,6 @@
 """B4. Stability of the clustering, with the spread over seeds (mean, std, min, max).
 
-Same metrics as `method3.py evaluate` (stability ARI between seeds, source purity, largest cluster, NMI with the
+Same metrics as `crr.py evaluate` (stability ARI between seeds, source purity, largest cluster, NMI with the
 other embedding models), plus their standard deviation: ARI over all pairs of seeds, purity and largest cluster
 over the seeds. Reads saved cluster labels only (no clustering, no LLM).
 

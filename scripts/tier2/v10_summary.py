@@ -1,6 +1,6 @@
 """V10 original vs translation on the SAME content, same subsets for every method (task A6).
 
-    PYTHONPATH=src python scripts/tier2/v10_summary.py [--out results/tier2/v10]
+    PYTHONPATH=src python scripts/tier2/v10_summary.py [--out results/tier2/final/v10]
 
 For qwen, nli, llama (try5), mistral: scores on text_original (scores_<m>_original.csv) vs scores on the English
 translation of the same segments (scores_<m>_v10_segments.csv, built from make_v10_segments.py). Ordinal
@@ -22,7 +22,7 @@ import pandas as pd
 from tier2.validate import alpha
 
 REPO = Path(__file__).resolve().parents[2]
-RESULTS = REPO / "results/tier2"
+RESULTS = REPO / "results/tier2/method_runs"  # the method runs (scores as produced); final v3 scores: results/tier2/final/
 TEST = REPO / "data/processed/tier2/split_v1/test/provisions.csv"
 PROVISIONS = REPO / "data/processed/tier2/provisions_v3/provisions.csv"
 KEY = ["provision_id", "dimension"]
@@ -90,7 +90,7 @@ def tables() -> tuple[pd.DataFrame, pd.DataFrame]:
 def main():
     """Write the two tables and print them."""
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=RESULTS / "v10")
+    ap.add_argument("--out", type=Path, default=REPO / "results/tier2/final/v10")
     a = ap.parse_args()
     if a.out.exists():
         sys.exit(f"{a.out} exists: not overwritten (choose another --out)")

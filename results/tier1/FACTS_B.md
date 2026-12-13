@@ -48,7 +48,7 @@ Source purity of k-means, no headings: 0.43–0.45 (std ≤ 0.02). Largest clust
 Laws without headings, mpnet, k = 12, seeds 0–2, grid level 11, cosine ≥ 0.5. Groups found and precision use the
 rule of A9 (`scripts/tier1/validate_grid.py`, many-to-many, as in the report). M3 rows: saved Qwen outputs, not rerun;
 they equal A9 exactly (recall 0.39 / 0.36 / 0.48, precision 0.97 / 0.82 / 0.91). ARI and purity from `baselines_m3`.
-Last column: groups found with the stricter rule of `src/method3.py validate` (one grid item per dimension).
+Last column: groups found with the stricter rule of `src/tier1/crr.py validate` (one grid item per dimension).
 
 | Approach | Dimensions | Groups found /11 | Precision | ARI between seeds | Source purity | Found, strict rule |
 |---|---|---|---|---|---|---|
@@ -81,8 +81,8 @@ Reading: M3 r1 finds the most groups with high precision. HLEG 7 top-down comes 
 
 ## Known limits (one line each)
 - Precision does not penalise repeated or generic dimensions: random gets 0.92 with 1 group found; read it with groups found.
-- Baselines are named by keywords (as in `src/approaches.py`), M3 by the LLM: the grid matching favours fluent labels.
-- Groups found depend on the matching rule: the stricter rule of `src/method3.py validate` gives M3 r1 3.0 instead of 5.3; B6 reports both.
+- Baselines are named by keywords (as in `src/tier1/approaches.py`), M3 by the LLM: the grid matching favours fluent labels.
+- Groups found depend on the matching rule: the stricter rule of `src/tier1/crr.py validate` gives M3 r1 3.0 instead of 5.3; B6 reports both.
 - Top-down baselines have one partition only: no stability between seeds.
 - M3 purity and ARI are not recomputed: `labels.npy` is not in git.
 - The r0 sensitivity to k needs the LLM; it comes from the Colab runs with headings and is not rerun.
@@ -91,18 +91,18 @@ Reading: M3 r1 finds the most groups with high precision. HLEG 7 top-down comes 
 - Five texts are read through a 7B machine translation (SOURCES.csv, column note).
 
 ## Rerun on Kuma, 12 Dec 2026 (fresh clone, `scripts/kuma/run_all_b.sh`)
-Details: `results/rerun_20261212_0705/NOTES.md`, comparisons with git in `results/rerun_20261212_0705/*/compare_with_git.csv`.
+Details: `results/supplementary/reruns/rerun_20261212_0705/NOTES.md`, comparisons with git in `results/supplementary/reruns/rerun_20261212_0705/*/compare_with_git.csv`.
 - Tier 1: 93 files identical (B3, B5 except inertia rounding, B6, B7, every k-means stability row). Only the WITH-headings
   HDBSCAN and Ward stability rows move (up to 0.09 on the mean ARI), because their clusters were rebuilt from the saved
   first-iteration corpus; the conclusion (k-means far more stable) is unchanged.
 - Tier 2 NLI: identical to git. Llama try5: 16 of 1,320 rows differ (vLLM not bit-exact on GPU); 12/24 checks pass in
   both, no verdict changes.
 - Full rerun of the evening (`scripts/kuma/run_all.sh all`, fresh clone and environment, commit `464303d`, run folder
-  `results/rerun_20261212_1854_all_v3/`): the Tier 1 corpus rebuilt from the 24 raw texts is identical to the saved one
+  `results/supplementary/reruns/rerun_20261212_1854_all_v3/`): the Tier 1 corpus rebuilt from the 24 raw texts is identical to the saved one
   (3,778 units, same texts, same order); B3, B6 and B7 identical. The same three files differ as in the morning rerun,
   on nearly the same rows: `clustering_summary.csv` (5 of 19 rows), `clustering_summary_pairs.csv` (38 of 183) and
   `k/elbow_silhouette.csv` (25 of 42; 28 in the morning). These are the tables computed from the GPU embeddings
   (stability between seeds, inertia): floating-point noise of the embeddings on another run, not a code change; the
   conclusions (k-means the most stable, k = 12) are unchanged.
 - Llama enforcement (v2): the model's own provision level is 0 on 1,306 of 1,320 rows; 223 of the 235 rows with final
-  enforcement > 0 get it from the law level (`results/tier2/llama_try5/enforcement_check/`). Limit for the report.
+  enforcement > 0 get it from the law level (`results/tier2/method_runs/llama_try5/enforcement_check/`). Limit for the report.

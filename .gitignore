@@ -110,3 +110,6 @@ results/rerun_*_tier2*/logs/
 results/rerun_*/tier2/runs/
 results/rerun_*/tier2/collected/
 results/rerun_*/recompute_logs/
+
+# Instructions for the AI assistant: kept locally, never in the repository
+CLAUDE.md

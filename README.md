@@ -101,16 +101,16 @@ the JSON is invalid or the evidence is not a substring of the provision (`src/ti
 run: `Qwen/Qwen2.5-7B-Instruct-AWQ` served by vLLM on a Colab T4, `--dtype half --max-model-len 8192 --seed 0
 --gpu-memory-utilization 0.90 --max-num-seqs 16`, max 512 tokens. Llama: `meta-llama/Llama-3.1-8B-Instruct`, bf16,
 vLLM 0.8.5 on Kuma (L40S). A rerun on another GPU or library version can change a few rows (Llama rerun of
-12 Dec: 2 of 1,320 rows, same checks; `results/rerun_20261212_v3/`).
+12 Dec: 2 of 1,320 rows, same checks; `results/supplementary/reruns/rerun_20261212_v3/`).
 
 ## Scoring version: v3 (final) or v2
 
 One setting, `TIER2_VERSION` (default `v3`; also `--version` on the scoring scripts, `src/tier2/scoring_version.py`):
 
 - **v3 (final)**: each provision keeps its own enforcement level; the law's general enforcement level is applied
-  once, at aggregation. M1 uses the rules v3 switches. Final scores: `results/tier2/provision_enforcement/<method>/`.
+  once, at aggregation. M1 uses the rules v3 switches. Final scores: `results/tier2/final/scores/<method>/`.
 - **v2**: a provision with strength ≥ 2 gets its law's general enforcement level when it is scored (scores of
-  7–8 Dec, `results/tier2/<method>/`).
+  7–8 Dec, `results/tier2/method_runs/<method>/`).
 
 The index is identical in both versions; the checks that read single provisions differ (`notebooks/tier2_results.ipynb`,
 Section 9). Codebook changelog: top of `docs/tier2/codebook.yaml`.
@@ -142,7 +142,7 @@ The 24 texts, their sources and their licences: [`data/README.md`](data/README.m
 | `method3.py` | Method 3: embeddings, clustering, then the LLM reads the most typical texts of each cluster (rounds r0, rc, r1) |
 | `approaches.py` | other Tier 1 approaches, each assigning every unit to a dimension so that all are comparable |
 | `evaluate.py`, `gold_ari.py`, `titles.py` | early Tier 1 comparisons: metrics and API costs, gold-label ARI on the EU AI Act, dimensions from the headings only |
-| `tier1/review.py` | the human review of the rc round as code: applies `notes/m3_review_decisions.yaml` (A8) |
+| `tier1/review.py` | the human review of the rc round as code: applies `docs/tier1/crr_review_decisions.yaml` (A8) |
 | `tier2/common.py` | shared helpers of every Tier 2 method: codebook, provisions, score format, law-level enforcement |
 | `tier2/scoring_version.py` | the v2 / v3 setting |
 | `tier2/units.py`, `retrieval.py`, `instruments.py` | provisions cut as in Tier 1; hybrid retrieval (BM25 + dense, RRF); codebook ids ↔ Tier 1 sources |
@@ -176,7 +176,7 @@ The 24 texts, their sources and their licences: [`data/README.md`](data/README.m
 | `tier2/baselines.py`, `m1_ablation.py` | trivial baselines (A4); M1 with one rule off at a time (A5) |
 | `tier2/make_v10_segments.py`, `v10_originals.py`, `v10_summary.py` | V10: original vs translation of the same segments (A6) |
 | `tier2/v13_compare.py`, `v13_variants.py` | V13 expert check; fixes tested after it (experiment) |
-| `tier2/make_v13_key.py` | rebuilds the key of the expert's sheet from `results/tier2/v13/v13_items.csv` |
+| `tier2/make_v13_key.py` | rebuilds the key of the expert's sheet from `results/tier2/final/v13/v13_items.csv` |
 | `tier2/provision_enforcement.py` | the final v3 scores of the six methods, their validation and index |
 | `tier2/bootstrap.py` | bootstrap intervals of the checks and the index (C2) |
 | `tier2/llm_enforcement_check.py` | checks that the LLM's `enforcement_text` is its own answer |
@@ -210,8 +210,8 @@ The 24 texts, their sources and their licences: [`data/README.md`](data/README.m
 - No script overwrites an existing result: every run writes to a new file or folder.
 - The r1 labels of the final Tier 1 run (`labels.npy`) were rebuilt from the repository on 12 Dec
   (`scripts/tier1/rebuild_labels.py`: no LLM call; the counts of every dimension equal those recorded by the run,
-  and seed 0 equals the silver labels used by Tier 2); the expert's V13 sheet is in `results/tier2/v13_sample/`,
-  with its key rebuilt from `results/tier2/v13/v13_items.csv` (`scripts/tier2/make_v13_key.py`).
+  and seed 0 equals the silver labels used by Tier 2); the expert's V13 sheet is in `results/tier2/final/v13_sample/`,
+  with its key rebuilt from `results/tier2/final/v13/v13_items.csv` (`scripts/tier2/make_v13_key.py`).
 - Limits: the vLLM version of the Qwen run was not recorded (the notebook installed the latest `vllm` at run time), so
     an exact rerun may differ slightly.
 

@@ -1,5 +1,5 @@
 """Add to each Tier 1 silver label its closeness to the dimension it was assigned to.
-Recomputes the Tier 1 r1 assignment (method3.finalise: mpnet cosine between the paragraph and every
+Recomputes the Tier 1 r1 assignment (crr.finalise: mpnet cosine between the paragraph and every
 sub-dimension "label: sub-label: definition", argmax) and checks it reproduces labels.npy exactly.
 
     .venv/bin/python scripts/tier2/silver_confidence.py \

@@ -1,13 +1,13 @@
 """Method 3: cluster first, then let the LLM read the most typical texts of each cluster.
 
-    python src/method3.py corpus                                            # laws, abstracts, all
-    python src/method3.py embed    --corpus laws --models mpnet bge e5
-    python src/method3.py cluster  --corpus laws --models mpnet bge e5 --methods kmeans ward_km hdbscan
-    python src/method3.py evaluate --corpus laws                            # ARI, NMI between models, purity
-    python src/method3.py read     --corpus laws --models mpnet --methods kmeans --seeds 0 1 2   # LLM, round r0
-    python src/method3.py consensus --corpus laws --models mpnet --methods kmeans --seeds 0 1 2  # round rc
-    python src/method3.py validate --corpus laws --round r0                 # dimensions vs the law-heading grid
-    python src/method3.py refine   --corpus laws --models mpnet --methods kmeans --revised <reviewed.json>
+    python src/tier1/crr.py corpus                                            # laws, abstracts, all
+    python src/tier1/crr.py embed    --corpus laws --models mpnet bge e5
+    python src/tier1/crr.py cluster  --corpus laws --models mpnet bge e5 --methods kmeans ward_km hdbscan
+    python src/tier1/crr.py evaluate --corpus laws                            # ARI, NMI between models, purity
+    python src/tier1/crr.py read     --corpus laws --models mpnet --methods kmeans --seeds 0 1 2   # LLM, round r0
+    python src/tier1/crr.py consensus --corpus laws --models mpnet --methods kmeans --seeds 0 1 2  # round rc
+    python src/tier1/crr.py validate --corpus laws --round r0                 # dimensions vs the law-heading grid
+    python src/tier1/crr.py refine   --corpus laws --models mpnet --methods kmeans --revised <reviewed.json>
 
 Corpora: "laws" = every legal or policy text in data/ (one English version per instrument, at most 30,000 words
 per document), "abstracts" = OpenAlex + conference abstracts, "all" = both,
@@ -29,7 +29,7 @@ import pandas as pd
 from sklearn.cluster import HDBSCAN, AgglomerativeClustering, KMeans
 from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
 
-from approaches import LLM, RULES, extend, keywords, problems, sample
+from tier1.approaches import LLM, RULES, extend, keywords, problems, sample
 from data import DATA, NORMATIVE, PROC, SOURCES, check_resources, english_blocks, units_of
 
 warnings.filterwarnings("ignore", module="umap")
@@ -462,7 +462,7 @@ def consensus(corpus, model, method, k, seeds, ollama, wide: bool = False):
 
 
 # ---------------------------------------------------------------- validation against the law-heading grid
-GRID = {  # notes/ai_regulation_dimensions_tree.png: 11 groups, 23 leaves
+GRID = {  # docs/tier1/ai_regulation_dimensions_tree.png: 11 groups, 23 leaves
     "Prohibitions & risk tiers": ["Prohibited practices", "Risk classification"],
     "Risk management & safety": ["Risk & impact assessment", "Robustness & cybersecurity", "Monitoring & incidents"],
     "Data, privacy & fairness": ["Data governance & quality", "Privacy & personal data", "Non-discrimination"],

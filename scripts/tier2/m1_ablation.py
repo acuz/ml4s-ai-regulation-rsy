@@ -1,9 +1,9 @@
 """Ablation of M1 (task A5, "Removed" table as in Project 1): switch off one rule of M1 at a time, rescore
 provisions + validation inputs, validate on the TEST side and compute the index.
 
-    PYTHONPATH=src python scripts/tier2/m1_ablation.py [--out results/tier2/rules_ablation]
+    PYTHONPATH=src python scripts/tier2/m1_ablation.py [--out results/tier2/supplementary/rules_ablation]
 
-First checks that M1 with its default switches reproduces results/tier2/rules/ exactly (all score files).
+First checks that M1 with its default switches reproduces results/tier2/method_runs/rules/ exactly (all score files).
 Output: <out>/<variant>/ (method folder, see src/tier2/check_runner.py) and <out>/m1_ablation.csv.
 Deterministic (no random choice, no seed needed).
 """
@@ -20,7 +20,7 @@ from tier2 import check_runner as C
 from tier2.format_check import SCORE_COLUMNS
 from tier2.m1_rules import M1
 
-RULES = C.REPO / "results/tier2/rules"
+RULES = C.REPO / "results/tier2/method_runs/rules"
 VARIANTS = {"full M1": {}, "no relevance gate": {"relevance_gate": False}, "no false cues": {"false_cues": False},
             "breadth from any sentence": {"breadth_on_duty_sentence": False},
             "no law-level enforcement": {"law_level_enforcement": False}, "mean over sentences": {"aggregation": "mean"}}
@@ -42,7 +42,7 @@ def check_default_reproduces(folder: Path) -> None:
         new = pd.read_csv(folder / rel, keep_default_na=False, dtype=str)
         old = pd.read_csv(RULES / rel, keep_default_na=False, dtype=str)
         same = new.equals(old)
-        print(f"default M1 vs results/tier2/rules/{rel}: {'identical' if same else 'DIFFERENT'}")
+        print(f"default M1 vs results/tier2/method_runs/rules/{rel}: {'identical' if same else 'DIFFERENT'}")
         if not same:
             diff = new.compare(old) if new.shape == old.shape else f"shapes {new.shape} vs {old.shape}"
             sys.exit(f"default M1 does not reproduce {rel}:\n{diff}")
@@ -83,7 +83,7 @@ def removed(row: dict, full: dict) -> str:
 def main():
     """Run the variants, write m1_ablation.csv and print it."""
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=C.REPO / "results/tier2/rules_ablation")
+    ap.add_argument("--out", type=Path, default=C.REPO / "results/tier2/supplementary/rules_ablation")
     a = ap.parse_args()
     if a.out.exists():
         sys.exit(f"{a.out} exists: not overwritten (choose another --out)")

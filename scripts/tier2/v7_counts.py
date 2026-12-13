@@ -1,13 +1,13 @@
 """V7 counts per edit (task A2; facts.md section j, Angelo's request): for each method and each counterfactual
 edit CF1-CF9, how many rows and words were edited, how many rows were tested, and how the scores moved.
 
-    PYTHONPATH=src python scripts/tier2/v7_counts.py [--out results/tier2/v7_counts] [--methods ...]
+    PYTHONPATH=src python scripts/tier2/v7_counts.py [--out results/tier2/supplementary/v7_counts] [--methods ...]
 
 Inputs (TEST side of split_v1):
 - data/processed/tier2/split_v1/test/validation_inputs/counterfactuals_log.csv: one row per edited
   provision x dimension, built by scripts/tier2/make_validation_inputs.py with src/tier2/counterfactuals.py;
-- results/tier2/<folder>/validation_report/v7_counterfactuals.csv and v7_per_transform.csv (validate.py);
-- results/tier2/<folder>/validation/scores_counterfactuals.csv vs the method's scores file (other axes).
+- results/tier2/method_runs/<folder>/validation_report/v7_counterfactuals.csv and v7_per_transform.csv (validate.py);
+- results/tier2/method_runs/<folder>/validation/scores_counterfactuals.csv vs the method's scores file (other axes).
 Output: <out>/v7_counts_<method>.csv. Refuses an existing --out. No model, no random choice (no seed).
 Every row is checked against v7_per_transform.csv (column matches_v7_per_transform).
 """
@@ -24,7 +24,7 @@ from tier2.counterfactuals import AXES, TRANSFORMS
 
 REPO = Path(__file__).resolve().parents[2]
 LOG = REPO / "data/processed/tier2/split_v1/test/validation_inputs/counterfactuals_log.csv"
-RESULTS = REPO / "results/tier2"
+RESULTS = REPO / "results/tier2/method_runs"  # the method runs (scores as produced); final v3 scores: results/tier2/final/
 # method -> (results folder, scores file name inside it)
 METHODS = {
     "rules": ("rules", "scores_rules.csv"),
@@ -174,7 +174,7 @@ def method_table(method: str, log: pd.DataFrame, words: pd.DataFrame) -> pd.Data
 def main():
     """Write v7_counts_<method>.csv for each method and print the check against v7_per_transform.csv."""
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=RESULTS / "v7_counts")
+    ap.add_argument("--out", type=Path, default=REPO / "results/tier2/supplementary/v7_counts")
     ap.add_argument("--methods", nargs="*", default=DEFAULT, choices=list(METHODS))
     a = ap.parse_args()
     if a.out.exists():

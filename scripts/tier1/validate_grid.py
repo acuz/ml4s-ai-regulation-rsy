@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from method3 import GRID, GRID_18, MATCH
+from tier1.crr import GRID, GRID_18, MATCH
 
 REPO = Path(__file__).resolve().parents[2]
 M3 = REPO / "data/processed/m3"

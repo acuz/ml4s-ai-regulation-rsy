@@ -1,6 +1,6 @@
 """Rebuild the Tier 1 inputs that need no LLM: corpora (without headings), embeddings and clusters.
 
-It calls the unchanged functions of src/method3.py, but writes into a NEW folder (--out), never into
+It calls the unchanged functions of src/tier1/crr.py, but writes into a NEW folder (--out), never into
 data/processed/m3/ where the saved runs live. The current code removes headings (strip_heading in src/data.py),
 so `laws` here is the final corpus of the report (3,778 units).
 
@@ -37,7 +37,7 @@ import sys
 from pathlib import Path
 
 from common import ROOT, may_rebuild, provide_memory_pressure
-import method3 as m3
+from tier1 import crr
 import pandas as pd
 
 
@@ -45,10 +45,10 @@ SAVED_LAWS = ROOT / "data/processed/m3/laws_nohead/corpus.csv"
 
 
 def laws_from_raw() -> pd.DataFrame:
-    """Same steps as method3.build_corpora, laws only."""
-    df = m3.law_units().reset_index(drop=True)
+    """Same steps as crr.build_corpora, laws only."""
+    df = crr.law_units().reset_index(drop=True)
     df.insert(0, "unit_id", [f"l{i:05d}" for i in range(len(df))])
-    df["normative"] = df.text.str.contains(m3.NORMATIVE)
+    df["normative"] = df.text.str.contains(crr.NORMATIVE)
     return df
 
 
@@ -73,10 +73,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=["corpus", "embed", "cluster"])
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--corpus", default="laws", choices=m3.CORPORA)
+    ap.add_argument("--corpus", default="laws", choices=crr.CORPORA)
     ap.add_argument("--models", nargs="+", default=["mpnet"])
-    ap.add_argument("--methods", nargs="+", default=["kmeans"], choices=m3.METHODS)
-    ap.add_argument("--k", type=int, default=m3.K)
+    ap.add_argument("--methods", nargs="+", default=["kmeans"], choices=crr.METHODS)
+    ap.add_argument("--k", type=int, default=crr.K)
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--laws-only", action="store_true", help="corpus step: build only the laws corpus")
@@ -87,13 +87,13 @@ def main():
     ap.add_argument("--force", action="store_true", help="also rebuild files of --out that are in git")
     a = ap.parse_args()
     provide_memory_pressure()
-    if a.out.resolve() == m3.M3.resolve():
+    if a.out.resolve() == crr.M3.resolve():
         sys.exit("--out must not be data/processed/m3 (saved runs are never overwritten)")
-    m3.M3 = a.out                                   # every method3 function now reads and writes under --out
+    crr.M3 = a.out                                   # every crr function now reads and writes under --out
     a.out.mkdir(parents=True, exist_ok=True)
 
     if a.step == "corpus":
-        names = ["laws"] if a.laws_only else m3.CORPORA
+        names = ["laws"] if a.laws_only else crr.CORPORA
         todo = [c for c in names if may_rebuild(a.out / c / "corpus.csv", a.force)]
         if a.laws_only:
             if todo:
@@ -103,21 +103,21 @@ def main():
         elif todo:
             if len(todo) < len(names):
                 sys.exit("some corpora are in git: pass --force to rebuild all four, or use --laws-only")
-            m3.build_corpora()                      # laws, abstracts, all, all_bal (abstracts need data/scholarship)
+            crr.build_corpora()                      # laws, abstracts, all, all_bal (abstracts need data/scholarship)
     elif a.step == "embed":
         for model in a.models:
             path = a.out / a.corpus / f"emb_{model}.npy"
             if path.exists() and may_rebuild(path, a.force):
-                path.unlink()                       # method3.embeddings loads an existing file instead of encoding
-            print(a.corpus, model, m3.embeddings(a.corpus, model, a.device).shape, flush=True)
+                path.unlink()                       # crr.embeddings loads an existing file instead of encoding
+            print(a.corpus, model, crr.embeddings(a.corpus, model, a.device).shape, flush=True)
     else:
         for model in a.models:
             for method in a.methods:
                 for seed in a.seeds:
-                    path = m3.config_dir(a.corpus, model, method, a.k) / f"seed{seed}.npy"
+                    path = crr.config_dir(a.corpus, model, method, a.k) / f"seed{seed}.npy"
                     if path.exists() and may_rebuild(path, a.force):
-                        path.unlink()               # method3.run_clustering skips existing seeds
-        m3.run_clustering(a.corpus, a.models, a.methods, a.k, a.seeds, a.device)
+                        path.unlink()               # crr.run_clustering skips existing seeds
+        crr.run_clustering(a.corpus, a.models, a.methods, a.k, a.seeds, a.device)
 
 
 if __name__ == "__main__":

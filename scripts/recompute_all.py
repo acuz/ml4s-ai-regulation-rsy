@@ -3,7 +3,7 @@
 The steps run in a clean copy of a commit (git archive: nothing in this checkout is touched, results/ included).
 For each step, its committed outputs are removed from the copy, the step's command is run there, and every output
 file is compared with the committed one. Steps run in the order below, so a step that reads an earlier step's
-output (bootstrap reads provision_enforcement/, ...) reads the recomputed file.
+output (bootstrap reads final/scores/, ...) reads the recomputed file.
 
     python scripts/recompute_all.py --work /tmp/recompute               # every step that can run here
     python scripts/recompute_all.py --work /tmp/recompute --only A1 C2  # some steps
@@ -13,7 +13,7 @@ output (bootstrap reads provision_enforcement/, ...) reads the recomputed file.
 What is not rerun here: model runs (LLM scores, NLI, M3 embeddings and label model, Tier 1 clustering): they need
 a GPU, and part B's are checked by scripts/kuma/collect_b.py. A step whose input is not in git is SKIPPED, with the
 reason: the embedding model all-mpnet-base-v2 (A9, B6 grid, C1; needs Hugging Face or its cache, e.g. on Kuma) and
-Angelo's V13 sheet results/tier2/v13_sample/ (in git since 12 Dec, with the key rebuilt by make_v13_key.py).
+Angelo's V13 sheet results/tier2/final/v13_sample/ (in git since 12 Dec, with the key rebuilt by make_v13_key.py).
 Without the sheet, R3 and PE still run: their V13 columns stay empty ("differs as expected").
 
 Known differences (KNOWN below: A4, A5) are listed with their reason and not counted as problems.
@@ -38,6 +38,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 T2 = "results/tier2"
+FINAL, RUNS, SUPP = f"{T2}/final", f"{T2}/method_runs", f"{T2}/supplementary"   # see results/README.md
 STRI = ["--stri", "data/external/oecd_stri/oecd_digital_stri_2014_2025.csv", "--stri-country-col", "REF_AREA",
         "--stri-value-col", "OBS_VALUE", "--stri-year-col", "TIME_PERIOD", "--stri-filter", "MEASURE=STRI"]
 INDEX_SCORES = {"rules": "rules/scores_rules.csv", "qwen": "qwen/scores_qwen.csv", "nli": "nli/scores_nli.csv",
@@ -55,7 +56,7 @@ KNOWN = {
           "exactly at commit 80fff46; team decision pending",
     "A5": "row 'no law-level enforcement': committed files predate the law level applied at aggregation (a14e894)",
 }
-V13_SHEET = "V13 sheet results/tier2/v13_sample/"
+V13_SHEET = "V13 sheet results/tier2/final/v13_sample/"
 
 
 @dataclass
@@ -71,9 +72,9 @@ class Step:
 
 def steps() -> list[Step]:
     py = sys.executable
-    index = [[py, "scripts/tier2/index_and_stri.py", "--scores", f"{T2}/{f}", "--provisions",
+    index = [[py, "scripts/tier2/index_and_stri.py", "--scores", f"{RUNS}/{f}", "--provisions",
               "data/processed/tier2/provisions_v3/provisions.csv", "--codebook", "docs/tier2/codebook.yaml",
-              "--out", f"{T2}/index/{m}", "--method", m, *STRI] for m, f in INDEX_SCORES.items()]
+              "--out", f"{RUNS}/index/{m}", "--method", m, *STRI] for m, f in INDEX_SCORES.items()]
     prov = "data/processed/tier2/provisions_v3/provisions.csv"
     return [
         Step("VI", "validation inputs (calibration, counterfactuals, controls), seed 0",
@@ -88,14 +89,14 @@ def steps() -> list[Step]:
                "final", "--root", "data/processed/tier2/scores_rules_v2", "--full-provisions", prov]],
              ["data/processed/tier2/scores_rules_v2/test/final"], version="v2"),
         Step("A1", "validation reports of the six methods (v2 scores)", [[py, "scripts/tier2/run_validation_all.py"]],
-             [f"{T2}/{f}/validation_report_v2" for f in V2_FOLDERS], version="v2"),
-        Step("A2", "V7 counts per edit", [[py, "scripts/tier2/v7_counts.py"]], [f"{T2}/v7_counts"], version="v2"),
-        Step("A3", "index and OECD STRI comparison, six methods (v2 scores)", index, [f"{T2}/index"], version="v2"),
+             [f"{RUNS}/{f}/validation_report_v2" for f in V2_FOLDERS], version="v2"),
+        Step("A2", "V7 counts per edit", [[py, "scripts/tier2/v7_counts.py"]], [f"{SUPP}/v7_counts"], version="v2"),
+        Step("A3", "index and OECD STRI comparison, six methods (v2 scores)", index, [f"{RUNS}/index"], version="v2"),
         Step("A4", "trivial baselines", [[py, "scripts/tier2/baselines.py"]],
-             [f"{T2}/baseline_constant", f"{T2}/baseline_bm25_rank", f"{T2}/baseline_random"], version="v2"),
-        Step("A5", "M1 ablation", [[py, "scripts/tier2/m1_ablation.py"]], [f"{T2}/rules_ablation"], version="v2"),
-        Step("A6", "V10 same content", [[py, "scripts/tier2/v10_summary.py"]], [f"{T2}/v10"], version="v2"),
-        Step("A8", "Tier 1 review applied from notes/m3_review_decisions.yaml", [[py, "-m", "tier1.review"]],
+             [f"{FINAL}/baseline_constant", f"{FINAL}/baseline_bm25_rank", f"{FINAL}/baseline_random"], version="v2"),
+        Step("A5", "M1 ablation", [[py, "scripts/tier2/m1_ablation.py"]], [f"{SUPP}/rules_ablation"], version="v2"),
+        Step("A6", "V10 same content", [[py, "scripts/tier2/v10_summary.py"]], [f"{FINAL}/v10"], version="v2"),
+        Step("A8", "Tier 1 review applied from docs/tier1/crr_review_decisions.yaml", [[py, "-m", "tier1.review"]],
              ["results/tier1/m3/review/reviewed.json"]),
         Step("A9", "Tier 1 M3 vs the law-heading grid", [[py, "scripts/tier1/validate_grid.py"]],
              ["results/tier1/m3/validation_*.csv"], needs=[EMBEDDINGS]),
@@ -105,24 +106,24 @@ def steps() -> list[Step]:
              ["results/tier1/baselines_grid"], needs=[EMBEDDINGS]),
         Step("C1", "Tier 1 M3 on 'all' vs the grid", [[py, "scripts/tier1/validate_grid_all.py"]],
              ["results/tier1/m3/all_noheadings"], needs=[EMBEDDINGS]),
-        Step("V13", "expert check (Angelo's 35 items)", [[py, "scripts/tier2/v13_compare.py"]], [f"{T2}/v13"],
+        Step("V13", "expert check (Angelo's 35 items)", [[py, "scripts/tier2/v13_compare.py"]], [f"{FINAL}/v13"],
              version="v2", needs=[V13_SHEET]),
         Step("V13v", "V13 variants (experiment, not adopted)", [[py, "scripts/tier2/v13_variants.py"]],
-             [f"{T2}/v13_variants"], version="v2", needs=[V13_SHEET]),
+             ["results/supplementary/v13_variants"], version="v2", needs=[V13_SHEET]),
         Step("R3", "rules v3, run once on TEST", [[py, "scripts/tier2/rules_v3_try.py", "--side", "test", "--name",
              "final", "--switches", '{"law_level_enforcement": false, "binding_gate": true, "clean_text": true, '
              '"extra_keywords": true, "narrow_d07": true}']],
              ["data/processed/tier2/scores_rules_v3/test/final"]),
         Step("PE", "final v3 scores: enforcement per provision, six methods",
-             [[py, "scripts/tier2/provision_enforcement.py"]], [f"{T2}/provision_enforcement"],
-             v13_columns=[f"{T2}/provision_enforcement/summary.csv"]),
+             [[py, "scripts/tier2/provision_enforcement.py"]], [f"{FINAL}/scores"],
+             v13_columns=[f"{FINAL}/scores/summary.csv"]),
         Step("LE", "Llama enforcement_text vs raw answers", [[py, "scripts/tier2/llm_enforcement_check.py", "--cache",
-             f"{T2}/llama_try5/raw_answers/scores_llama.cache.jsonl", "--scores", f"{T2}/llama_try5/scores_llama.csv",
-             "--out", f"{T2}/llama_try5/enforcement_check"]], [f"{T2}/llama_try5/enforcement_check"]),
-        Step("C2", "bootstrap intervals (final scores)", [[py, "scripts/tier2/bootstrap.py"]], [f"{T2}/bootstrap"]),
+             f"{RUNS}/llama_try5/raw_answers/scores_llama.cache.jsonl", "--scores", f"{RUNS}/llama_try5/scores_llama.csv",
+             "--out", f"{RUNS}/llama_try5/enforcement_check"]], [f"{RUNS}/llama_try5/enforcement_check"]),
+        Step("C2", "bootstrap intervals (final scores)", [[py, "scripts/tier2/bootstrap.py"]], [f"{FINAL}/bootstrap"]),
         Step("C4", "index of the six methods, V6, V12 (final and frozen)",
              [[py, "scripts/tier2/run_m3_agreement.py", "--set", s, "--steps", "agreement"] for s in ("final", "frozen")],
-             [f"{T2}/agreement_final", f"{T2}/agreement_frozen"]),
+             [f"{FINAL}/agreement_final", f"{RUNS}/agreement_frozen"]),
     ]
 
 
@@ -149,9 +150,9 @@ def copy_worktree(dest: Path) -> None:
 
 def copy_local_inputs(copy: Path) -> None:
     """Inputs kept out of git that some steps read, copied from this checkout when present."""
-    sample = REPO / T2 / "v13_sample"
+    sample = REPO / FINAL / "v13_sample"
     if sample.is_dir():
-        shutil.copytree(sample, copy / T2 / "v13_sample", dirs_exist_ok=True)
+        shutil.copytree(sample, copy / FINAL / "v13_sample", dirs_exist_ok=True)
 
 
 def expand(root: Path, pattern: str) -> list[Path]:
@@ -198,7 +199,7 @@ def missing_needs(step: Step, copy: Path, have_embeddings: bool) -> list[str]:
     for need in step.needs:
         if need == EMBEDDINGS and not have_embeddings:
             missing.append(need)
-        if need == V13_SHEET and not (copy / T2 / "v13_sample" / "v13_sheet_v2_codified.xlsx").exists():
+        if need == V13_SHEET and not (copy / FINAL / "v13_sample" / "v13_sheet_v2_codified.xlsx").exists():
             missing.append(need)
     return missing
 
@@ -282,7 +283,7 @@ def run_step(step: Step, copy: Path, ref: Path, log_dir: Path) -> list[dict]:
                 break
     made = files_under([p for pat in step.outputs for p in expand(copy, pat)], copy)
     rows = []
-    no_sheet = not (copy / T2 / "v13_sample" / "v13_sheet_v2_codified.xlsx").exists()
+    no_sheet = not (copy / FINAL / "v13_sample" / "v13_sheet_v2_codified.xlsx").exists()
     for rel in sorted(set(committed) | set(made)):
         status, detail = compare(rel, copy, ref)
         if status == "DIFF" and no_sheet and rel in step.v13_columns:

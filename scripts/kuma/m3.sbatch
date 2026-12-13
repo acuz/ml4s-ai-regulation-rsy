@@ -4,7 +4,7 @@
 # (scripts/tier2/run_m3_agreement.py --set final --steps m3). From anywhere on Kuma:
 #     sbatch --export=ALL,RUN=<run folder> ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/m3.sbatch
 # Output: $RUN/tier2/m3/m3_final/ (scores_ws.csv, command.json with the share of rows identical to
-# results/tier2/provision_enforcement/m3/scores_ws.csv). Model: BAAI/bge-m3 (download_models.py --provisions).
+# results/tier2/final/scores/m3/scores_ws.csv). Model: BAAI/bge-m3 (download_models.py --provisions).
 #SBATCH --job-name=cs433-m3
 #SBATCH --partition=l40s
 #SBATCH --qos=academic

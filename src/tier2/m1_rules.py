@@ -1,5 +1,5 @@
 """M1: rule-based scoring with the codebook lexicons (codebook.yaml: lexicons, m1_rules,
-enforcement.law_level_backstop). English text only. Starting point: docs/tier2/m1_reference.py.
+enforcement.law_level_backstop). English text only. Starting point: history/docs/tier2/m1_reference.py.
 
 Per provision x dimension:
   relevant     dimension keyword (retrieval.bm25_keywords) in the text; otherwise all axes 0

@@ -14,7 +14,7 @@ import pandas as pd
 from sklearn.metrics import cohen_kappa_score
 
 REPO = Path(__file__).resolve().parents[2]
-SAMPLE = REPO / "results/tier2/v13_sample"
+SAMPLE = REPO / "results/tier2/final/v13_sample"
 METHODS = ["rules", "nli", "qwen", "llama", "mistral", "m3"]
 LLMS = ["qwen", "llama", "mistral"]
 AXES = ["strength", "breadth", "enforcement"]
@@ -43,7 +43,7 @@ def load(sheet: Path, key: Path) -> pd.DataFrame:
 
 def expert_sample() -> pd.DataFrame | None:
     """The 35 expert items with the LLM majority, or None when the sheet or its key is not here (both are in
-    results/tier2/v13_sample/; the key is rebuilt by scripts/tier2/make_v13_key.py): callers then leave their V13
+    results/tier2/final/v13_sample/; the key is rebuilt by scripts/tier2/make_v13_key.py): callers then leave their V13
     columns empty and compute everything else."""
     sheet, key = SAMPLE / "v13_sheet_v2_codified.xlsx", SAMPLE / "v13_key.csv"
     if not (sheet.exists() and key.exists()):

@@ -5,7 +5,7 @@
 For each method, validate.py gets the method's scores restricted to the TEST side of split_v1 (the scores files
 hold all 1,320 rows; the protocol validates on the 908 test rows), its scores on the validation inputs
 (`validation/`) and its V5 variants (`v5/<variant>/`, alphabetical order, as in the original runs).
-Output: results/tier2/<folder>/<out-name>/. An existing output folder is never touched: the script stops.
+Output: results/tier2/method_runs/<folder>/<out-name>/. An existing output folder is never touched: the script stops.
 At the end, each new validation_summary.csv is compared with the existing validation_report/ one.
 No model is run and no random choice is made (no seed needed).
 """
@@ -20,7 +20,7 @@ from pathlib import Path
 import pandas as pd
 
 REPO = Path(__file__).resolve().parents[2]
-RESULTS = REPO / "results/tier2"
+RESULTS = REPO / "results/tier2/method_runs"  # the method runs (scores as produced); final v3 scores: results/tier2/final/
 TEST = REPO / "data/processed/tier2/split_v1/test"
 KEY = ["provision_id", "dimension"]
 

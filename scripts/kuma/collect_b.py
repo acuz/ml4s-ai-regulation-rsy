@@ -1,7 +1,7 @@
 """Collect the outputs of person B's cluster jobs into the layout of results/tier2/, then compare with git.
 
 The jobs (scripts/kuma/*.sbatch) never write into results/. This script rebuilds, in a NEW folder (--out), the
-folders results/tier2/nli/ and llama_try5/ from the job outputs, with the same steps that made the
+folders results/tier2/method_runs/nli/ and llama_try5/ from the job outputs, with the same steps that made the
 committed ones, and then compares every file with the committed file (after normalising line endings: the NLI
 writer uses \\r\\n, git stores \\n).
 
@@ -11,9 +11,9 @@ writer uses \\r\\n, git stores \\n).
     TIER2_VERSION=v2 python scripts/kuma/collect_b.py --out results/tier2_rerun_v2   # a v2 run (or --version v2)
 
 Scoring version (src/tier2/scoring_version.py; TIER2_VERSION, set by env.sh, or --version; default v3):
-  v2  inputs final_B_rel0.5/, llama_bf16_try5_final/, *_v10_segments.csv; compared with results/tier2/{nli,llama_try5}/
+  v2  inputs final_B_rel0.5/, llama_bf16_try5_final/, *_v10_segments.csv; compared with results/tier2/method_runs/{nli,llama_try5}/
   v3  inputs with the suffix _v3 (as written by the jobs); compared with Sara's v3 scores
-      results/tier2/provision_enforcement/{nli,llama}/ (no originals, V10, raw answers there: listed "only in the rerun")
+      results/tier2/final/scores/{nli,llama}/ (no originals, V10, raw answers there: listed "only in the rerun")
 
 Steps (each reproduces how the committed files were made):
   nli        scores_nli.csv, scores_nli_original.csv               copied from b_final.sbatch (final_B_rel0.5/)
@@ -49,8 +49,8 @@ TEST = T2 / "split_v1/test"
 COMMITTED = ROOT / "results/tier2"
 KEY = ["provision_id", "dimension"]
 # committed folder of each method, per scoring version
-REFERENCE = {"v2": {"nli": COMMITTED / "nli", "llama_try5": COMMITTED / "llama_try5"},
-             "v3": {"nli": COMMITTED / "provision_enforcement/nli", "llama_try5": COMMITTED / "provision_enforcement/llama"}}
+REFERENCE = {"v2": {"nli": COMMITTED / "method_runs/nli", "llama_try5": COMMITTED / "method_runs/llama_try5"},
+             "v3": {"nli": COMMITTED / "final/scores/nli", "llama_try5": COMMITTED / "final/scores/llama"}}
 # committed sub-folders that the jobs do not make: validation_report_v2/ (run_validation_all.py, A1), index/ (A3)
 NOT_FROM_JOBS = {"validation_report_v2", "index"}
 SUF = ""   # "_v3" for a v3 run: set in main()
