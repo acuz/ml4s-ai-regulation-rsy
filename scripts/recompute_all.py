@@ -51,11 +51,7 @@ PROBLEMS = ("DIFF", "FAILED", "MISSING in the rerun")          # index_and_stri.
 EMBEDDINGS = "embedding model all-mpnet-base-v2"
 # Steps whose committed outputs are known to differ from what the current code gives, for a documented reason.
 # They are run and compared as usual; their differences are reported as "known" and not counted as problems.
-KNOWN = {
-    "A4": "committed files predate the law level applied at aggregation (commit a14e894, 11 Dec); they reproduce "
-          "exactly at commit 80fff46; team decision pending",
-    "A5": "row 'no law-level enforcement': committed files predate the law level applied at aggregation (a14e894)",
-}
+KNOWN: dict[str, str] = {}   # none since 13 Dec: A4, A5 and V13v were rerun (old files in history/results/)
 V13_SHEET = "V13 sheet results/tier2/final/v13_sample/"
 
 

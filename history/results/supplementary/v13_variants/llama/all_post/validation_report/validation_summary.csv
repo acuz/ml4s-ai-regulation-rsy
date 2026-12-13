@@ -1,0 +1,28 @@
+method,check,metric,value,threshold,pass
+llama,V1,share of valid rows,1.0,100 %,True
+llama,V1,provision x dimension rows missing,0.0,0,True
+llama,V2,share of scores > 0 without valid evidence,0.0245,< 5 %,True
+llama,V3,axis scores equal to the worked examples (of 24),22.0,>= 20,True
+llama,V5,alpha strength vs paraphrase/scores_llama.csv,0.9027,>= 0.80,True
+llama,V5,alpha breadth vs paraphrase/scores_llama.csv,0.9144,>= 0.80,True
+llama,V5,alpha enforcement vs paraphrase/scores_llama.csv,0.0,>= 0.80,False
+llama,V5,alpha strength vs rerun/scores_llama.csv,0.943,>= 0.80,True
+llama,V5,alpha breadth vs rerun/scores_llama.csv,0.9436,>= 0.80,True
+llama,V5,alpha enforcement vs rerun/scores_llama.csv,0.0,>= 0.80,False
+llama,V5,alpha strength vs reverse_fewshot/scores_llama.csv,0.8373,>= 0.80,True
+llama,V5,alpha breadth vs reverse_fewshot/scores_llama.csv,0.8046,>= 0.80,True
+llama,V5,alpha enforcement vs reverse_fewshot/scores_llama.csv,0.0,>= 0.80,False
+llama,V7,"share right (all tested edits, n=130)",0.3615,>= 80 %,False
+llama,V7,"specificity (all tested edits, n=130)",0.6462,>= 80 %,False
+llama,V8,"share of pairs respected (breadth, n=22)",0.9545,>= 80 %,True
+llama,V8,"share of pairs respected (enforcement, n=22)",1.0,>= 80 %,True
+llama,V8,"share of pairs respected (score, n=22)",0.9545,>= 80 %,True
+llama,V8,"share of pairs respected (strength, n=22)",0.9545,>= 80 %,True
+llama,V9,AI Safety Reports: share strength <= 1 (n=77),1.0,>= 90 %,True
+llama,V9,irrelevant provisions judged not relevant (n=159),0.8553,>= 90 %,False
+llama,V11,most frequent strength level (all rows) = 0,0.8403,<= 80 %,False
+llama,V11,"most frequent strength level (relevant rows, info) = 3",0.4623,info,
+llama,V11,most frequent breadth level (all rows) = 0,0.8183,<= 80 %,False
+llama,V11,"most frequent breadth level (relevant rows, info) = 2",0.5879,info,
+llama,V11,most frequent enforcement level (all rows) = 0,0.9912,<= 80 %,False
+llama,V11,"most frequent enforcement level (relevant rows, info) = 0",0.9598,info,

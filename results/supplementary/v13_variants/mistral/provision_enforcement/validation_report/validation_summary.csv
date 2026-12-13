@@ -15,8 +15,8 @@ mistral,V5,alpha enforcement vs reverse_fewshot/scores_mistral.csv,0.4727,>= 0.8
 mistral,V7,"share right (all tested edits, n=357)",0.2577,>= 80 %,False
 mistral,V7,"specificity (all tested edits, n=357)",0.7227,>= 80 %,False
 mistral,V8,"share of pairs respected (breadth, n=22)",0.8182,>= 80 %,True
-mistral,V8,"share of pairs respected (enforcement, n=32)",0.8125,>= 80 %,True
-mistral,V8,"share of pairs respected (score, n=22)",0.7727,>= 80 %,False
+mistral,V8,"share of pairs respected (enforcement, n=32)",0.9688,>= 80 %,True
+mistral,V8,"share of pairs respected (score, n=22)",1.0,>= 80 %,True
 mistral,V8,"share of pairs respected (strength, n=22)",1.0,>= 80 %,True
 mistral,V9,AI Safety Reports: share strength <= 1 (n=77),0.961,>= 90 %,True
 mistral,V9,irrelevant provisions judged not relevant (n=159),0.0692,>= 90 %,False

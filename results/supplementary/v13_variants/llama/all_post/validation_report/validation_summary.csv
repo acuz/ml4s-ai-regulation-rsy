@@ -15,7 +15,7 @@ llama,V5,alpha enforcement vs reverse_fewshot/scores_llama.csv,0.0,>= 0.80,False
 llama,V7,"share right (all tested edits, n=130)",0.3615,>= 80 %,False
 llama,V7,"specificity (all tested edits, n=130)",0.6462,>= 80 %,False
 llama,V8,"share of pairs respected (breadth, n=22)",0.9545,>= 80 %,True
-llama,V8,"share of pairs respected (enforcement, n=22)",1.0,>= 80 %,True
+llama,V8,"share of pairs respected (enforcement, n=22)",0.9545,>= 80 %,True
 llama,V8,"share of pairs respected (score, n=22)",0.9545,>= 80 %,True
 llama,V8,"share of pairs respected (strength, n=22)",0.9545,>= 80 %,True
 llama,V9,AI Safety Reports: share strength <= 1 (n=77),1.0,>= 90 %,True

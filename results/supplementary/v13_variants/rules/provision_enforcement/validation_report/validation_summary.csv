@@ -10,7 +10,7 @@ rules,V7,"share right (all tested edits, n=308)",0.9026,>= 80 %,True
 rules,V7,"specificity (all tested edits, n=308)",0.8571,>= 80 %,True
 rules,V8,"share of pairs respected (breadth, n=22)",0.8636,>= 80 %,True
 rules,V8,"share of pairs respected (enforcement, n=23)",0.9565,>= 80 %,True
-rules,V8,"share of pairs respected (score, n=22)",0.9545,>= 80 %,True
+rules,V8,"share of pairs respected (score, n=22)",0.9091,>= 80 %,True
 rules,V8,"share of pairs respected (strength, n=22)",0.9091,>= 80 %,True
 rules,V9,AI Safety Reports: share strength <= 1 (n=77),0.974,>= 90 %,True
 rules,V9,irrelevant provisions judged not relevant (n=159),0.8931,>= 90 %,False

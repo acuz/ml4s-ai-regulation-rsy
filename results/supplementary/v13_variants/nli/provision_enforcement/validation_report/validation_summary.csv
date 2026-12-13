@@ -9,8 +9,8 @@ nli,V5,alpha enforcement vs paraphrase/scores_nli.csv,0.8185,>= 0.80,True
 nli,V7,"share right (all tested edits, n=181)",0.1105,>= 80 %,False
 nli,V7,"specificity (all tested edits, n=181)",0.9061,>= 80 %,True
 nli,V8,"share of pairs respected (breadth, n=22)",1.0,>= 80 %,True
-nli,V8,"share of pairs respected (enforcement, n=25)",0.92,>= 80 %,True
-nli,V8,"share of pairs respected (score, n=22)",0.8636,>= 80 %,True
+nli,V8,"share of pairs respected (enforcement, n=25)",1.0,>= 80 %,True
+nli,V8,"share of pairs respected (score, n=22)",0.9545,>= 80 %,True
 nli,V8,"share of pairs respected (strength, n=22)",0.9091,>= 80 %,True
 nli,V9,AI Safety Reports: share strength <= 1 (n=77),0.6364,>= 90 %,False
 nli,V9,irrelevant provisions judged not relevant (n=159),0.9182,>= 90 %,True

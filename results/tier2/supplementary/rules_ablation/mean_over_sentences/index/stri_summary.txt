@@ -1,5 +1,5 @@
 OECD Digital STRI vs Tier 2 index (post-hoc external check, not part of V1-V13)
-STRI file: /Users/saraelharti/Desktop/MA1 DS/ML/P2 - Clean /ml4s-ai-regulation-rsy/data/external/oecd_stri/oecd_digital_stri_2014_2025.csv; value column: OBS_VALUE; filters: ['MEASURE=STRI']; year: latest
+STRI file: data/external/oecd_stri/oecd_digital_stri_2014_2025.csv; value column: OBS_VALUE; filters: ['MEASURE=STRI']; year: latest
 EU = mean over the EU member states present in the file.
 all jurisdictions (US and Texas both use USA): n=8  Spearman rho=0.80 (p=0.02)  Kendall tau=0.69 (p=0.02)
 without US-Texas: n=7  Spearman rho=0.71 (p=0.07)  Kendall tau=0.62 (p=0.07)

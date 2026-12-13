@@ -1,0 +1,9 @@
+provision_id,dimension,method,relevant,strength,breadth,enforcement,enforcement_text,enforcement_source,evidence_strength,evidence_breadth,evidence_enforcement,confidence,notes
+CAL_p0001,D02,nli,False,0,0,0,0,text,,,,high,p_rel=0.02
+CAL_p0002,D06,nli,True,1,2,0,0,text,"Deployers shall take appropriate measures to ensure, to their best extent, a sufficient level of AI literacy of their staff.","Deployers shall take appropriate measures to ensure, to their best extent, a sufficient level of AI literacy of their staff.",,low,p_rel=0.99
+CAL_p0003,D05,nli,True,1,2,0,0,text,Organisations developing generative AI are encouraged to label synthetic content so that users can recognise it.,Organisations developing generative AI are encouraged to label synthetic content so that users can recognise it.,,low,p_rel=0.97
+CAL_p0004,D11,nli,True,3,2,0,0,text,"The placing on the market or use of AI systems that evaluate natural persons based on their social behaviour, leading to detrimental treatment, shall be prohibited.","The placing on the market or use of AI systems that evaluate natural persons based on their social behaviour, leading to detrimental treatment, shall be prohibited.",,low,p_rel=0.99
+CAL_p0005,D09,nli,False,0,0,0,0,text,,,,high,p_rel=0.01
+CAL_p0006,D09,nli,False,0,0,0,0,text,,,,high,p_rel=0.05
+CAL_p0007,D04,nli,True,2,2,0,0,text,"Credit institutions using automated scoring shall provide applicants, upon request, with an explanation of the main factors of the decision.","Credit institutions using automated scoring shall provide applicants, upon request, with an explanation of the main factors of the decision.",,low,p_rel=0.97
+CAL_p0008,D09,nli,False,0,0,0,0,text,,,,high,p_rel=0.16; relevance gate: qwen not relevant
