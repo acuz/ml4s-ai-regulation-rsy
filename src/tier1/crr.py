@@ -474,6 +474,7 @@ def consensus(corpus, model, method, k, seeds, ollama, wide: bool = False):
     max_tok = 8192 if wide else 4096
     rnd = "rcw" if wide else "rc"
     rules = []
+    (run / "_cache").mkdir(parents=True, exist_ok=True)   # read_clusters writes its cache here if read was not run
     for seed in seeds:
         labels = np.load(config_dir(corpus, model, method, k) / f"seed{seed}.npy")
         rules += [dict(r, seed=seed) for r in read_clusters(llm, units, emb, labels, seed,
@@ -537,7 +538,7 @@ THRESHOLDS = (0.4, 0.5, 0.6)  # 0.5 = primary (MATCH), 0.4 / 0.6 = pre-announced
 
 
 def validate(corpus, rnd="r0", root=None, tag=""):
-    """Matching rule (notes/matching_rule.md): each dimension -> its single best grid item, kept if cosine >= threshold
+    """Strict matching rule (fixed before the run): each dimension -> its single best grid item, kept if cosine >= threshold
     (many-to-one, a dimension never counts for several items). Recall = share of grid items with >= 1 dimension attached;
     precision = share of dimensions attached. Levels 11 / 18 / 23, per seed, then mean and min-max over seeds."""
     root = root or (M3 / corpus)
@@ -574,7 +575,7 @@ def validate(corpus, rnd="r0", root=None, tag=""):
                .agg(seeds=("seed", "count"), recall_mean=("recall", "mean"), recall_min=("recall", "min"),
                     recall_max=("recall", "max"), precision_mean=("precision", "mean"),
                     precision_min=("precision", "min"), precision_max=("precision", "max")).round(3).reset_index())
-    out = M3 / corpus
+    out = root                                   # write next to the rounds that were read (default M3 / corpus)
     per_seed.to_csv(out / f"validation_{rnd}{tag}_per_seed.csv", index=False)
     summary.to_csv(out / f"validation_{rnd}{tag}_summary.csv", index=False)
     pd.DataFrame(matches).to_csv(out / f"validation_{rnd}{tag}_matches.csv", index=False)
@@ -598,7 +599,7 @@ def main():
     ap.add_argument("--revised", type=lambda p: __import__("pathlib").Path(p))
     ap.add_argument("--round", default="r0", help="round to validate: r0, r0w, rc, rcw or r1")
     ap.add_argument("--wide", action="store_true",
-                    help="merge into 30-50 dimensions (rounds r0w/rcw); reuse cluster-read cache")
+                    help="merge into 25-40 dimensions (rounds r0w/rcw); reuse cluster-read cache")
     a = ap.parse_args()
     if a.step == "corpus":
         build_corpora()

@@ -1,5 +1,5 @@
 # Human review of the rc round, no-headings run (laws, mpnet, k-means k = 12, seeds 0-2): every decision of
-# notes/m3_review_decisions_noheadings.md, one entry per rc dimension (33 = 10 + 12 + 11 over the three seeds).
+# docs/tier1/crr_review_decisions_noheadings.md, one entry per rc dimension (33 = 10 + 12 + 11 over the three seeds).
 # Applied mechanically by src/tier1/review.py (notebook notebooks/tier1.ipynb (Section 5)).
 #
 # Fields of a decision:
@@ -15,7 +15,7 @@
 # from data/reviewed/reviewed_noheadings.json. The validation grid is not used in any decision.
 
 run: {corpus: laws, headings: removed, model: mpnet, method: kmeans, k: 12, seeds: [0, 1, 2], round: rc}
-source_md: notes/m3_review_decisions_noheadings.md
+source_md: docs/tier1/crr_review_decisions_noheadings.md
 
 questions:
   Q1: Is it a regulated object that can be scored? (no values, frameworks or catch-alls)

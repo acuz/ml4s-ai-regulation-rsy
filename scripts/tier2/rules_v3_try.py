@@ -71,7 +71,9 @@ def validate(side: Path, out: Path) -> pd.DataFrame:
            "--provisions", str(side / "provisions.csv"), "--scores", str(out / "scores_rules.csv"),
            "--inputs", str(side / "validation_inputs"), "--input-scores", str(out / "validation"),
            "--rerun-scores", str(out / "v5/rerun/scores_rules.csv"), "--out", str(out / "validation_report")]
-    subprocess.run(cmd, check=True, capture_output=True, text=True)  # output not shown; raises if validate.py fails
+    r = subprocess.run(cmd, capture_output=True, text=True)  # output not shown unless validate.py fails
+    if r.returncode:
+        sys.exit(r.stderr)
     return pd.read_csv(out / "validation_report/validation_summary.csv", keep_default_na=False)
 
 

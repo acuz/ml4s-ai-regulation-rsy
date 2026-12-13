@@ -133,6 +133,7 @@ class NLIModel:
         out = []
         for i in range(0, len(premises), self.batch_size):
             enc = self.tok(premises[i:i + self.batch_size], hypotheses[i:i + self.batch_size],
+                           # a single sentence longer than the token budget is cut here (windows() keeps it whole)
                            truncation="only_first", max_length=self.max_tokens, padding=True,
                            return_tensors="pt").to(self.device)
             with self.torch.no_grad():
@@ -465,7 +466,7 @@ def make_scorer(cb: dict, nli_model, hypotheses: str = "cues", decision: str = "
 
 
 # --------------------------------------------------------------------------- CLI
-def run(df: pd.DataFrame, scorer: M2Scorer, out: Path, probs_out: Path, text_col: str,
+def run(df: pd.DataFrame, scorer: "M2Scorer | CueScorer", out: Path, probs_out: Path, text_col: str,
         method: str = "nli", limit: int | None = None, log_every: int = 25):
     """Score every row of `df` not yet in `out` and append scores to `out` and probabilities to `probs_out`.
 

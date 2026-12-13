@@ -99,7 +99,7 @@ def agreement(d: pd.DataFrame) -> pd.DataFrame:
 def with_scores(d: pd.DataFrame, scores: pd.DataFrame, m: str) -> pd.DataFrame:
     """Replace the `m` columns of the item table by the scores of another file (looked up by provision x dimension)."""
     s = scores[["provision_id", "dimension", "relevant", *AXES]].copy()
-    s["relevant"] = s.relevant.astype(str).str.strip().eq("True")
+    s["relevant"] = s.relevant.astype(str).str.strip().str.lower().eq("true")
     s = s.rename(columns={c: f"{m}_{c}" for c in ["relevant", *AXES]})
     out = d.drop(columns=[c for c in s.columns if c.startswith(f"{m}_")], errors="ignore")
     out = out.merge(s.astype({f"{m}_{a}": int for a in AXES}), on=["provision_id", "dimension"], how="left",

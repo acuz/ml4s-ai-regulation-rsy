@@ -187,7 +187,6 @@ def compare(out: Path, committed: Path, only_rerun_files: bool = False, rows: li
 
 def write_report(folder: Path, rows: list) -> None:
     """compare_with_git.csv (+ .command.json) in the rerun folder; refuses to overwrite."""
-    import subprocess
     csv_path = folder / f"{REPORT}.csv"
     if csv_path.exists():
         sys.exit(f"{csv_path} exists: not overwritten")

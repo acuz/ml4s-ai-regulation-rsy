@@ -16,11 +16,7 @@ import sys
 
 import pandas as pd
 
-PROVISION_COLUMNS = ["provision_id", "instrument_id", "jurisdiction", "dimension", "rank", "text_en",
-                     "text_original", "language", "score_bm25", "score_dense", "score_hybrid"]
-SCORE_COLUMNS = ["provision_id", "dimension", "method", "relevant", "strength", "breadth", "enforcement",
-                 "enforcement_text", "enforcement_source", "evidence_strength", "evidence_breadth",
-                 "evidence_enforcement", "confidence", "notes"]
+from tier2.common import PROVISION_COLUMNS, SCORE_COLUMNS  # one definition of the shared schema
 METHODS = {"rules", "nli", "ws", "qwen", "llama", "mistral",
            # trivial baselines (scripts/tier2/baselines.py, task A4): only to show what the checks reject
            "constant", "bm25_rank", "random"}

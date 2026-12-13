@@ -1,0 +1,2 @@
+try1_fewshot_evidence: R.compare() output pasted from Colab (2026-12-04); the csv itself was not found on Drive.
+V1 1.0 ok | V1 missing 0 ok | V2 0.1749 FAIL | V3 23 ok | V5 paraphrase 0.561 / 0.7364 / 0.81 (s/b/e) | V5 rerun 0.762 / 0.8373 / 1.0 | V5 reverse 0.7046 / 0.7129 / 0.9096 | V7 right 0.1371 FAIL | V7 specificity 0.7339 FAIL | V8 0.9091 / 1.0 / 1.0 / 1.0 (b/e/score/s) | V9 AISR 0.9394 ok | V9 irrelevant 0.7049 FAIL | V11 0.6553 / 0.568 / 0.8252 (s/b/e). Checks passed: 14/24.

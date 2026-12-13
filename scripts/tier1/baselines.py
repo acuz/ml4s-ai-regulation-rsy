@@ -151,7 +151,7 @@ def main():
     summary = pd.DataFrame(rows).round(4)
     per_seed.round(4).to_csv(out_file(a.out / "per_seed.csv", a.force), index=False)
     summary.to_csv(out_file(a.out / "summary.csv", a.force), index=False)
-    (a.out / "descriptions.json").write_text(json.dumps(
+    out_file(a.out / "descriptions.json", a.force).write_text(json.dumps(
         {n: {str(s): t for s, (_, t) in seeds.items()} for n, seeds in {**runs, **m3r}.items()}, indent=1))
     write_run_info(a.out, sys.argv, {"seeds": a.seeds, "k": a.k})
     main_rows = summary[(summary.level == PRIMARY[0]) & (summary.threshold == PRIMARY[1])]

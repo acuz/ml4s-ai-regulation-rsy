@@ -1,8 +1,11 @@
+> Start with [`results/README.md`](../README.md), which maps every table and figure of the report to its file.
+> The folders named below are in `method_runs/` (the runs as produced) unless the path says `final/`.
+
 # Tier 2 results — person B (NLI and Llama)
 
 **Final scores: version v3** (team decision of 12 Dec; `src/tier2/scoring_version.py`, default `TIER2_VERSION=v3`):
-`provision_enforcement/<method>/` for the six methods (rules = rules v3), with `provision_enforcement/summary.csv`.
-The method folders below (`nli/`, `llama_try5/`, `rules/`, `qwen/`, ...) hold the v2 scores of 7-8 Dec (deck of
+`final/scores/<method>/` for the six methods (rules = rules v3), with `final/scores/summary.csv`.
+The method folders below (in `method_runs/`: `nli/`, `llama_try5/`, `rules/`, `qwen/`, ...) hold the v2 scores of 7-8 Dec (deck of
 9 Dec), reproduced with `TIER2_VERSION=v2`. The index is the same in both versions.
 
 Scores in the shared format (`provision_id, dimension, method, relevant, strength, breadth, enforcement,
@@ -16,7 +19,7 @@ Same rows, order and texts as Sara's file; B's copy was rebuilt on Kuma with A's
 | `nli/` | M2 zero-shot NLI, scoring v2 | DeBERTa-v3-large-mnli-fever-anli-ling-wanli (English), mDeBERTa-v3-base-xnli-multilingual-nli-2mil7 (originals); cue hypotheses (`src/tier2/nli_cues.yaml`), prob mode entail3, cue threshold 0.9, relevance threshold 0.5 (codebook) | v2 |
 | `llama_try5/` | M4 Llama 3.1 8B Instruct | bf16, vLLM 0.8.5 on Kuma (L40S); Sara's shared prompt **try5** (codebook 2026-12-05) and checks, unchanged; temperature 0, seed 0, JSON, up to 3 retries, scoring v2 | v2 |
 
-**Final version: v3** (team decision of 12 Dec): `provision_enforcement/nli/` and `provision_enforcement/llama/`,
+**Final version: v3** (team decision of 12 Dec): `final/scores/nli/` and `final/scores/llama/`,
 the same model answers with each provision's own enforcement level (law level at aggregation; codebook changelog
 2026-12-11 and 2026-12-12). `nli/` and `llama_try5/` are the v2 scores (deck of 9 Dec), kept with
 `TIER2_VERSION=v2`. The raw answers, originals, V10 and `enforcement_check/` below are the same for both versions.

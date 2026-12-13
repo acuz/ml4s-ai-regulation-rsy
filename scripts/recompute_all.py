@@ -156,7 +156,8 @@ def copy_worktree(dest: Path) -> None:
 
 
 def copy_local_inputs(copy: Path) -> None:
-    """Inputs kept out of git that some steps read, copied from this checkout when present."""
+    """Copy the V13 sheet folder into the clean copy when it is present (it is in git since 12 Dec; kept for older
+    commits, where it was not)."""
     sample = REPO / FINAL / "v13_sample"
     if sample.is_dir():
         shutil.copytree(sample, copy / FINAL / "v13_sample", dirs_exist_ok=True)

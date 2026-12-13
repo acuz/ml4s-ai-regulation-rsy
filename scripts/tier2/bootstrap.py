@@ -125,7 +125,7 @@ def checks_table(set_name: str, rng: np.random.Generator, draws: int) -> pd.Data
             sources[m] = (RUNS / "ws_validation", "ws", RUNS / "ws_validation/validation_report_v2")
         else:
             sources[m] = (folder, NAME[m], folder / rep)
-    for b, n in BASELINES.items():
+    for b, n in BASELINES.items():          # one set of baselines (final): there are no frozen baselines
         sources[f"baseline_{b}"] = (FINAL / f"baseline_{b}", n, FINAL / f"baseline_{b}/validation_report")
     for m, (folder, name, report) in sources.items():
         units = check_units(folder, name, report, folder / "validation")

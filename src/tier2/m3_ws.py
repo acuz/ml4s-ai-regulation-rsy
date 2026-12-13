@@ -55,7 +55,7 @@ def lf_votes(prov: pd.DataFrame, S: dict[str, pd.DataFrame], lexicons: dict) -> 
 
     def method_vote(m: str, col: str) -> pd.Series:
         """Return the votes of method `m` on column `col`, or ABSTAIN where its confidence is low."""
-        v = S[m][col].astype(int) if col != "relevant" else S[m][col].astype(int)
+        v = S[m][col].astype(int)
         return v.where(S[m].confidence.ne("low"), ABSTAIN)      # rules and NLI abstain when unsure
 
     def majority(col: str) -> pd.Series:                         # at least 2 LLMs give the same value

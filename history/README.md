@@ -14,3 +14,16 @@ Moved here on 12 Dec 2026 (team agreement), with their original paths under `his
 
 The scripts here were written for their old place (paths relative to `scripts/`); run them from a checkout of
 the commit before the move if needed (`git log -- history/`).
+
+Moved here on 13 Dec 2026 (cleanup of the final version):
+
+| File | What it was | Replaced by |
+|---|---|---|
+| `src/gold_ari.py`, `src/titles.py`, `src/evaluate.py`; `data/processed/m3/eu_ai_act_gold/`, `data/processed/titles/` | early Tier 1 comparisons: gold-label ARI on the EU AI Act, dimensions from the headings only, metrics and API costs | the grid validation (`scripts/tier1/validate_grid.py`) and the baselines (`scripts/tier1/baselines_grid.py`) |
+| `docs/tier2/00_common_base.tex`, `WP_A.tex`, `WP_B.tex`, `WP_C.tex`, `m1_reference.py` | work-package briefs of 2 Dec and the first M1 sketch | `docs/tier2/codebook.yaml`, `docs/tier2/validation_protocol.tex`, `src/tier2/m1_rules.py` |
+| `notes/gold_ari_eu_ai_act.md`, `m3_comparison.md`, `team_summary_method3.md`, `tier1_overview.md`, `week_method3_report.tex` | Tier 1 working notes and the weekly report | `notebooks/tier1.ipynb`, `results/tier1/FACTS_B.md`; the other notes moved to `docs/tier1/` |
+| `notebooks/tier1/m3_review.ipynb` | the human review of rc applied by code (A8) | `notebooks/tier1.ipynb`, Section 5 (same code, `src/tier1/review.py`) |
+| `README_tier1.md` | how to run the Tier 1 notebook | `README.md` and the first cells of `notebooks/gpu/tier1_pipeline.ipynb` |
+| `results/tier2/final/baseline_*/` | trivial baselines computed before the law level moved to aggregation (11 Dec) | rerun on 13 Dec: `results/tier2/final/baseline_*/` |
+| `results/tier2/supplementary/rules_ablation/` | M1 ablation, same date issue | rerun on 13 Dec, same path |
+| `results/supplementary/v13_variants/` | V13 variants, same date issue | rerun on 13 Dec, same path |

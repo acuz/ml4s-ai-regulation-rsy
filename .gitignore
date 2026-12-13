@@ -100,6 +100,9 @@ data/policy/un_ares_78_265_2024_en.pdf
 # Tier 1 final run: the r1 labels of each paragraph (seeds 0-2, 3 x 3,778 integers), read by
 # scripts/tier1/dimensions_table.py (A10). Small, and not recomputable without the LLM rounds: kept in git.
 !data/processed/m3/laws_nohead/rounds/mpnet_kmeans_k12/r1/seed*/labels.npy
+# r0 and rc labels of the same run: the "Seeds" column of Table II (dimension ARI between seeds 0.18, 0.27).
+!data/processed/m3/laws_nohead/rounds/mpnet_kmeans_k12/r0/seed*/labels.npy
+!data/processed/m3/laws_nohead/rounds/mpnet_kmeans_k12/rc/seed*/labels.npy
 # The k-means labels of the two final CRR runs (seeds 0-2): small, read by notebooks/gpu/tier1_pipeline.ipynb
 # (reproduce mode). The embeddings stay out (12 and 68 MB; recomputed in full mode).
 !data/processed/m3/laws_nohead/clusters/mpnet_kmeans_k12/seed*.npy

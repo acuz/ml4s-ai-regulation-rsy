@@ -103,7 +103,7 @@ provisions, applied to the validation inputs): 21/24.
 ## Known limits
 - A bootstrap of a maximum is biased downwards: the index interval can lie below the index (a draw can miss the
   strongest provision). Read it as the spread when part of the retrieved provisions is missing.
-- Final M3 (`provision_enforcement/m3/`) was built with rules v2 as a labeling function, while the final rules are v3.
+- Final M3 (`results/tier2/final/scores/m3/`) was built with rules v2 as a labeling function, while the final rules are v3.
   `run_m3_agreement.py --set final --steps m3` reruns it with rules v3 (group decision: keep or rerun).
 - Mistral merged system + user prompt: same text as Qwen and Llama, different chat format.
 - vLLM version of the Mistral run not recorded (latest pip version at run time).

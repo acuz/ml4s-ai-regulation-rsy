@@ -60,10 +60,11 @@ if __name__ == "__main__":
     print(s.to_string(index=False))
     print(f"strength differs on {len(d)} rows")
     if a.out:
-        for name, df in (("v10_summary.csv", s), ("v10_strength_differs.csv", d)):
-            f = a.out / name
+        outputs = {a.out / "v10_summary.csv": s, a.out / "v10_strength_differs.csv": d}
+        for f in outputs:                     # check both before writing either, so a stop leaves no partial output
             if f.exists():
                 raise SystemExit(f"{f} exists: not overwritten")
-            a.out.mkdir(parents=True, exist_ok=True)
+        a.out.mkdir(parents=True, exist_ok=True)
+        for f, df in outputs.items():
             df.to_csv(f, index=False)
         print("->", a.out)

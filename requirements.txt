@@ -1,5 +1,5 @@
 # Python 3.13. Versions = the local environment used for the Tier 2 runs (Mac, CPU).
-# LLM scoring (Qwen, Llama, Mistral) ran on GPUs with vLLM: see README "Reproducibility".
+# LLM scoring (Qwen, Llama, Mistral) ran on GPUs with vLLM: requirements-gpu.txt and docs/REPRODUCE.md.
 pandas==3.1.2
 numpy==2.5.5
 PyYAML==6.0.4
@@ -15,5 +15,10 @@ transformers==5.25.0
 torch==2.15.0
 beautifulsoup4==4.15.0
 pymupdf==2.2
-# M3 weak supervision (src/tier2/m3_ws.py); its version is not recorded in this environment
-snorkel
+# M3 weak supervision (src/tier2/m3_ws.py): version of the cluster run of 12 Dec
+# (results/supplementary/reruns/rerun_20261212_2027_all_v3/pip_freeze_kuma.txt), also used by recompute_all
+snorkel==0.10.0
+# Tier 1 HDBSCAN baseline and clustering (UMAP before HDBSCAN): version of the cluster runs
+umap-learn==0.6.0
+# notebooks
+jupyter

@@ -65,7 +65,9 @@ def validate_one(method: str, out_name: str, tmp: Path) -> Path:
            "--scores", str(test_rows(base / f"scores_{name}.csv", tmp / f"{method}_test.csv")),
            "--inputs", str(TEST / "validation_inputs"), "--input-scores", str(base / "validation"),
            "--rerun-scores", *map(str, reruns), "--out", str(out)]
-    subprocess.run(cmd, check=True, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode:                          # show why validate.py failed (its output is captured)
+        sys.exit(r.stderr)
     return out
 
 
