@@ -25,6 +25,7 @@ import pandas as pd
 
 from tier2.aggregate import LLMS
 from tier2.format_check import SCORE_COLUMNS
+from tier2.scoring_version import law_level_per_provision
 
 EVIDENCE_ORDER = ["llama", "qwen", "mistral", "rules", "nli"]     # where M3 borrows a cited sentence from
 EVIDENCE_OF = {"strength": "evidence_strength", "breadth": "evidence_breadth", "enforcement_text": "evidence_enforcement"}
@@ -201,8 +202,10 @@ def run_m3(prov: pd.DataFrame, S: dict[str, pd.DataFrame], emb: np.ndarray, lexi
     for i, r in enumerate(prov.itertuples()):
         rel = bool(pred["relevant"][i])
         lv = {a: int(pred[a][i]) if rel else 0 for a in LABEL_AXES}
-        # 2026-12-11 (codebook changelog): provision level only; the law level is applied at aggregation
         e, src = lv["enforcement_text"], "text"
+        g = general.get(r.instrument_id, 0)
+        if law_level_per_provision() and lv["strength"] >= 2 and e < g:   # law_level_backstop (v2; v3: aggregation)
+            e, src = g, "law"
         ev, from_ = {}, []
         for a, col in EVIDENCE_OF.items():
             ev[col] = ""

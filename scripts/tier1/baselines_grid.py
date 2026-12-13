@@ -19,9 +19,8 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import write_run_info  # noqa: E402  (also puts src/ on sys.path)
-import validate_grid as vg  # noqa: E402  (Sara's A9: LEVELS, MATCH, encoder)
+from common import write_run_info
+import validate_grid as vg
 
 
 def score(texts: list[str], grid_emb: dict, encode) -> list[dict]:

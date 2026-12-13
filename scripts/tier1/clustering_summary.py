@@ -22,8 +22,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import mean_std, out_file, purity, write_run_info  # noqa: E402
+from common import mean_std, out_file, purity, write_run_info
 
 
 def summarise(name: str, run: Path) -> tuple[list[dict], list[dict]]:

@@ -1,0 +1,9 @@
+{
+ "command": "python scripts/kuma/collect_b.py --tier1-rerun results/rerun_20261212_2027_all_v3/tier1",
+ "git_commit": "3bcba229540b64bd9b8f2128f5e7a5497d2fc3cb",
+ "tier2_version": "v3",
+ "compared_with": {
+  "nli": "results/tier2/provision_enforcement/nli",
+  "llama_try5": "results/tier2/provision_enforcement/llama"
+ }
+}

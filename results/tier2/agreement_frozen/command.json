@@ -1,0 +1,18 @@
+{
+ "command": "PYTHONPATH=src python scripts/tier2/run_m3_agreement.py --set frozen --steps agreement",
+ "set": "frozen",
+ "seed": 0,
+ "log": [
+  "agreement: written to /Users/rania/Projects/ml4s-ai-regulation-rsy/results/tier2/agreement_frozen",
+  "  index rules: max difference with results/tier2/index/rules/index.csv = 3.54e-04",
+  "  index nli: max difference with results/tier2/index/nli/index.csv = 4.44e-04",
+  "  index qwen: max difference with results/tier2/index/qwen/index.csv = 4.95e-04",
+  "  index llama: max difference with results/tier2/index/llama/index.csv = 5.15e-04",
+  "  index mistral: max difference with results/tier2/index/mistral/index.csv = 5.15e-04",
+  "  index ws: max difference with results/tier2/index/m3/index.csv = 3.94e-04",
+  "  V6: max alpha difference with aggregation/agreement_v2_llama_mistral_nli_qwen_rules.csv = 0.0000",
+  "  index: max difference = 0.0000, same ranks: True",
+  "  V12: 29/30 rho identical; same pass/fail for all: True",
+  "    llama / mean over provisions: rho 0.905 -> 0.952 (law level applied at aggregation, codebook changelog 2026-12-11)"
+ ]
+}

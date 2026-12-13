@@ -67,3 +67,46 @@ data/processed/tier2/colab_upload/
 data/processed/**/*.log
 data/processed/**/tokens.jsonl
 data/processed/**/*.cache.jsonl
+
+# Tier 1 inputs rebuilt by scripts/tier1/build_runs.py (corpus copy, embeddings, clusters): rebuilt at every run
+data/processed/tier1/rebuild/
+data/processed/tier1/rebuild_headings/
+
+# Job logs written at the repository root (the copies in results/rerun_*/logs/ ARE kept)
+/logs/
+
+
+# Local files kept out of the repository (old development files, never committed); see scripts/kuma/README.md
+_local_archive/
+
+# Outputs of the cluster jobs (scripts/kuma/*.sbatch): what is kept goes to results/rerun_*/ (collect_b.py)
+data/processed/tier2/final_B_rel*/
+data/processed/tier2/llm_tries/
+data/processed/tier2/tuning_m2/
+data/processed/tier2/v10_segments/scores_*
+# outputs of scripts/kuma/run_all.sh (one tagged folder per run)
+data/processed/tier2/v10_segments_*/
+data/processed/tier2/llm_server*/
+data/processed/tier2/rerun_*/
+
+# Raw texts fetched by scripts/download_laws.py whose licence does not allow redistribution (data/README.md, section 3)
+data/policy/g7_hiroshima_code_of_conduct_2023.pdf
+data/policy/g7_hiroshima_guiding_principles_2023.pdf
+data/policy/un_ares_78_265_2024_en.pdf
+
+# pip install -e . (pyproject.toml)
+*.egg-info/
+
+# Tier 1 final run: the r1 labels of each paragraph (seeds 0-2, 3 x 3,778 integers), read by
+# scripts/tier1/dimensions_table.py (A10). Small, and not recomputable without the LLM rounds: kept in git.
+!data/processed/m3/laws_nohead/rounds/mpnet_kmeans_k12/r1/seed*/labels.npy
+
+# Bulky parts of a run folder of run_all.sh (kept on the cluster, not in git): vLLM request logs, job logs
+# with progress bars, copies of the model runs with their answer caches. The evidence stays in git: SUMMARY.txt,
+# run_all.log, jobs.txt, recompute_compare.csv and the comparison tables.
+results/rerun_*_all*/logs/
+results/rerun_*_tier1*/logs/
+results/rerun_*_tier2*/logs/
+results/rerun_*/tier2/runs/
+results/rerun_*/tier2/collected/
+results/rerun_*/recompute_logs/

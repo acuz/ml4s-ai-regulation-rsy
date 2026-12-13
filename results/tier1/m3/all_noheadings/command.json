@@ -1,0 +1,11 @@
+{
+ "command": "PYTHONPATH=src python scripts/tier1/validate_grid_all.py ",
+ "run": "data/processed/m3/all_notitles",
+ "config": "mpnet+gc_kmeans_k12",
+ "rule": "A9 (validate_grid.py), cosine >= 0.5",
+ "seeds": [
+  0,
+  1,
+  2
+ ]
+}

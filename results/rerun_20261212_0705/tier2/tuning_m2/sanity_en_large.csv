@@ -1,0 +1,6 @@
+kind,hypothesis,expected,entailm,neutral,contrad,ok
+general,A person is playing music.,entailment,0.993,0.006,0.001,True
+general,Nobody is playing an instrument.,contradiction,0.0,0.0,1.0,True
+general,The man is a famous singer.,neutral,0.0,0.999,0.0,True
+legal,Providers are required to report incidents.,entailment,0.973,0.026,0.002,True
+legal,A fine can be imposed.,entailment,0.992,0.007,0.001,True

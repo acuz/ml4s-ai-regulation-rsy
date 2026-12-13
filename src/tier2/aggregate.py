@@ -63,6 +63,11 @@ def jurisdiction_scores(inst: pd.DataFrame, instruments: dict, w_axes=(1, 1, 1),
                         italy_with_eu: bool = False) -> pd.DataFrame:
     ws, wb, we = w_axes
     t = inst.copy()
+    # codebook law_level_backstop, applied at aggregation (changelog 2026-12-11): a cell with a binding duty
+    # (strength >= 2) gets at least the instrument's general enforcement. Identical for scores that already
+    # applied it per provision (max of max), as in scripts/tier2/index_and_stri.py.
+    law = t.instrument_id.map(lambda i: int(instruments[i]["general_enforcement"]))
+    t["enforcement"] = np.where(t.strength >= 2, np.maximum(t.enforcement, law), t.enforcement)
     t["score"] = (ws * t.strength + wb * t.breadth + we * t.enforcement) / (3 * (ws + wb + we))
     weight = {**BINDING_WEIGHT, "soft": soft_weight, "proposal": soft_weight}
     t["jurisdiction"] = t.instrument_id.map(lambda i: instruments[i]["jurisdiction"])
@@ -70,7 +75,9 @@ def jurisdiction_scores(inst: pd.DataFrame, instruments: dict, w_axes=(1, 1, 1),
     t["weighted"] = t.score * t.weight
     if italy_with_eu:
         t = pd.concat([t, t[t.jurisdiction == "EU"].assign(jurisdiction="Italy")])
-    best = t.sort_values("weighted", ascending=False).groupby(["jurisdiction", "dimension"]).head(1)
+    # ties (same weighted score) go to the first instrument id, so that the per-axis columns are reproducible
+    best = (t.sort_values(["weighted", "instrument_id"], ascending=[False, True], kind="mergesort")
+            .groupby(["jurisdiction", "dimension"]).head(1))
     return best.rename(columns={"weighted": "score_weighted"}).sort_values(["jurisdiction", "dimension"])
 
 

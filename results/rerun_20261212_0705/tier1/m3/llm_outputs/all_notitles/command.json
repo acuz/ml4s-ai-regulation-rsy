@@ -1,0 +1,5 @@
+{
+ "command": "python scripts/tier1/export_llm_outputs.py --run data/processed/m3/all_notitles --cfg mpnet+gc_kmeans_k12 --ollama-tag qwen2.5:7b --out results/rerun_20261212_0705/tier1/m3/llm_outputs/all_notitles",
+ "seed": 0,
+ "git_commit": "adbb93337da6da095475514d8e96cec119b876a8"
+}

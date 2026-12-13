@@ -11,25 +11,29 @@ import itertools
 import json
 import os
 import shutil
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src"))
 
-# src/data.py calls the macOS tool `memory_pressure` before loading a model; on Linux (Kuma, Colab) we provide
-# a stand-in on PATH, as the Tier 1 notebook does, instead of editing the Tier 1 code.
-if shutil.which("memory_pressure") is None:
+ROOT = Path(__file__).resolve().parents[2]
+SEED = 0
+
+
+def provide_memory_pressure() -> None:
+    """Put a stand-in for the macOS tool `memory_pressure` on PATH when it is missing (Linux: Kuma, Colab).
+
+    src/data.py check_resources() calls it before loading a model; the Tier 1 notebook does the same, so the Tier 1
+    code is not edited. Call it in main() of a script that loads a model through src/ (build_runs, baselines).
+    """
+    if shutil.which("memory_pressure") is not None:
+        return
     shim = Path(os.environ.get("TMPDIR", "/tmp")) / f"mp_shim_{os.getuid() if hasattr(os, 'getuid') else 0}"
     shim.mkdir(parents=True, exist_ok=True)
     (shim / "memory_pressure").write_text('#!/bin/sh\necho "System-wide memory free percentage: 50%"\n')
     (shim / "memory_pressure").chmod(0o755)
     os.environ["PATH"] = f"{shim}{os.pathsep}{os.environ['PATH']}"
-
-SEED = 0
 
 
 def out_file(path: Path, force: bool = False) -> Path:
@@ -39,6 +43,33 @@ def out_file(path: Path, force: bool = False) -> Path:
         raise SystemExit(f"{path} exists: not overwritten (choose a new --out folder or pass --force)")
     path.parent.mkdir(parents=True, exist_ok=True)
     return path
+
+
+def tracked_in_git(path: Path) -> bool:
+    """True if `path` is a file committed in this repository (`git ls-files`). False without git (copied folder)."""
+    import subprocess
+    try:
+        rel = Path(path).resolve().relative_to(ROOT)
+        r = subprocess.run(["git", "-C", str(ROOT), "ls-files", "--error-unmatch", str(rel)],
+                           capture_output=True, text=True)
+    except (OSError, ValueError):
+        return False
+    return r.returncode == 0
+
+
+def may_rebuild(path: Path, force: bool = False) -> bool:
+    """Rule for the rebuilt Tier 1 inputs (corpus, embeddings, clusters under data/processed/tier1/rebuild/):
+    - missing file                -> built;
+    - existing file NOT in git    -> rebuilt (a local copy: the code in the repo is the reference);
+    - existing file in git        -> kept, unless --force (a committed input is never replaced by accident)."""
+    path = Path(path)
+    if not path.exists() or not tracked_in_git(path):
+        return True
+    if force:
+        print(f"rebuilt {path} (in git, --force given)")
+        return True
+    print(f"kept {path} (in git; pass --force to rebuild it)")
+    return False
 
 
 def write_run_info(target: Path, argv: list[str], extra: dict | None = None):

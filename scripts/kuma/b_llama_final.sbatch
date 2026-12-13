@@ -1,10 +1,13 @@
 #!/bin/bash
-# Llama final run with the CURRENT shared prompt of the team (Sara's code in ~/cs433/ml4s-A, updated from main).
-# Same steps as part 2 of b_final.sbatch, under a new try name: her code refuses to resume a try whose prompt
-# files changed, so every prompt version gets its own folder (nothing is overwritten).
+# Llama 3.1 8B final run with the frozen shared prompt (try5, codebook 2026-12-05). From anywhere on Kuma:
+#     sbatch ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/b_llama_final.sbatch
+#     sbatch --export=ALL,TIER2_VERSION=v2 ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/b_llama_final.sbatch   (v2 rules; default v3)
+#     sbatch --export=ALL,LLAMA_TRY=<new name> scripts/kuma/b_llama_final.sbatch   (another prompt version)
+# Same steps as part 2 of b_final.sbatch, under its own try name: src/tier2/llm_runs.py refuses to resume a try
+# whose prompt files changed, so every prompt version gets its own folder (nothing is overwritten).
 #   TEST side + full provisions.csv: all/scores_llama.csv, all/scores_llama_original.csv,
-#   validation inputs, V5 variants, V10 originals, her validate.py.
-#      sbatch --export=ALL,LLAMA_TRY=llama_bf16_try5_final ~/cs433/ml4s-ai-regulation-rsy/scripts/kuma/b_llama_final.sbatch
+#   validation inputs, V5 variants, V10 originals, src/tier2/validate.py.
+# Output: data/processed/tier2/llm_tries/llama/test/<try>/ ; committed copy: results/tier2/llama_try5/.
 #SBATCH --job-name=cs433-b-llama-final
 #SBATCH --partition=l40s
 #SBATCH --qos=academic
@@ -14,22 +17,22 @@
 #SBATCH --output=/home/%u/cs433/logs/%x-%j.out
 #SBATCH --account=cs-433
 set -euo pipefail
-source "$HOME/cs433/ml4s-ai-regulation-rsy/scripts/kuma/env.sh"
+PROJ="${PROJ:-$HOME/cs433/ml4s-ai-regulation-rsy}"   # the repository on Kuma
+source "$PROJ/scripts/kuma/env.sh"      # venv, model caches, logs, cd to the repository
 export HF_HUB_OFFLINE=1
-export A_REPO="$HOME/cs433/ml4s-A"
-T="$A_REPO/data/processed/tier2"
-P="$T/provisions_v3/provisions.csv"
-TRY="${LLAMA_TRY:-llama_bf16_try5_final}"
-for f in "$P" "$T/validation_inputs/counterfactuals.csv" "$T/split_v1/split.csv"; do
+P="$T2/provisions_v3/provisions.csv"
+TRY="${LLAMA_TRY:-llama_bf16_try5_final$VSUF${OUTTAG:-}}"   # v3 runs: llama_bf16_try5_final_v3; OUTTAG: run_all.sh
+for f in "$P" "$T2/validation_inputs/counterfactuals.csv" "$T2/split_v1/split.csv"; do
   [ -e "$f" ] || { echo "missing $f"; exit 1; }
 done
 python -c "import torch, sys; ok = torch.cuda.is_available(); print('GPU visible:', ok); sys.exit(0 if ok else 'no GPU')"
-echo "provisions md5: $(md5sum "$P" | cut -c1-32)   (Sara's file: cd890295f86e406894516eee6b259b58)"
+echo "commit: $(git rev-parse HEAD) | scoring version: $TIER2_VERSION"
+echo "provisions md5: $(md5sum "$P" | cut -c1-32)   (final file: cd890295f86e406894516eee6b259b58)"
 echo "prompt version (last codebook changelog lines):"
-grep -n "^# 2026-" "$A_REPO/docs/tier2/codebook.yaml" | tail -3
-grep -q '"duty"' "$A_REPO/docs/tier2/codebook.yaml" && echo "  -> prompt try4/try5 (topic, duty, who)" || echo "  -> WARNING: old prompt v1.0, update ~/cs433/ml4s-A first"
+grep -n "^# 2026-" docs/tier2/codebook.yaml | tail -3
+grep -q '"duty"' docs/tier2/codebook.yaml && echo "  -> prompt try4/try5 (topic, duty, who)" || echo "  -> WARNING: not the frozen prompt try5"
 echo "=== Llama, try $TRY"
-python "$HOME/cs433/ml4s-ai-regulation-rsy/scripts/kuma/llm_vllm_a.py" --method llama \
-    --split "$T/split_v1" --side test --root "$T/llm_tries/llama" --try "$TRY" \
+python scripts/kuma/llm_vllm_a.py --method llama \
+    --split "$T2/split_v1" --side test --root "$T2/llm_tries/llama" --try "$TRY" \
     --full-provisions "$P" --steps main,inputs,v5,v10,validate
-echo "done: $T/llm_tries/llama/test/$TRY/all/scores_llama.csv (+ _original.csv, validation_report/)"
+echo "done: $T2/llm_tries/llama/test/$TRY/all/scores_llama.csv (+ _original.csv, validation_report/)"

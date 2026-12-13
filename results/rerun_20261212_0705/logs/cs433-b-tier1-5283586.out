@@ -1,0 +1,148 @@
+commit: adbb93337da6da095475514d8e96cec119b876a8 | results -> results/rerun_20261212_0705/tier1
+=== B2 check: raw texts = our version (SHA-256)
+
+22 / 24 texts present with the expected SHA-256
+  HASH DIFFERS  KR_AIBASIC_2026      data/national_laws/korea/KR_AI_Basic_Act_current_Law21311_eff2026-07-21_ko_lawgokr.pdf
+                expected 82c21381cbdbc71764bd40c7618d8ff89ba52851239e4fd0952421b714cf2289
+                got      3b79c73c13ab7b5868cbdbe5e678a33d3e41ae5035d47f4f2f2e8f05d51d5b79
+                (the site may serve a newer version: keep ours from the shared folder)
+  HASH DIFFERS  JP_AIPROMO_2025      data/national_laws/japan/JP_AI_Promotion_Act_2025_Act53_en_MOJ_JLT.pdf
+                expected 6ae78a431758e83e5f449babc4509e164f033ec7312b36424473542686a0d631
+                got      fb22a4bdc9be31fbce44ec7c3cb79de9cfa9806b30d84438f890c2442731ce2c
+                (the site may serve a newer version: keep ours from the shared folder)
+!! some raw texts differ or are missing (the saved corpus is used)
+=== inputs without headings (final corpus: 3,778 units)
+raw law texts missing for 1 texts (jp_ai_promotion_act_2025): using the saved final corpus data/processed/m3/laws_nohead/corpus.csv
+laws: 3778 units (copy of data/processed/m3/laws_nohead/corpus.csv)
+Batches:   0%|          | 0/119 [00:00<?, ?it/s]Batches:   1%|          | 1/119 [00:01<03:03,  1.56s/it]Batches:   2%|▏         | 2/119 [00:01<01:25,  1.37it/s]Batches:   3%|▎         | 3/119 [00:01<00:53,  2.16it/s]Batches:   3%|▎         | 4/119 [00:01<00:37,  3.04it/s]Batches:   4%|▍         | 5/119 [00:02<00:29,  3.84it/s]Batches:   5%|▌         | 6/119 [00:02<00:23,  4.80it/s]Batches:   7%|▋         | 8/119 [00:02<00:16,  6.67it/s]Batches:   8%|▊         | 10/119 [00:02<00:13,  8.30it/s]Batches:  10%|█         | 12/119 [00:02<00:10,  9.85it/s]Batches:  12%|█▏        | 14/119 [00:02<00:09, 10.75it/s]Batches:  13%|█▎        | 16/119 [00:02<00:08, 12.03it/s]Batches:  15%|█▌        | 18/119 [00:03<00:07, 13.46it/s]Batches:  17%|█▋        | 20/119 [00:03<00:07, 13.35it/s]Batches:  18%|█▊        | 22/119 [00:03<00:06, 14.37it/s]Batches:  21%|██        | 25/119 [00:03<00:05, 16.41it/s]Batches:  24%|██▎       | 28/119 [00:03<00:05, 17.92it/s]Batches:  25%|██▌       | 30/119 [00:03<00:04, 18.19it/s]Batches:  28%|██▊       | 33/119 [00:03<00:04, 20.35it/s]Batches:  30%|███       | 36/119 [00:03<00:03, 22.19it/s]Batches:  33%|███▎      | 39/119 [00:04<00:03, 23.34it/s]Batches:  35%|███▌      | 42/119 [00:04<00:03, 24.88it/s]Batches:  38%|███▊      | 45/119 [00:04<00:02, 25.02it/s]Batches:  40%|████      | 48/119 [00:04<00:02, 23.74it/s]Batches:  43%|████▎     | 51/119 [00:04<00:02, 23.67it/s]Batches:  45%|████▌     | 54/119 [00:04<00:02, 24.14it/s]Batches:  48%|████▊     | 57/119 [00:04<00:02, 25.56it/s]Batches:  50%|█████     | 60/119 [00:04<00:02, 25.58it/s]Batches:  54%|█████▍    | 64/119 [00:05<00:01, 28.53it/s]Batches:  56%|█████▋    | 67/119 [00:05<00:01, 28.84it/s]Batches:  60%|█████▉    | 71/119 [00:05<00:01, 31.06it/s]Batches:  63%|██████▎   | 75/119 [00:05<00:01, 31.99it/s]Batches:  66%|██████▋   | 79/119 [00:05<00:01, 32.42it/s]Batches:  71%|███████   | 84/119 [00:05<00:00, 35.38it/s]Batches:  74%|███████▍  | 88/119 [00:05<00:00, 36.05it/s]Batches:  78%|███████▊  | 93/119 [00:05<00:00, 37.91it/s]Batches:  82%|████████▏ | 97/119 [00:05<00:00, 35.03it/s]Batches:  85%|████████▍ | 101/119 [00:06<00:00, 35.00it/s]Batches:  89%|████████▉ | 106/119 [00:06<00:00, 37.86it/s]Batches:  93%|█████████▎| 111/119 [00:06<00:00, 39.18it/s]Batches:  97%|█████████▋| 115/119 [00:06<00:00, 39.17it/s]Batches: 100%|██████████| 119/119 [00:06<00:00, 36.97it/s]Batches: 100%|██████████| 119/119 [00:06<00:00, 18.23it/s]
+laws mpnet (3778, 768)
+Batches:   0%|          | 0/119 [00:00<?, ?it/s]Batches:   1%|          | 1/119 [00:00<00:33,  3.52it/s]Batches:   3%|▎         | 3/119 [00:00<00:17,  6.47it/s]Batches:   4%|▍         | 5/119 [00:00<00:14,  8.03it/s]Batches:   6%|▌         | 7/119 [00:00<00:11,  9.75it/s]Batches:   8%|▊         | 9/119 [00:00<00:09, 11.27it/s]Batches:   9%|▉         | 11/119 [00:01<00:08, 12.85it/s]Batches:  11%|█         | 13/119 [00:01<00:07, 14.19it/s]Batches:  13%|█▎        | 15/119 [00:01<00:06, 15.01it/s]Batches:  15%|█▌        | 18/119 [00:01<00:05, 16.88it/s]Batches:  17%|█▋        | 20/119 [00:01<00:05, 16.96it/s]Batches:  18%|█▊        | 22/119 [00:01<00:05, 17.69it/s]Batches:  21%|██        | 25/119 [00:01<00:04, 19.62it/s]Batches:  24%|██▎       | 28/119 [00:01<00:04, 21.06it/s]Batches:  26%|██▌       | 31/119 [00:02<00:04, 21.82it/s]Batches:  29%|██▊       | 34/119 [00:02<00:03, 23.85it/s]Batches:  32%|███▏      | 38/119 [00:02<00:03, 25.64it/s]Batches:  35%|███▌      | 42/119 [00:02<00:02, 27.41it/s]Batches:  38%|███▊      | 45/119 [00:02<00:02, 27.64it/s]Batches:  40%|████      | 48/119 [00:02<00:02, 26.94it/s]Batches:  43%|████▎     | 51/119 [00:02<00:02, 26.93it/s]Batches:  45%|████▌     | 54/119 [00:02<00:02, 27.43it/s]Batches:  49%|████▊     | 58/119 [00:03<00:02, 27.89it/s]Batches:  52%|█████▏    | 62/119 [00:03<00:01, 30.26it/s]Batches:  55%|█████▌    | 66/119 [00:03<00:01, 31.84it/s]Batches:  59%|█████▉    | 70/119 [00:03<00:01, 32.85it/s]Batches:  63%|██████▎   | 75/119 [00:03<00:01, 34.53it/s]Batches:  66%|██████▋   | 79/119 [00:03<00:01, 34.91it/s]Batches:  71%|███████   | 84/119 [00:03<00:00, 37.70it/s]Batches:  75%|███████▍  | 89/119 [00:03<00:00, 38.97it/s]Batches:  79%|███████▉  | 94/119 [00:03<00:00, 40.07it/s]Batches:  83%|████████▎ | 99/119 [00:04<00:00, 37.54it/s]Batches:  87%|████████▋ | 104/119 [00:04<00:00, 38.84it/s]Batches:  92%|█████████▏| 109/119 [00:04<00:00, 40.92it/s]Batches:  96%|█████████▌| 114/119 [00:04<00:00, 41.56it/s]Batches: 100%|██████████| 119/119 [00:04<00:00, 26.37it/s]
+laws bge (3778, 768)
+Batches:   0%|          | 0/119 [00:00<?, ?it/s]Batches:   2%|▏         | 2/119 [00:00<00:10, 10.74it/s]Batches:   3%|▎         | 4/119 [00:00<00:11,  9.84it/s]Batches:   4%|▍         | 5/119 [00:00<00:11,  9.69it/s]Batches:   6%|▌         | 7/119 [00:00<00:09, 11.25it/s]Batches:   8%|▊         | 9/119 [00:00<00:08, 12.55it/s]Batches:   9%|▉         | 11/119 [00:00<00:07, 13.78it/s]Batches:  11%|█         | 13/119 [00:01<00:07, 14.92it/s]Batches:  13%|█▎        | 15/119 [00:01<00:06, 15.53it/s]Batches:  15%|█▌        | 18/119 [00:01<00:05, 17.28it/s]Batches:  17%|█▋        | 20/119 [00:01<00:05, 17.27it/s]Batches:  18%|█▊        | 22/119 [00:01<00:05, 17.94it/s]Batches:  21%|██        | 25/119 [00:01<00:04, 19.74it/s]Batches:  24%|██▎       | 28/119 [00:01<00:04, 21.13it/s]Batches:  26%|██▌       | 31/119 [00:01<00:04, 21.86it/s]Batches:  29%|██▊       | 34/119 [00:01<00:03, 23.63it/s]Batches:  31%|███       | 37/119 [00:02<00:03, 25.23it/s]Batches:  34%|███▎      | 40/119 [00:02<00:03, 26.22it/s]Batches:  36%|███▌      | 43/119 [00:02<00:02, 26.87it/s]Batches:  39%|███▉      | 47/119 [00:02<00:02, 26.53it/s]Batches:  43%|████▎     | 51/119 [00:02<00:02, 27.13it/s]Batches:  45%|████▌     | 54/119 [00:02<00:02, 27.60it/s]Batches:  49%|████▊     | 58/119 [00:02<00:02, 27.91it/s]Batches:  52%|█████▏    | 62/119 [00:02<00:01, 30.20it/s]Batches:  55%|█████▌    | 66/119 [00:03<00:01, 31.61it/s]Batches:  59%|█████▉    | 70/119 [00:03<00:01, 32.46it/s]Batches:  63%|██████▎   | 75/119 [00:03<00:01, 34.24it/s]Batches:  66%|██████▋   | 79/119 [00:03<00:01, 34.84it/s]Batches:  71%|███████   | 84/119 [00:03<00:00, 37.43it/s]Batches:  74%|███████▍  | 88/119 [00:03<00:00, 37.99it/s]Batches:  78%|███████▊  | 93/119 [00:03<00:00, 39.80it/s]Batches:  82%|████████▏ | 97/119 [00:03<00:00, 37.55it/s]Batches:  85%|████████▍ | 101/119 [00:03<00:00, 37.29it/s]Batches:  89%|████████▉ | 106/119 [00:04<00:00, 39.86it/s]Batches:  93%|█████████▎| 111/119 [00:04<00:00, 41.19it/s]Batches:  97%|█████████▋| 116/119 [00:04<00:00, 41.79it/s]Batches: 100%|██████████| 119/119 [00:04<00:00, 27.31it/s]
+laws e5 (3778, 768)
+mpnet_kmeans_k12: done
+mpnet_ward_km_k12: done
+mpnet_hdbscan_k12: done
+bge_kmeans_k12: done
+bge_ward_km_k12: done
+bge_hdbscan_k12: done
+e5_kmeans_k12: done
+e5_ward_km_k12: done
+e5_hdbscan_k12: done
+=== inputs with headings (first iteration: 3,996 units, saved corpus)
+laws: 3996 units (copy of data/processed/m3/laws/corpus.csv)
+Batches:   0%|          | 0/125 [00:00<?, ?it/s]Batches:   1%|          | 1/125 [00:00<00:41,  3.01it/s]Batches:   2%|▏         | 2/125 [00:00<00:27,  4.52it/s]Batches:   2%|▏         | 3/125 [00:00<00:21,  5.65it/s]Batches:   3%|▎         | 4/125 [00:00<00:18,  6.44it/s]Batches:   4%|▍         | 5/125 [00:00<00:17,  6.69it/s]Batches:   5%|▍         | 6/125 [00:00<00:15,  7.51it/s]Batches:   6%|▋         | 8/125 [00:01<00:13,  8.78it/s]Batches:   8%|▊         | 10/125 [00:01<00:11,  9.91it/s]Batches:  10%|▉         | 12/125 [00:01<00:10, 10.58it/s]Batches:  11%|█         | 14/125 [00:01<00:09, 11.38it/s]Batches:  13%|█▎        | 16/125 [00:01<00:09, 10.97it/s]Batches:  14%|█▍        | 18/125 [00:02<00:09, 10.97it/s]Batches:  16%|█▌        | 20/125 [00:02<00:08, 12.72it/s]Batches:  18%|█▊        | 22/125 [00:02<00:08, 12.01it/s]Batches:  19%|█▉        | 24/125 [00:02<00:08, 12.45it/s]Batches:  21%|██        | 26/125 [00:02<00:07, 14.06it/s]Batches:  22%|██▏       | 28/125 [00:02<00:06, 15.29it/s]Batches:  24%|██▍       | 30/125 [00:02<00:05, 16.29it/s]Batches:  26%|██▋       | 33/125 [00:02<00:04, 18.49it/s]Batches:  29%|██▉       | 36/125 [00:03<00:04, 20.47it/s]Batches:  31%|███       | 39/125 [00:03<00:04, 19.41it/s]Batches:  34%|███▍      | 43/125 [00:03<00:03, 22.05it/s]Batches:  37%|███▋      | 46/125 [00:03<00:03, 22.88it/s]Batches:  40%|████      | 50/125 [00:03<00:02, 25.12it/s]Batches:  42%|████▏     | 53/125 [00:03<00:02, 24.80it/s]Batches:  45%|████▍     | 56/125 [00:03<00:02, 25.58it/s]Batches:  47%|████▋     | 59/125 [00:03<00:02, 25.09it/s]Batches:  50%|█████     | 63/125 [00:04<00:02, 26.53it/s]Batches:  54%|█████▎    | 67/125 [00:04<00:02, 28.96it/s]Batches:  56%|█████▌    | 70/125 [00:04<00:01, 28.92it/s]Batches:  59%|█████▉    | 74/125 [00:04<00:01, 30.88it/s]Batches:  62%|██████▏   | 78/125 [00:04<00:01, 31.75it/s]Batches:  66%|██████▌   | 82/125 [00:04<00:01, 31.58it/s]Batches:  69%|██████▉   | 86/125 [00:04<00:01, 32.96it/s]Batches:  73%|███████▎  | 91/125 [00:04<00:00, 34.80it/s]Batches:  77%|███████▋  | 96/125 [00:05<00:00, 36.61it/s]Batches:  80%|████████  | 100/125 [00:05<00:00, 36.63it/s]Batches:  84%|████████▍ | 105/125 [00:05<00:00, 39.26it/s]Batches:  87%|████████▋ | 109/125 [00:05<00:00, 38.78it/s]Batches:  91%|█████████ | 114/125 [00:05<00:00, 39.64it/s]Batches:  94%|█████████▍| 118/125 [00:05<00:00, 39.36it/s]Batches:  98%|█████████▊| 123/125 [00:05<00:00, 39.83it/s]Batches: 100%|██████████| 125/125 [00:05<00:00, 21.90it/s]
+laws mpnet (3996, 768)
+Batches:   0%|          | 0/125 [00:00<?, ?it/s]Batches:   1%|          | 1/125 [00:00<00:15,  7.83it/s]Batches:   2%|▏         | 2/125 [00:00<00:13,  8.95it/s]Batches:   3%|▎         | 4/125 [00:00<00:11, 10.31it/s]Batches:   5%|▍         | 6/125 [00:00<00:11, 10.54it/s]Batches:   6%|▋         | 8/125 [00:00<00:09, 11.71it/s]Batches:   8%|▊         | 10/125 [00:00<00:08, 12.91it/s]Batches:  10%|▉         | 12/125 [00:00<00:08, 13.75it/s]Batches:  11%|█         | 14/125 [00:01<00:07, 14.65it/s]Batches:  13%|█▎        | 16/125 [00:01<00:08, 13.49it/s]Batches:  14%|█▍        | 18/125 [00:01<00:08, 13.03it/s]Batches:  17%|█▋        | 21/125 [00:01<00:07, 13.61it/s]Batches:  19%|█▉        | 24/125 [00:01<00:06, 15.74it/s]Batches:  22%|██▏       | 27/125 [00:01<00:05, 17.81it/s]Batches:  23%|██▎       | 29/125 [00:02<00:05, 18.30it/s]Batches:  26%|██▌       | 32/125 [00:02<00:04, 20.10it/s]Batches:  28%|██▊       | 35/125 [00:02<00:04, 21.92it/s]Batches:  30%|███       | 38/125 [00:02<00:03, 21.90it/s]Batches:  34%|███▎      | 42/125 [00:02<00:03, 24.94it/s]Batches:  36%|███▌      | 45/125 [00:02<00:03, 25.40it/s]Batches:  39%|███▉      | 49/125 [00:02<00:02, 27.52it/s]Batches:  42%|████▏     | 52/125 [00:02<00:02, 27.85it/s]Batches:  44%|████▍     | 55/125 [00:02<00:02, 28.03it/s]Batches:  46%|████▋     | 58/125 [00:03<00:02, 28.04it/s]Batches:  50%|████▉     | 62/125 [00:03<00:02, 29.75it/s]Batches:  53%|█████▎    | 66/125 [00:03<00:01, 31.18it/s]Batches:  56%|█████▌    | 70/125 [00:03<00:01, 31.60it/s]Batches:  59%|█████▉    | 74/125 [00:03<00:03, 14.93it/s]Batches:  62%|██████▏   | 78/125 [00:04<00:02, 18.31it/s]Batches:  66%|██████▌   | 82/125 [00:04<00:02, 21.40it/s]Batches:  69%|██████▉   | 86/125 [00:04<00:01, 24.84it/s]Batches:  73%|███████▎  | 91/125 [00:04<00:01, 28.97it/s]Batches:  77%|███████▋  | 96/125 [00:04<00:00, 32.48it/s]Batches:  80%|████████  | 100/125 [00:04<00:00, 34.17it/s]Batches:  84%|████████▍ | 105/125 [00:04<00:00, 37.67it/s]Batches:  88%|████████▊ | 110/125 [00:04<00:00, 38.50it/s]Batches:  92%|█████████▏| 115/125 [00:04<00:00, 40.58it/s]Batches:  96%|█████████▌| 120/125 [00:05<00:00, 40.80it/s]Batches: 100%|██████████| 125/125 [00:05<00:00, 42.70it/s]Batches: 100%|██████████| 125/125 [00:05<00:00, 23.94it/s]
+laws bge (3996, 768)
+Batches:   0%|          | 0/125 [00:00<?, ?it/s]Batches:   1%|          | 1/125 [00:00<00:14,  8.36it/s]Batches:   2%|▏         | 2/125 [00:00<00:13,  9.22it/s]Batches:   3%|▎         | 4/125 [00:00<00:11, 10.50it/s]Batches:   5%|▍         | 6/125 [00:00<00:11, 10.67it/s]Batches:   6%|▋         | 8/125 [00:00<00:09, 11.81it/s]Batches:   8%|▊         | 10/125 [00:00<00:08, 13.00it/s]Batches:  10%|▉         | 12/125 [00:00<00:08, 13.79it/s]Batches:  11%|█         | 14/125 [00:01<00:07, 14.60it/s]Batches:  13%|█▎        | 16/125 [00:01<00:08, 13.41it/s]Batches:  14%|█▍        | 18/125 [00:01<00:08, 12.96it/s]Batches:  17%|█▋        | 21/125 [00:01<00:07, 13.42it/s]Batches:  19%|█▉        | 24/125 [00:01<00:06, 15.55it/s]Batches:  22%|██▏       | 27/125 [00:01<00:05, 17.63it/s]Batches:  23%|██▎       | 29/125 [00:02<00:05, 18.12it/s]Batches:  26%|██▌       | 32/125 [00:02<00:04, 19.98it/s]Batches:  28%|██▊       | 35/125 [00:02<00:04, 21.84it/s]Batches:  30%|███       | 38/125 [00:02<00:03, 21.80it/s]Batches:  34%|███▎      | 42/125 [00:02<00:03, 24.71it/s]Batches:  36%|███▌      | 45/125 [00:02<00:03, 25.09it/s]Batches:  39%|███▉      | 49/125 [00:02<00:02, 27.27it/s]Batches:  42%|████▏     | 52/125 [00:02<00:02, 27.70it/s]Batches:  44%|████▍     | 55/125 [00:02<00:02, 27.83it/s]Batches:  46%|████▋     | 58/125 [00:03<00:02, 27.69it/s]Batches:  50%|████▉     | 62/125 [00:03<00:02, 29.54it/s]Batches:  53%|█████▎    | 66/125 [00:03<00:01, 31.13it/s]Batches:  56%|█████▌    | 70/125 [00:03<00:01, 31.69it/s]Batches:  59%|█████▉    | 74/125 [00:03<00:01, 33.38it/s]Batches:  62%|██████▏   | 78/125 [00:03<00:01, 34.21it/s]Batches:  66%|██████▌   | 82/125 [00:03<00:01, 34.16it/s]Batches:  69%|██████▉   | 86/125 [00:03<00:01, 35.37it/s]Batches:  73%|███████▎  | 91/125 [00:03<00:00, 37.08it/s]Batches:  77%|███████▋  | 96/125 [00:04<00:00, 38.62it/s]Batches:  80%|████████  | 100/125 [00:04<00:00, 38.75it/s]Batches:  84%|████████▍ | 105/125 [00:04<00:00, 41.40it/s]Batches:  88%|████████▊ | 110/125 [00:04<00:00, 40.93it/s]Batches:  92%|█████████▏| 115/125 [00:04<00:00, 41.99it/s]Batches:  96%|█████████▌| 120/125 [00:04<00:00, 41.59it/s]Batches: 100%|██████████| 125/125 [00:04<00:00, 43.07it/s]Batches: 100%|██████████| 125/125 [00:04<00:00, 26.15it/s]
+laws e5 (3996, 768)
+mpnet_kmeans_k12: done
+mpnet_ward_km_k12: done
+mpnet_hdbscan_k12: done
+bge_kmeans_k12: done
+bge_ward_km_k12: done
+bge_hdbscan_k12: done
+e5_kmeans_k12: done
+e5_ward_km_k12: done
+e5_hdbscan_k12: done
+mpnet_kmeans_k23: done
+=== B3 corpus counts
+         corpus  level          group  units  share_units  words  mean_words  median_words  texts
+laws_noheadings corpus            all   3778       1.0000 304307        80.5          62.0     24
+laws_noheadings  genre            law   3778       1.0000 304307        80.5          62.0     24
+laws_noheadings   bloc           Asia    257       0.0680  16435        63.9          54.0      4
+laws_noheadings   bloc             EU   1828       0.4839 156589        85.7          66.5      7
+laws_noheadings   bloc  International    822       0.2176  73404        89.3          66.0      8
+laws_noheadings   bloc Other national    332       0.0879  21399        64.5          58.0      2
+laws_noheadings   bloc             US    539       0.1427  36480        67.7          58.0      3
+  laws_headings corpus            all   3996       1.0000 311760        78.0          60.0     24
+  laws_headings  genre            law   3996       1.0000 311760        78.0          60.0     24
+  laws_headings   bloc           Asia    267       0.0668  17175        64.3          54.0      4
+  laws_headings   bloc             EU   1895       0.4742 158399        83.6          64.0      7
+  laws_headings   bloc  International    860       0.2152  73700        85.7          63.0      8
+  laws_headings   bloc Other national    347       0.0868  22248        64.1          58.0      2
+  laws_headings   bloc             US    627       0.1569  40238        64.2          51.0      3
+=== B4 clustering stability with std over 5 seeds
+            run model  method  k  seeds  stability_ari_mean  stability_ari_std  source_purity_mean  source_purity_std  largest_mean  nmi_other_models
+  laws_headings   bge hdbscan 12      5                0.46               0.07                0.45               0.02          0.17              0.50
+  laws_headings    e5 hdbscan 12      5                0.44               0.07                0.43               0.02          0.21              0.51
+  laws_headings mpnet hdbscan 12      5                0.41               0.03                0.42               0.03          0.18              0.48
+  laws_headings   bge  kmeans 12      5                0.65               0.06                0.46               0.01          0.13              0.62
+  laws_headings    e5  kmeans 12      5                0.61               0.08                0.46               0.02          0.13              0.62
+  laws_headings mpnet  kmeans 12      5                0.64               0.08                0.43               0.01          0.15              0.58
+  laws_headings mpnet  kmeans 23      3                0.50               0.04                0.46               0.01          0.08               NaN
+  laws_headings   bge ward_km 12      5                0.37               0.03                0.44               0.02          0.17              0.51
+  laws_headings    e5 ward_km 12      5                0.40               0.03                0.46               0.02          0.17              0.50
+  laws_headings mpnet ward_km 12      5                0.47               0.04                0.40               0.03          0.21              0.49
+laws_noheadings   bge hdbscan 12      5                0.45               0.03                0.45               0.04          0.18              0.53
+laws_noheadings    e5 hdbscan 12      5                0.43               0.06                0.45               0.03          0.17              0.49
+laws_noheadings mpnet hdbscan 12      5                0.48               0.03                0.44               0.02          0.16              0.48
+laws_noheadings   bge  kmeans 12      5                0.60               0.05                0.45               0.01          0.13              0.57
+laws_noheadings    e5  kmeans 12      5                0.59               0.06                0.45               0.02          0.13              0.56
+laws_noheadings mpnet  kmeans 12      5                0.64               0.08                0.43               0.01          0.16              0.54
+laws_noheadings   bge ward_km 12      5                0.38               0.04                0.42               0.02          0.18              0.50
+laws_noheadings    e5 ward_km 12      5                0.38               0.03                0.45               0.01          0.19              0.49
+laws_noheadings mpnet ward_km 12      5                0.41               0.08                0.40               0.02          0.26              0.47
+=== B5 choice of k (elbow, silhouette, k = 10 / 12 / 15)
+mpnet: done
+bge: done
+e5: done
+elbow: {'bge': 14, 'e5': 16, 'mpnet': 14} | best silhouette: {'bge': 10, 'e5': 18, 'mpnet': 4}
+model  k  seeds  cluster_ari_mean  cluster_ari_std  cluster_ari_min  cluster_ari_max  largest_share_mean  smallest_share_mean
+mpnet 10      3              0.60             0.10             0.54             0.72                0.21                 0.05
+mpnet 12      3              0.72             0.03             0.68             0.73                0.15                 0.04
+mpnet 15      3              0.67             0.02             0.64             0.69                0.10                 0.03
+  bge 10      3              0.61             0.05             0.55             0.66                0.14                 0.05
+  bge 12      3              0.60             0.04             0.56             0.64                0.14                 0.04
+  bge 15      3              0.61             0.05             0.56             0.65                0.11                 0.03
+   e5 10      3              0.68             0.01             0.68             0.70                0.14                 0.05
+   e5 12      3              0.62             0.04             0.59             0.66                0.13                 0.03
+   e5 15      3              0.61             0.03             0.59             0.65                0.10                 0.02
+=== B6 baselines in the settings of M3 (laws without headings, mpnet, k = 12, seeds 0 1 2), then the A9 grid rule
+seed 0: done
+seed 1: done
+seed 2: done
+       approach  dims_mean  found_mean  recall_mean  precision_mean  stability_ari_mean  stability_ari_std  source_purity_mean
+kmeans_keywords       12.0        3.33         0.30            0.31                0.72               0.03                0.44
+           ward       12.0        2.67         0.24            0.39                0.35               0.04                0.41
+ normative_ward       12.0        2.33         0.21            0.25                0.46               0.02                0.35
+ topics_hdbscan       12.0        2.67         0.24            0.31                0.42               0.02                0.44
+         random       12.0        1.00         0.09            0.92               -0.00               0.00                0.11
+  topdown_hleg7        7.0        4.00         0.36            0.71                 NaN                NaN                0.22
+topdown_jobin11       11.0        1.00         0.09            0.09                 NaN                NaN                0.21
+seed 0: done
+seed 1: done
+seed 2: done
+       approach  dims_mean  found_mean  recall_mean  precision_mean  stability_ari_mean  stability_ari_std  source_purity_mean
+kmeans_keywords      12.00        3.33         0.30            0.31                0.72               0.03                0.44
+           ward      12.00        2.67         0.24            0.39                0.35               0.04                0.41
+ normative_ward      12.00        2.33         0.21            0.25                0.46               0.02                0.35
+ topics_hdbscan      12.00        2.67         0.24            0.31                0.42               0.02                0.44
+         random      12.00        1.00         0.09            0.92               -0.00               0.00                0.11
+  topdown_hleg7       7.00        4.00         0.36            0.71                 NaN                NaN                0.22
+topdown_jobin11      11.00        1.00         0.09            0.09                 NaN                NaN                0.21
+          M3_r0       8.33        3.33         0.30            0.97                 NaN                NaN                 NaN
+          M3_rc      11.00        3.00         0.27            0.82                 NaN                NaN                 NaN
+          M3_r1      11.00        3.00         0.27            0.91                 NaN                NaN                 NaN
+       approach level  seeds  dims  recall  recall_min  recall_max  precision  found
+kmeans_keywords    11      3 12.00    0.36        0.27        0.45       0.31   4.00
+           ward    11      3 12.00    0.33        0.27        0.36       0.39   3.67
+ normative_ward    11      3 12.00    0.30        0.27        0.36       0.25   3.33
+ topics_hdbscan    11      3 12.00    0.30        0.27        0.36       0.31   3.33
+         random    11      3 12.00    0.18        0.18        0.18       0.92   2.00
+  topdown_hleg7    11      1  7.00    0.45        0.45        0.45       0.71   5.00
+topdown_jobin11    11      1 11.00    0.09        0.09        0.09       0.09   1.00
+          M3_r0    11      3  8.33    0.39        0.27        0.55       0.97   4.33
+          M3_rc    11      3 11.00    0.36        0.27        0.55       0.82   4.00
+          M3_r1    11      3 11.00    0.48        0.45        0.55       0.91   5.33
+
+A9 (deck, no headings, level 11): recall r0 0.39, rc 0.36, r1 0.48; precision 0.97, 0.82, 0.91
+=== B7 saved Tier 1 LLM outputs (no LLM call: copies with SHA-256)
+warning: no `ollama list` / `ollama show` output given: the model digest is not recorded
+22 files -> results/rerun_20261212_0705/tier1/m3/llm_outputs/laws_nohead
+warning: no `ollama list` / `ollama show` output given: the model digest is not recorded
+22 files -> results/rerun_20261212_0705/tier1/m3/llm_outputs/all_notitles
+=== check: the rebuilt corpus against the saved final corpus (in git)
+saved 3778 units, rebuilt 3778 units, identical texts and order: True
+done -> results/rerun_20261212_0705/tier1

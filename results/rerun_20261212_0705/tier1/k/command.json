@@ -1,0 +1,5 @@
+{
+ "command": "python scripts/tier1/choose_k.py --run data/processed/tier1/rebuild/laws --models mpnet bge e5 --out results/rerun_20261212_0705/tier1/k",
+ "seed": 0,
+ "git_commit": "adbb93337da6da095475514d8e96cec119b876a8"
+}

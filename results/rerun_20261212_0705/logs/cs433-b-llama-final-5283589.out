@@ -1,0 +1,143 @@
+GPU visible: True
+commit: adbb93337da6da095475514d8e96cec119b876a8 | scoring version: v2
+provisions md5: cd890295f86e406894516eee6b259b58   (final file: cd890295f86e406894516eee6b259b58)
+prompt version (last codebook changelog lines):
+118:# 2026-12-11 (Sara, branch a-v13-variants, after the V13 expert check; to be agreed by the group):
+140:# 2026-12-12 (Yahya, team decision of 11 Dec: v2 is the final version, v3 is done after the hand-in): items
+148:# 2026-12-12 (Yahya, later the same day): v2 and v3 are both kept in the code, chosen by one setting, so that
+  -> prompt try4/try5 (topic, duty, who)
+=== Llama, try llama_bf16_try5_final
+scoring version: v2
+INFO 12-12 08:16:17 [__init__.py:239] Automatically detected platform cuda.
+INFO 12-12 08:16:40 [config.py:717] This model supports multiple tasks: {'embed', 'generate', 'classify', 'reward', 'score'}. Defaulting to 'generate'.
+INFO 12-12 08:16:40 [config.py:2003] Chunked prefill is enabled with max_num_batched_tokens=8192.
+WARNING 12-12 08:16:40 [cuda.py:93] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+INFO 12-12 08:16:42 [core.py:58] Initializing a V1 LLM engine (v0.8.5.post1) with config: model='meta-llama/Llama-3.1-8B-Instruct', speculative_config=None, tokenizer='meta-llama/Llama-3.1-8B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=LoadFormat.AUTO, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='auto', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=meta-llama/Llama-3.1-8B-Instruct, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=True, chunked_prefill_enabled=True, use_async_output_proc=False, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"splitting_ops":[],"compile_sizes":[],"cudagraph_capture_sizes":[],"max_capture_size":0}
+WARNING 12-12 08:16:45 [utils.py:2522] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x7f134ad0e550>
+INFO 12-12 08:16:45 [parallel_state.py:1004] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0
+INFO 12-12 08:16:46 [cuda.py:221] Using Flash Attention backend on V1 engine.
+WARNING 12-12 08:16:46 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+INFO 12-12 08:16:46 [gpu_model_runner.py:1329] Starting to load model meta-llama/Llama-3.1-8B-Instruct...
+INFO 12-12 08:16:46 [weight_utils.py:265] Using model weights format ['*.safetensors', '*.bin', '*.pt']
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:05<00:15,  5.21s/it]
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:10<00:10,  5.33s/it]
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:11<00:03,  3.50s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:17<00:00,  4.14s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:17<00:00,  4.27s/it]
+
+INFO 12-12 08:17:03 [loader.py:458] Loading weights took 17.20 seconds
+INFO 12-12 08:17:03 [gpu_model_runner.py:1347] Model loading took 14.9889 GiB and 17.550524 seconds
+INFO 12-12 08:17:05 [kv_cache_utils.py:634] GPU KV cache size: 172,208 tokens
+INFO 12-12 08:17:05 [kv_cache_utils.py:637] Maximum concurrency for 8,192 tokens per request: 21.02x
+INFO 12-12 08:17:05 [core.py:159] init engine (profile, create kv cache, warmup model) took 1.49 seconds
+===== try llama_bf16_try5_final (test, reasoning=False)
+== main (test)
+llama (vllm offline meta-llama/Llama-3.1-8B-Instruct, base, text_en, reasoning=False): 1320 rows, 0 cached, 1320 to do
+INFO 12-12 08:17:05 [chat_utils.py:397] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+  256/1320  0.08 s/row, about 1 min left
+  512/1320  0.08 s/row, about 1 min left
+  768/1320  0.08 s/row, about 1 min left
+  1024/1320  0.08 s/row, about 0 min left
+  1280/1320  0.07 s/row, about 0 min left
+  1320/1320  0.08 s/row, about 0 min left
+-> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/llm_tries/llama/test/llama_bf16_try5_final/all/scores_llama.csv (1320 rows, 0.9% still invalid after retries)
+== validation inputs
+llama (vllm offline meta-llama/Llama-3.1-8B-Instruct, base, text_en, reasoning=False): 8 rows, 0 cached, 8 to do
+  8/8  1.05 s/row, about 0 min left
+-> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/llm_tries/llama/test/llama_bf16_try5_final/validation/scores_calibration.csv (8 rows, 12.5% still invalid after retries)
+llama (vllm offline meta-llama/Llama-3.1-8B-Instruct, base, text_en, reasoning=False): 159 rows, 0 cached, 159 to do
+  159/159  0.09 s/row, about 0 min left
+-> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/llm_tries/llama/test/llama_bf16_try5_final/validation/scores_controls_irrelevant.csv (159 rows, 2.5% still invalid after retries)
+llama (vllm offline meta-llama/Llama-3.1-8B-Instruct, base, text_en, reasoning=False): 554 rows, 0 cached, 554 to do
+  256/554  0.07 s/row, about 0 min left
+  512/554  0.07 s/row, about 0 min left
+  554/554  0.09 s/row, about 0 min left
+-> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/llm_tries/llama/test/llama_bf16_try5_final/validation/scores_counterfactuals.csv (554 rows, 1.4% still invalid after retries)
+== V5 variants
+llama (vllm offline meta-llama/Llama-3.1-8B-Instruct, base, text_en, reasoning=False): 68 rows, 0 cached, 68 to do
+  68/68  0.17 s/row, about 0 min left
+-> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/llm_tries/llama/test/llama_bf16_try5_final/v5/rerun/scores_llama.csv (68 rows, 4.4% still invalid after retries)
+llama (vllm offline meta-llama/Llama-3.1-8B-Instruct, reverse_fewshot, text_en, reasoning=False): 68 rows, 0 cached, 68 to do
+  68/68  0.18 s/row, about 0 min left
+-> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/llm_tries/llama/test/llama_bf16_try5_final/v5/reverse_fewshot/scores_llama.csv (68 rows, 2.9% still invalid after retries)
+llama (vllm offline meta-llama/Llama-3.1-8B-Instruct, paraphrase, text_en, reasoning=False): 68 rows, 0 cached, 68 to do
+  68/68  0.18 s/row, about 0 min left
+-> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/llm_tries/llama/test/llama_bf16_try5_final/v5/paraphrase/scores_llama.csv (68 rows, 2.9% still invalid after retries)
+== V10 originals
+llama (vllm offline meta-llama/Llama-3.1-8B-Instruct, base, text_original, reasoning=False): 275 rows, 0 cached, 275 to do
+  256/275  0.14 s/row, about 0 min left
+  275/275  0.15 s/row, about 0 min left
+-> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/llm_tries/llama/test/llama_bf16_try5_final/all/scores_llama_original.csv (275 rows, 32.0% still invalid after retries)
+== validate
+check                                                    metric   value threshold  pass
+   V1                                       share of valid rows  1.0000     100 %  True
+   V1                        provision x dimension rows missing  0.0000         0  True
+   V2                share of scores > 0 without valid evidence  0.0138     < 5 %  True
+   V3          axis scores equal to the worked examples (of 24) 22.0000     >= 20  True
+   V5             alpha strength vs paraphrase/scores_llama.csv  0.5657   >= 0.80 False
+   V5              alpha breadth vs paraphrase/scores_llama.csv  0.5450   >= 0.80 False
+   V5          alpha enforcement vs paraphrase/scores_llama.csv  0.6213   >= 0.80 False
+   V5                  alpha strength vs rerun/scores_llama.csv  0.9215   >= 0.80  True
+   V5                   alpha breadth vs rerun/scores_llama.csv  0.8672   >= 0.80  True
+   V5               alpha enforcement vs rerun/scores_llama.csv  0.8913   >= 0.80  True
+   V5        alpha strength vs reverse_fewshot/scores_llama.csv  0.6036   >= 0.80 False
+   V5         alpha breadth vs reverse_fewshot/scores_llama.csv  0.4540   >= 0.80 False
+   V5     alpha enforcement vs reverse_fewshot/scores_llama.csv  0.5800   >= 0.80 False
+   V7                     share right (all tested edits, n=356)  0.3427   >= 80 % False
+   V7                     specificity (all tested edits, n=356)  0.7725   >= 80 % False
+   V8                  share of pairs respected (breadth, n=22)  0.8182   >= 80 %  True
+   V8              share of pairs respected (enforcement, n=31)  0.9032   >= 80 %  True
+   V8                    share of pairs respected (score, n=22)  0.4545   >= 80 % False
+   V8                 share of pairs respected (strength, n=22)  0.5455   >= 80 % False
+   V9             AI Safety Reports: share strength <= 1 (n=77)  0.9870   >= 90 %  True
+   V9         irrelevant provisions judged not relevant (n=159)  0.2013   >= 90 % False
+  V11               most frequent strength level (all rows) = 0  0.5463   <= 80 %  True
+  V11    most frequent strength level (relevant rows, info) = 0  0.4477      info  None
+  V11                most frequent breadth level (all rows) = 0  0.4405   <= 80 %  True
+  V11     most frequent breadth level (relevant rows, info) = 2  0.4973      info  None
+  V11            most frequent enforcement level (all rows) = 0  0.8040   <= 80 % False
+  V11 most frequent enforcement level (relevant rows, info) = 0  0.7614      info  None
+
+V7 per transformation:
+       edited  not_relevant_before  floor_ceiling  tested  right  unchanged  wrong  mean_delta  specificity
+cf_id                                                                                                      
+CF1      79.0                  2.0           23.0    54.0  0.611      0.389  0.000      -1.222        0.759
+CF2      79.0                  2.0           36.0    41.0  0.707      0.293  0.000      -1.659        0.659
+CF3     139.0                  4.0           19.0   116.0  0.397      0.586  0.017       0.741        0.776
+CF4       7.0                  1.0            4.0     2.0  0.000      1.000  0.000       0.000        1.000
+CF5      77.0                  2.0           37.0    38.0  0.026      0.711  0.000      -0.579        0.684
+CF6     128.0                 14.0           37.0    77.0  0.065      0.688  0.000      -0.481        0.870
+CF7      31.0                  0.0           12.0    19.0  0.263      0.632  0.105       0.053        0.842
+CF8       7.0                  1.0            3.0     3.0  1.000      0.000  0.000      -2.333        0.667
+CF9       7.0                  1.0            0.0     6.0  0.000      0.500  0.000      -1.167        0.667
+-> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/llm_tries/llama/test/llama_bf16_try5_final/validation_report
+
+tests passed per try: {'llama_bf16_try5_final': '12/24'}
+                                                                      llama_bf16_try5_final
+check metric                                                threshold                      
+V1    share of valid rows                                   100 %                    1.0 ok
+      provision x dimension rows missing                    0                        0.0 ok
+V2    share of scores > 0 without valid evidence            < 5 %                 0.0138 ok
+V3    axis scores equal to the worked examples (of 24)      >= 20                   22.0 ok
+V5    alpha strength vs paraphrase/scores_llama.csv         >= 0.80             0.5657 FAIL
+      alpha breadth vs paraphrase/scores_llama.csv          >= 0.80              0.545 FAIL
+      alpha enforcement vs paraphrase/scores_llama.csv      >= 0.80             0.6213 FAIL
+      alpha strength vs rerun/scores_llama.csv              >= 0.80               0.9215 ok
+      alpha breadth vs rerun/scores_llama.csv               >= 0.80               0.8672 ok
+      alpha enforcement vs rerun/scores_llama.csv           >= 0.80               0.8913 ok
+      alpha strength vs reverse_fewshot/scores_llama.csv    >= 0.80             0.6036 FAIL
+      alpha breadth vs reverse_fewshot/scores_llama.csv     >= 0.80              0.454 FAIL
+      alpha enforcement vs reverse_fewshot/scores_llama.csv >= 0.80               0.58 FAIL
+V7    share right (all tested edits)                        >= 80 %             0.3427 FAIL
+      specificity (all tested edits)                        >= 80 %             0.7725 FAIL
+V8    share of pairs respected (breadth)                    >= 80 %               0.8182 ok
+      share of pairs respected (enforcement)                >= 80 %               0.9032 ok
+      share of pairs respected (score)                      >= 80 %             0.4545 FAIL
+      share of pairs respected (strength)                   >= 80 %             0.5455 FAIL
+V9    AI Safety Reports: share strength <= 1                >= 90 %                0.987 ok
+      irrelevant provisions judged not relevant             >= 90 %             0.2013 FAIL
+V11   most frequent strength level (all rows)               <= 80 %               0.5463 ok
+      most frequent breadth level (all rows)                <= 80 %               0.4405 ok
+      most frequent enforcement level (all rows)            <= 80 %              0.804 FAIL
+done: /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/llm_tries/llama/test/llama_bf16_try5_final/all/scores_llama.csv (+ _original.csv, validation_report/)

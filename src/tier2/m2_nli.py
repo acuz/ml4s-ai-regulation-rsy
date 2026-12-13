@@ -26,13 +26,15 @@ Outputs
   --output-probs      all probabilities (default: <output>_probs.csv), used for tuning and by C's
                       labeling function LF_nli (abstain when max entailment < 0.5)
 
-Examples
-  python m2_nli.py --input dev_sample.csv --output scores_nli_dev.csv
-  python m2_nli.py --input provisions.csv --output scores_nli.csv
-  python m2_nli.py --input provisions.csv --output scores_nli_original.csv --text-col text_original
-  python m2_nli.py --calib --output scores_nli_calib.csv                    # V3
-  python m2_nli.py --input counterfactuals.csv --output scores_nli_cf.csv   # V7
-  python m2_nli.py --input v5_sample.csv --output scores_nli_v5_para.csv --hypotheses hypotheses_paraphrased.yaml
+Examples, from the repository root (the final runs, with their frozen settings, are in scripts/kuma/b_final.sbatch)
+  T=data/processed/tier2
+  python src/tier2/m2_nli.py --input $T/provisions_v3/provisions.csv --output scores_nli.csv
+  python src/tier2/m2_nli.py --input $T/provisions_v3/provisions.csv --output scores_nli_original.csv --text-col text_original
+  python src/tier2/m2_nli.py --calib --output scores_nli_calib.csv                                     # V3
+  python src/tier2/m2_nli.py --input $T/validation_inputs/counterfactuals.csv --output scores_nli_cf.csv  # V7
+  python src/tier2/m2_nli.py --input $T/validation_inputs/v5_sample.csv --output scores_nli_v5_para.csv \
+      --cues-file src/tier2/nli_cues_paraphrased.yaml                                                   # V5 paraphrase
+The codebook defaults to docs/tier2/codebook.yaml (--codebook to change it).
 """
 from __future__ import annotations
 
@@ -46,7 +48,8 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from common import (AXES, SCORE_COLUMNS, ResumableCSV, apply_backstop, calibration_provisions,
+from tier2.scoring_version import VERSIONS, current as scoring_version, set_version
+from tier2.common import (AXES, SCORE_COLUMNS, ResumableCSV, apply_backstop, calibration_provisions,
                     clip_words, dimension_info, level_hypotheses, load_codebook, read_provisions,
                     split_sentences)
 
@@ -54,6 +57,11 @@ DEFAULT_MODEL = "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7"
 
 
 # --------------------------------------------------------------------------- the model
+
+def _version_key() -> dict:
+    """The scoring version in the settings guard, only for v3: v2 settings stay as in the runs of 7-8 Dec."""
+    return {"tier2_version": scoring_version()} if scoring_version() != "v2" else {}
+
 class NLIModel:
     """Thin wrapper: entail(premises, hypotheses) -> P(entailment) for each pair (3-class softmax)."""
 
@@ -199,7 +207,7 @@ class M2Scorer:
     def settings(self) -> dict:
         return {"model": getattr(self.model, "name", "?"), "decision": self.rule, "tau": self.tau,
                 "rel_threshold": self.rel_threshold, "prob_mode": self.prob_mode,
-                "hypotheses": self.hypotheses_name}
+                "hypotheses": self.hypotheses_name, **_version_key()}
 
     def relevance_hypothesis(self, dim: str) -> str:
         label = dimension_info(self.cb, dim)["label"]
@@ -319,7 +327,7 @@ class CueScorer:
     def settings(self) -> dict:
         return {"model": getattr(self.model, "name", "?"), "hypotheses": "cues", "cue_threshold": self.t,
                 "rel_threshold": self.rel_threshold, "prob_mode": self.prob_mode,
-                "cues": {k: self.cues[k] for k in CUE_NAMES}, "relevance": self.rel_template}
+                "cues": {k: self.cues[k] for k in CUE_NAMES}, "relevance": self.rel_template, **_version_key()}
 
     def _premises(self, text: str) -> list[str]:
         sents = split_sentences(text)
@@ -470,7 +478,10 @@ def main():
     ap.add_argument("--cues-file", help="default: nli_cues.yaml next to this script")
     ap.add_argument("--method", default="nli")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--version", choices=VERSIONS, help="scoring rules (tier2/scoring_version.py); default: "
+                    "TIER2_VERSION, else v3 (final). v3: enforcement = the provision level, law level at aggregation")
     args = ap.parse_args()
+    print("scoring version:", set_version(args.version))
 
     cb = load_codebook(args.codebook)
     df = calibration_provisions(cb, args.calib) if args.calib else read_provisions(args.input)

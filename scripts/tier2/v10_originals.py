@@ -11,13 +11,12 @@ Writes v10_summary.csv and v10_strength_differs.csv in --out (refuses to overwri
 from __future__ import annotations
 
 import argparse
-import sys
 from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-from tier2.validate import alpha  # noqa: E402
+from tier2.validate import alpha
+
 
 AXES = ("strength", "breadth", "enforcement")
 KEY = ["provision_id", "dimension"]

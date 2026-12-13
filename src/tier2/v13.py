@@ -28,7 +28,7 @@ TEXT_COLUMNS = ["rules_evidence_strength", "text_original"]
 def load(sheet: Path, key: Path) -> pd.DataFrame:
     """One row per item: the key (ids, stratum, method scores) and the expert's answers."""
     s = pd.read_excel(sheet, sheet_name="Provisions").rename(columns=SHEET_COLUMNS)
-    k = pd.read_csv(key).drop(columns=TEXT_COLUMNS)
+    k = pd.read_csv(key).drop(columns=TEXT_COLUMNS, errors="ignore")   # law text: never needed, may be absent
     d = k.merge(s[["item", *SHEET_COLUMNS.values()]], on="item", validate="one_to_one")
     assert len(d) == len(k) == len(s), "sheet and key do not have the same items"
     d["expert_relevant"] = d.expert_relevant.astype(str).str.strip().str.lower().map({"yes": True, "no": False})
@@ -39,6 +39,17 @@ def load(sheet: Path, key: Path) -> pd.DataFrame:
         d[f"expert_{ax}"] = np.where(d.expert_relevant, d[f"expert_{ax}"], 0).astype(float)
         d.loc[~d.axes_used, f"expert_{ax}"] = np.nan
     return d
+
+
+def expert_sample() -> pd.DataFrame | None:
+    """The 35 expert items with the LLM majority, or None when the sheet or its key is not here (both are in
+    results/tier2/v13_sample/; the key is rebuilt by scripts/tier2/make_v13_key.py): callers then leave their V13
+    columns empty and compute everything else."""
+    sheet, key = SAMPLE / "v13_sheet_v2_codified.xlsx", SAMPLE / "v13_key.csv"
+    if not (sheet.exists() and key.exists()):
+        print(f"V13 skipped: {sheet.relative_to(REPO)} or its key is not here")
+        return None
+    return llm_majority(load(sheet, key))
 
 
 def llm_majority(d: pd.DataFrame) -> pd.DataFrame:

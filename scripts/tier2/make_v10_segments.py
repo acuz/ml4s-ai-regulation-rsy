@@ -20,10 +20,9 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-from data import TRANSLATIONS, english_blocks  # noqa: E402
-from tier2.instruments import instruments  # noqa: E402
-from tier2.units import units_with_blocks  # noqa: E402
+from data import TRANSLATIONS, english_blocks
+from tier2.instruments import instruments
+from tier2.units import units_with_blocks
 
 
 def english_segments() -> dict[str, tuple[str, str, str]]:

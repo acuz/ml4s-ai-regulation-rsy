@@ -18,6 +18,7 @@ import pandas as pd
 import yaml
 
 from tier2.format_check import SCORE_COLUMNS, normalise
+from tier2.scoring_version import law_level_per_provision
 from tier2.instruments import CODEBOOK, load_codebook
 from tier2.m1_rules import SENT
 
@@ -217,9 +218,10 @@ def to_row(rec: dict, method: str, general: int) -> dict:
     if problems:
         notes += "; invalid evidence after retries"
     e_text = a["enforcement"]
-    # 2026-12-11 (codebook changelog): enforcement is the provision level; the law level (penalties written in
-    # another article, `general`) is applied at aggregation (index_and_stri.py, validate.py V8), not here
     e, source = e_text, "text"
+    # codebook: penalties written in another article. v2: given to the provision; v3: at aggregation only
+    if law_level_per_provision() and a["strength"] >= 2 and e_text < general:
+        e, source = general, "law"
     return {"provision_id": rec["provision_id"], "dimension": rec["dimension"], "method": method,
             "relevant": a["relevant"], "strength": a["strength"], "breadth": a["breadth"], "enforcement": e,
             "enforcement_text": e_text, "enforcement_source": source,

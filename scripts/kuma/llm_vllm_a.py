@@ -1,6 +1,6 @@
 """Llama (or any of the 3 LLMs) with Sara's shared LLM code, on Kuma, with an offline vLLM engine.
 
-Everything that defines the method is HERS and is imported, not copied (branch tier2-person-a, ~/cs433/ml4s-A):
+Everything that defines the method is person A's shared code, imported from src/tier2 of this repository, not copied:
   prompt        tier2.llm_scoring.build_prompt (codebook v1.0 frozen, numbered sentences, few-shot + negatives)
   answer check  tier2.llm_scoring.check_answer (evidence = sentence number, up to 3 retries, same retry text)
   score rows    tier2.llm_scoring.assemble (law-level backstop, shared format)
@@ -14,8 +14,8 @@ rebuild(), format_check.py and validate.py read them unchanged.
 (max 60 words) before the scores; the few-shot answers show the codebook's own "why". The rows keep method
 "llama" (her format check), the try name says "reasoning", and the reasoning text is kept in `notes`.
 
-    python llm_vllm_a.py --split $T/split_v1 --side tune --root $T/llm_tries/llama \
-        --try llama_bf16_v1 --try-reasoning llama_bf16_reasoning_v1
+    python scripts/kuma/llm_vllm_a.py --split $T2/split_v1 --side test --root $T2/llm_tries/llama \
+        --try llama_bf16_try5_final --full-provisions $T2/provisions_v3/provisions.csv   (b_llama_final.sbatch)
 """
 from __future__ import annotations
 
@@ -26,14 +26,14 @@ import sys
 import time
 from pathlib import Path
 
-A_REPO = Path(os.environ.get("A_REPO", Path.home() / "cs433" / "ml4s-A"))
-sys.path.insert(0, str(A_REPO / "src"))
+import pandas as pd
 
-import pandas as pd  # noqa: E402
+import tier2.llm_runs as R
+import tier2.llm_scoring as L
+from tier2.instruments import load_codebook
+from tier2.scoring_version import VERSIONS, set_version
 
-import tier2.llm_runs as R  # noqa: E402
-import tier2.llm_scoring as L  # noqa: E402
-from tier2.instruments import load_codebook  # noqa: E402
+ROOT = Path(__file__).resolve().parents[2]          # repository root (scripts/kuma/ -> ../..)
 
 BF16 = {"llama": "meta-llama/Llama-3.1-8B-Instruct", "qwen": "Qwen/Qwen2.5-7B-Instruct",
         "mistral": "mistralai/Mistral-7B-Instruct-v0.3"}
@@ -185,7 +185,10 @@ def main():
     ap.add_argument("--text-col", default="text_en", help="column scored with --score-file")
     ap.add_argument("--max-model-len", type=int, default=8192)
     ap.add_argument("--gpu-mem", type=float, default=0.85)
+    ap.add_argument("--version", choices=VERSIONS, help="scoring rules (tier2/scoring_version.py); default: "
+                    "TIER2_VERSION, else v3 (final). Only the assembly from the cached answers differs, not the prompt")
     args = ap.parse_args()
+    print("scoring version:", set_version(args.version), flush=True)
     STATE["engine"] = Engine(args.model or BF16[args.method], args.max_model_len, args.gpu_mem)
     if args.score_file:  # one file, same prompt and checks, no try folder and no validation
         set_reasoning(False)

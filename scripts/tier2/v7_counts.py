@@ -33,7 +33,6 @@ METHODS = {
     "llama_try5": ("llama_try5", "scores_llama.csv"),
     "mistral": ("mistral", "scores_mistral.csv"),
     "m3": ("ws_validation", "scores_ws.csv"),
-    "llama_v1": ("llama_v1", "scores_llama.csv"),  # comparison only, not in the default list
 }
 DEFAULT = ["rules", "qwen", "nli", "llama_try5", "mistral", "m3"]
 EDIT = {"CF1": "shall / must -> should", "CF2": "shall / must -> may (shall not -> may choose not to)",

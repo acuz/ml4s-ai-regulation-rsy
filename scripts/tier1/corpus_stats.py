@@ -17,8 +17,7 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import out_file, write_run_info  # noqa: E402
+from common import out_file, write_run_info
 
 
 def counts(df: pd.DataFrame, corpus: str) -> pd.DataFrame:

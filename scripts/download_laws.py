@@ -55,8 +55,7 @@ def sha256(path: Path) -> str:
 
 def write_sources(data_dir: Path):
     """Build SOURCES.csv from src/data.py (which file each text comes from) and the manifests (URL, date)."""
-    sys.path.insert(0, str(ROOT / "src"))
-    from data import SOURCES  # noqa: E402
+    from data import SOURCES
     manifest = {}
     for m in [data_dir / "policy/manifest.csv", data_dir / "national_laws/manifest.csv"]:
         prefix = m.parent.name + "/"

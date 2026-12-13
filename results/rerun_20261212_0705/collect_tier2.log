@@ -1,0 +1,49 @@
+== nli -> results/rerun_20261212_0705/tier2/nli
+  $ src/tier2/validate.py --method nli --provisions /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/split_v1/test/provisions.csv --scores results/rerun_20261212_0705/tier2/nli/_test_scores_nli.csv --inputs /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/split_v1/test/validation_inputs --input-scores results/rerun_20261212_0705/tier2/nli/validation --rerun-scores results/rerun_20261212_0705/tier2/nli/v5/paraphrase/scores_nli.csv --out results/rerun_20261212_0705/tier2/nli/validation_report
+  $ scripts/tier2/v10_originals.py --scores results/rerun_20261212_0705/tier2/nli/scores_nli_v10_segments.csv --original results/rerun_20261212_0705/tier2/nli/scores_nli_original.csv --out results/rerun_20261212_0705/tier2/nli/validation_report
+== compare results/rerun_20261212_0705/tier2/nli with /home/skalli/cs433/ml4s-ai-regulation-rsy/results/tier2/nli
+  same                scores_nli.csv
+  same                scores_nli_original.csv
+  same                scores_nli_v10_segments.csv
+  same                v5/paraphrase/scores_nli.csv
+  same                validation/scores_calibration.csv
+  same                validation/scores_controls_irrelevant.csv
+  same                validation/scores_counterfactuals.csv
+  same                validation_report/v10_strength_differs.csv
+  same                validation_report/v10_summary.csv
+  same                validation_report/v2_evidence.csv
+  same                validation_report/v3_calibration.csv
+  same                validation_report/v7_counterfactuals.csv
+  same                validation_report/v7_per_transform.csv
+  same                validation_report/v8_aggregated.csv
+  same                validation_report/v8_orderings.csv
+  same                validation_report/validation_summary.csv
+== llama_try5 -> results/rerun_20261212_0705/tier2/llama_try5
+  $ scripts/tier2/v10_originals.py --scores results/rerun_20261212_0705/tier2/llama_try5/scores_llama_v10_segments.csv --original results/rerun_20261212_0705/tier2/llama_try5/scores_llama_original.csv --out results/rerun_20261212_0705/tier2/llama_try5/validation_report
+  $ scripts/tier2/llm_enforcement_check.py --cache results/rerun_20261212_0705/tier2/llama_try5/raw_answers/scores_llama.cache.jsonl --scores results/rerun_20261212_0705/tier2/llama_try5/scores_llama.csv --out results/rerun_20261212_0705/tier2/llama_try5/enforcement_check
+== compare results/rerun_20261212_0705/tier2/llama_try5 with /home/skalli/cs433/ml4s-ai-regulation-rsy/results/tier2/llama_try5
+  same                enforcement_check/enforcement_check_summary.csv
+  DIFF                enforcement_check/enforcement_levels.csv (3 of 3 rows differ)
+  DIFF                enforcement_check/enforcement_source.csv (1 of 2 rows differ)
+  DIFF                raw_answers/scores_llama.cache.jsonl 
+  DIFF                scores_llama.csv (16 of 1320 rows differ)
+  same                scores_llama_original.csv
+  same                scores_llama_v10_segments.csv
+  same                v5/paraphrase/scores_llama.csv
+  same                v5/rerun/scores_llama.csv
+  DIFF                v5/reverse_fewshot/scores_llama.csv (1 of 68 rows differ)
+  same                validation/scores_calibration.csv
+  same                validation/scores_controls_irrelevant.csv
+  DIFF                validation/scores_counterfactuals.csv (1 of 554 rows differ)
+  same                validation_report/v10_strength_differs.csv
+  same                validation_report/v10_summary.csv
+  DIFF                validation_report/v2_evidence.csv (shape (945, 4) vs (940, 4))
+  same                validation_report/v3_calibration.csv
+  DIFF                validation_report/v7_counterfactuals.csv (4 of 554 rows differ)
+  DIFF                validation_report/v7_per_transform.csv (4 of 9 rows differ)
+  DIFF                validation_report/v8_aggregated.csv (4 of 258 rows differ)
+  DIFF                validation_report/v8_orderings.csv (1 of 97 rows differ)
+  DIFF                validation_report/validation_summary.csv (17 of 27 rows differ)
+comparison saved: results/rerun_20261212_0705/tier2/compare_with_git.csv
+
+12 file(s) differ from git: expected for LLM reruns on another GPU or library version; read the rows above

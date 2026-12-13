@@ -1,0 +1,244 @@
+# REAL calibration examples - PROPOSAL, to be validated by the team (A, B, C) before use.
+#
+# Why: the 8 codebook examples are constructed, and since M2 v2 is tuned on them, V3 is no longer an
+# independent check. These 18 provisions are copied VERBATIM from the Tier 1 law corpus
+# (data/processed/m3/laws/corpus.csv, unit_id given), labelled by B (Claude draft) with the codebook rules.
+#   split: tune -> may be used to tune methods (with the 8 codebook examples)
+#          test -> NEVER used for tuning; V3-real = score on these 9 only
+# Each split covers every level 0-3 of every axis. Change a label only by team decision (codebook changelog).
+# Used by: src/tier2/tune_m2.py (the 9 'tune' examples, M2 tuning of 3 Dec) and m2_nli.py --calib real|real_tune|real_test
+#          (common.calibration_provisions). Not used by validate.py: the reported V3 is on the 8 codebook examples.
+#          The team never validated these labels (status below): the report should say that the NLI settings
+#          were tuned on them (scripts/kuma/README.md, section 5).
+status: proposed - to validate by the team
+examples:
+  - id: REAL_p0001
+    unit_id: l00146
+    instrument_id: EU_AIACT_2024
+    dimension: D07
+    text: '1. The provider shall, for a period ending 10 years after the high-risk AI system has been placed on the market or put into service, keep at the disposal of the national competent authorities:
+      (a) the technical documentation referred to in Article 11;'
+    gold:
+      relevant: true
+      strength: 3
+      breadth: 2
+      enforcement: 1
+    why: Specific act with a 10-year period and a list (3); providers of high-risk systems (2); documents at the disposal of authorities (1).
+    split: tune
+  - id: REAL_p0002
+    unit_id: l00115
+    instrument_id: EU_AIACT_2024
+    dimension: D06
+    text: Providers and deployers of AI systems shall take measures to ensure, to their best extent, a sufficient level of AI literacy of their staff and other persons dealing with the operation and use of
+      AI systems on their behalf
+    gold:
+      relevant: true
+      strength: 2
+      breadth: 3
+      enforcement: 0
+    why: Mandatory but open ('to their best extent', 'sufficient') (2); all providers and deployers (3); no consequence in the provision (0).
+    split: tune
+  - id: REAL_p0003
+    unit_id: l00219
+    instrument_id: EU_AIACT_2024
+    dimension: D05
+    text: 4. Deployers of an AI system that generates or manipulates image, audio or video content constituting a deep fake, shall disclose that the content has been artificially generated or manipulated.
+    gold:
+      relevant: true
+      strength: 3
+      breadth: 1
+      enforcement: 0
+    why: 'Specific act: disclose (3); one narrow use: deep fakes (1); none (0).'
+    split: test
+  - id: REAL_p0004
+    unit_id: l02684
+    instrument_id: KR_AIBASIC_2026
+    dimension: D09
+    text: 'Article 43 (Fines) ① A person who falls under any of the following shall be subject to a fine not exceeding 30 million won: 1. A person who violates Paragraph 1, Article 31, and fails to perform
+      the notification. 2. A person who violates Paragraph 1, Article 36, and fails to designate a domestic agent.'
+    gold:
+      relevant: true
+      strength: 0
+      breadth: 2
+      enforcement: 3
+    why: Only a sanction, no new duty (0); persons bound by Art. 31 and 36 = a category of AI businesses (2); fine (3).
+    split: tune
+  - id: REAL_p0005
+    unit_id: l01359
+    instrument_id: EU_GDPR_2016
+    dimension: D08
+    text: Any person who has suffered material or non-material damage as a result of an infringement of this Regulation shall have the right to receive compensation from the controller or processor for the
+      damage suffered.
+    gold:
+      relevant: true
+      strength: 3
+      breadth: 3
+      enforcement: 3
+    why: A right of the person = binding, specific duty to compensate (3); every controller or processor (3); liability for damages (3).
+    split: test
+  - id: REAL_p0006
+    unit_id: l00289
+    instrument_id: EU_AIACT_2024
+    dimension: D09
+    text: 2. Where, in the course of that evaluation, the market surveillance authority finds that the AI system concerned is high-risk, it shall without undue delay require the relevant provider to take
+      all necessary actions to bring the AI system into compliance with the requirements and obligations laid down in this Regulation, as well as take appropriate corrective action within a period the market
+      surveillance authority may prescribe.
+    gold:
+      relevant: true
+      strength: 0
+      breadth: 2
+      enforcement: 2
+    why: Power of the authority, no new duty on the actor (0); providers of systems found high-risk (2); corrective order (2).
+    split: tune
+  - id: REAL_p0007
+    unit_id: l00113
+    instrument_id: EU_AIACT_2024
+    dimension: D05
+    text: (60) ‘deep fake’ means AI-generated or manipulated image, audio or video content that resembles existing persons, objects, places, entities or events and would falsely appear to a person to be authentic
+      or truthful;
+    gold:
+      relevant: false
+      strength: 0
+      breadth: 0
+      enforcement: 0
+    why: 'A definition: no normative content, not relevant (all 0).'
+    split: tune
+  - id: REAL_p0008
+    unit_id: l02699
+    instrument_id: JP_AIPROMO_2025
+    dimension: D09
+    text: Japan is to endeavor to play a leading role in the international cooperation on research and development, and utilization of artificial intelligence-related technology.
+    gold:
+      relevant: false
+      strength: 0
+      breadth: 0
+      enforcement: 0
+    why: 'State promotion policy, not a rule on supervisory powers: not relevant (all 0).'
+    split: test
+  - id: REAL_p0009
+    unit_id: l01068
+    instrument_id: EU_GDPR_2016
+    dimension: D03
+    text: In order to demonstrate compliance with this Regulation, the controller or processor should maintain records of processing activities under its responsibility. Each controller and processor should
+      be obliged to cooperate with the supervisory authority and make those records, on request, available to it, so that it might serve for monitoring those processing operations.
+    gold:
+      relevant: true
+      strength: 1
+      breadth: 3
+      enforcement: 1
+    why: Recital, 'should' (1); every controller and processor (3); records available to the authority on request (1).
+    split: tune
+  - id: REAL_p0010
+    unit_id: l03208
+    instrument_id: INT_G7_PRINC_2023
+    dimension: D06
+    text: Organizations should prioritize responsible stewardship of trustworthy and human-centric AI and also support digital literacy initiatives.
+    gold:
+      relevant: true
+      strength: 1
+      breadth: 2
+      enforcement: 0
+    why: Recommendation (1); organisations developing advanced AI, the addressees of the G7 principles (2); none (0).
+    split: test
+  - id: REAL_p0011
+    unit_id: l02422
+    instrument_id: US_TX_TRAIGA_2025
+    dimension: D04
+    text: If an artificial intelligence system is used in relation to health care service or treatment, the provider of the service or treatment shall provide the disclosure under Subsection (b) to the recipient
+      of the service or treatment
+    gold:
+      relevant: true
+      strength: 3
+      breadth: 1
+      enforcement: 0
+    why: 'Specific act: provide the disclosure (3); health care only (1); none in the provision (0).'
+    split: tune
+  - id: REAL_p0012
+    unit_id: l02896
+    instrument_id: IT_L132_2025
+    dimension: D11
+    text: The penalty is imprisonment from two to seven years and a fine from twenty-five thousand euros to six million euros if the act is committed through the use of artificial intelligence systems.
+    gold:
+      relevant: true
+      strength: 0
+      breadth: 3
+      enforcement: 3
+    why: Aggravated penalty, no new duty (0); anyone using AI systems (3); criminal sanction and fine (3).
+    split: test
+  - id: REAL_p0013
+    unit_id: l00167
+    instrument_id: EU_AIACT_2024
+    dimension: D01
+    text: 1. Deployers of high-risk AI systems shall take appropriate technical and organisational measures to ensure they use such systems in accordance with the instructions for use accompanying the systems,
+      pursuant to paragraphs 3 and 6.
+    gold:
+      relevant: true
+      strength: 2
+      breadth: 2
+      enforcement: 0
+    why: '''shall take appropriate ... measures'' = binding but open (2); deployers of high-risk systems (2); none (0).'
+    split: test
+  - id: REAL_p0014
+    unit_id: l00250
+    instrument_id: EU_AIACT_2024
+    dimension: D02
+    text: 7. Any serious incident identified in the course of the testing in real world conditions shall be reported to the national market surveillance authority in accordance with Article 73. The provider
+      or prospective provider shall adopt immediate mitigation measures or, failing that, shall suspend the testing in real world conditions until such mitigation takes place, or otherwise terminate it.
+    gold:
+      relevant: true
+      strength: 3
+      breadth: 1
+      enforcement: 1
+    why: 'Specific acts: report, suspend or terminate (3); one narrow use: testing in real world conditions (1); reporting to the authority (1).'
+    split: test
+  - id: REAL_p0015
+    unit_id: l02746
+    instrument_id: CN_GENAI_2023
+    dimension: D11
+    text: (4) Respect the legitimate rights and interests of others, and shall not endanger the physical and mental health of others, infringe upon the right to portrait, reputation, honor, privacy, and personal
+      information rights of others;
+    gold:
+      relevant: true
+      strength: 3
+      breadth: 2
+      enforcement: 0
+    why: Explicit prohibition 'shall not' (3); generative AI services, the scope of the measures (2); none (0).
+    split: test
+  - id: REAL_p0016
+    unit_id: l00616
+    instrument_id: EU_HLEG_2019
+    dimension: D02
+    text: 'Trustworthy AI has three components: (1) it should be lawful, ensuring compliance with all applicable laws and regulations, (2) it should be ethical, ensuring adherence to ethical principles and
+      values and (3) it should be robust, both from a technical and social perspective'
+    gold:
+      relevant: true
+      strength: 1
+      breadth: 3
+      enforcement: 0
+    why: '''should'' (1); all AI systems (3); none (0).'
+    split: tune
+  - id: REAL_p0017
+    unit_id: l02555
+    instrument_id: KR_AIBASIC_2026
+    dimension: D09
+    text: ① A committee member shall be excluded from the deliberation and voting on a matter if any of the following applies.
+    gold:
+      relevant: true
+      strength: 0
+      breadth: 0
+      enforcement: 0
+    why: 'Organisation of the authority only: imposes nothing on AI actors (0, 0, 0).'
+    split: tune
+  - id: REAL_p0018
+    unit_id: l02681
+    instrument_id: KR_AIBASIC_2026
+    dimension: D09
+    text: If the Minister of Science and Technology Information and Communications, based on the results of the investigation conducted under Paragraphs 1 and 2, determines that an artificial intelligence
+      business has violated this law, he may order the business to cease or rectify the violation.
+    gold:
+      relevant: true
+      strength: 0
+      breadth: 3
+      enforcement: 2
+    why: Power of the minister (0); any AI business (3); cease or rectify order (2).
+    split: test

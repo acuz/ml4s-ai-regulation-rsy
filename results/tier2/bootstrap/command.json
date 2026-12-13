@@ -1,0 +1,6 @@
+{
+ "command": "PYTHONPATH=src python scripts/tier2/bootstrap.py ",
+ "set": "final",
+ "draws": 1000,
+ "seed": 0
+}

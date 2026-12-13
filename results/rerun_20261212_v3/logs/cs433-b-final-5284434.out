@@ -1,0 +1,279 @@
+GPU visible: True
+commit: 13a0a0efd45d45194b0837c1671f783c3e7c1555 | scoring version: v3 | provisions: /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/provisions_v3/provisions.csv (cd890295f86e)
+=== NLI main, originals, validation inputs
+scoring version: v3
+   kind                                  hypothesis      expected  entailm  neutral  contrad   ok
+general                  A person is playing music.    entailment    0.993    0.006    0.001 True
+general            Nobody is playing an instrument. contradiction    0.000    0.000    1.000 True
+general                 The man is a famous singer.       neutral    0.000    0.999    0.000 True
+  legal Providers are required to report incidents.    entailment    0.973    0.026    0.002 True
+  legal                      A fine can be imposed.    entailment    0.992    0.007    0.001 True 
+tokenizer round trip ok: True
+1320 pairs, 0 already done, 1320 to score
+  25/1320
+  50/1320
+  75/1320
+  100/1320
+  125/1320
+  150/1320
+  175/1320
+  200/1320
+  225/1320
+  250/1320
+  275/1320
+  300/1320
+  325/1320
+  350/1320
+  375/1320
+  400/1320
+  425/1320
+  450/1320
+  475/1320
+  500/1320
+  525/1320
+  550/1320
+  575/1320
+  600/1320
+  625/1320
+  650/1320
+  675/1320
+  700/1320
+  725/1320
+  750/1320
+  775/1320
+  800/1320
+  825/1320
+  850/1320
+  875/1320
+  900/1320
+  925/1320
+  950/1320
+  975/1320
+  1000/1320
+  1025/1320
+  1050/1320
+  1075/1320
+  1100/1320
+  1125/1320
+  1150/1320
+  1175/1320
+  1200/1320
+  1225/1320
+  1250/1320
+  1275/1320
+  1300/1320
+done: 1320 new rows -> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/final_B_rel0.5_v3/scores_nli.csv
+scoring version: v3
+   kind                                  hypothesis      expected  entailm  neutral  contrad    ok
+general                  A person is playing music.    entailment    0.953    0.047    0.000  True
+general            Nobody is playing an instrument. contradiction    0.000    0.000    1.000  True
+general                 The man is a famous singer.       neutral    0.000    0.999    0.000  True
+  legal Providers are required to report incidents.    entailment    0.151    0.849    0.001 False
+  legal                      A fine can be imposed.    entailment    0.997    0.002    0.001  True 
+tokenizer round trip ok: True
+275 pairs, 0 already done, 275 to score
+Token indices sequence length is longer than the specified maximum sequence length for this model (933 > 512). Running this sequence through the model will result in indexing errors
+  25/275
+  50/275
+  75/275
+  100/275
+  125/275
+  150/275
+  175/275
+  200/275
+  225/275
+  250/275
+  275/275
+done: 275 new rows -> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/final_B_rel0.5_v3/scores_nli_original.csv
+scoring version: v3
+   kind                                  hypothesis      expected  entailm  neutral  contrad    ok
+general                  A person is playing music.    entailment    0.953    0.047    0.000  True
+general            Nobody is playing an instrument. contradiction    0.000    0.000    1.000  True
+general                 The man is a famous singer.       neutral    0.000    0.999    0.000  True
+  legal Providers are required to report incidents.    entailment    0.151    0.849    0.001 False
+  legal                      A fine can be imposed.    entailment    0.997    0.002    0.001  True 
+tokenizer round trip ok: True
+1320 pairs, 0 already done, 1320 to score
+  25/1320
+  50/1320
+  75/1320
+  100/1320
+  125/1320
+  150/1320
+  175/1320
+  200/1320
+  225/1320
+  250/1320
+  275/1320
+  300/1320
+  325/1320
+  350/1320
+  375/1320
+  400/1320
+  425/1320
+  450/1320
+  475/1320
+  500/1320
+  525/1320
+  550/1320
+  575/1320
+  600/1320
+Token indices sequence length is longer than the specified maximum sequence length for this model (516 > 512). Running this sequence through the model will result in indexing errors
+  625/1320
+  650/1320
+  675/1320
+  700/1320
+  725/1320
+  750/1320
+  775/1320
+  800/1320
+  825/1320
+  850/1320
+  875/1320
+  900/1320
+  925/1320
+  950/1320
+  975/1320
+  1000/1320
+  1025/1320
+  1050/1320
+  1075/1320
+  1100/1320
+  1125/1320
+  1150/1320
+  1175/1320
+  1200/1320
+  1225/1320
+  1250/1320
+  1275/1320
+  1300/1320
+done: 1320 new rows -> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/final_B_rel0.5_v3/v10en/scores_nli.csv
+scoring version: v3
+   kind                                  hypothesis      expected  entailm  neutral  contrad   ok
+general                  A person is playing music.    entailment    0.993    0.006    0.001 True
+general            Nobody is playing an instrument. contradiction    0.000    0.000    1.000 True
+general                 The man is a famous singer.       neutral    0.000    0.999    0.000 True
+  legal Providers are required to report incidents.    entailment    0.973    0.026    0.002 True
+  legal                      A fine can be imposed.    entailment    0.992    0.007    0.001 True 
+tokenizer round trip ok: True
+8 pairs, 0 already done, 8 to score
+done: 8 new rows -> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/final_B_rel0.5_v3/validation/scores_calibration.csv
+scoring version: v3
+   kind                                  hypothesis      expected  entailm  neutral  contrad   ok
+general                  A person is playing music.    entailment    0.993    0.006    0.001 True
+general            Nobody is playing an instrument. contradiction    0.000    0.000    1.000 True
+general                 The man is a famous singer.       neutral    0.000    0.999    0.000 True
+  legal Providers are required to report incidents.    entailment    0.973    0.026    0.002 True
+  legal                      A fine can be imposed.    entailment    0.992    0.007    0.001 True 
+tokenizer round trip ok: True
+220 pairs, 0 already done, 220 to score
+  25/220
+  50/220
+  75/220
+  100/220
+  125/220
+  150/220
+  175/220
+  200/220
+done: 220 new rows -> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/final_B_rel0.5_v3/validation/scores_controls_irrelevant.csv
+scoring version: v3
+   kind                                  hypothesis      expected  entailm  neutral  contrad   ok
+general                  A person is playing music.    entailment    0.993    0.006    0.001 True
+general            Nobody is playing an instrument. contradiction    0.000    0.000    1.000 True
+general                 The man is a famous singer.       neutral    0.000    0.999    0.000 True
+  legal Providers are required to report incidents.    entailment    0.973    0.026    0.002 True
+  legal                      A fine can be imposed.    entailment    0.992    0.007    0.001 True 
+tokenizer round trip ok: True
+922 pairs, 0 already done, 922 to score
+  25/922
+  50/922
+  75/922
+  100/922
+  125/922
+  150/922
+  175/922
+  200/922
+  225/922
+  250/922
+  275/922
+  300/922
+  325/922
+  350/922
+  375/922
+  400/922
+  425/922
+  450/922
+  475/922
+  500/922
+  525/922
+  550/922
+  575/922
+  600/922
+  625/922
+  650/922
+  675/922
+  700/922
+  725/922
+  750/922
+  775/922
+  800/922
+  825/922
+  850/922
+  875/922
+  900/922
+done: 922 new rows -> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/final_B_rel0.5_v3/validation/scores_counterfactuals.csv
+scoring version: v3
+   kind                                  hypothesis      expected  entailm  neutral  contrad   ok
+general                  A person is playing music.    entailment    0.993    0.006    0.001 True
+general            Nobody is playing an instrument. contradiction    0.000    0.000    1.000 True
+general                 The man is a famous singer.       neutral    0.000    0.999    0.000 True
+  legal Providers are required to report incidents.    entailment    0.973    0.026    0.002 True
+  legal                      A fine can be imposed.    entailment    0.992    0.007    0.001 True 
+tokenizer round trip ok: True
+100 pairs, 0 already done, 100 to score
+  25/100
+  50/100
+  75/100
+  100/100
+done: 100 new rows -> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/final_B_rel0.5_v3/v5/paraphrase/scores_nli.csv
+=== NLI: format check and validate.py
+OK: /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/final_B_rel0.5_v3/scores_nli.csv (1320 rows)
+/home/skalli/cs433/ml4s-ai-regulation-rsy/src/tier2/validate.py:139: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  agg["score"] = agg.sum(1) / 9
+check                                                    metric   value threshold  pass
+   V1                                       share of valid rows  1.0000     100 %  True
+   V1                        provision x dimension rows missing  0.0000         0  True
+   V2                share of scores > 0 without valid evidence  0.0000     < 5 %  True
+   V3          axis scores equal to the worked examples (of 24) 13.0000     >= 20 False
+   V5               alpha strength vs paraphrase/scores_nli.csv  0.7399   >= 0.80 False
+   V5                alpha breadth vs paraphrase/scores_nli.csv  0.7321   >= 0.80 False
+   V5            alpha enforcement vs paraphrase/scores_nli.csv  0.8211   >= 0.80  True
+   V7                     share right (all tested edits, n=323)  0.1084   >= 80 % False
+   V7                     specificity (all tested edits, n=323)  0.8978   >= 80 %  True
+   V8                  share of pairs respected (breadth, n=22)  1.0000   >= 80 %  True
+   V8              share of pairs respected (enforcement, n=27)  1.0000   >= 80 %  True
+   V8                    share of pairs respected (score, n=22)  1.0000   >= 80 %  True
+   V8                 share of pairs respected (strength, n=22)  1.0000   >= 80 %  True
+   V9            AI Safety Reports: share strength <= 1 (n=110)  0.6818   >= 90 % False
+   V9         irrelevant provisions judged not relevant (n=220)  0.9227   >= 90 %  True
+  V11               most frequent strength level (all rows) = 0  0.6538   <= 80 %  True
+  V11    most frequent strength level (relevant rows, info) = 3  0.4193      info  None
+  V11                most frequent breadth level (all rows) = 0  0.6508   <= 80 %  True
+  V11     most frequent breadth level (relevant rows, info) = 2  0.8957      info  None
+  V11            most frequent enforcement level (all rows) = 0  0.9394   <= 80 % False
+  V11 most frequent enforcement level (relevant rows, info) = 0  0.8425      info  None
+
+V7 per transformation:
+       edited  not_relevant_before  floor_ceiling  tested  right  unchanged  wrong  mean_delta  specificity
+cf_id                                                                                                      
+CF1     150.0                 74.0            7.0    69.0  0.072      0.899  0.029      -0.101        0.928
+CF2     150.0                 74.0           23.0    53.0  0.170      0.792  0.000      -0.358        0.830
+CF3     200.0                119.0           37.0    44.0  0.227      0.614  0.159       0.136        0.886
+CF4      12.0                  2.0            6.0     4.0  0.000      1.000  0.000       0.000        1.000
+CF5     147.0                 73.0           38.0    36.0  0.083      0.889  0.000      -0.167        0.944
+CF6     200.0                100.0            6.0    94.0  0.011      0.979  0.000      -0.021        0.957
+CF7      43.0                 26.0            2.0    15.0  0.000      0.667  0.333      -0.667        0.667
+CF8      10.0                  5.0            2.0     3.0  1.000      0.000  0.000      -2.000        0.333
+CF9      10.0                  5.0            0.0     5.0  0.800      0.200  0.000      -1.000        0.800
+-> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/final_B_rel0.5_v3/validation_report
+done -> /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/final_B_rel0.5_v3/scores_nli.csv  /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/final_B_rel0.5_v3/scores_nli_original.csv  /home/skalli/cs433/ml4s-ai-regulation-rsy/data/processed/tier2/final_B_rel0.5_v3/validation_report/

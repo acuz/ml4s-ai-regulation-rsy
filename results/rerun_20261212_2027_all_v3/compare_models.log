@@ -1,0 +1,6 @@
+provisions table              same except float noise 358 of 1320 rows differ  score_dense 358 rows, max |diff| 2.0e-06
+qwen       table              DIFF             24 of 1320 rows differ  relevant 14; strength 14; breadth 13; enforcement 6; enforcement_text 6; evidence_strength 16; evidence_breadth 18; evidence_enforcement 9; notes 1
+mistral    table              DIFF             569 of 1320 rows differ  relevant 33; strength 113; breadth 189; enforcement 69; enforcement_text 69; evidence_strength 159; evidence_breadth 381; evidence_enforcement 80; confidence 47; notes 
+m3         table              DIFF             88 of 1320 rows differ  relevant 33; strength 24; breadth 78; enforcement 20; enforcement_text 20; evidence_strength 24; evidence_breadth 66; evidence_enforcement 17; confidence 19; notes 1320
+qwen       validation summary VERDICTS DIFFER  rerun 13/24 | committed 15/24  V11 most frequent strength level (all rows) = 0: True -> False; V5 alpha enforcement vs reverse_fewshot/scores_qwen.c: True -> False
+mistral    validation summary VERDICTS DIFFER  rerun 13/24 | committed 11/24  V5 alpha enforcement vs rerun/scores_mistral.csv: False -> True; V5 alpha strength vs paraphrase/scores_mistral.csv: False -> True

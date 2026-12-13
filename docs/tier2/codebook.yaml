@@ -137,6 +137,25 @@
 #   the frozen one for every method (checked). Checks on test: rules v3 16/18, nli 12/18, qwen 15/24,
 #   llama 11/24, mistral 11/24, m3 21/24 (V11 enforcement-0 now fails for all; V5 enforcement for llama and
 #   mistral). V13 enforcement within one level of the expert: 0.82-0.97 (0.64-0.73 before).
+# 2026-12-12 (Yahya, team decision of 11 Dec: v2 is the final version, v3 is done after the hand-in): items
+#   (1)-(3) of 2026-12-11 are postponed. The law level is again given to each provision, as in the frozen scores
+#   (src/tier2/common.py apply_backstop, llm_scoring.py to_row, m3_ws.py, and axes.enforcement below), so a
+#   rerun reproduces results/tier2/<method>/ (checked: Llama scores rebuilt from the raw answers byte-identical,
+#   NLI enforcement identical on 1,320 / 1,320 rows). Kept: the law level at aggregation in index_and_stri.py and
+#   validate.py V8 (no effect on scores that already carry it: identical outputs, 2026-12-11) and the rules v3
+#   switches of m1_rules.py (defaults = frozen v2). The v3 results stay in results/tier2/rules_v3/ and
+#   provision_enforcement/ as an experiment.
+# 2026-12-12 (Yahya, later the same day): v2 and v3 are both kept in the code, chosen by one setting, so that
+#   nothing of 2026-12-11 is reverted: src/tier2/scoring_version.py, environment variable TIER2_VERSION or option
+#   --version (m2_nli.py, llm_vllm_a.py, run_m1.py, m1_try.py), default v2. v3 = law level only at aggregation for
+#   every method + the frozen rules v3 switches for M1. Checked: v2 reproduces results/tier2/{llama_try5, nli,
+#   rules}/ and v3 reproduces results/tier2/provision_enforcement/{llama, nli}/ and rules_v3/ (byte-identical
+#   scores; NLI enforcement on 1,320 / 1,320 rows). The cluster jobs write v3 outputs to folders ending in _v3.
+# 2026-12-12 (Yahya, team decision of the evening): v3 is the final version, v2 is kept as an option. Only the
+#   default changes (src/tier2/scoring_version.py DEFAULT, scripts/kuma/env.sh): TIER2_VERSION=v3 unless set, so
+#   enforcement = the provision's own level, law level at aggregation, M1 = rules v3. Final scores:
+#   results/tier2/provision_enforcement/<method>/ (rules = rules_v3). v2: TIER2_VERSION=v2 or --version v2. Job
+#   folders keep their names (v3 ending in _v3, v2 without suffix). No codebook rule changes.
 #
 # One file, read by every scoring method:
 #   M1 rules and lexicons -> lexicons.* and axes.*.levels[*].cues
@@ -480,11 +499,12 @@ axes:
       description: >
         Penalties are often in a separate article. For each instrument we record once
         its general enforcement level (instruments[*].general_enforcement: 0-3, from its
-        penalties chapter). Each provision keeps its own level (enforcement = enforcement_text,
-        enforcement_source = "text"). At aggregation (instrument x dimension, after the max
-        over provisions), a cell with strength >= 2 and enforcement lower than that level
-        receives enforcement = general_enforcement (changelog 2026-12-11; before, the level
-        was given to each provision, which gives the same aggregated table).
+        penalties chapter). At aggregation, a provision with strength >= 2 and
+        enforcement lower than that level receives enforcement = general_enforcement,
+        flagged enforcement_source = "law". Keep the provision-level score in
+        enforcement_text for transparency. (Version v3, TIER2_VERSION=v3, changelog
+        2026-12-11 and 2026-12-12: each provision keeps its own level and the law level is
+        applied once per instrument x dimension cell, after the max over provisions; same index.)
       applies_when: strength >= 2 and the instrument's penalty article covers infringements of the provision's chapter (default yes for horizontal laws; check per instrument).
     edge_cases:
       - "Civil liability to pay damages (D08 provisions) counts as level 3 on this axis."
@@ -571,7 +591,7 @@ m1_rules:
     - "if match enforcement_order -> 2"
     - "if match enforcement_supervision -> 1"
     - "else -> 0"
-    - "the law level (enforcement.law_level_backstop) is applied at aggregation, not here"
+    - "then apply enforcement.law_level_backstop"
   confidence: "high if exactly one rule fired per axis, low if a default was used, medium otherwise"
   evidence: "the sentence containing the first matched cue"
 

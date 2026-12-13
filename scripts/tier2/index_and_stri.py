@@ -175,12 +175,19 @@ def correlation_lines(cmp):
     return lines
 
 
+def shown_path(path) -> str:
+    """The path as written in the outputs: relative to the repository when inside it (same text on every machine)."""
+    p = Path(path).resolve()
+    repo = Path(__file__).resolve().parents[2]
+    return p.relative_to(repo).as_posix() if p.is_relative_to(repo) else str(path)
+
+
 def stri_compare(idx, a, out):
     """Write stri_comparison.csv and stri_summary.txt; return the comparison table."""
     cmp = stri_table(idx, read_stri(a))
     cmp.to_csv(out / 'stri_comparison.csv', index=False)
     txt = ('OECD Digital STRI vs Tier 2 index (post-hoc external check, not part of V1-V13)\n'
-           f'STRI file: {a.stri}; value column: {a.stri_value_col}; filters: {a.stri_filter}; '
+           f'STRI file: {shown_path(a.stri)}; value column: {a.stri_value_col}; filters: {a.stri_filter}; '
            f'year: {a.stri_year or "latest"}\nEU = mean over the EU member states present in the file.\n'
            + '\n'.join(correlation_lines(cmp)) +
            '\nCaveat: the Digital STRI measures regulatory restrictions on digitally enabled services trade, '

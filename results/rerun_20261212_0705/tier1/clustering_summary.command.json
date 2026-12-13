@@ -1,0 +1,5 @@
+{
+ "command": "python scripts/tier1/clustering_summary.py --out results/rerun_20261212_0705/tier1/clustering_summary.csv --run laws_noheadings=data/processed/tier1/rebuild/laws --run laws_headings=data/processed/tier1/rebuild_headings/laws",
+ "seed": 0,
+ "git_commit": "adbb93337da6da095475514d8e96cec119b876a8"
+}

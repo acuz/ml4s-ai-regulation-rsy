@@ -1,0 +1,11 @@
+{
+ "command": "python scripts/tier1/baselines.py --run data/processed/tier1/rebuild/laws --seeds 0 1 2 --device cuda --out results/rerun_20261212_0705/tier1/baselines_m3 --m3-run data/processed/m3/laws_nohead --m3-cfg mpnet_kmeans_k12",
+ "seed": 0,
+ "git_commit": "adbb93337da6da095475514d8e96cec119b876a8",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "k": 12
+}

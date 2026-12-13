@@ -1,14 +1,13 @@
 """Tier 2 instruments: codebook ids <-> Tier 1 sources (src/data.py)."""
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 
 import yaml
 
+from data import SOURCES
+
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src"))
-from data import SOURCES, Source  # noqa: E402  (Tier 1 code, read only)
 
 CODEBOOK = ROOT / "docs/tier2/codebook.yaml"
 

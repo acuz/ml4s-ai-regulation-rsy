@@ -1,0 +1,13 @@
+headings,model,flag,round,level,seeds,dims,recall,recall_min,recall_max,precision,precision_min,precision_max
+no_headings,mpnet+gc,,r0,11,3,10.333,0.364,0.273,0.455,0.903,0.9,0.909
+no_headings,mpnet+gc,,r0,18,3,10.333,0.204,0.167,0.222,0.485,0.455,0.5
+no_headings,mpnet+gc,,r0,23,3,10.333,0.246,0.217,0.261,0.809,0.727,0.9
+no_headings,mpnet+gc,,rc,11,3,9.333,0.334,0.273,0.364,0.748,0.556,0.889
+no_headings,mpnet+gc,,rc,18,3,9.333,0.222,0.167,0.278,0.496,0.333,0.6
+no_headings,mpnet+gc,,rc,23,3,9.333,0.261,0.217,0.304,0.715,0.556,0.889
+no_headings,mpnet+gc,,r1,11,3,9.0,0.425,0.364,0.455,0.888,0.875,0.9
+no_headings,mpnet+gc,,r1,18,3,9.0,0.37,0.333,0.389,0.826,0.7,1.0
+no_headings,mpnet+gc,,r1,23,3,9.0,0.377,0.348,0.391,0.967,0.9,1.0
+no_headings,mpnet+gc,,reviewed,11,1,10.0,0.455,0.455,0.455,0.9,0.9,0.9
+no_headings,mpnet+gc,,reviewed,18,1,10.0,0.389,0.389,0.389,0.8,0.8,0.8
+no_headings,mpnet+gc,,reviewed,23,1,10.0,0.391,0.391,0.391,1.0,1.0,1.0
