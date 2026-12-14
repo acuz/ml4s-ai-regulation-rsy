@@ -52,6 +52,15 @@ China 0.70 [0.53–0.70] 3 [2–3] · Korea 0.54 [0.30–0.54] 4 [3–6] · US-T
 Brazil 0.41 [0.25–0.41] 6 [4–6] · US 0.23 [0.14–0.23] 7 [7–7] · Japan 0.12 [0.00–0.12] 8 [8–8].
 EU first and US / Japan last in every draw; the middle (Italy, China, Korea, Texas, Brazil) can swap.
 
+Index, 95 % CI over the dimensions (columns `dim_*`, grey bars of F2): the index is a mean over 11 dimensions, so the
+11 per-dimension scores are resampled with replacement (same draw for every jurisdiction, own seed [0, 1]); a standard
+percentile CI of a mean, centred on the index. Rules (final), index [CI], rank [CI]: EU 0.91 [0.86–0.95] 1 [1–1] ·
+Italy 0.71 [0.52–0.86] 2 [2–4] · China 0.70 [0.55–0.78] 3 [2–5] · Korea 0.54 [0.32–0.75] 4 [3–6] ·
+US-Texas 0.47 [0.22–0.73] 5 [3–7] · Brazil 0.41 [0.38–0.45] 6 [4–6] · US 0.23 [0.17–0.29] 7 [6–8] ·
+Japan 0.12 [0.00–0.25] 8 [7–8]. EU first in every draw; Texas and Korea, which regulate few dimensions strongly, have
+the widest intervals; Brazil's is narrow because its one text (a proposal, weight 0.5) caps every dimension at 0.5.
+Added on 14 December after the TA check-in (intervals on the index); the provision columns are unchanged.
+
 ## C4 · M3, Mistral, V6 and V12 rerun from the repository
 Commands: `PYTHONPATH=src python scripts/tier2/run_m3_agreement.py --set final --steps agreement` →
 `results/tier2/final/agreement_final/`; same with `--set frozen` → `results/tier2/method_runs/agreement_frozen/`;

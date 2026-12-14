@@ -16,6 +16,11 @@ were retrieved. The point value is checked equal to index_and_stri.compute_index
 maximum is biased downwards (a draw can leave out the strongest provision), so the interval can lie below the index:
 read it as the spread of the index when part of the retrieved provisions is missing, not as an unbiased CI.
 
+Index, second interval (columns dim_*): the index is a mean over the 11 dimensions, so the 11 per-dimension scores
+of each jurisdiction are resampled with replacement (the same draw for every jurisdiction, so ranks can be compared)
+and the mean recomputed: a standard percentile 95 % CI of a mean, centred on the index, which measures how much the
+index depends on the set of dimensions. Its own generator (seed [seed, 1]), so the columns above are unchanged.
+
 Score sets: --set final (default) = results/tier2/final/scores/<method>/ (codebook changelog 2026-12-11,
 rules v3); --set frozen = the frozen scores of 7 December (rules v2, validation_report_v2).
 
@@ -30,7 +35,8 @@ Inputs:  per method, scores_<name>.csv, validation/scores_controls_irrelevant.cs
          docs/tier2/codebook.yaml, scripts/tier2/index_and_stri.py (loaded as a module)
 Outputs: <out>/checks_ci.csv, <out>/index_ci.csv, <out>/index_bootstrap.png, <out>/command.json
          (default <out> = results/tier2/final/bootstrap)
-Seed:    --seed (default 0); one generator is used first for the checks, then for the index
+Seed:    --seed (default 0); one generator is used first for the checks, then for the provision bootstrap of the
+         index; a second generator, seed [seed, 1], for the dimension bootstrap
 """
 from __future__ import annotations
 
@@ -184,6 +190,10 @@ class IndexArrays:
 
     def index(self, pick: np.ndarray) -> dict[str, np.ndarray]:
         """pick: (draws, cells, n) provision positions inside each cell -> index per jurisdiction (draws,)."""
+        return {j: v.mean(1) for j, v in self.per_dimension(pick).items()}
+
+    def per_dimension(self, pick: np.ndarray) -> dict[str, np.ndarray]:
+        """pick: (draws, cells, n) -> score per jurisdiction and dimension (draws, 11), before the mean."""
         cell = np.arange(len(self.law))[None, :, None]
         rel = self.rel[cell, pick]
         mx = [np.where(rel, self.ax[a][cell, pick], 0).max(2) for a in range(3)]   # (draws, cells)
@@ -192,12 +202,12 @@ class IndexArrays:
         weighted = (s + b + e) / 9 * self.w[None]
         out = {}
         for j, mask in self.groups.items():
-            per_dim = np.stack([weighted[:, mask & (self.dim == d)].max(1) for d in DIMS], 1)
-            out[j] = per_dim.mean(1)
+            out[j] = np.stack([weighted[:, mask & (self.dim == d)].max(1) for d in DIMS], 1)
         return out
 
 
-def index_table(set_name: str, rng: np.random.Generator, draws: int, cb: dict) -> pd.DataFrame:
+def index_table(set_name: str, rng: np.random.Generator, draws: int, cb: dict,
+                rng_dims: np.random.Generator) -> pd.DataFrame:
     """Bootstrap the index of every method by resampling the provisions of each cell; return one row per jurisdiction.
 
     Also gives each jurisdiction's rank and a 95 % interval of its rank ("International" and "Italy+EU" are not ranked).
@@ -209,7 +219,8 @@ def index_table(set_name: str, rng: np.random.Generator, draws: int, cb: dict) -
         scores = pd.read_csv(folder / f"scores_{NAME[m]}.csv", keep_default_na=False)
         arr = IndexArrays(scores, prov, cb)
         ident = np.broadcast_to(np.arange(arr.n), (1, len(arr.law), arr.n))
-        point = {j: float(v[0]) for j, v in arr.index(ident).items()}
+        dims = {j: v[0] for j, v in arr.per_dimension(ident).items()}          # (11,) per jurisdiction
+        point = {j: float(v.mean()) for j, v in dims.items()}
         ref = mod.compute_index(scores, prov, cb, m)[2]["index"]
         for j, v in point.items():
             assert abs(v - ref[j]) < 1e-9, f"{m} {j}: {v} vs index_and_stri {ref[j]}"
@@ -217,15 +228,23 @@ def index_table(set_name: str, rng: np.random.Generator, draws: int, cb: dict) -
         boot = arr.index(pick)
         ranked = [j for j in point if j not in ("International", "Italy+EU")]
         ranks = pd.DataFrame({j: boot[j] for j in ranked}).rank(axis=1, ascending=False, method="min")
+        pick_d = rng_dims.integers(0, len(DIMS), size=(draws, len(DIMS)))     # same dimensions for every jurisdiction
+        boot_d = {j: v[pick_d].mean(1) for j, v in dims.items()}
+        ranks_d = pd.DataFrame({j: boot_d[j] for j in ranked}).rank(axis=1, ascending=False, method="min")
         for j, v in point.items():
             lo, hi = ci(boot[j])
             r = ranks[j] if j in ranks else None
+            dlo, dhi = ci(boot_d[j])
+            rd = ranks_d[j] if j in ranks_d else None
             rows.append({"method": m, "jurisdiction": j, "index": round(v, 4), "ci_low": round(lo, 4),
                          "ci_high": round(hi, 4), "boot_mean": round(float(boot[j].mean()), 4),
                          "rank": int(pd.Series(point)[ranked].rank(ascending=False, method="min")[j])
                          if j in ranked else None,
                          "rank_ci_low": int(np.percentile(r, 2.5)) if r is not None else None,
-                         "rank_ci_high": int(np.percentile(r, 97.5)) if r is not None else None})
+                         "rank_ci_high": int(np.percentile(r, 97.5)) if r is not None else None,
+                         "dim_ci_low": round(dlo, 4), "dim_ci_high": round(dhi, 4),
+                         "dim_rank_ci_low": int(np.percentile(rd, 2.5)) if rd is not None else None,
+                         "dim_rank_ci_high": int(np.percentile(rd, 97.5)) if rd is not None else None})
     return pd.DataFrame(rows)
 
 
@@ -243,15 +262,18 @@ def plot(idx: pd.DataFrame, out: Path) -> None:
         d = idx[(idx.method == m) & idx.jurisdiction.isin(order)]
         ax.scatter(d["index"], [y[j] + 0.18 for j in d.jurisdiction], marker=mk, s=22, alpha=0.75, label=m,
                    zorder=2)
-    # the bootstrap of a maximum is biased downwards, so the point can sit at or above the interval: draw both
-    ax.hlines([y[j] for j in order], base.ci_low, base.ci_high, color="black", lw=1.6, zorder=3,
-              label="rules (M1), bootstrap 95 % interval")
-    ax.scatter(base["index"], [y[j] for j in order], color="black", s=30, zorder=4, label="rules (M1), index")
+    yy = [y[j] for j in order]
+    ax.hlines(yy, base.dim_ci_low, base.dim_ci_high, color="0.6", lw=6, alpha=0.6, zorder=2,
+              label="rules (M1), 95 % CI over dimensions")
+    # the provision bootstrap is biased downwards (max), so its interval can end at the point: drawn thin, below
+    ax.hlines([v - 0.18 for v in yy], base.ci_low, base.ci_high, color="black", lw=1.2, zorder=3,
+              label="rules (M1), provisions resampled")
+    ax.scatter(base["index"], yy, color="black", s=30, zorder=4, label="rules (M1), index")
     ax.set_yticks(range(len(order)))
     ax.set_yticklabels([f"{j} (ref.)" if j == "International" else j for j in order])
     ax.set_xlim(-0.02, 1.02)
     ax.set_xlabel("Index (0-1)")
-    ax.set_title("Index per jurisdiction: M1 with its bootstrap 95 % interval, other methods as points", fontsize=10)
+    ax.set_title("Index per jurisdiction: M1 with bootstrap 95 % intervals, other methods as points", fontsize=10)
     ax.grid(axis="x", alpha=0.3)
     ax.legend(fontsize=7, loc="lower right", frameon=False)
     fig.tight_layout()
@@ -271,7 +293,7 @@ def main():
     cb = yaml.safe_load(CODEBOOK.read_text())
     rng = np.random.default_rng(a.seed)
     checks = checks_table(a.set, rng, a.draws)
-    idx = index_table(a.set, rng, a.draws, cb)
+    idx = index_table(a.set, rng, a.draws, cb, np.random.default_rng([a.seed, 1]))
     a.out.mkdir(parents=True)
     checks.to_csv(a.out / "checks_ci.csv", index=False)
     idx.to_csv(a.out / "index_ci.csv", index=False)

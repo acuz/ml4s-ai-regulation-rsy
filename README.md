@@ -12,6 +12,12 @@ We build a stringency index of AI regulation for 8 jurisdictions from 24 legal t
   enforcement, 0–3) with six methods (rules, NLI, three LLMs, weak supervision), validates them with 13 checks fixed
   in advance and an expert sample, and aggregates them into an index per jurisdiction.
 
+**Main result.** The method kept by a rule fixed in advance (best on the counterfactual check V7) is M1 rules. Index
+(0–1, 95 % bootstrap CI over the 11 dimensions): EU 0.91 [0.86–0.95], Italy 0.71 [0.52–0.86], China 0.70
+[0.55–0.78], Korea 0.54 [0.32–0.75], US-Texas 0.47 [0.22–0.73], Brazil 0.41 [0.38–0.45], US 0.23 [0.17–0.29],
+Japan 0.12 [0.00–0.25]. The EU is first in every draw, and the six methods rank the jurisdictions alike
+(`results/tier2/final/scores/rules/index/index.csv`, `results/tier2/final/bootstrap/index_ci.csv`).
+
 **Start here:** [`notebooks/tier1.ipynb`](notebooks/tier1.ipynb) and [`notebooks/tier2.ipynb`](notebooks/tier2.ipynb)
 (the pipeline of each tier, then every result, saved with outputs). [`results/README.md`](results/README.md) maps
 every table and figure of the report to its file.
@@ -53,8 +59,8 @@ Details of modes 2 and 3, the cluster jobs, LLM settings and the role of every f
 
 Everything downstream of the law texts is in git (translations, units, provisions, scores, results), so modes 1
 and 2 run without them. The 24 texts are listed with source URL and SHA-256 in
-[`data/raw/SOURCES.csv`](data/raw/SOURCES.csv); 17 are in git (`data/policy/`), the 9 whose licence does not allow
-it are downloaded for mode 3:
+[`data/raw/SOURCES.csv`](data/raw/SOURCES.csv); 14 are in git (`data/policy/`), the 10 whose licence does not allow
+it (the national laws, the G7 texts and the UN resolution) are downloaded for mode 3:
 
 ```bash
 python scripts/download_laws.py --dest data     # downloads the texts and checks their SHA-256
