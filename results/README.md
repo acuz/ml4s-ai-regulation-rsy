@@ -20,7 +20,7 @@ The command and seed that made each file are in [`docs/RESULTS.md`](../docs/RESU
 | Table VIII (recall at 11/18/23 levels) | `results/tier1/m3/validation_summary.csv`, `m3/all_noheadings/validation_summary.csv` | T1 §7 |
 | Table IX (the 11 dimensions) | `results/tier1/dimensions_final.csv` (same labels in `docs/tier2/codebook.yaml`) | T1 §6 |
 | Table X (reference grid) | `GRID`, `GRID_18` in `src/tier1/crr.py`; articles: `docs/tier1/ai_regulation_dimensions.pdf` | — |
-| Appendix A.D (Tier 1 time) | `data/processed/m3_colab_ollama/times.csv` (sum 7.3 h), `times_table18.csv` | — |
+| Appendix B-E (Tier 1 time) | `data/processed/m3_colab_ollama/times.csv` (sum 7.3 h), `times_table18.csv` | — |
 
 ## Tier 2
 
@@ -32,20 +32,27 @@ The command and seed that made each file are in [`docs/RESULTS.md`](../docs/RESU
 | Table IV (methods on the test split) | checks and κ: `results/tier2/final/scores/summary.csv`; baseline: `results/tier2/final/baseline_constant/validation_report/validation_summary.csv`; STRI ρ: `results/tier2/final/scores/<method>/index/stri_summary.txt` | T2 §3, §7, §8 |
 | Fig. 2 (V7 and V9 with intervals) | `results/tier2/final/bootstrap/checks_ci.csv` | T2 §3 |
 | Section IV-D (ρ between methods 0.81–0.98) | computed from `results/tier2/final/scores/<method>/index/index.csv` | T2 §4 |
-| Fig. 4 (index with intervals), Section IV-F | `results/tier2/final/bootstrap/index_ci.csv`, `results/tier2/final/scores/rules/index/index.csv` | T2 §4 |
-| Table XVII (ranks) | `results/tier2/final/scores/<method>/index/index.csv` | T2 §4 |
+| Fig. 4 (index with intervals), Section IV-F | `results/tier2/final/bootstrap/index_ci.csv` (provisions: `ci_low`, `ci_high`; dimensions: `dim_ci_low`, `dim_ci_high`), `results/tier2/final/scores/rules/index/index.csv` | T2 §4 |
+| Table XIX (ranks) | `results/tier2/final/scores/<method>/index/index.csv` | T2 §4 |
 | V6, V12 | `results/tier2/final/agreement_final/agreement_final.csv`, `v12_final.csv` | T2 §6 |
 | V10 (translation) | `results/tier2/final/v10/v10_summary.csv`, `v10_per_language.csv` | T2 §7 |
 | Section IV-E (rules v2 vs v3 on the expert items) | `results/tier2/method_runs/rules_v3/v13_rules_v2_vs_v3.csv` | T2 §7 |
-| Trivial baselines (Appendix C-B) | `results/tier2/final/baseline_{constant,random,bm25_rank}/validation_report/validation_summary.csv` | T2 §3 |
+| Trivial baselines (Appendix D-B) | `results/tier2/final/baseline_{constant,random,bm25_rank}/validation_report/validation_summary.csv` | T2 §3 |
 | Table VI (settings): retrieval variants | `results/tier2/supplementary/retrieval_check_v2/{all,core50}/retrieval_check.csv` | T2 §10 |
 | Table VI: split, bootstrap, NLI, LLM, label model | `data/processed/tier2/split_v1/`, `results/tier2/final/bootstrap/command.json`, `scripts/kuma/b_final.sbatch`, `docs/tier2/codebook.yaml`, `src/tier2/m3_ws.py` | — |
 | Table XI (codebook scale) | `docs/tier2/codebook.yaml` | T2 §1 |
 | Table XII (the 13 checks), Table XIII (V7 edits) | `docs/tier2/validation_protocol.tex`; edits: `src/tier2/counterfactuals.py` | — |
 | Table XIV (checks failed) | `results/tier2/final/scores/summary.csv` (column `failed`) | T2 §3 |
-| Table XV (LLM prompt versions) | `results/tier2/supplementary/qwen_tune_tries/` | T2 §10 |
-| Table XVI (rules v3 tries) | `data/processed/tier2/scores_rules_v3/tune/tries.csv` | T2 §10 |
-| Appendix A.D (reruns) | `results/supplementary/reruns/rerun_20261212_v3/` | — |
+| Table XVII (LLM prompt versions) | `results/tier2/supplementary/qwen_tune_tries/` | T2 §10 |
+| Table XVIII (rules v3 tries) | `data/processed/tier2/scores_rules_v3/tune/tries.csv` | T2 §10 |
+| Table XV (V3, worked examples one by one) | `results/tier2/final/scores/{rules,qwen}/validation_report/v3_calibration.csv` | T2 §3 |
+| Table XVI (V7 edit by edit, six methods) | `results/tier2/final/scores/<method>/validation_report/v7_per_transform.csv` (right × tested) | T2 §3 |
+| Appendix D-B (V8, 21 of 22 orderings for the rules) | `results/tier2/final/scores/rules/validation_report/v8_orderings.csv` (level `score`) | — |
+| Table XX (index detail: six methods, S/B/E, two intervals, STRI) | `results/tier2/final/scores/<method>/index/index.csv`, `results/tier2/final/bootstrap/index_ci.csv`, `results/tier2/final/scores/rules/index/stri_comparison.csv` | T2 §4 |
+| Table XXI (profile per dimension) | `results/tier2/final/scores/rules/index/results.csv` (column `score`) | T2 §4 |
+| Table XXII (V4 retrieval variants) | `results/tier2/supplementary/retrieval_check_v2/{all,core50}/retrieval_check.csv` (rows `ALL`) | T2 §10 |
+| Table XXIII (why each choice) | Table III: `results/tier2/supplementary/rules_ablation/m1_ablation.csv`; V12: `results/tier2/final/agreement_final/v12_final.csv`; expert: `results/tier2/final/scores/summary.csv`; V4: as Table XXII | — |
+| Appendix B-E (reruns) | `results/supplementary/reruns/rerun_20261212_v3/` | — |
 
 ## Folders
 

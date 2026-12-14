@@ -64,8 +64,9 @@ Added on 14 December after the TA check-in (intervals on the index); the provisi
 ## C4 · M3, Mistral, V6 and V12 rerun from the repository
 Commands: `PYTHONPATH=src python scripts/tier2/run_m3_agreement.py --set final --steps agreement` →
 `results/tier2/final/agreement_final/`; same with `--set frozen` → `results/tier2/method_runs/agreement_frozen/`;
-`PYTHONPATH=src python scripts/tier2/run_m3_agreement.py --set frozen --steps m3` → `results/tier2/m3_frozen/`
-(needs bge-m3, computed and saved to `data/processed/tier2/emb_bge_m3.npy` if missing). Each folder has
+`PYTHONPATH=src python scripts/tier2/run_m3_agreement.py --set frozen --steps m3` → `results/tier2/method_runs/m3_frozen/`
+(needs bge-m3, computed and saved to `data/processed/tier2/emb_bge_m3.npy` if missing; not committed, so the M3 row
+below is to confirm with the real embeddings). Each folder has
 `command.json` with the comparison log.
 
 | Check | Result |
