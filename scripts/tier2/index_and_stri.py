@@ -120,9 +120,12 @@ def jurisdiction_index(res):
     idx = res.groupby('jurisdiction')[['score', 'strength', 'breadth', 'enforcement']].mean()
     idx.columns = ['index', 'index_strength', 'index_breadth', 'index_enforcement']
     idx['reference_row'] = idx.index == 'International'
-    ranked = idx[~idx.reference_row & (idx.index != 'Italy+EU')].sort_values('index', ascending=False)
+    # Ties (same index up to float noise) keep the alphabetical order of groupby: round, then stable sort.
+    key = idx['index'].round(12)
+    ranked = idx[~idx.reference_row & (idx.index != 'Italy+EU')]
+    ranked = ranked.loc[key[ranked.index].sort_values(ascending=False, kind='mergesort').index]
     idx['rank'] = idx.index.map(lambda j: int(ranked.index.get_loc(j)) + 1 if j in ranked.index else np.nan)
-    return idx.sort_values('index', ascending=False)
+    return idx.loc[key.sort_values(ascending=False, kind='mergesort').index]
 
 
 def compute_index(scores, prov, cb, method):
