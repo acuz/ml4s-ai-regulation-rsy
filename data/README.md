@@ -34,7 +34,7 @@ with nothing reading the copy, and the Tier 1 code must not change (decision of 
 | `processed/m3/all_notitles/` | Tier 1, laws + abstracts without headings | `src/tier1/crr.py` | report Table VIII (laws + abstracts), B7 | yes, except `*.npy` |
 | `processed/m3/laws/`, `abstracts/`, `all/`, `all_bal/` | Tier 1 first iteration, with headings (robustness) | `src/tier1/crr.py` | A9 (`with_headings` rows), B3, B4 | yes, except `*.npy` |
 | `processed/m3/eu_ai_act_gold/` | earlier check: ARI on labelled AI Act paragraphs | `history/src/gold_ari.py` | not used by the reported numbers | yes |
-| `processed/m3_colab*/` | summary tables of the Colab matrix runs (the runs themselves are not in git) | Colab notebooks | report Appendix A.D (time), choice of the embedding | top-level CSVs only |
+| `processed/m3_colab*/` | summary tables of the Colab matrix runs (the runs themselves are not in git) | Colab notebooks | report Appendix B-E (time), choice of the embedding | top-level CSVs only |
 | `processed/titles/` | dimensions from the headings of the national laws | `history/src/titles.py` | earlier check, not used by the reported numbers | yes |
 | `reviewed/` | reviewed dimension lists (human review of rc) | review, then A8 checks it (`results/tier1/m3/review/reviewed.json`) | r1 rounds | yes |
 | `processed/tier1/rebuild/` | Tier 1 corpus, embeddings and clusters rebuilt for B3–B6 | `scripts/tier1/build_runs.py` | B3–B6 | no (rebuilt at every run) |
