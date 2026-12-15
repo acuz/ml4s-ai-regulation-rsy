@@ -10,7 +10,7 @@ build-backend = "setuptools.build_meta"
 name = "ml4s-ai-regulation"
 version = "1.0.0"
 description = "CS-433 Project 2 (EPFL): dimensions of AI regulation (Tier 1) and a stringency index (Tier 2)"
-requires-python = ">=3.10"
+requires-python = ">=3.11"  # snorkel 0.10.0 and krippendorff 0.9.0 need 3.11
 
 [tool.setuptools]
 package-dir = { "" = "src" }
