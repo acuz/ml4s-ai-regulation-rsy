@@ -77,11 +77,23 @@ Licences and folders: [`data/README.md`](data/README.md).
 | `scripts/` | one command per result (`tier1/`, `tier2/`), cluster jobs (`kuma/`), `recompute_all.py`, `download_laws.py`, `make_zip.py` |
 | `data/` | sources and licences, reviewed dimension lists (`reviewed/`), processed inputs and runs (`processed/`) |
 | `results/` | every result: `tier1/`; `tier2/final/` (used by the report), `tier2/method_runs/`, `tier2/supplementary/`; `supplementary/` (not adopted, reruns) |
-| `docs/` | `RESULTS.md` (command and seed of every result), `REPRODUCE.md`, review decisions, codebook, validation protocol |
+| `docs/` | `RESULTS.md` (command and seed of every result), `REPRODUCE.md`, review decisions, codebook, validation protocol, `slides/` (decks and flowcharts) |
 | `history/` | earlier files kept for the record, not used by the results |
 
 The final scores use the scoring version v3 (`TIER2_VERSION`, default `v3`); v2 reproduces the scores of 7–8 Dec.
 Seed 0 everywhere, and no script overwrites an existing result.
+
+## Slides and flowcharts
+
+Decks presented to the supervisor, in `docs/slides/`. They are snapshots of their date: some numbers predate the
+final results, which are in `results/` and `docs/RESULTS.md`.
+
+| File | Contents |
+|---|---|
+| [`tier1_flowchart.png`](docs/slides/tier1_flowchart.png) | Tier 1 pipeline (CRR): clustering, LLM rounds r0 / rc / r1, human review. The first box should read 3,778 units (3,996 is the count with headings) |
+| [`tier2_flowchart.png`](docs/slides/tier2_flowchart.png) | Tier 2 pipeline: retrieval, six scoring methods, checks V1–V13, selection rule, index (slide 24 of the Tier 2 deck) |
+| [`tier1_dimensions_2026-12-01.pptx`](docs/slides/tier1_dimensions_2026-12-01.pptx) | Tier 1 deck, 1 Dec: data, clustering and choice of k, LLM rounds, dimensions, validation, run time |
+| [`tier2_status_2026-12-09.pptx`](docs/slides/tier2_status_2026-12-09.pptx) | Tier 2 deck, 9 Dec: inputs, checks, six methods, method kept, index (before the v3 enforcement change) |
 
 ## Models and libraries
 
