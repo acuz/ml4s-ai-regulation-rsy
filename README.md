@@ -85,16 +85,8 @@ Seed 0 everywhere, and no script overwrites an existing result.
 
 ## Models and libraries
 
-Models: `all-mpnet-base-v2`, `bge-base-en-v1.5`, `e5-base-v2`, `bge-m3`, `bge-reranker-v2-m3` (embeddings and
-retrieval); `DeBERTa-v3-large-mnli-fever-anli-ling-wanli`, `mDeBERTa-v3-base-xnli-multilingual-nli-2mil7` (NLI);
-Qwen 2.5 7B Instruct, Llama 3.1 8B Instruct, Mistral 7B Instruct v0.3 (LLMs). Full Hugging Face ids in
-`docs/REPRODUCE.md`.
-
-Libraries: pandas (McKinney 2010), NumPy (Harris et al. 2020), SciPy (Virtanen et al. 2020), scikit-learn
-(Pedregosa et al. 2011), umap-learn (McInnes et al. 2018), sentence-transformers (Reimers & Gurevych 2019),
-Transformers (Wolf et al. 2020), PyTorch (Paszke et al. 2019), vLLM (Kwon et al. 2023), Ollama, Snorkel
-(Ratner et al. 2017), rank-bm25 (BM25: Robertson & Zaragoza 2009), krippendorff (Krippendorff 2004), PyMuPDF,
-Beautiful Soup, matplotlib (Hunter 2007), Jupyter (Kluyver et al. 2016).
+Every model, library, dataset and published method, with its version, role and reference:
+[`REFERENCES.md`](REFERENCES.md) (BibTeX: [`docs/references.bib`](docs/references.bib)).
 
 ## Team
 
