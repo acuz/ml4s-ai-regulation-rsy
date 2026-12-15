@@ -15,5 +15,16 @@ transformers==5.25.0
 torch==2.15.0
 beautifulsoup4==4.15.0
 pymupdf==2.2
-# M3 weak supervision (src/tier2/m3_ws.py); its version is not recorded in this environment
-snorkel
+# UMAP before HDBSCAN (Tier 1 baseline, src/approaches.py); version of the final GPU rerun
+umap-learn==0.6.0
+# tokenizers of DeBERTa-v3 (NLI) and Mistral; 0.2.0 with vLLM 0.8.5 (protobuf < 5, scripts/kuma/setup_kuma.sh)
+sentencepiece>=0.2.0
+# M3 weak supervision (src/tier2/m3_ws.py): version of the final GPU rerun (pip_freeze_kuma.txt)
+snorkel==0.10.0
+
+# GPU only (not installed by this file): the LLM runs of Tier 2 used vLLM, with transformers 4.51.3 and
+# huggingface_hub < 1.0; the exact environment is installed by scripts/kuma/setup_kuma.sh and listed in
+# results/rerun_20261212_2027_all_v3/pip_freeze_kuma.txt.
+# vllm==0.8.5.post1
+# Tier 1 LLM rounds and translations: Ollama (https://ollama.com, not a pip package), model qwen2.5:7b.
+# Notebooks: any Jupyter (pip install jupyter).

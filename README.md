@@ -45,7 +45,7 @@ list is `docs/RESULTS.md`). **V1–V13** are the validation checks of Tier 2 (`d
 
 ```bash
 git clone <repository> && cd ml4s-ai-regulation-rsy
-python -m venv .venv && source .venv/bin/activate      # Python 3.13 (the pinned versions below); >= 3.10 works for modes 1-2
+python -m venv .venv && source .venv/bin/activate      # Python 3.13 (the pinned versions below); 3.11 or newer (snorkel, krippendorff)
 pip install -U pip                                      # an old pip cannot install pyproject.toml projects in editable mode
 pip install -r requirements.txt
 pip install -e .                                        # makes src/ importable: tier1, tier2, data, method3 (pyproject.toml)
@@ -121,6 +121,11 @@ The 24 texts, their sources and their licences: [`data/README.md`](data/README.m
 (`python scripts/download_laws.py --dest data` downloads them and checks their SHA-256 against
 `data/raw/SOURCES.csv`). Everything derived from them that the results need is in `data/processed/` (in git).
 
+## Libraries, models and data
+
+Every external library, model and dataset, with its version and the reference to cite: [`REFERENCES.md`](REFERENCES.md)
+(BibTeX in [`docs/references.bib`](docs/references.bib)).
+
 ## Repository map
 
 | Folder | Contents |
@@ -128,7 +133,7 @@ The 24 texts, their sources and their licences: [`data/README.md`](data/README.m
 | `src/` | the code, imported by the scripts (`pip install -e .`): Tier 1 modules at the top level, `tier1/`, `tier2/` |
 | `scripts/` | command-line steps, one per result (`tier1/`, `tier2/`), the cluster jobs (`kuma/`), the safety net |
 | `notebooks/` | the two results notebooks, the full Tier 1 notebook, the Colab notebooks of the LLM runs (`tier2/`) |
-| `docs/` | `RESULTS.md` (every result: file, command, seed); `tier2/`: codebook, validation protocol, work packages |
+| `docs/` | `RESULTS.md` (every result: file, command, seed); `references.bib` (BibTeX of `REFERENCES.md`); `tier2/`: codebook, validation protocol, work packages |
 | `data/` | sources and licences (`README.md`), reviewed dimension lists (`reviewed/`), processed inputs (`processed/`) |
 | `results/` | every result: `tier1/`, `tier2/` (one folder per method or check), cluster reruns (`rerun_*`) |
 | `notes/` | Tier 1 notes and the written review decisions (`m3_review_decisions*.md`, `.yaml`) |
